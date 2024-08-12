@@ -94,6 +94,7 @@ export interface ITripResponse {
     number: string;
     thumbnail: string;
   };
+
   is_client: boolean;
   is_driver: boolean;
   status: string;
