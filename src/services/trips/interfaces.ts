@@ -1,0 +1,111 @@
+export interface ITrips {
+  count: number;
+  next: null;
+  previous: null;
+  results: [
+    {
+      id: number;
+      from_city: {
+        id: number;
+        region: {
+          id: number;
+          name: string;
+        };
+        name: string;
+      };
+      to_city: {
+        id: number;
+        region: {
+          id: number;
+          name: string;
+        };
+        name: string;
+      };
+      driver: {
+        id: string;
+        first_name: string;
+        level: string;
+        avatar: string;
+        about: string;
+        created_at: string;
+        received_comments: [];
+        completed_trips: number;
+        passport_verified: boolean;
+        driver_license_verified: boolean;
+        verified: boolean;
+      };
+      car: {
+        id: 1;
+        brand: string;
+        model: string;
+        year: number;
+        number: string;
+        thumbnail: string;
+      };
+      is_client: boolean;
+      is_driver: boolean;
+      status: string;
+      date: string;
+      start_time: string;
+      end_time: string;
+      instant_booking: boolean;
+      price: number;
+      max_passengers: number;
+      free_seats: number;
+    }
+  ];
+}
+export interface ITripResponse {
+  id: number;
+  from_city: {
+    id: number;
+    region: {
+      id: number;
+      name: string;
+    };
+    name: string;
+  };
+  to_city: {
+    id: number;
+    region: {
+      id: number;
+      name: string;
+    };
+    name: string;
+  };
+  driver: {
+    id: string;
+    first_name: string;
+    level: string;
+    avatar: string;
+    about: string;
+    created_at: string;
+    received_comments: [];
+    completed_trips: number;
+    passport_verified: boolean;
+    driver_license_verified: boolean;
+    verified: boolean;
+  };
+  car: {
+    id: number;
+    brand: string;
+    model: string;
+    year: number;
+    number: string;
+    thumbnail: string;
+  };
+  is_client: boolean;
+  is_driver: boolean;
+  status: string;
+  date: string;
+  start_time: string;
+  end_time: string;
+  instant_booking: boolean;
+  price: number;
+  max_passengers: number;
+  free_seats: number;
+}
+
+export interface IBookTrip {
+  message: string;
+}

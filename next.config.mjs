@@ -1,4 +1,25 @@
 /** @type {import('next').NextConfig} */
-const nextConfig = {};
+const nextConfig = {
+  images: {
+    remotePatterns: [
+      {
+        protocol: "http",
+        hostname: "192.168.31.35",
+        port: "8000",
+        pathname: "/**",
+      },
+      {
+        protocol: "https",
+        hostname: "api-dev.yolugry.com",
+        pathname: "/**",
+      },
+      {
+        protocol: "http",
+        hostname: "api-dev.yolugry.com",
+        pathname: "/**",
+      },
+    ],
+  },
+};
 
 export default nextConfig;

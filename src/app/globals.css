@@ -3,31 +3,47 @@
 @tailwind utilities;
 
 :root {
-  --foreground-rgb: 0, 0, 0;
-  --background-start-rgb: 214, 219, 220;
-  --background-end-rgb: 255, 255, 255;
+  --white: #ffffff;
+  --brand-50: #01aff5;
+  --brand-100: #01aff5;
+  --yellow-50: #ffcd57;
+  --orange-50: #d47203;
+  --green-100: #6f8b90;
+  --green-200: #054751;
+  --purple-50: #7445f6;
+  --gray-50: #ededed;
+  --gray-100: #f6f8f9;
+  --gray-150: #666666;
+  --error-500: #f04438;
+  --warning-50: #fffaeb;
+  --warning-700: #b54708;
+  --success-50: #ecfdf3;
+  --success-700: #027a48;
+}
+*::-webkit-scrollbar {
+  display: none;
+}
+body::-webkit-scrollbar {
+  width: 0px; /* remove scrollbar space */
+  background: transparent; /* optional: just make scrollbar invisible */
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --foreground-rgb: 255, 255, 255;
-    --background-start-rgb: 0, 0, 0;
-    --background-end-rgb: 0, 0, 0;
-  }
+/* For IE, Edge and Firefox */
+.scrollbar-hide {
+  overflow: -moz-scrollbars-none;
 }
 
+.no-scroll {
+  overflow: hidden;
+}
+
+* {
+  font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
+}
 body {
-  color: rgb(var(--foreground-rgb));
-  background: linear-gradient(
-      to bottom,
-      transparent,
-      rgb(var(--background-end-rgb))
-    )
-    rgb(var(--background-start-rgb));
-}
-
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
+  background-color: #f7f7f7;
+  scrollbar-width: none;
 }

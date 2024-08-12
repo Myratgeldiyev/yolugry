@@ -1,0 +1,77 @@
+import { IBookReq } from "@/services/client-trip/interfaces";
+import { ITripResponse } from "@/services/trips/interfaces";
+import { create } from "zustand";
+import {
+  bookTheTrip,
+  cancelTrip,
+  getClientTripById,
+  getClientTripHistory,
+  getClientTrips,
+} from "../../../services/client-trip/api";
+
+interface ClientTripsState {
+  getClientsTrips: () => Promise<ITripResponse[]>;
+  getClientsTripHistory: () => Promise<ITripResponse[]>;
+  getClientTripById: (id: string) => Promise<ITripResponse>;
+  bookTheTrip: (
+    id: string,
+    data: FormData,
+    accessToken: string
+  ) => Promise<IBookReq>;
+  cancelTrip: (id: string) => Promise<void>;
+  error?: string;
+}
+
+const useClientTripStore = create<ClientTripsState>((set) => ({
+  getClientsTrips: async (): Promise<ITripResponse[]> => {
+    try {
+      const result = await getClientTrips();
+      return result;
+    } catch (error) {
+      console.log(error);
+      throw error;
+    }
+  },
+  getClientsTripHistory: async (): Promise<ITripResponse[]> => {
+    try {
+      const result = await getClientTripHistory();
+      return result;
+    } catch (error) {
+      console.log(error);
+      throw error;
+    }
+  },
+  getClientTripById: async (id: string): Promise<ITripResponse> => {
+    try {
+      const result = await getClientTripById(id);
+      return result;
+    } catch (error) {
+      console.log(error);
+      throw error;
+    }
+  },
+  bookTheTrip: async (
+    id: string,
+    data: FormData,
+    accessToken: string
+  ): Promise<IBookReq> => {
+    try {
+      const result = await bookTheTrip(id, data, accessToken);
+      return result;
+    } catch (error) {
+      console.log(error);
+      throw error;
+    }
+  },
+  cancelTrip: async (id: string): Promise<void> => {
+    try {
+      const result = await cancelTrip(id);
+      return result;
+    } catch (error) {
+      console.log(error);
+      throw error;
+    }
+  },
+}));
+
+export default useClientTripStore;

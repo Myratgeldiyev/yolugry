@@ -1,0 +1,75 @@
+import { ICity } from "@/services/cities/interfaces";
+import useCitiesStore from "@/shared/store/cities/cititesStore";
+import React, { useState } from "react";
+import { Icon } from "@/app/components/icon";
+
+interface P {
+  params: string;
+  setValue: (val: string) => void;
+  setCityValue: (val: string) => void;
+  setModalOpen: (val: boolean) => void;
+  isLoading: boolean;
+  setIsloading: (isloading: boolean) => void;
+}
+
+export const ToSearchModal = ({
+  params,
+  setValue,
+  setModalOpen,
+  isLoading,
+  setIsloading,
+  setCityValue,
+}: P) => {
+  const [cities, setCities] = useState<ICity[]>([]);
+  const searchCities = useCitiesStore((state) => state.searchCities);
+  const [notFound, setNotFound] = useState<boolean>(false);
+
+  React.useEffect(() => {
+    searchCities(params).then((city) => setCities(city));
+    if (cities.length === 0) {
+      setNotFound(true);
+    } else {
+      setNotFound(false);
+      setIsloading(false);
+    }
+  }, [params, cities.length, searchCities, setIsloading]);
+
+  const handleSaveChanges = (e: string, id: string) => {
+    setValue(e);
+    setCityValue(id);
+    setModalOpen(false);
+  };
+  return (
+    <div className="absolute top-[60px] left-0 w-[350px] max-h-[300px] overflow-y-scroll rounded-xl shadow-lg p-1 gap-y-1 bg-white border z-50 transition-all duration-300 ">
+      {notFound ? (
+        <p className="px-4 py-3 text-[--green-200]">Your trip is not founded</p>
+      ) : (
+        <>
+          {cities.map((city, idx) => {
+            return (
+              <div
+                key={city.id}
+                className="flex items-center cursor-pointer hover:bg-[--gray-50] rounded-lg justify-between w-full px-4 py-3 "
+                onClick={() => handleSaveChanges(city.name, city.id.toString())}
+              >
+                <div className="flex flex-col gap-y-1 ">
+                  <h4 className="text-[--green-200] font-medium">
+                    {city.name}
+                  </h4>
+                  <span className="text-[--green-100] text-[12px]">
+                    {city.region.name}
+                  </span>
+                </div>
+                <Icon
+                  type="arrow-right"
+                  className="!w-9! h-9"
+                  color="#6f8b90"
+                />
+              </div>
+            );
+          })}
+        </>
+      )}
+    </div>
+  );
+};

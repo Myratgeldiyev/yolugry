@@ -1,0 +1,153 @@
+import {
+  IDriverRequest,
+  IDriverTrips,
+  IMsg,
+} from "@/services/driver-trip/interfaces";
+import { searchTrips } from "@/services/trips/api";
+import { ITripResponse, ITrips } from "@/services/trips/interfaces";
+import { create } from "zustand";
+import {
+  allowTrip,
+  createTrip,
+  deleteTrip,
+  getDriverAllTrips,
+  getDriverBookReqs,
+  getDriverTrip,
+  getDriverTripHistory,
+  updateTrip,
+  updateTripPartially,
+} from "../../../services/driver-trip/api";
+
+interface TripsState {
+  searchTrips: (
+    from_city: string,
+    to_city: string,
+    date: string,
+    person_count: string
+  ) => Promise<ITrips>;
+  getDriverTripById: (id: string) => Promise<ITripResponse>;
+  getDriverTrips: () => Promise<IDriverTrips[]>;
+  getDriverTripHistory: () => Promise<IDriverTrips[]>;
+  getDriverBookReqs: (id: string) => Promise<IDriverRequest[]>;
+  createTrip: (data: FormData) => Promise<IDriverTrips>;
+  updateTrip: (id: string, data: FormData) => Promise<IDriverTrips>;
+  updateTripPartially: (id: string, data: FormData) => Promise<void>;
+  deleteTrip: (id: string) => Promise<void>;
+  acceptTrip: (req_id: string, trip_id: string) => Promise<IMsg>;
+  declineTrip: (req_id: string, trip_id: string) => Promise<IMsg>;
+}
+
+const useDriverStore = create<TripsState>((set) => ({
+  searchTrips: async (
+    from_city: string,
+    to_city: string,
+    date: string,
+    person_count: string
+  ): Promise<ITrips> => {
+    try {
+      const result = await searchTrips(from_city, to_city, date, person_count);
+      return result;
+    } catch (error) {
+      console.log(error);
+      throw error;
+    }
+  },
+  getDriverTripById: async (id: string): Promise<ITripResponse> => {
+    try {
+      const result = await getDriverTrip(id);
+      return result;
+    } catch (error) {
+      console.log(error);
+      throw error;
+    }
+  },
+  getDriverTrips: async (): Promise<IDriverTrips[]> => {
+    try {
+      const result = await getDriverAllTrips();
+      return result;
+    } catch (error) {
+      console.log(error);
+      throw error;
+    }
+  },
+  getDriverTripHistory: async (): Promise<IDriverTrips[]> => {
+    try {
+      const result = await getDriverTripHistory();
+      return result;
+    } catch (error) {
+      console.log(error);
+      throw error;
+    }
+  },
+  getDriverBookReqs: async (id: string): Promise<IDriverRequest[]> => {
+    try {
+      const result = await getDriverBookReqs(id);
+      return result;
+    } catch (error) {
+      console.log(error);
+      throw error;
+    }
+  },
+  createTrip: async (data: FormData): Promise<IDriverTrips> => {
+    try {
+      const response = await createTrip(data);
+
+      return response;
+    } catch (error) {
+      console.log(error);
+      throw error;
+    }
+  },
+  updateTrip: async (id: string, data: FormData): Promise<IDriverTrips> => {
+    try {
+      const response = await updateTrip(id, data);
+
+      return response;
+    } catch (error) {
+      console.log(error);
+      throw error;
+    }
+  },
+  updateTripPartially: async (id: string, data: FormData) => {
+    try {
+      const response = await updateTripPartially(id, data);
+
+      return response;
+    } catch (error) {
+      console.log(error);
+      throw error;
+    }
+  },
+  deleteTrip: async (id: string) => {
+    try {
+      const response = await deleteTrip(id);
+
+      return response;
+    } catch (error) {
+      console.log(error);
+      throw error;
+    }
+  },
+  acceptTrip: async (req_id: string, trip_id: string): Promise<IMsg> => {
+    try {
+      const response = await allowTrip(req_id, trip_id);
+
+      return response;
+    } catch (error) {
+      console.log(error);
+      throw error;
+    }
+  },
+  declineTrip: async (req_id: string, trip_id: string): Promise<IMsg> => {
+    try {
+      const response = await allowTrip(req_id, trip_id);
+
+      return response;
+    } catch (error) {
+      console.log(error);
+      throw error;
+    }
+  },
+}));
+
+export default useDriverStore;

@@ -1,0 +1,183 @@
+"use client";
+import { Icon } from "@/app/components/icon";
+import clsx from "clsx";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+
+export const Sidebar = () => {
+  const pathname = usePathname();
+
+  const isActive = (path: string) => pathname === path;
+  return (
+    <div className="hidden w-[25%] max-h-[380px] items-center gap-y-3 lg:flex flex-col bg-white py-3 px-4 rounded-3xl ">
+      <Link
+        href="/profile
+"
+        className={clsx(
+          "flex flex-col w-full  lg:flex-row gap-x-4 items-center py-2 px-3 rounded-xl",
+          isActive("/profile") ? "text-[#6D5686]" : ""
+        )}
+      >
+        <div className="w-6 h-6">
+          <Icon
+            type="user"
+            color={isActive("/profile") ? "#906AF8" : "#000"}
+            className="w-6 h-6"
+          />
+        </div>
+        <div
+          className={clsx(
+            "text-[12px] lg:text-[16px] transition-all duration-150 cursor-pointer font-semibold",
+            isActive("/profile") ? "text-[#906AF8]" : "text-black"
+          )}
+        >
+          Профиль
+        </div>
+      </Link>
+      <Link
+        href="/edit
+"
+        className={clsx(
+          "flex flex-col w-full  lg:flex-row gap-x-4 items-center py-2 px-3 rounded-xl",
+          isActive("/edit") ? "text-[#6D5686]" : ""
+        )}
+      >
+        <div className="w-6 h-6">
+          <Icon
+            type="burger"
+            color={isActive("/edit") ? "#906AF8" : "#000"}
+            className="w-6 h-6"
+          />
+        </div>
+        <div
+          className={clsx(
+            "text-[12px] lg:text-[16px] transition-all duration-150 cursor-pointer font-semibold",
+            isActive("/edit") ? "text-[#906AF8]" : "text-black"
+          )}
+        >
+          Редактировать профиль
+        </div>
+      </Link>
+      <Link
+        href="/car
+"
+        className={clsx(
+          "flex flex-col w-full  lg:flex-row gap-x-4 items-center py-2 px-3 rounded-xl",
+          isActive("/car") ? "text-[#6D5686]" : ""
+        )}
+      >
+        <div className="w-6 h-6">
+          <Icon
+            type="car"
+            color={isActive("/car") ? "#906AF8" : "#000"}
+            className="w-6 h-6"
+          />
+        </div>
+        <div
+          className={clsx(
+            "text-[12px] lg:text-[16px] transition-all duration-150 cursor-pointer font-semibold",
+            isActive("/car") ? "text-[#906AF8]" : "text-black"
+          )}
+        >
+          Автомобиль
+        </div>
+      </Link>
+      <Link
+        href="/trips
+"
+        className={clsx(
+          "flex flex-col w-full  lg:flex-row gap-x-4 items-center py-2 px-3 rounded-xl",
+          isActive("/trips") ? "text-[#6D5686]" : ""
+        )}
+      >
+        <div className="w-6 h-6">
+          <Icon
+            type="location"
+            color={isActive("/trips") ? "#906AF8" : "#000"}
+            className="w-6 h-6"
+          />
+        </div>
+        <div
+          className={clsx(
+            "text-[12px] lg:text-[16px] transition-all duration-150 cursor-pointer font-semibold",
+            isActive("/trips") ? "text-[#906AF8]" : "text-black"
+          )}
+        >
+          Поездки
+        </div>
+      </Link>
+      <Link
+        href="/message
+"
+        className={clsx(
+          "flex flex-col w-full  lg:flex-row gap-x-4 items-center py-2 px-3 rounded-xl",
+          isActive("/message") ? "text-[#6D5686]" : ""
+        )}
+      >
+        <div className="w-6 h-6">
+          <Icon
+            type="message"
+            color={isActive("/message") ? "#906AF8" : "#000"}
+            className="w-6 h-6"
+          />
+        </div>
+        <div
+          className={clsx(
+            "text-[12px] lg:text-[16px] transition-all duration-150 cursor-pointer font-semibold",
+            isActive("/message") ? "text-[#906AF8]" : "text-black"
+          )}
+        >
+          Чаты
+        </div>
+      </Link>
+      <Link
+        href="/message
+"
+        className={clsx(
+          "flex flex-col w-full  lg:flex-row gap-x-4 items-center py-2 px-3 rounded-xl",
+          isActive("/message") ? "text-[#6D5686]" : ""
+        )}
+      >
+        <div className="w-6 h-6">
+          <Icon
+            type="bell"
+            color={isActive("/message") ? "#906AF8" : "#000"}
+            className="w-6 h-6"
+          />
+        </div>
+        <div
+          className={clsx(
+            "text-[12px] lg:text-[16px] transition-all duration-150 cursor-pointer font-semibold",
+            isActive("/message") ? "text-[#906AF8]" : "text-black"
+          )}
+        >
+          Уведомления
+        </div>
+      </Link>
+      <Link
+        href="/message
+"
+        className={clsx(
+          "flex flex-col w-full  lg:flex-row gap-x-4 items-center py-2 px-3 rounded-xl",
+          isActive("/message") ? "text-[#6D5686]" : ""
+        )}
+      >
+        <div className="w-6 h-6">
+          <Icon
+            type="logout"
+            color={isActive("/message") ? "#906AF8" : "#000"}
+            className="w-6 h-6"
+          />
+        </div>
+        <div
+          className={clsx(
+            "text-[12px] lg:text-[16px] transition-all duration-150 cursor-pointer font-semibold",
+            isActive("/message") ? "text-[#906AF8]" : "text-black"
+          )}
+        >
+          Выйти
+        </div>
+      </Link>
+    </div>
+  );
+};

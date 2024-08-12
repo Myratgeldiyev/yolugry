@@ -1,0 +1,16 @@
+import { Suspense } from "react";
+import { MainSearch } from "../components/main-search";
+import { SearchHistory } from "./components/search-history";
+
+export default function SearchPage() {
+  return (
+    <Suspense>
+      <div className="h-screen w-full">
+        <div className="w-full bg-[--purple-50] mt-20 pb-5">
+          <MainSearch className="!static" />
+        </div>
+        <SearchHistory />
+      </div>
+    </Suspense>
+  );
+}
