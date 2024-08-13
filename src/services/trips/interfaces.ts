@@ -1,7 +1,4 @@
 export interface ITrips {
-  count: number;
-  next: null;
-  previous: null;
   results: [
     {
       id: number;
@@ -94,6 +91,7 @@ export interface ITripResponse {
     number: string;
     thumbnail: string;
   };
+
   is_client: boolean;
   is_driver: boolean;
   status: string;

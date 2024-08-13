@@ -1,5 +1,6 @@
 "use client";
 
+import { PublicTripCard } from "@/app/components/public-trip-card";
 import { TripCard } from "@/app/components/trip-card";
 import { ITrips } from "@/services/trips/interfaces";
 import useTripsStore from "@/shared/store/trips/tripsStore";
@@ -46,9 +47,6 @@ export const Trips = () => {
     getTrips(from_cityId, to_cityId, dateParams, seatsParams).then((data) => {
       setTrips(data);
     });
-    if (!trips?.results.length) {
-      setNotFound(true);
-    }
   }, [getTrips, dateParams, from_cityId, to_cityId, seatsParams]);
 
   return (
@@ -82,8 +80,9 @@ export const Trips = () => {
           </p>
         </div>
       ) : (
-        // <TripCard data={trips} />
-        <></>
+        <>
+          <PublicTripCard data={trips} />
+        </>
       )}
     </div>
   );

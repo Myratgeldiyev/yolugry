@@ -15,6 +15,12 @@ export const getClientTripById = async (id: string): Promise<ITripResponse> => {
   const url = `${BASE_URL}api/v1/client-trips/${id}`;
   return fetchRequest<ITripResponse>(url, {});
 };
+export const getClientTripHistoryById = async (
+  id: string
+): Promise<ITripResponse> => {
+  const url = `${BASE_URL}api/v1/client-trips/history/${id}`;
+  return fetchRequest<ITripResponse>(url, {});
+};
 
 const isResponseData = (data: unknown): data is IBookReq => {
   return typeof data === "object" && data !== null && "message" in data;

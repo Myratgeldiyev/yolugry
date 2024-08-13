@@ -14,6 +14,7 @@ import {
   getDriverBookReqs,
   getDriverTrip,
   getDriverTripHistory,
+  getDriverTripHistoryById,
   updateTrip,
   updateTripPartially,
 } from "../../../services/driver-trip/api";
@@ -28,6 +29,7 @@ interface TripsState {
   getDriverTripById: (id: string) => Promise<ITripResponse>;
   getDriverTrips: () => Promise<IDriverTrips[]>;
   getDriverTripHistory: () => Promise<IDriverTrips[]>;
+  getDriverTripHistoryById: (id: string) => Promise<ITripResponse>;
   getDriverBookReqs: (id: string) => Promise<IDriverRequest[]>;
   createTrip: (data: FormData) => Promise<IDriverTrips>;
   updateTrip: (id: string, data: FormData) => Promise<IDriverTrips>;
@@ -73,6 +75,15 @@ const useDriverStore = create<TripsState>((set) => ({
   getDriverTripHistory: async (): Promise<IDriverTrips[]> => {
     try {
       const result = await getDriverTripHistory();
+      return result;
+    } catch (error) {
+      console.log(error);
+      throw error;
+    }
+  },
+  getDriverTripHistoryById: async (id: string): Promise<ITripResponse> => {
+    try {
+      const result = await getDriverTripHistoryById(id);
       return result;
     } catch (error) {
       console.log(error);

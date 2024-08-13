@@ -42,7 +42,11 @@ export interface IUserCarResponse {
   id: string;
   model: {
     id: string;
-    brand: string;
+    brand: {
+      id: string;
+      name: string;
+      icon: string;
+    };
     name: string;
   };
   photos: [
@@ -52,6 +56,7 @@ export interface IUserCarResponse {
       verified: boolean;
     }
   ];
+
   seats: string;
   year: string;
   number: string;
