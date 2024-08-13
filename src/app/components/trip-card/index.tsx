@@ -4,6 +4,7 @@ import Link from "next/link";
 import { FC } from "react";
 import { Icon } from "../icon";
 import { IDriverTrips } from "@/services/driver-trip/interfaces";
+import { ITrips } from "@/services/trips/interfaces";
 
 interface P {
   data: IDriverTrips[] | undefined;

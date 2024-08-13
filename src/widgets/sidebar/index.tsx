@@ -1,12 +1,25 @@
 "use client";
 import { Icon } from "@/app/components/icon";
+import {
+  removeAccessToken,
+  removeRefreshToken,
+} from "@/shared/lib/cookies/token";
 import clsx from "clsx";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 
 export const Sidebar = () => {
   const pathname = usePathname();
-
+  const router = useRouter();
+  const handleLogOut = () => {
+    removeAccessToken();
+    removeRefreshToken();
+    localStorage.removeItem("accessToken");
+    localStorage.removeItem("refreshToken");
+    localStorage.removeItem("information");
+    router.refresh();
+    router.replace("/");
+  };
   const isActive = (path: string) => pathname === path;
   return (
     <div className="hidden w-[25%] max-h-[380px] items-center gap-y-3 lg:flex flex-col bg-white py-3 px-4 rounded-3xl ">
@@ -154,13 +167,11 @@ export const Sidebar = () => {
           Уведомления
         </div>
       </Link>
-      <Link
-        href="/message
-"
+      <div
         className={clsx(
-          "flex flex-col w-full  lg:flex-row gap-x-4 items-center py-2 px-3 rounded-xl",
-          isActive("/message") ? "text-[#6D5686]" : ""
+          "flex flex-col w-full  lg:flex-row gap-x-4 cursor-pointer items-center py-2 px-3 rounded-xl"
         )}
+        onClick={handleLogOut}
       >
         <div className="w-6 h-6">
           <Icon
@@ -171,13 +182,12 @@ export const Sidebar = () => {
         </div>
         <div
           className={clsx(
-            "text-[12px] lg:text-[16px] transition-all duration-150 cursor-pointer font-semibold",
-            isActive("/message") ? "text-[#906AF8]" : "text-black"
+            "text-[12px] lg:text-[16px] transition-all duration-150 cursor-pointer font-semibold"
           )}
         >
           Выйти
         </div>
-      </Link>
+      </div>
     </div>
   );
 };

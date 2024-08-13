@@ -57,7 +57,12 @@ export const getDriverTrip = async (id: string): Promise<ITripResponse> => {
   const url = `${BASE_URL}api/v1/driver-trips/${id}`;
   return fetchRequest<ITripResponse>(url, {});
 };
-
+export const getDriverTripHistoryById = async (
+  id: string
+): Promise<ITripResponse> => {
+  const url = `${BASE_URL}api/v1/driver-trips/history/${id}`;
+  return fetchRequest<ITripResponse>(url, {});
+};
 export const getDriverAllTrips = async (): Promise<IDriverTrips[]> => {
   const url = `${BASE_URL}api/v1/driver-trips`;
   return fetchRequest<IDriverTrips[]>(url, {});

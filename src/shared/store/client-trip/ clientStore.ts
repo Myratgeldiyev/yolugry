@@ -6,6 +6,7 @@ import {
   cancelTrip,
   getClientTripById,
   getClientTripHistory,
+  getClientTripHistoryById,
   getClientTrips,
 } from "../../../services/client-trip/api";
 
@@ -13,6 +14,7 @@ interface ClientTripsState {
   getClientsTrips: () => Promise<ITripResponse[]>;
   getClientsTripHistory: () => Promise<ITripResponse[]>;
   getClientTripById: (id: string) => Promise<ITripResponse>;
+  getClientTripHistoryById: (id: string) => Promise<ITripResponse>;
   bookTheTrip: (
     id: string,
     data: FormData,
@@ -44,6 +46,15 @@ const useClientTripStore = create<ClientTripsState>((set) => ({
   getClientTripById: async (id: string): Promise<ITripResponse> => {
     try {
       const result = await getClientTripById(id);
+      return result;
+    } catch (error) {
+      console.log(error);
+      throw error;
+    }
+  },
+  getClientTripHistoryById: async (id: string): Promise<ITripResponse> => {
+    try {
+      const result = await getClientTripHistoryById(id);
       return result;
     } catch (error) {
       console.log(error);

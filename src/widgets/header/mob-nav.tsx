@@ -58,21 +58,21 @@ export const MobItems = () => {
         </Link>
 
         <Link
-          href="/offer-seat"
+          href="/add-trip"
           className={clsx(
             "flex flex-col w-[15%] gap-y-1 lg:flex-row gap-x-4 items-center py-2 px-3 rounded-xl",
-            isActive("/offer-seat") ? "text-[#6D5686]" : ""
+            isActive("/add-trip") ? "text-[#6D5686]" : ""
           )}
         >
           <Icon
             type="add circle"
-            color={isActive("/offer-seat") ? "#6D5686" : "#8E9AA7"}
+            color={isActive("/add-trip") ? "#6D5686" : "#8E9AA7"}
             className="!h-[22px]"
           />
           <div
             className={clsx(
               "text-[12px] lg:text-[16px] transition-all duration-150 cursor-pointer font-semibold",
-              isActive("/offer-seat") ? "text-[#6D5686]" : "text-[#8E9AA7]"
+              isActive("/add-trip") ? "text-[#6D5686]" : "text-[#8E9AA7]"
             )}
           >
             Создать
