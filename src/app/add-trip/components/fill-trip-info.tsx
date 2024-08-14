@@ -53,20 +53,14 @@ export const FillTripInfo = () => {
       console.log(error);
     }
   };
+  const handleBack = () => {
+    router.back();
+  };
   React.useEffect(() => {
     setLayout(false);
   }, [layout]);
   React.useEffect(() => {
-    if (
-      fromCity &&
-      toCity &&
-      date &&
-      startTime &&
-      price &&
-      carId &&
-      instantBooking &&
-      seats
-    ) {
+    if (fromCity && toCity && date && startTime && price && carId && seats) {
       setDisabled(false);
     } else {
       setDisabled(true);
@@ -79,6 +73,7 @@ export const FillTripInfo = () => {
       ) : (
         <>
           <Button
+            onClick={handleBack}
             className="!self-start w-10 !px-0 !ml-0"
             icon={
               <Icon

@@ -5,6 +5,7 @@ import { IUserCarResponse, IUserProfile } from "@/services/user/interfaces";
 import useCarStore from "@/shared/store/car/carStore";
 import useUserStore from "@/shared/store/user/userStore";
 import Image from "next/image";
+import Link from "next/link";
 import React, { use } from "react";
 
 export const User = () => {
@@ -23,8 +24,8 @@ export const User = () => {
   }, [getUser]);
   return (
     <>
-      <div className="w-full  border-b pb-5 border-[--gray-50]">
-        <div className="flex w-full items-center gap-x-6">
+      <div className="w-full   border-b pb-5 border-[--gray-50]">
+        <div className="flex w-full items-center gap-x-6  lg:mt-0">
           <Image
             src={user?.avatar || "/user-avatar.svg"}
             alt={user?.first_name || ""}

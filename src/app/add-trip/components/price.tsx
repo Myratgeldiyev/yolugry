@@ -61,12 +61,12 @@ export const Price = ({ setValue }: P) => {
   }, [isOpen]);
   React.useEffect(() => {
     setValue(pasNum.toString());
-  }, [pasNum]);
+  }, [pasNum, setValue]);
   return (
     <div className="w-full flex flex-col gap-2 mt-3">
       <h1 className="text-[22px] font-semibold">Расходы</h1>
-      <div className="w-full  left-0 bg-white rounded-xl">
-        <div className="p-4 xlg:rounded-lg bg-white w-full justify-between flex flex-col items-center w-full xlg:h-auto">
+      <div className="w-full  left-0 bg-transparent rounded-xl">
+        <div className="p-4 xlg:rounded-lg bg-transparent w-full justify-between flex flex-col items-center w-full xlg:h-auto">
           <div className="flex gap-x-5 items-center">
             <div onClick={handleRemovePasNum} className="">
               <Icon

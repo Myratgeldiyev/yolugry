@@ -17,7 +17,7 @@ export const getUser = async (): Promise<IUserProfile> => {
   return fetchRequest<IUserProfile>(url, {});
 };
 export const getUserProfile = async (id: string): Promise<IShowUser> => {
-  const url = `${BASE_URL}api/v1/user`;
+  const url = `${BASE_URL}api/v1/profiles/${id}`;
   return fetchRequest<IShowUser>(url, {});
 };
 export const updateUser = async (userData: FormData): Promise<void> => {

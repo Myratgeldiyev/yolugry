@@ -7,6 +7,7 @@ import useUserStore from "@/shared/store/user/userStore";
 import Image from "next/image";
 import React, { use } from "react";
 import { AddPhoto } from "./add-photo";
+import Link from "next/link";
 
 export const EditUser = () => {
   const [user, setUser] = React.useState<IUserProfile>();
@@ -44,7 +45,9 @@ export const EditUser = () => {
   }, [getUser]);
   return (
     <div className="w-full flex flex-col gap-y-2">
-      <h1 className="text-[36px] font-semibold ">Редактировать профиль</h1>
+      <h1 className="text-[28px] text-center lg:text-start lg:text-[36px] font-semibold ">
+        Редактировать профиль
+      </h1>
       <div className="flex flex-col gap-2 items-center w-full">
         <div className="relative flex flex-col justify-center mt-2 mb-5">
           <Image
@@ -75,7 +78,7 @@ export const EditUser = () => {
               onChange={(e) => {
                 setName(e.target.value), setDisabled(false);
               }}
-              className="rounded-2xl outline-none focus:border-[--brand-100] placeholder:text-black w-full py-3 border-[#AAAAAA] px-5 text-[18px] font-semibold border"
+              className="rounded-2xl outline-none bg-transparent focus:border-[--brand-100] placeholder:text-black w-full py-3 border-[#AAAAAA] px-5 text-[18px] font-semibold border"
             />
           </div>
           <div className="w-full flex flex-col gap-2">
@@ -87,7 +90,7 @@ export const EditUser = () => {
               onChange={(e) => {
                 setlast(e.target.value), setDisabled(false);
               }}
-              className="rounded-2xl outline-none focus:border-[--brand-100] placeholder:text-black w-full py-3 border-[#AAAAAA] px-5 text-[18px] font-semibold border"
+              className="rounded-2xl outline-none bg-transparent focus:border-[--brand-100] placeholder:text-black w-full py-3 border-[#AAAAAA] px-5 text-[18px] font-semibold border"
             />
           </div>
           <div className="w-full flex flex-col gap-2">
@@ -101,7 +104,7 @@ export const EditUser = () => {
                 setbirth(e.target.value), setDisabled(false);
               }}
               type="text"
-              className="rounded-2xl outline-none focus:border-[--brand-100] placeholder:text-black w-full py-3 border-[#AAAAAA] px-5 text-[18px] font-semibold border"
+              className="rounded-2xl outline-none bg-transparent focus:border-[--brand-100] placeholder:text-black w-full py-3 border-[#AAAAAA] px-5 text-[18px] font-semibold border"
             />
           </div>
           <Button

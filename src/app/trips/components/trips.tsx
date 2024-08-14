@@ -41,11 +41,11 @@ export const Trips = () => {
   return (
     <div className="flex flex-col w-full h-full">
       <h1 className="text-[36px] font-semibold">Поездки</h1>
-      <div className="flex w-full mt-5 justify-between items-center">
+      <div className="flex w-full mt-5 gap-2 justify-between items-center">
         <Button
           title="Активные"
           className={clsx(
-            "w-[31%] !text-[#7C7C7C] !h-[38px] !text-[18px] font-semibold",
+            "w-[28%] !px-1 sm:w-[31%] !text-[#7C7C7C] !h-[38px] text-[12px] sm:!text-[18px] font-semibold",
             { "bg-[#ECECEC] !text-black": isActive }
           )}
           onClick={handleSetActive}
@@ -53,7 +53,7 @@ export const Trips = () => {
         <Button
           title="Завершенные"
           className={clsx(
-            "w-[31%] !text-[#7C7C7C] !h-[38px] !text-[18px] font-semibold",
+            "w-[28%] !px-1 sm:w-[31%] !text-[#7C7C7C] !h-[38px] text-[12px] sm:!text-[18px] font-semibold",
             { "bg-[#ECECEC] !text-black": isEnded }
           )}
           onClick={handleSetEnded}
@@ -61,7 +61,7 @@ export const Trips = () => {
         <Button
           title="Отмененные"
           className={clsx(
-            "w-[31%] !text-[#7C7C7C] !h-[38px] !text-[18px] font-semibold",
+            "w-[28%] !px-1 sm:w-[31%] !text-[#7C7C7C] !h-[38px] text-[12px] sm:!text-[18px] font-semibold",
             { "bg-[#ECECEC] !text-black": isCanceled }
           )}
           onClick={handleSetCanceled}

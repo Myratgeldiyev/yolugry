@@ -152,7 +152,7 @@ export const MainSearch = ({ className }: P) => {
     <Suspense fallback={<div>Loading...</div>}>
       <div
         className={clsx(
-          "hidden xlg:flex md:bg-[#7445F6] mt-10 flex-col z-10 left-0 absolute justify-center  xlg:flex-row items-center w-full   justify-between",
+          "hidden xlg:flex md:bg-[--orange-50] mt-10 flex-col z-10 left-0 absolute justify-center  xlg:flex-row items-center w-full   justify-between",
           className
         )}
       >
@@ -167,7 +167,7 @@ export const MainSearch = ({ className }: P) => {
                 {isLoadingFrom ? (
                   <Spinner />
                 ) : (
-                  <Icon type="circle-fill" color="#000" />
+                  <Icon type="circle-fill" color="#ffcd57" />
                 )}
                 <input
                   value={fromVal}
@@ -191,7 +191,7 @@ export const MainSearch = ({ className }: P) => {
                 {isLoadingWhere ? (
                   <Spinner />
                 ) : (
-                  <Icon type="circle-fill" color="#000" />
+                  <Icon type="circle-fill" color="#ffcd57" />
                 )}
 
                 <input
@@ -216,7 +216,11 @@ export const MainSearch = ({ className }: P) => {
                 className="flex gap-x-3 my-2 ml-2 items-center hover:bg-gray-200 cursor-pointer px-4 xlg:px-2 w-full xlg:w-[25%] focus-within:bg-gray-200 border-b xl:border-none xlg:pb-0 transition-all duration-200 h-[56px] xlg:h-auto xl:rounded-xl"
                 onClick={() => setIsOpenDate((current) => !current)}
               >
-                <Icon type="search-calendar" color="#000" className="w-5 h-5" />
+                <Icon
+                  type="search-calendar"
+                  color="#ffcd57"
+                  className="w-5 h-5"
+                />
                 <div className="text-black font-semibold text-[16px]">
                   {formattedDateVal || "Today"}
                 </div>
@@ -235,7 +239,7 @@ export const MainSearch = ({ className }: P) => {
                 className="flex  gap-x-1 items-center px-4 xlg:px-2 w-full xlg:w-[20%] focus-within:bg-gray-200 border-b xl:border-none xlg:pb-0 transition-all duration-200 h-[56px] xlg:h-auto xlg:mt-0 relative cursor-pointer"
                 onClick={() => setIsOpenPassenger(true)}
               >
-                <Icon type="user" color="#000" />
+                <Icon type="user" color="#ffcd57" />
                 <p className="text-black font-semibold text-[16px]">
                   {pasNum} passenger
                 </p>
@@ -276,7 +280,7 @@ export const MainSearch = ({ className }: P) => {
             <Button
               title="Search"
               onClick={handleSearchTakenValue}
-              className="bg-[#F4AE34] ml-2 w-full xlg:w-[20%] py-[16px] text-[16px] font-medium rounded-none rounded-br-2xl rounded-bl-2xl  md:rounded-2xl border-none outline-none hover:brightness-50 transition-all duration-200 ease-in-out cursor-pointer h-full md:!h-[55px]"
+              className="bg-[#161616] ml-2 w-full xlg:w-[20%] py-[16px] text-[16px] font-medium rounded-none rounded-br-2xl rounded-bl-2xl  md:rounded-2xl border-none outline-none hover:brightness-50 transition-all duration-200 ease-in-out cursor-pointer h-full md:!h-[55px]"
             />
           </div>
         </Container>

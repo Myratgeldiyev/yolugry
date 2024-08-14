@@ -43,7 +43,7 @@ export const MobItems = () => {
           )}
         >
           <Icon
-            type="add circle"
+            type="wayto"
             color={isActive("/trips") ? "#6D5686" : "#8E9AA7"}
             className="!h-[22px]"
           />
@@ -102,21 +102,21 @@ export const MobItems = () => {
         </Link>
 
         <Link
-          href="/profile"
+          href="/parameter"
           className={clsx(
             "flex flex-col w-[15%] gap-y-1 lg:flex-row gap-x-4 items-center py-2 px-3 rounded-xl",
-            isActive("/profile") ? "text-[#6D5686]" : ""
+            isActive("/parameter") ? "text-[#6D5686]" : ""
           )}
         >
           <Icon
             type="user"
-            color={isActive("/profile") ? "#6D5686" : "#8E9AA7"}
+            color={isActive("/parameter") ? "#6D5686" : "#8E9AA7"}
             className="!h-[22px]"
           />
           <div
             className={clsx(
               "text-[12px] lg:text-[16px] transition-all duration-150 cursor-pointer font-semibold",
-              isActive("/profile") ? "text-[#6D5686]" : "text-[#8E9AA7]"
+              isActive("/parameter") ? "text-[#6D5686]" : "text-[#8E9AA7]"
             )}
           >
             Профиль

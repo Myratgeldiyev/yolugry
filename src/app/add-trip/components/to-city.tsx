@@ -71,7 +71,7 @@ export const ToCity = ({ setValue }: P) => {
         <input
           value={cityVal}
           type="text"
-          className="w-full outline-none text-[16px]"
+          className="w-full outline-none  bg-transparent text-[16px]"
           placeholder=""
           onChange={handleFromValue}
         />
