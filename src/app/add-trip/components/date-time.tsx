@@ -13,7 +13,7 @@ export const DateTime = ({ setValue }: P) => {
   const [dateVal, setDateVal] = React.useState<string>("");
   React.useEffect(() => {
     setValue(dateVal);
-  }, [dateVal]);
+  }, [dateVal, setValue]);
   const dateRef = useRef<HTMLDivElement>(null);
 
   return (

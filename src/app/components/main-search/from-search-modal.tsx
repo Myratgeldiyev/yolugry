@@ -45,7 +45,7 @@ export const FromSearchModal = ({
   return (
     <div
       className={clsx(
-        " w-[350px] max-h-[300px] overflow-y-scroll rounded-xl shadow-lg p-1 gap-y-1 bg-white border z-50 transition-all duration-300 ",
+        " w-[350px] top-[50px]  absolute max-h-[300px] overflow-y-scroll rounded-xl shadow-lg p-1 gap-y-1 bg-white border z-50 transition-all duration-300 ",
         className
       )}
     >

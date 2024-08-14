@@ -89,7 +89,7 @@ export const SeatsTrips = ({ setValue }: P) => {
         </div>
       </div>
       {isOpen && (
-        <div className="dropdown absolute top-20 xl:top-[50px] left-0 xlg:right-0 xlg:mt-5 p-4 xlg:rounded-lg bg-white xlg:w-[300px] shadow-lg justify-between flex items-center w-full xlg:h-auto">
+        <div className="dropdown absolute top-20 xl:top-[50px] left-0 xlg:right-0 xlg:mt-5 p-4 xlg:rounded-lg bg-transparent xlg:w-[300px] shadow-lg justify-between flex items-center w-full xlg:h-auto">
           <p className="text-[#6f8b90] text-[14px] font-semibold">Passengers</p>
           <div className="flex gap-x-5">
             <div onClick={handleRemovePasNum}>

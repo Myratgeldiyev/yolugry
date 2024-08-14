@@ -19,7 +19,7 @@ export const NavItems = () => {
       <div className="flex items-center gap-x-8 lg:ml-20">
         <Link
           href="/search"
-          className="flex flex-row  hover:bg-black/25 hover:opacity-50 gap-x-4 items-center hover:bg- py-2 px-3 rounded-xl"
+          className="flex flex-row transtion-all duration-200 easi-in-out hover:bg-black/25 hover:bg-opacity-50  gap-x-4 items-center hover:bg- py-2 px-3 rounded-xl"
         >
           <Icon type="search" color="white" className="!h-[16px]" />
 
@@ -29,7 +29,7 @@ export const NavItems = () => {
         </Link>
         <Link
           href="/add-trip"
-          className="flex flex-row gap-x-4 py-2 px-3 rounded-xl  items-center hover:bg-black/25 hover:opacity-50"
+          className="flex flex-row transtion-all duration-200 easi-in-out  gap-x-4 py-2 px-3 rounded-xl  items-center hover:bg-black/25 hover:bg-opacity-50"
         >
           <Icon type="add circle" color="white" className="!h-[22px]" />
 
@@ -38,10 +38,10 @@ export const NavItems = () => {
           </div>
         </Link>
         <Link
-          href="/offer-seat"
-          className="flex hover:bg-black/25 hover:opacity-50 flex-row gap-x-4 py-2 px-3 rounded-xl items-center"
+          href="/trips"
+          className="flex transtion-all duration-200 easi-in-out  hover:bg-black/25 hover:bg-opacity-50 flex-row gap-x-4 py-2 px-3 rounded-xl items-center"
         >
-          <Icon type="add circle" color="white" className="!h-[22px]" />
+          <Icon type="wayto" color="white" className="!h-[22px]" />
 
           <div className="text-[12px] lg:text-[16px] text-gray-600 md:text-white   xl:text-[14px]  transition-all duration-150  xl:pb-0   cursor-pointer font-semibold">
             Поездки
@@ -51,7 +51,7 @@ export const NavItems = () => {
       <div className="flex items-center gap-x-5">
         <Link
           href="/messages"
-          className="flex hover:bg-black/25 hover:opacity-50 flex-row gap-x-4 py-2 px-3 rounded-xl items-center"
+          className="flex transtion-all duration-200 easi-in-out  hover:bg-black/25 hover:bg-opacity-50 flex-row gap-x-4 py-2 px-3 rounded-xl items-center"
         >
           <Icon type="bell" color="white" className="!h-[22px]" />
         </Link>
@@ -64,7 +64,7 @@ export const NavItems = () => {
         {isRegistered ? (
           <Link
             href="/profile"
-            className="flex hover:bg-black/25 hover:opacity-50 flex-row gap-x-4 py-2 px-3 rounded-xl items-center"
+            className="flex transtion-all duration-200 easi-in-out  hover:bg-black/25 hover:bg-opacity-50 flex-row gap-x-4 py-2 px-3 rounded-xl items-center"
           >
             <Icon type="user" color="white" className="!h-[22px]" />
 
@@ -75,7 +75,7 @@ export const NavItems = () => {
         ) : (
           <Link
             href="/register"
-            className="flex hover:bg-black/25 hover:opacity-50 flex-row gap-x-4 py-2 px-3 rounded-xl items-center"
+            className="flex transtion-all duration-200 easi-in-out  hover:bg-black/25 hover:bg-opacity-50 flex-row gap-x-4 py-2 px-3 rounded-xl items-center"
           >
             <Icon type="user" color="white" className="!h-[22px]" />
 
