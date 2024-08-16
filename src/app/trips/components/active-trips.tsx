@@ -20,13 +20,27 @@ export const ActiveTrips = () => {
   const getClientTrips = useClientTripStore((state) => state.getClientsTrips);
 
   React.useEffect(() => {
-    getDriverTrips().then((trips) => setDriverTrips(trips));
-    getClientTrips().then((trips) => setClientTrips(trips));
-    if (clientTrips.length < 0 && driverTrips?.length < 0) {
-      setNotFound(true);
-    }
-    setLoading(false);
-  }, [getDriverTrips, getClientTrips, clientTrips.length, driverTrips.length]);
+    // Başlangıçta verilerin yüklenme durumunu gösterir
+    setLoading(true);
+
+    // Sürücü ve müşteri seyahat geçmişini getirin
+    Promise.all([getDriverTrips(), getClientTrips()])
+      .then(([driverTripsData, clientTripsData]) => {
+        setDriverTrips(driverTripsData);
+        setClientTrips(clientTripsData);
+
+        // Eğer her iki trip verisi de boşsa notFound'u true yap
+        if (driverTripsData.length === 0 && clientTripsData.length === 0) {
+          setNotFound(true);
+        } else {
+          setNotFound(false);
+        }
+      })
+      .finally(() => {
+        // Veri yüklendikten sonra loading durumunu kapat
+        setLoading(false);
+      });
+  }, [getDriverTrips, getClientTrips]);
 
   return (
     <div className="w-full h-full flex flex-col">
@@ -37,11 +51,11 @@ export const ActiveTrips = () => {
           {notFound ? (
             <div className="w-full flex flex-col gap-5 h-full items-center justify-center">
               <Image
-                src="/empty-trip.svg"
+                src="/my_trips.svg"
                 alt="empty"
                 width={100}
                 height={100}
-                className="w-[50%]"
+                className="w-[70%]"
               />
               <h3 className="text-center w-[70%] text-black text-[24px] font-semibold">
                 Тут будут отображаться ваши отмененные поездки

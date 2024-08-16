@@ -25,18 +25,23 @@ export const CanceledTrips = () => {
   );
 
   React.useEffect(() => {
-    getDriverTripHistory().then((trips) => setDriverTrips(trips));
-    getClientTripHistory().then((trips) => setClientTrips(trips));
-    if (clientTrips.length < 0 && driverTrips?.length < 0) {
-      setNotFound(true);
-    }
-    setLoading(false);
-  }, [
-    getDriverTripHistory,
-    getClientTripHistory,
-    clientTrips.length,
-    driverTrips.length,
-  ]);
+    setLoading(true);
+
+    Promise.all([getDriverTripHistory(), getClientTripHistory()])
+      .then(([driverTripsData, clientTripsData]) => {
+        setDriverTrips(driverTripsData);
+        setClientTrips(clientTripsData);
+
+        if (driverTripsData.length === 0 && clientTripsData.length === 0) {
+          setNotFound(true);
+        } else {
+          setNotFound(false);
+        }
+      })
+      .finally(() => {
+        setLoading(false);
+      });
+  }, [getDriverTripHistory, getClientTripHistory]);
 
   return (
     <div className="w-full h-full flex flex-col">
@@ -47,11 +52,11 @@ export const CanceledTrips = () => {
           {notFound ? (
             <div className="w-full flex flex-col gap-5 h-full items-center justify-center">
               <Image
-                src="/empty-trip.svg"
+                src="/my_trips.svg"
                 alt="empty"
                 width={100}
                 height={100}
-                className="w-[50%]"
+                className="w-[70%]"
               />
               <h3 className="text-center w-[70%] text-black text-[24px] font-semibold">
                 Тут будут отображаться ваши отмененные поездки

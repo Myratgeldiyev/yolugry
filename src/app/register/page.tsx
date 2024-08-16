@@ -58,11 +58,20 @@ export default function RegisterPage() {
       try {
         const res = await checkVerification(unique_id);
         setLoading(true);
-        if (res.access) {
-          setIsVerified(true);
+        if (res.is_new_user === false) {
           clearInterval(interval);
           setAccessToken(res?.access);
           setRefreshToken(res?.refresh);
+          setIsVerified(true);
+          localStorage.setItem("accessToken", JSON.stringify(res?.access));
+          localStorage.setItem("refreshToken", JSON.stringify(res?.refresh));
+          router.push("/");
+          setLoading(false);
+        } else if (res.access && res.is_new_user === true) {
+          clearInterval(interval);
+          setAccessToken(res?.access);
+          setRefreshToken(res?.refresh);
+          setIsVerified(true);
           localStorage.setItem("accessToken", JSON.stringify(res?.access));
           localStorage.setItem("refreshToken", JSON.stringify(res?.refresh));
           setLoading(false);
@@ -124,7 +133,7 @@ export default function RegisterPage() {
             {!loading && (
               <div
                 className={clsx(
-                  "flex border-2 border-black w-full mt-10 rounded-2xl transition-all duration-100 input",
+                  "flex border-2 items-center border-black w-full mt-10 rounded-2xl transition-all duration-100 input",
                   {
                     "border-2 ": isFocussable,
                   }
@@ -140,14 +149,15 @@ export default function RegisterPage() {
                     className=""
                   />
                 </div>
+                <span className="text-[16px] ml-4 lg:text-[20px]">+993</span>
                 <input
                   {...register("phone")}
                   ref={inputRef}
                   onChange={(e) => setPhoneNo(e.target.value)}
                   type="text"
                   maxLength={8}
-                  placeholder="+993-xx-xx-xx-xx"
-                  className="bg-transparent text-[16px] lg:text-[20px] outline-none w-full pl-4 rounded-tr-2xl rounded-br-2xl"
+                  placeholder="xx-xx-xx-xx"
+                  className="bg-transparent text-[16px] lg:text-[20px] pl-1 outline-none w-full rounded-tr-2xl rounded-br-2xl"
                 />
               </div>
             )}

@@ -61,9 +61,9 @@ export const User = () => {
             </div>
           </div>
           <div className="w-full flex flex-col items-center justify-center">
-            <div className="w-[45%] ">
+            <div className="w-[70%] ">
               <Image
-                src="/empty-rate.svg"
+                src="/not_rate.svg"
                 alt="empty"
                 width={80}
                 height={80}

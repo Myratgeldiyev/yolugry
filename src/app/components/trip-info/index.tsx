@@ -15,12 +15,15 @@ import { time } from "console";
 import { IDriverRequest } from "@/services/driver-trip/interfaces";
 import { DriverBookRequest } from "../driver-book-request";
 import { SendReqModal } from "../send-req-modal";
+import { CancelTrip } from "../cancel-trip";
 
 export const TripInfo = () => {
   const [tripId, setTripId] = React.useState<string>("");
   const [userId, setUserId] = React.useState<string>("");
   const [isOpenShow, setIsOpenShow] = React.useState<boolean>(false);
   const [isOpenModal, setIsOpenModal] = React.useState<boolean>(false);
+  const [isOpenMenu, setIsOpenMenu] = React.useState<boolean>(false);
+  const [isOpenCancel, setIsOpenCancel] = React.useState<boolean>(false);
   const [trip, setTrip] = React.useState<ITripResponse>();
   const [client, setClient] = React.useState<boolean>(false);
   const [loading, setLoading] = React.useState<boolean>(true);
@@ -97,7 +100,7 @@ export const TripInfo = () => {
     );
   }
   return (
-    <div className="w-full flex flex-col ">
+    <div className="w-full flex relative flex-col ">
       {loading ? (
         <BaseSkeleton className="w-full min-h-screen" />
       ) : (
@@ -110,9 +113,16 @@ export const TripInfo = () => {
             />
           ) : (
             <>
-              <h1 className="text-[38px] font-semibold">
-                Информация о поездке
-              </h1>
+              <div className="w-full flex items-center justify-between">
+                <h1 className="text-[38px] font-semibold">
+                  Информация о поездке
+                </h1>
+                <Button
+                  className="w-9 h-9"
+                  icon={<Icon type="menu" className="w-8 h-8" color="#000" />}
+                  onClick={() => setIsOpenMenu((current) => !current)}
+                />
+              </div>
               {button}
               <div className="flex flex-col w-full gap-5 mt-5 relative">
                 <div className="flex flex-col left-0 top-0 w-[50px] items-center absolute z-10">
@@ -239,6 +249,26 @@ export const TripInfo = () => {
               </div>
               {isOpenModal && (
                 <SendReqModal id={id} setIsOpen={setIsOpenModal} />
+              )}
+              {isOpenMenu && (
+                <div className="w-[150px] px-1 py-1 items-center  z-10 bg-white flex flex-col rounded-xl shadow-lg absolute top-[50px] right-0">
+                  <Button
+                    title="Cancel trip"
+                    className="w-full  !text-red-500 !self-start !justify-start"
+                    onClick={() => setIsOpenCancel((current) => !current)}
+                  />
+                </div>
+              )}
+              {isOpenCancel && (
+                <CancelTrip
+                  setIsopen={setIsOpenCancel}
+                  id={id}
+                  avatar={trip?.driver.avatar}
+                  user={trip?.driver.first_name}
+                  from_city={trip?.from_city.name}
+                  to_city={trip?.to_city.name}
+                  date={trip?.date}
+                />
               )}
             </>
           )}
