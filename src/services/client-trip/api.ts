@@ -58,9 +58,10 @@ export const bookTheTrip = async (
     return { message: "Network or server error." };
   }
 };
-export const cancelTrip = async (id: string): Promise<void> => {
+export const cancelTrip = async (id: string, data: FormData): Promise<void> => {
   const url = `${BASE_URL}api/v1/client-trips/cancel/${id}`;
   return fetchRequest<void>(url, {
     method: "POST",
+    body: data,
   });
 };

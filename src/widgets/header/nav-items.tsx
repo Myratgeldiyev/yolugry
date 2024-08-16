@@ -1,5 +1,7 @@
 "use client";
 import { Icon } from "@/app/components/icon";
+import { getLogo } from "@/services/settings/api";
+import { Ilogo } from "@/services/settings/interfaces";
 import { getAccessToken } from "@/shared/lib/cookies/token";
 import clsx from "clsx";
 import Link from "next/link";
@@ -14,6 +16,7 @@ export const NavItems = () => {
       setIsRegistered(true);
     }
   }, [accessToken]);
+
   return (
     <div className="flex md:flex-row flex-col gap-y-6 xlg:gap-x-8 items-start xlg:items-center ml-5 w-full justify-between">
       <div className="flex items-center gap-x-8 lg:ml-20">
