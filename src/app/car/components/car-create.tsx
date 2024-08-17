@@ -74,7 +74,9 @@ export const CarCreate = () => {
           onSubmit={handleSubmit(onSubmit)}
           className="flex flex-col w-full gap-8"
         >
-          <h1 className="text-[36px] font-semibold">Автомобиль</h1>
+          <h1 className="text-[22px] lg:text-[36px] font-semibold">
+            Автомобиль
+          </h1>
           {isOpen ? (
             <div className="w-full flex flex-col gap-3 ">
               <Brand setValue={setBrandId} />
@@ -122,7 +124,9 @@ export const CarCreate = () => {
         <div className="flex flex-col w-full ">
           {!isOpenEdit ? (
             <>
-              <h1 className="text-[36px] font-semibold">Автомобиль</h1>
+              <h1 className="text-[22px] lg:text-[36px] font-semibold">
+                Автомобиль
+              </h1>
               <div className="flex w-full gap-5 mt-5 items-center">
                 <div>
                   {/* <Image
@@ -137,10 +141,10 @@ export const CarCreate = () => {
                     width={100}
                     height={100}
                     alt=""
-                    className="w-[130px] h-[100px] rounded-xl"
+                    className="w-[80px] h-[80px] lg:w-[130px] lg:h-[100px] rounded-xl"
                   />
                 </div>
-                <div className="text-[18px] font-semibold">
+                <div className=" lg:text-[18px] font-semibold">
                   <h1>
                     {car?.model.name},{car?.year}
                   </h1>
@@ -148,14 +152,16 @@ export const CarCreate = () => {
                   <p className="text-[--gray-150] text-[16px]">{car?.number}</p>
                 </div>
                 <Button
-                  icon={<Icon type="edit" className="ml-5" />}
+                  icon={
+                    <Icon type="edit" className="ml-5 w-5 h-5 lg:w-8 lg:h-8" />
+                  }
                   onClick={() => setIsOpenEdit(true)}
                 />
               </div>
 
               <Button
                 title="Delete"
-                className="w-full bg-red-600 mt-20 !rounded-xl"
+                className="w-full bg-red-600 mt-20  !rounded-xl"
                 onClick={deleteCar}
               />
             </>

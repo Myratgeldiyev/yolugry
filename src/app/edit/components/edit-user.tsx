@@ -44,8 +44,8 @@ export const EditUser = () => {
     setLoading(false);
   }, [getUser]);
   return (
-    <div className="w-full flex flex-col gap-y-2">
-      <h1 className="text-[28px] text-center lg:text-start lg:text-[36px] font-semibold ">
+    <div className="w-full h-full flex flex-col gap-y-2">
+      <h1 className="text-[24px] lg:text-[28px] text-center lg:text-start lg:text-[36px] font-semibold ">
         Редактировать профиль
       </h1>
       <div className="flex flex-col gap-2 items-center w-full">
@@ -55,11 +55,11 @@ export const EditUser = () => {
             alt="user"
             width={120}
             height={120}
-            className="w-[210px] h-[210px] rounded-full border "
+            className="w-[160px] h-[160px] lg:w-[210px] lg:h-[210px] rounded-full border "
           />
           <Button
             title="Добавить"
-            className="w-[130px] border !border-[--gray-50] !absolute bottom-[-20px] right-10 bg-white font-semibold h-[50px] text-[18px] !text-black shadow-md !rounded-2xl"
+            className="w-[130px] border !border-[--gray-50] !absolute bottom-[-20px] right-4 lg:right-10 bg-white font-semibold h-[50px] text-[16px] lg:text-[18px] !text-black shadow-md !rounded-2xl"
             icon={<Icon type="camera" className="" color="#000" />}
             onClick={() => setIsOpen(true)}
           />
@@ -109,14 +109,14 @@ export const EditUser = () => {
           </div>
           <Button
             title="Save changes"
-            className="w-full !rounded-xl bg-[--brand-100] mt-3 text-[20px]"
+            className="w-full !rounded-xl bg-[--brand-100] mt-3 text-[16px] lg:text-[20px]"
             onClick={saveNewValue}
             disabled={disabled}
             isLoading={loading}
           />
           <Button
             title="Delete account"
-            className="w-full  !text-red-500 text-[20px] font-medium"
+            className="w-full  !text-red-500 text-[16px] lg:text-[20px] font-medium"
           />
         </div>
         {isOpen && <AddPhoto setIsOpen={setIsOpen} img={user?.avatar} />}

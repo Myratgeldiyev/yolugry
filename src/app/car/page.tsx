@@ -17,7 +17,7 @@ export default function CarPage() {
               className="rotate-180 w-7 h-7"
             />
           </Link>
-          <h3 className="font-semibold">Профиль</h3>
+          <h3 className="font-semibold ml-2">Профиль</h3>
           <h3 className="text-white">Профиль</h3>
         </div>
         <div className="w-full mt-10 lg:mt-0 lg:w-[45%]  max-h-[850px] lg:min-h-[300px] shadow-md flex flex-col bg-white rounded-3xl py-8 px-7">

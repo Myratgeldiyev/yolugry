@@ -3,12 +3,17 @@ import { Icon } from "@/app/components/icon";
 import clsx from "clsx";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import React from "react";
 
 export const MobItems = () => {
+  const [isOpen, setIsOpen] = React.useState<boolean>(false);
   const pathname = usePathname();
 
   const isActive = (path: string) => pathname === path;
 
+  // React.useEffect(() => {
+  //   if (pathname.includes("/search")) [setIsOpen(false)];
+  // });
   return (
     <div className="flex gap-y-6 xlg:gap-x-8 items-start xlg:items-center w-full">
       <div className="flex w-full items-center gap-x-2 justify-between lg:ml-20">

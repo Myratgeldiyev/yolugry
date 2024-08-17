@@ -45,45 +45,11 @@ export const PublicTripCard: FC<P> = ({ data, status }) => {
                     <h6 className="text-[--green-200] font-semibold">
                       {trip.from_city.name}
                     </h6>
-                    <div className="flex gap-x-1">
-                      <Icon
-                        type="walk"
-                        className="w-4 h-4 bg-gray-300 rounded-full p-[2px]"
-                        color="white"
-                      />
-                      <Icon
-                        type="walk"
-                        className="w-4 h-4  bg-gray-300 rounded-full p-[2px]"
-                        color="white"
-                      />
-                      <Icon
-                        type="walk"
-                        className="w-4 h-4 bg-[#D47203] rounded-full p-[2px]"
-                        color="white"
-                      />
-                    </div>
                   </div>
                   <div className="flex flex-col gap-y-1">
                     <h6 className="text-[--green-200] font-semibold">
                       {trip.to_city.name}
                     </h6>
-                    <div className="flex gap-x-1">
-                      <Icon
-                        type="walk"
-                        className="w-4 h-4 bg-gray-300 rounded-full p-[2px]"
-                        color="white"
-                      />
-                      <Icon
-                        type="walk"
-                        className="w-4 h-4 bg-[#FFCD57] rounded-full p-[2px]"
-                        color="white"
-                      />
-                      <Icon
-                        type="walk"
-                        className="w-4 h-4 bg-gray-300  rounded-full p-[2px]"
-                        color="white"
-                      />
-                    </div>
                   </div>
                 </div>
               </div>
@@ -108,45 +74,11 @@ export const PublicTripCard: FC<P> = ({ data, status }) => {
                     <p className="text-[--green-200] font-semibold">
                       {trip.from_city.name}
                     </p>
-                    <div className="flex gap-x-1">
-                      <Icon
-                        type="walk"
-                        className="w-4 h-4 bg-gray-300 rounded-full p-[2px]"
-                        color="white"
-                      />
-                      <Icon
-                        type="walk"
-                        className="w-4 h-4 bg-[#FFCD57] rounded-full p-[2px]"
-                        color="white"
-                      />
-                      <Icon
-                        type="walk"
-                        className="w-4 h-4 bg-gray-300  rounded-full p-[2px]"
-                        color="white"
-                      />
-                    </div>
                   </div>
                   <div>
                     <p className="text-[--green-200] font-semibold">
                       {trip.to_city.name}
                     </p>
-                    <div className="flex gap-x-1">
-                      <Icon
-                        type="walk"
-                        className="w-4 h-4 bg-gray-300 rounded-full p-[2px]"
-                        color="white"
-                      />
-                      <Icon
-                        type="walk"
-                        className="w-4 h-4 bg-[#FFCD57] rounded-full p-[2px]"
-                        color="white"
-                      />
-                      <Icon
-                        type="walk"
-                        className="w-4 h-4 bg-gray-300  rounded-full p-[2px]"
-                        color="white"
-                      />
-                    </div>
                   </div>
                 </div>
               </div>

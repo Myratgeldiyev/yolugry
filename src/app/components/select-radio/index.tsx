@@ -26,13 +26,13 @@ export const SelectRadio = ({ plans }: P) => {
                 )}
               >
                 <div className="flex items-center w-full py-2 gap-x-3 justify-between">
-                  <p className="text-[--green-200] font-medium text-[16px]">
+                  <p className="text-black font-medium text-[16px]">
                     {plan.name}
                   </p>
                   {checked ? (
                     <Icon
                       type="select-circle"
-                      color="#7445f6"
+                      color="#f6a643"
                       className="w-5 h-5"
                     />
                   ) : (

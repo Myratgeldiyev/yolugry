@@ -14,6 +14,8 @@ import useDriverStore from "@/shared/store/driver-trip/driverTripsStore";
 import { start } from "repl";
 import { useRouter } from "next/navigation";
 import { BaseSkeleton } from "@/shared/ui/loading-skeleton";
+import { getAccessToken } from "@/shared/lib/cookies/token";
+import Link from "next/link";
 
 export const FillTripInfo = () => {
   const [disabled, setDisabled] = React.useState<boolean>(true);
@@ -27,6 +29,14 @@ export const FillTripInfo = () => {
   const [seats, setSeats] = React.useState<string>("");
   const [price, setPrice] = React.useState<string>("");
   const [carId, setCarId] = React.useState<string>("");
+  const [isRegistered, setIsRegistered] = React.useState<boolean>(false);
+  const accessToken = getAccessToken();
+
+  React.useEffect(() => {
+    if (accessToken) {
+      setIsRegistered(true);
+    }
+  }, [accessToken]);
   const router = useRouter();
 
   const createTrip = useDriverStore((state) => state.createTrip);
@@ -72,61 +82,81 @@ export const FillTripInfo = () => {
         <BaseSkeleton className="w-full h-full" />
       ) : (
         <>
-          <Button
-            onClick={handleBack}
-            className="!self-start w-10 !px-0 !ml-0"
-            icon={
-              <Icon
-                type="narrow-right"
-                color="#000"
-                className="rotate-180 w-8 h-8 "
+          {isRegistered ? (
+            <>
+              <Button
+                onClick={handleBack}
+                className="!self-start w-10 !px-0 !ml-0"
+                icon={
+                  <Icon
+                    type="narrow-right"
+                    color="#000"
+                    className="rotate-180 w-8 h-8 "
+                  />
+                }
               />
-            }
-          />
-          <h1 className="text-[36px] font-semibold">Создать поездку</h1>
-          <h2 className="text-[26px] font-semibold mt-7 ">
-            Информация о поездке
-          </h2>
-          <div className="flex flex-col gap-3 mt-4">
-            <FromCity setValue={setFromCity} />
-            <ToCity setValue={setToCity} />
-            <DateTime setValue={setDate} />
-            <StartTime setValue={setStartTime} />
-            <SeatsTrips setValue={setSeats} />
-            <UserCar setValue={setCarId} />
-            <Price setValue={setPrice} />
-            <div className=" flex items-center w-full">
-              {instantBooking ? (
-                <Button
-                  icon={
-                    <Icon
-                      type="check-fill"
-                      color="#01aff5"
-                      className="w-6 h-6"
+              <h1 className="text-[36px] font-semibold">Создать поездку</h1>
+              <h2 className="text-[26px] font-semibold mt-7 ">
+                Информация о поездке
+              </h2>
+              <div className="flex flex-col gap-3 mt-4">
+                <FromCity setValue={setFromCity} />
+                <ToCity setValue={setToCity} />
+                <DateTime setValue={setDate} />
+                <StartTime setValue={setStartTime} />
+                <SeatsTrips setValue={setSeats} />
+                <UserCar setValue={setCarId} />
+                <Price setValue={setPrice} />
+                <div className=" flex items-center w-full">
+                  {instantBooking ? (
+                    <Button
+                      icon={
+                        <Icon
+                          type="check-fill"
+                          color="#01aff5"
+                          className="w-6 h-6"
+                        />
+                      }
+                      onClick={() => setInstantBooking(false)}
                     />
-                  }
-                  onClick={() => setInstantBooking(false)}
-                />
-              ) : (
+                  ) : (
+                    <Button
+                      icon={
+                        <Icon
+                          type="square"
+                          color="#01aff5"
+                          className="w-6 h-6"
+                        />
+                      }
+                      onClick={() => setInstantBooking(true)}
+                    />
+                  )}
+                  <p className=" text-[16px] font-medium">
+                    Включить Мгновенное бронирование
+                  </p>
+                </div>
                 <Button
-                  icon={
-                    <Icon type="square" color="#01aff5" className="w-6 h-6" />
-                  }
-                  onClick={() => setInstantBooking(true)}
+                  onClick={handleTripCreation}
+                  disabled={disabled}
+                  isLoading={loading}
+                  title="Создать поездку"
+                  className="disabled:!bg-[#ECECEC] disabled:!opacity-50 !bg-[--purple-50] !rounded-xl mt-3 disabled:!text-[#737373]"
                 />
-              )}
-              <p className=" text-[16px] font-medium">
-                Включить Мгновенное бронирование
-              </p>
+              </div>
+            </>
+          ) : (
+            <div className="w-full h-full flex flex-col gap-3 text-center items-center justify-center">
+              <h1 className="text-[26px] font-semibold">
+                If you want to add trip you must be login!
+              </h1>
+              <Link href="/register" className="w-full">
+                <Button
+                  title="Login"
+                  className="!bg-[--black-100] h-[55px] text-[22px] font-semibold  w-full"
+                />
+              </Link>
             </div>
-            <Button
-              onClick={handleTripCreation}
-              disabled={disabled}
-              isLoading={loading}
-              title="Создать поездку"
-              className="disabled:!bg-[#ECECEC] disabled:!opacity-50 !bg-[--purple-50] !rounded-xl mt-3 disabled:!text-[#737373]"
-            />
-          </div>
+          )}
         </>
       )}
     </div>

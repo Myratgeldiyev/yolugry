@@ -114,7 +114,7 @@ export const TripInfo = () => {
           ) : (
             <>
               <div className="w-full flex items-center justify-between">
-                <h1 className="text-[38px] font-semibold">
+                <h1 className="text-[26px] lg:text-[38px] font-semibold">
                   Информация о поездке
                 </h1>
                 <Button
@@ -132,20 +132,20 @@ export const TripInfo = () => {
                 </div>
                 <div className="flex w-full items-center ml-16">
                   <div className="flex flex-col">
-                    <h3 className="text-[26px] font-semibold">
+                    <h3 className="text-[18px] lg:text-[26px] font-semibold">
                       {trip?.from_city.name}
                     </h3>
-                    <p className="text-[--gray-150]">
+                    <p className="text-[--gray-150] text-[12px]">
                       {trip?.from_city.region.name}
                     </p>
                   </div>
                 </div>
                 <div className="flex w-full items-center ml-16">
                   <div className="flex flex-col">
-                    <h3 className="text-[26px] font-semibold">
+                    <h3 className="text-[18px] lg:text-[26px] font-semibold">
                       {trip?.to_city.name}
                     </h3>
-                    <p className="text-[--gray-150]">
+                    <p className="text-[--gray-150] text-[12px]">
                       {trip?.to_city.region.name}
                     </p>
                   </div>
@@ -153,24 +153,28 @@ export const TripInfo = () => {
               </div>
               <div className="flex items-center w-full border-b border-t mt-12 py-3 justify-between">
                 <div className="flex flex-col w-[30%] items-center border-r ">
-                  <p className="text-[26px] font-semibold">
+                  <p className="text-[18px] lg:text-[26px] font-semibold">
                     {trip?.start_time}
                   </p>
                   <span className="text-[--gray-150]">{trip?.date}</span>
                 </div>
                 <div className="flex flex-col w-[30%] items-center border-r ">
-                  <p className="text-[26px] font-semibold">
+                  <p className="text-[18px] lg:text-[26px] font-semibold">
                     {trip?.max_passengers}
                   </p>
                   <span className="text-[--gray-150]">мест всего</span>
                 </div>
                 <div className="flex flex-col w-[30%] items-center ">
-                  <p className="text-[26px] font-semibold">{trip?.price}</p>
+                  <p className="text-[18px] lg:text-[26px] font-semibold">
+                    {trip?.price}
+                  </p>
                   <span className="text-[--gray-150]">за место</span>
                 </div>
               </div>
               <div className="flex w-full flex-col gap-3 mt-5 border-b pb-3">
-                <h3 className="text-[22px] font-semibold mb-1">Запросы</h3>
+                <h3 className="text-[18px] lg:text-[22px] font-semibold mb-1">
+                  Запросы
+                </h3>
                 {requests.map((req) => {
                   return (
                     <div
@@ -209,11 +213,17 @@ export const TripInfo = () => {
             </p> */}
               </div>
               <div className="flex w-full flex-col gap-3 mt-5 border-b pb-3">
-                <h3 className="text-[22px] font-semibold">Пассажиры</h3>
-                <p className="text-[--gray-150] text-[18px]">Нет пассажиров</p>
+                <h3 className="text-[18px] lg:text-[22px] font-semibold">
+                  Пассажиры
+                </h3>
+                <p className="text-[--gray-150]  lg:text-[18px]">
+                  Нет пассажиров
+                </p>
               </div>
               <div className="flex w-full flex-col gap-3 mt-5 ">
-                <h3 className="text-[22px] font-semibold">Водитель</h3>
+                <h3 className="text-[18px] lg:text-[22px] font-semibold">
+                  Водитель
+                </h3>
                 <Link
                   href={""}
                   className="flex items-center w-full justify-between cursor-pointer"
@@ -222,17 +232,25 @@ export const TripInfo = () => {
                     <Image
                       src={trip?.driver.avatar || "/user-avatar.svg"}
                       alt="user"
-                      className="w-[60px] h-[60px] rounded-full"
+                      className="w-[40px] lg:w-[60px] h-[40px] lg:h-[60px] rounded-full"
                       width={80}
                       height={80}
                     />
                     <h3 className="text-[18px] font-semibold">Yunus</h3>
                   </div>
-                  <Icon type="arrow-right" color="#000" className="w-12 h-12" />
+                  <Icon
+                    type="arrow-right"
+                    color="#000"
+                    className="w-9 lg:w-12 h-9 lg:h-12"
+                  />
                 </Link>
                 <div className="flex items-center w-full mt-3 justify-between cursor-pointer">
                   <div className="flex gap-5 items-center">
-                    <Icon type="car" className="w-8 h-8 " color="#000" />
+                    <Icon
+                      type="car"
+                      className="w-6 h-6 ml-1 lg:w-8 lg:h-8 "
+                      color="#000"
+                    />
 
                     <h3 className="text-[18px] font-semibold">
                       {/* {trip?.car.brand},{trip?.car.model},{trip?.car.year} */}
