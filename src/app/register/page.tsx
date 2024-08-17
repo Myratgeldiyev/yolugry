@@ -101,83 +101,108 @@ export default function RegisterPage() {
     <>
       {!isVerified ? (
         <form
-          className="min-h-screen flex flex-col items-center pt-[100px] px-3 lg:px-0"
+          className="min-h-screen flex flex-col justify-center items-center pt-[100px] px-3 lg:px-0"
           onSubmit={handleSubmit(onSubmit)}
         >
-          <div className="flex shadow-lg rounded-2xl flex-col lg:w-[30%] h-[360px] pb-5 px-8 justify-center items-center bg-white">
-            <Link href="/" className="flex self-start">
-              <Icon type="arrow-right" className="rotate-180 w-9 h-9" />
-            </Link>
-
-            {!loading ? (
-              <>
-                <h1
-                  className={clsx(
-                    "text-[--green-200] text-center text-[22px] lg:text-[30px] font-semibold",
-                    { "w-[50%] text-[22px]": loading }
-                  )}
-                >
-                  Вход или регистрация
-                </h1>
-                <p className="mt-2 lg:text-[18px]">Введите номер телефона</p>
-              </>
-            ) : (
-              <h1
-                className={clsx(
-                  "text-[--green-200] text-center text-[20px] lg:text-[26px] mb-5  font-semibold"
-                )}
-              >
-                Please send sms to this number {smsNumber}
-              </h1>
-            )}
-            {!loading && (
-              <div
-                className={clsx(
-                  "flex border-2 items-center border-black w-full mt-10 rounded-2xl transition-all duration-100 input",
-                  {
-                    "border-2 ": isFocussable,
-                  }
-                )}
-                onClick={() => setIsFoccusable(true)}
-              >
-                <div className="w-11 h-11 flex items-center pl-3">
+          <div className="flex flex-col justify-center items-center bg-[url('/patternssetka.png')] bg-no-repeat bg-center  w-full h-[40%]">
+            <div className="flex shadow-lg rounded-3xl flex-col  lg:w-[27%]  py-5 px-8 justify-center items-center bg-white">
+              {!loading ? (
+                <>
+                  <div className="flex flex-col border-b pb-5 w-full  items-center">
+                    <Image
+                      src="/Custom Icon.png"
+                      alt="user"
+                      className="w-[80px] rounded-full border"
+                      width={80}
+                      height={80}
+                    />
+                    <h1
+                      className={clsx(
+                        " text-center text-[22px] lg:text-[26px] font-semibold",
+                        { "w-[50%] text-[22px]": loading }
+                      )}
+                    >
+                      Вход
+                    </h1>
+                    <p className=" lg:text-[16px] text-gray-600">
+                      Введите номер телефона
+                    </p>
+                  </div>
+                </>
+              ) : (
+                <div className="flex flex-col border-b pb-5 w-full  items-center">
                   <Image
-                    src="/flag.svg"
-                    alt="flag"
-                    width={30}
-                    height={30}
-                    className=""
+                    src="/messages.png"
+                    alt="user"
+                    className="w-[80px] rounded-full border"
+                    width={80}
+                    height={80}
                   />
+                  <h1
+                    className={clsx(
+                      " text-center text-[22px] mt-5 lg:text-[22px] font-semibold",
+                      { "w-[95%] text-[22px]": loading }
+                    )}
+                  >
+                    Please send sms to this number{" "}
+                    <span className="text-[--brand-100]">{smsNumber}</span>
+                  </h1>
+                  <p className=" lg:text-[16px] text-gray-600">
+                    Please wait until registration is verified
+                  </p>
                 </div>
-                <span className="text-[16px] ml-4 lg:text-[20px]">+993</span>
-                <input
-                  {...register("phone")}
-                  ref={inputRef}
-                  onChange={(e) => setPhoneNo(e.target.value)}
-                  type="text"
-                  maxLength={8}
-                  placeholder="xx-xx-xx-xx"
-                  className="bg-transparent text-[16px] lg:text-[20px] pl-1 outline-none w-full rounded-tr-2xl rounded-br-2xl"
+              )}
+              {!loading && (
+                <div className="flex flex-col w-full mt-5">
+                  <span className="font-medium">Phone number</span>
+                  <div
+                    className={clsx(
+                      "flex border items-center  w-full mt-2  rounded-2xl transition-all duration-100 input",
+                      {
+                        "border-2 ": isFocussable,
+                      }
+                    )}
+                    onClick={() => setIsFoccusable(true)}
+                  >
+                    <div className="w-11 h-11 flex items-center pl-3">
+                      <Image
+                        src="/flag.svg"
+                        alt="flag"
+                        width={30}
+                        height={30}
+                        className=""
+                      />
+                    </div>
+                    <span className="text-[16px] ml-2 lg:text-[20px] border-r pr-2">
+                      +993
+                    </span>
+                    <input
+                      {...register("phone")}
+                      ref={inputRef}
+                      onChange={(e) => setPhoneNo(e.target.value)}
+                      type="text"
+                      maxLength={8}
+                      placeholder="xx-xx-xx-xx"
+                      className="bg-transparent text-[16px] lg:text-[20px] pl-1 outline-none w-full rounded-tr-2xl rounded-br-2xl"
+                    />
+                  </div>
+                </div>
+              )}
+              {!loading && (
+                <Button
+                  type="submit"
+                  title="Send"
+                  className="w-full text-[20px] !rounded-lg bg-[--black-100] border-none !rounded-[42px] py-4 xlg:py-2 self-center hover:brightness-50 transition-all duration-200 ease-in-out overflow-hidden mt-10"
                 />
-              </div>
-            )}
-            {!loading && (
-              <Button
-                type="submit"
-                title="Send"
-                className="w-full text-[20px] !rounded-xl bg-[--purple-50] border-none !rounded-[42px] py-4 xlg:py-2 self-center hover:brightness-50 transition-all duration-200 ease-in-out overflow-hidden mt-10"
-              />
-            )}
+              )}
 
-            {loading && (
-              <div className="flex flex-col gap-y-4 items-center justify-center">
-                <h1 className="lg:text-[18px] text-center">
-                  Please wait until registration is verified
-                </h1>
-                <Loading className=" !min-h-[200px]" />
-              </div>
-            )}
-            {isVerified && <p>Verification is allowed!</p>}
+              {loading && (
+                <div className="flex flex-col gap-y-4 items-center justify-center">
+                  <Loading className=" !min-h-[80px]" />
+                </div>
+              )}
+              {isVerified && <p>Verification is allowed!</p>}
+            </div>
           </div>
         </form>
       ) : (

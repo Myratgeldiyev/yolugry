@@ -36,7 +36,7 @@ export const CancelTrip = ({
   };
   const handleSend = () => {
     const data = new FormData();
-    data.append("cancel_text", val);
+    data.append("cancel_text", '2');
     cancelTrip(id, data);
     setIsopen(false);
   };

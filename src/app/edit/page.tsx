@@ -17,10 +17,10 @@ export default function EditPage() {
               className="rotate-180 w-7 h-7"
             />
           </Link>
-          <h3 className="font-semibold">Профиль</h3>
+          <h3 className="ml-5 font-semibold">Профиль</h3>
           <h3 className="text-white">Профиль</h3>
         </div>
-        <div className="w-full mt-10 lg:mt-0 lg:w-[45%] lg:overflow-y-none overflow-y-scroll max-h-[850px] lg:min-h-screen md:shadow-m flex flex-col md:bg-white rounded-3xl py-8 px-7">
+        <div className="w-full lg:mt-0 lg:w-[45%] lg:overflow-y-none overflow-y-scroll max-h-[850px] lg:max-h-auto lg:min-h-screen md:shadow-m flex flex-col md:bg-white rounded-3xl py-8 px-7">
           <EditUser />
         </div>
       </div>

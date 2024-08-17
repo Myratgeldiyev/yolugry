@@ -102,86 +102,87 @@ export const FillInformation = () => {
   };
 
   return (
-    <section className="min-h-screen flex px-8 xl:px-0 flex-col items-center pt-[100px] w-full">
-      <h1 className="text-[--green-200] text-center text-[28px] xl:text-[36px] font-semibold">
-        Fill your information
-      </h1>
-      <form
-        className="flex flex-col w-full xl:w-[30%]"
-        onSubmit={handleSubmit(onSubmit)}
-      >
-        <div className="flex gap-x-9 mt-5 items-center justify-center">
-          {selectedImage ? (
-            <Image
-              src={selectedImage}
-              alt="Selected Image"
-              width={100}
-              height={100}
-              className="rounded-full border w-[80px] h-[80px] xl:w-[120px] xl:h-[120px]"
-            />
-          ) : (
-            <div className="rounded-full border bg-gray-200 flex items-center justify-center w-[80px] h-[80px] xl:w-[120px] xl:h-[120px] text-[12px]">
-              No Image
+    <section className="min-h-screen flex px-8 xl:px-0 flex-col items-center justify-center pt-[100px] w-full">
+      <div className="flex flex-col w-full h-full items-center justify-center ">
+        <div className="flex flex-col lg:w-[35%] w-full bg-white p-8 rounded-3xl">
+          <h1 className="text-black border-b pb-5 text-center text-[28px] xl:text-[36px] font-semibold">
+            Fill your information
+          </h1>
+          <form
+            className="flex flex-col w-full "
+            onSubmit={handleSubmit(onSubmit)}
+          >
+            <div className="flex gap-x-5 mt-5 items-center justify-center">
+              {selectedImage ? (
+                <Image
+                  src={selectedImage}
+                  alt="Selected Image"
+                  width={100}
+                  height={100}
+                  className="rounded-full border w-[80px] h-[80px] xl:w-[100px] xl:h-[100px]"
+                />
+              ) : (
+                <div className="rounded-full border bg-gray-200 flex items-center justify-center w-[80px] h-[80px] xl:w-[100px] xl:h-[100px] text-[12px]">
+                  No Image
+                </div>
+              )}
+              <input
+                {...register("avatar")}
+                ref={inputRef}
+                type="file"
+                className="hidden"
+                onChange={handleFileChange}
+                accept="image/*"
+              />
+              <Button
+                title="Upload your image"
+                className="bg-[--orange-50] !rounded-xl border-none"
+                onClick={handleChooseFile}
+              />
             </div>
-          )}
-          <input
-            {...register("avatar")}
-            ref={inputRef}
-            type="file"
-            className="hidden"
-            onChange={handleFileChange}
-            accept="image/*"
-          />
-          <Button
-            title="Upload image"
-            className="bg-[--purple-50] border-none"
-            onClick={handleChooseFile}
-          />
+            <div className="flex flex-col gap-y-6 w-full mt-3 xl:mt-0">
+              <div className="flex flex-col gap-y-2 w-full">
+                <label className=" font-semibold" htmlFor="firstName">
+                  First name
+                </label>
+                <input
+                  {...register("firstName")}
+                  type="text"
+                  placeholder="Your name"
+                  className="w-full rounded-lg outline-none bg-transparent pl-2 focus:border-[--orange-50] focus:border border py-3"
+                />
+              </div>
+              <div className="flex flex-col gap-y-2 w-full">
+                <label className=" font-semibold" htmlFor="lastName">
+                  Last name
+                </label>
+                <input
+                  placeholder="Your surname"
+                  {...register("lastName")}
+                  type="text"
+                  className="w-full rounded-lg outline-none bg-transparent pl-2 focus:border-[--orange-50] focus:border border py-3"
+                />
+              </div>
+              <div className="flex flex-col gap-y-2 w-full">
+                <label className=" font-semibold" htmlFor="date">
+                  Birth date
+                </label>
+                <input
+                  {...register("date")}
+                  type="date"
+                  placeholder="DD/MM/YY"
+                  className="w-full rounded-lg outline-none bg-transparent pl-2 focus:border-[--orange-50] focus:border border py-3"
+                />
+              </div>
+              <Button
+                type="submit"
+                title="Next"
+                className="bg-[--black-100] !rounded-xl border-none w-full sm:w-[250px] sm:self-center xl:w-full"
+              />
+            </div>
+          </form>
         </div>
-        <div className="flex flex-col gap-y-6 w-full mt-3 xl:mt-0">
-          <div className="flex flex-col gap-y-2 w-full">
-            <label
-              className="text-[--green-200] font-medium"
-              htmlFor="firstName"
-            >
-              First name
-            </label>
-            <input
-              {...register("firstName")}
-              type="text"
-              className="w-full rounded-lg outline-none bg-transparent pl-2 focus:border-[--brand-100] focus:border border py-3"
-            />
-          </div>
-          <div className="flex flex-col gap-y-2 w-full">
-            <label
-              className="text-[--green-200] font-medium"
-              htmlFor="lastName"
-            >
-              Last name
-            </label>
-            <input
-              {...register("lastName")}
-              type="text"
-              className="w-full rounded-lg outline-none bg-transparent pl-2 focus:border-[--brand-100] focus:border border py-3"
-            />
-          </div>
-          <div className="flex flex-col gap-y-2 w-full">
-            <label className="text-[--green-200] font-medium" htmlFor="date">
-              Birth date
-            </label>
-            <input
-              {...register("date")}
-              type="date"
-              className="w-full rounded-lg outline-none bg-transparent pl-2 focus:border-[--brand-100] focus:border border py-3"
-            />
-          </div>
-          <Button
-            type="submit"
-            title="Next"
-            className="bg-[--purple-50] border-none w-full sm:w-[250px] sm:self-center xl:w-full"
-          />
-        </div>
-      </form>
+      </div>
     </section>
   );
 };
