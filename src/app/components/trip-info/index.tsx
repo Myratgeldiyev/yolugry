@@ -225,7 +225,7 @@ export const TripInfo = () => {
                   Водитель
                 </h3>
                 <Link
-                  href={""}
+                  href={`/show-driver/driver?id=${trip?.driver.id}`}
                   className="flex items-center w-full justify-between cursor-pointer"
                 >
                   <div className="flex gap-5 items-center">

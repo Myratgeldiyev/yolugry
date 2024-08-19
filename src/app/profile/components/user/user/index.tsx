@@ -7,6 +7,7 @@ import useUserStore from "@/shared/store/user/userStore";
 import Image from "next/image";
 import Link from "next/link";
 import React, { use } from "react";
+import { Comments } from "../../comments";
 
 export const User = () => {
   const [cars, setCars] = React.useState<IUserCarResponse>();
@@ -74,6 +75,7 @@ export const User = () => {
               Пока никто не оставил отзыв
             </h4>
           </div>
+          {/* <Comments /> */}
         </div>
       </div>
     </>

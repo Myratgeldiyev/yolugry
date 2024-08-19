@@ -57,7 +57,7 @@ export const Trips = ({ setIsOpen, isOpen }: P) => {
   }, [getTrips, dateParams, from_cityId, to_cityId, seatsParams]);
 
   return (
-    <div className="w-full lg:w-[45%]  min-h-screen mb-20 shadow-lg flex flex-col-reverse justify-between lg:justify-start lg:flex-col bg-white rounded-2xl pb-8 px-7">
+    <div className="w-full lg:w-[45%]  min-h-screen mb-20 shadow-lg flex flex-col-reverse justify-between lg:justify-start lg:flex-col bg-white rounded-2xl pb-8 px-3 lg:px-7">
       <div className="w-full flex items-center mt-5 overflow-x-scroll gap-x-3">
         <span className="font-medium text-[#66667f] text-[18x] flex items-center rounded-2xl w-[80px]">
           16
