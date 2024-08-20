@@ -22,18 +22,18 @@ export const MobItems = () => {
           "
           className={clsx(
             "flex flex-col w-[15%] gap-y-1 lg:flex-row gap-x-4 items-center py-2 px-3 rounded-xl",
-            isActive("/") ? "text-[#6D5686]" : ""
+            isActive("/") ? "text-[--orange-50]" : ""
           )}
         >
           <Icon
             type="search"
-            color={isActive("/") ? "#6D5686" : "#8E9AA7"}
+            color={isActive("/") ? "#f6a643" : "#8E9AA7"}
             className="!h-[22px]"
           />
           <div
             className={clsx(
               "text-[12px] lg:text-[16px] transition-all duration-150 cursor-pointer font-semibold",
-              isActive("/") ? "text-[#6D5686]" : "text-[#8E9AA7]"
+              isActive("/") ? "text-[--orange-50]" : "text-[#8E9AA7]"
             )}
           >
             Найти
@@ -44,18 +44,18 @@ export const MobItems = () => {
           href="/trips"
           className={clsx(
             "flex flex-col w-[15%] gap-y-1 lg:flex-row gap-x-4 items-center py-2 px-3 rounded-xl",
-            isActive("/trips") ? " text-[#6D5686]" : ""
+            isActive("/trips") ? " text-[--orange-50]" : ""
           )}
         >
           <Icon
             type="wayto"
-            color={isActive("/trips") ? "#6D5686" : "#8E9AA7"}
+            color={isActive("/trips") ? "#f6a643" : "#8E9AA7"}
             className="!h-[22px]"
           />
           <div
             className={clsx(
               "text-[12px] lg:text-[16px] transition-all duration-150 cursor-pointer font-semibold",
-              isActive("/trips") ? "text-[#6D5686]" : "text-[#8E9AA7]"
+              isActive("/trips") ? "text-[--orange-50]" : "text-[#8E9AA7]"
             )}
           >
             Поездки
@@ -66,18 +66,18 @@ export const MobItems = () => {
           href="/add-trip"
           className={clsx(
             "flex flex-col w-[15%] gap-y-1 lg:flex-row gap-x-4 items-center py-2 px-3 rounded-xl",
-            isActive("/add-trip") ? "text-[#6D5686]" : ""
+            isActive("/add-trip") ? "text-[--orange-50]" : ""
           )}
         >
           <Icon
             type="add circle"
-            color={isActive("/add-trip") ? "#6D5686" : "#8E9AA7"}
+            color={isActive("/add-trip") ? "#f6a643" : "#8E9AA7"}
             className="!h-[22px]"
           />
           <div
             className={clsx(
               "text-[12px] lg:text-[16px] transition-all duration-150 cursor-pointer font-semibold",
-              isActive("/add-trip") ? "text-[#6D5686]" : "text-[#8E9AA7]"
+              isActive("/add-trip") ? "text-[--orange-50]" : "text-[#8E9AA7]"
             )}
           >
             Создать
@@ -88,18 +88,18 @@ export const MobItems = () => {
           href="/messages"
           className={clsx(
             "flex flex-col w-[15%] gap-y-1 lg:flex-row gap-x-4 items-center py-2 px-3 rounded-xl",
-            isActive("/messages") ? "text-[#6D5686]" : ""
+            isActive("/messages") ? "text-[--orange-50]" : ""
           )}
         >
           <Icon
             type="message"
-            color={isActive("/messages") ? "#6D5686" : "#8E9AA7"}
+            color={isActive("/messages") ? "#f6a643" : "#8E9AA7"}
             className="!h-[22px]"
           />
           <div
             className={clsx(
               "text-[12px] lg:text-[16px] transition-all duration-150 cursor-pointer font-semibold",
-              isActive("/messages") ? "text-[#6D5686]" : "text-[#8E9AA7]"
+              isActive("/messages") ? "text-[--orange-50]" : "text-[#8E9AA7]"
             )}
           >
             Чаты
@@ -110,18 +110,18 @@ export const MobItems = () => {
           href="/parameter"
           className={clsx(
             "flex flex-col w-[15%] gap-y-1 lg:flex-row gap-x-4 items-center py-2 px-3 rounded-xl",
-            isActive("/parameter") ? "text-[#6D5686]" : ""
+            isActive("/parameter") ? "text-[--orange-50]" : ""
           )}
         >
           <Icon
             type="user"
-            color={isActive("/parameter") ? "#6D5686" : "#8E9AA7"}
+            color={isActive("/parameter") ? "#f6a643" : "#8E9AA7"}
             className="!h-[22px]"
           />
           <div
             className={clsx(
               "text-[12px] lg:text-[16px] transition-all duration-150 cursor-pointer font-semibold",
-              isActive("/parameter") ? "text-[#6D5686]" : "text-[#8E9AA7]"
+              isActive("/parameter") ? "text-[--orange-50]" : "text-[#8E9AA7]"
             )}
           >
             Профиль

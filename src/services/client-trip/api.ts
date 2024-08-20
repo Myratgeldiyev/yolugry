@@ -1,15 +1,16 @@
 import fetchRequest from "@/shared/api/fetchRequest";
 import { ITripResponse } from "../trips/interfaces";
 import { IBookReq } from "./interfaces";
+import { IDriverTrips } from "../driver-trip/interfaces";
 
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_IP;
-export const getClientTrips = async (): Promise<ITripResponse[]> => {
+export const getClientTrips = async (): Promise<IDriverTrips[]> => {
   const url = `${BASE_URL}api/v1/client-trips`;
-  return fetchRequest<ITripResponse[]>(url, {});
+  return fetchRequest<IDriverTrips[]>(url, {});
 };
-export const getClientTripHistory = async (): Promise<ITripResponse[]> => {
+export const getClientTripHistory = async (): Promise<IDriverTrips[]> => {
   const url = `${BASE_URL}api/v1/client-trips/history`;
-  return fetchRequest<ITripResponse[]>(url, {});
+  return fetchRequest<IDriverTrips[]>(url, {});
 };
 export const getClientTripById = async (id: string): Promise<ITripResponse> => {
   const url = `${BASE_URL}api/v1/client-trips/${id}`;

@@ -9,10 +9,11 @@ import {
   getClientTripHistoryById,
   getClientTrips,
 } from "../../../services/client-trip/api";
+import { IDriverTrips } from "@/services/driver-trip/interfaces";
 
 interface ClientTripsState {
-  getClientsTrips: () => Promise<ITripResponse[]>;
-  getClientsTripHistory: () => Promise<ITripResponse[]>;
+  getClientsTrips: () => Promise<IDriverTrips[]>;
+  getClientsTripHistory: () => Promise<IDriverTrips[]>;
   getClientTripById: (id: string) => Promise<ITripResponse>;
   getClientTripHistoryById: (id: string) => Promise<ITripResponse>;
   bookTheTrip: (
@@ -25,7 +26,7 @@ interface ClientTripsState {
 }
 
 const useClientTripStore = create<ClientTripsState>((set) => ({
-  getClientsTrips: async (): Promise<ITripResponse[]> => {
+  getClientsTrips: async (): Promise<IDriverTrips[]> => {
     try {
       const result = await getClientTrips();
       return result;
@@ -34,7 +35,7 @@ const useClientTripStore = create<ClientTripsState>((set) => ({
       throw error;
     }
   },
-  getClientsTripHistory: async (): Promise<ITripResponse[]> => {
+  getClientsTripHistory: async (): Promise<IDriverTrips[]> => {
     try {
       const result = await getClientTripHistory();
       return result;

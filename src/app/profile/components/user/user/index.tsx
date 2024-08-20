@@ -10,15 +10,26 @@ import React, { use } from "react";
 import { Comments } from "../../comments";
 
 export const User = () => {
-  const [cars, setCars] = React.useState<IUserCarResponse>();
   const [isOpen, setIsOpen] = React.useState<boolean>(false);
-  const [passportOpen, setPassportOpen] = React.useState<boolean>(false);
-  const [licenseOpen, setLicenseOpen] = React.useState<boolean>(false);
   const [user, setUser] = React.useState<IUserProfile>();
   const [loading, setLoading] = React.useState<boolean>(true);
   const getUser = useUserStore((state) => state.getUser);
-  // const getUserCars = useUserStore((state) => state.getUserCars);
-  const deleteCar = useCarStore((state) => state.removeCar);
+  const calculateAge = (birth: string) => {
+    const today = new Date();
+    const birthDate = new Date(birth);
+    let age = today.getFullYear() - birthDate.getFullYear();
+    const monthDifference = today.getMonth() - birthDate.getMonth();
+
+    if (
+      monthDifference < 0 ||
+      (monthDifference === 0 && today.getDate() < birthDate.getDate())
+    ) {
+      age--;
+    }
+
+    return age;
+  };
+  const age = user?.birth_date ? calculateAge(user.birth_date) : null;
   React.useEffect(() => {
     getUser().then((user) => setUser(user));
     setLoading(false);
@@ -36,7 +47,7 @@ export const User = () => {
           />
           <div className="flex flex-col ">
             <h3 className="text-[26px] font-semibold">{user?.first_name}</h3>
-            <p className="">{user?.birth_date}</p>
+            <p className="">{age}</p>
           </div>
         </div>
         <div className="w-full flex items-center gap-x-3 justify-between mt-5">
@@ -61,21 +72,24 @@ export const User = () => {
               <span className="font-bold text-black">5.0 </span> из 5.0
             </div>
           </div>
-          <div className="w-full flex flex-col items-center justify-center">
-            <div className="w-[70%] ">
-              <Image
-                src="/not_rate.svg"
-                alt="empty"
-                width={80}
-                height={80}
-                className="w-full"
-              />
+          {isOpen ? (
+            <div className="w-full flex flex-col items-center justify-center">
+              <div className="w-[70%] ">
+                <Image
+                  src="/not_rate.svg"
+                  alt="empty"
+                  width={80}
+                  height={80}
+                  className="w-full"
+                />
+              </div>
+              <h4 className="text-[18px] lg:text-[22px] w-[70%] lg:w-[50%] font-semibold text-center">
+                Пока никто не оставил отзыв
+              </h4>
             </div>
-            <h4 className="text-[22px] w-[50%] font-semibold text-center">
-              Пока никто не оставил отзыв
-            </h4>
-          </div>
-          {/* <Comments /> */}
+          ) : (
+            <Comments setOpen={setIsOpen} />
+          )}
         </div>
       </div>
     </>

@@ -44,7 +44,7 @@ export const createCar = async (data: FormData): Promise<ICarResponse> => {
 export const updateCar = async (data: FormData): Promise<ICarResponse> => {
   const url = `${process.env.NEXT_PUBLIC_BASE_IP}api/v1/user/car`;
   return fetchRequest<ICarResponse>(url, {
-    method: "POST",
+    method: "PUT",
     body: data,
   });
 };

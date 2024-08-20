@@ -2,25 +2,23 @@ export interface IReceivedComments {
   count: string;
   next: string;
   previous: string;
-  results: [
-    {
+  results: Array<{
+    id: string;
+    from_user: {
       id: string;
-      from_user: {
-        id: string;
-        first_name: string;
-        avatar: string;
-      };
-      to_user: {
-        id: string;
-        first_name: string;
-        avatar: string;
-      };
-      verified: boolean;
-      rating: number;
-      text: string;
-      time: string;
-    }
-  ];
+      first_name: string;
+      avatar: string;
+    };
+    to_user: {
+      id: string;
+      first_name: string;
+      avatar: string;
+    };
+    verified: boolean;
+    rating: number;
+    text: string;
+    time: string;
+  }>;
 }
 
 export interface ISentComments {

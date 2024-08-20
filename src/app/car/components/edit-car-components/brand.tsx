@@ -9,9 +9,10 @@ import React from "react";
 
 interface P {
   setValue: (val: string) => void;
+  name: string | undefined;
 }
 
-export const Brand = ({ setValue }: P) => {
+export const Brand = ({ setValue, name }: P) => {
   const [car, setCar] = React.useState<IUserCarResponse>();
 
   const [openBrand, setOpenBrand] = React.useState<boolean>(false);
@@ -90,7 +91,8 @@ export const Brand = ({ setValue }: P) => {
         Марка<span className="text-red-500">*</span>
       </label>
       <input
-        placeholder={car?.model.name}
+        value={brand}
+        placeholder={name}
         onChange={(e) => onChangeBrand(e.target.value)}
         required
         type="text"

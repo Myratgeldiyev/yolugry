@@ -15,9 +15,10 @@ const years = [
 ];
 interface P {
   setVal: (val: string) => void;
+  title: string | undefined;
 }
 
-export const CarSeats = ({ setVal }: P) => {
+export const CarSeats = ({ setVal, title }: P) => {
   const [isOpen, setIsOpen] = React.useState<boolean>(false);
   const [value, setValue] = React.useState<number>();
   const handleClickOutside = (e: MouseEvent) => {
@@ -48,7 +49,7 @@ export const CarSeats = ({ setVal }: P) => {
         className="rounded-2xl text-start outline-none py-3 h-[55px] focus:border-[--brand-100] placeholder:text-black w-full py-3 border-[#AAAAAA] px-5 text-[18px] font-semibold border"
         onClick={() => setIsOpen(true)}
       >
-        {value}
+        {value ? value : title}
       </button>
       {isOpen && (
         <div className="dropdown w-[150px] gap-2 absolute bottom-[70px] max-h-[250px] overflow-y-scroll border bg-white rounded-xl shadow-lg  min-h-[100px]  py-3 flex flex-col">

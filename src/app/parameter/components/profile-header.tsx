@@ -6,7 +6,7 @@ export const ProfileHeader = () => {
   return (
     <Link
       href="/profile"
-      className="w-full flex items-center justify-between bg-white rounded-xl px-5 py-3"
+      className="w-full flex items-center justify-between bg-white rounded-xl px-2 py-3"
     >
       <div className="flex items-center gap-3">
         <Image

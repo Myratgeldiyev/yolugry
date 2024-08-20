@@ -107,3 +107,26 @@ export interface ITripResponse {
 export interface IBookTrip {
   message: string;
 }
+
+export interface ISearchHistory {
+  id: string;
+  from_city: {
+    id: string;
+    region: {
+      id: string;
+      name: string;
+    };
+    name: string;
+  };
+  to_city: {
+    id: string;
+    region: {
+      id: string;
+      name: string;
+    };
+    name: string;
+  };
+  date: string;
+  person_count: string;
+  created_at: string;
+}
