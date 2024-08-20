@@ -1,4 +1,5 @@
 "use client";
+import { Button } from "@/app/components/button";
 import { Icon } from "@/app/components/icon";
 import {
   removeAccessToken,
@@ -23,27 +24,27 @@ export const Sidebar = () => {
   };
   const isActive = (path: string) => pathname === path;
   return (
-    <div className="lg:flex flex-col gap-5 hidden w-[25%]">
+    <form className="lg:flex flex-col gap-5 hidden w-[25%]">
       <div className=" max-h-[380px] w-full items-center gap-y-3 flex flex-col bg-white py-3 px-4 rounded-3xl ">
         <Link
           href="/profile
 "
           className={clsx(
             "flex flex-col w-full  lg:flex-row gap-x-4 items-center py-2 px-3 rounded-xl",
-            isActive("/profile") ? "text-[#6D5686]" : ""
+            isActive("/profile") ? "text-[--orange-50]" : ""
           )}
         >
           <div className="w-6 h-6">
             <Icon
               type="user"
-              color={isActive("/profile") ? "#906AF8" : "#000"}
+              color={isActive("/profile") ? "#f6a643" : "#000"}
               className="w-6 h-6"
             />
           </div>
           <div
             className={clsx(
               "text-[12px] lg:text-[16px] transition-all duration-150 cursor-pointer font-semibold",
-              isActive("/profile") ? "text-[#906AF8]" : "text-black"
+              isActive("/profile") ? "text-[--orange-50]" : "text-black"
             )}
           >
             Профиль
@@ -54,20 +55,20 @@ export const Sidebar = () => {
 "
           className={clsx(
             "flex flex-col w-full  lg:flex-row gap-x-4 items-center py-2 px-3 rounded-xl",
-            isActive("/edit") ? "text-[#6D5686]" : ""
+            isActive("/edit") ? "text-[--orange-50]" : ""
           )}
         >
           <div className="w-6 h-6">
             <Icon
               type="burger"
-              color={isActive("/edit") ? "#906AF8" : "#000"}
+              color={isActive("/edit") ? "#f6a643" : "#000"}
               className="w-6 h-6"
             />
           </div>
           <div
             className={clsx(
               "text-[12px] lg:text-[16px] transition-all duration-150 cursor-pointer font-semibold",
-              isActive("/edit") ? "text-[#906AF8]" : "text-black"
+              isActive("/edit") ? "text-[--orange-50]" : "text-black"
             )}
           >
             Редактировать профиль
@@ -78,20 +79,20 @@ export const Sidebar = () => {
 "
           className={clsx(
             "flex flex-col w-full  lg:flex-row gap-x-4 items-center py-2 px-3 rounded-xl",
-            isActive("/car") ? "text-[#6D5686]" : ""
+            isActive("/car") ? "text-[--orange-50]" : ""
           )}
         >
           <div className="w-6 h-6">
             <Icon
               type="car"
-              color={isActive("/car") ? "#906AF8" : "#000"}
+              color={isActive("/car") ? "#f6a643" : "#000"}
               className="w-6 h-6"
             />
           </div>
           <div
             className={clsx(
               "text-[12px] lg:text-[16px] transition-all duration-150 cursor-pointer font-semibold",
-              isActive("/car") ? "text-[#906AF8]" : "text-black"
+              isActive("/car") ? "text-[--orange-50]" : "text-black"
             )}
           >
             Автомобиль
@@ -102,20 +103,20 @@ export const Sidebar = () => {
 "
           className={clsx(
             "flex flex-col w-full  lg:flex-row gap-x-4 items-center py-2 px-3 rounded-xl",
-            isActive("/trips") ? "text-[#6D5686]" : ""
+            isActive("/trips") ? "text-[--orange-50]" : ""
           )}
         >
           <div className="w-6 h-6">
             <Icon
               type="location"
-              color={isActive("/trips") ? "#906AF8" : "#000"}
+              color={isActive("/trips") ? "#f6a643" : "#000"}
               className="w-6 h-6"
             />
           </div>
           <div
             className={clsx(
               "text-[12px] lg:text-[16px] transition-all duration-150 cursor-pointer font-semibold",
-              isActive("/trips") ? "text-[#906AF8]" : "text-black"
+              isActive("/trips") ? "text-[--orange-50]" : "text-black"
             )}
           >
             Поездки
@@ -126,20 +127,20 @@ export const Sidebar = () => {
 "
           className={clsx(
             "flex flex-col w-full  lg:flex-row gap-x-4 items-center py-2 px-3 rounded-xl",
-            isActive("/chat") ? "text-[#6D5686]" : ""
+            isActive("/chat") ? "text-[--orange-50]" : ""
           )}
         >
           <div className="w-6 h-6">
             <Icon
               type="message"
-              color={isActive("/chat") ? "#906AF8" : "#000"}
+              color={isActive("/chat") ? "#f6a643" : "#000"}
               className="w-6 h-6"
             />
           </div>
           <div
             className={clsx(
               "text-[12px] lg:text-[16px] transition-all duration-150 cursor-pointer font-semibold",
-              isActive("/chat") ? "text-[#906AF8]" : "text-black"
+              isActive("/chat") ? "text-[--orange-50]" : "text-black"
             )}
           >
             Чаты
@@ -150,20 +151,20 @@ export const Sidebar = () => {
 "
           className={clsx(
             "flex flex-col w-full  lg:flex-row gap-x-4 items-center py-2 px-3 rounded-xl",
-            isActive("/notifications") ? "text-[#6D5686]" : ""
+            isActive("/notifications") ? "text-[--orange-50]" : ""
           )}
         >
           <div className="w-6 h-6">
             <Icon
               type="bell"
-              color={isActive("/notifications") ? "#906AF8" : "#000"}
+              color={isActive("/notifications") ? "#f6a643" : "#000"}
               className="w-6 h-6"
             />
           </div>
           <div
             className={clsx(
               "text-[12px] lg:text-[16px] transition-all duration-150 cursor-pointer font-semibold",
-              isActive("/notifications") ? "text-[#906AF8]" : "text-black"
+              isActive("/notifications") ? "text-[--orange-50]" : "text-black"
             )}
           >
             Уведомления
@@ -178,7 +179,7 @@ export const Sidebar = () => {
           <div className="w-6 h-6">
             <Icon
               type="logout"
-              color={isActive("/message") ? "#906AF8" : "#000"}
+              color={isActive("/message") ? "#f6a643" : "#000"}
               className="w-6 h-6"
             />
           </div>
@@ -191,15 +192,30 @@ export const Sidebar = () => {
           </div>
         </div>
       </div>
-      <div className="w-full cursor-pointer  transition-all duration-200 ease-in-out">
+      <Link
+        href="/premium"
+        className="w-full flex items-center justify-between bg-white rounded-2xl"
+      >
         <Image
-          src="/premium.png"
-          alt="btn"
-          className="w-full hover:opacity-80"
-          width={1000}
-          height={1000}
+          src="/Group 8.svg"
+          alt="group"
+          className="w-[40px] h-[60px]"
+          width={80}
+          height={80}
         />
-      </div>
-    </div>
+        <Button
+          title="Get premium"
+          className="!text-black font-semibold"
+          icon={<Icon type="pre-star" className="" />}
+        />
+        <Image
+          src="/Group 9.svg"
+          alt="group"
+          className="w-[40px] h-[60px]"
+          width={80}
+          height={80}
+        />
+      </Link>
+    </form>
   );
 };

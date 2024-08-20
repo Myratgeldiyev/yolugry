@@ -1,5 +1,9 @@
-import { getTrip, searchTrips } from "@/services/trips/api";
-import { ITripResponse, ITrips } from "@/services/trips/interfaces";
+import { getSearchHistory, getTrip, searchTrips } from "@/services/trips/api";
+import {
+  ISearchHistory,
+  ITripResponse,
+  ITrips,
+} from "@/services/trips/interfaces";
 import { create } from "zustand";
 
 interface TripsState {
@@ -10,6 +14,7 @@ interface TripsState {
     person_count: string
   ) => Promise<ITrips>;
   getTripById: (id: string) => Promise<ITripResponse>;
+  getSearchHistory: () => Promise<ISearchHistory[]>;
 }
 
 const useTripsStore = create<TripsState>((set) => ({
@@ -20,8 +25,13 @@ const useTripsStore = create<TripsState>((set) => ({
     person_count: string
   ): Promise<ITrips> => {
     try {
-      const result = await searchTrips(from_city, to_city, date, person_count);
-      return result;
+      const response = await searchTrips(
+        from_city,
+        to_city,
+        date,
+        person_count
+      );
+      return response;
     } catch (error) {
       console.log(error);
       throw error;
@@ -29,8 +39,17 @@ const useTripsStore = create<TripsState>((set) => ({
   },
   getTripById: async (id: string): Promise<ITripResponse> => {
     try {
-      const result = await getTrip(id);
-      return result;
+      const response = await getTrip(id);
+      return response;
+    } catch (error) {
+      console.log(error);
+      throw error;
+    }
+  },
+  getSearchHistory: async (): Promise<ISearchHistory[]> => {
+    try {
+      const response = await getSearchHistory();
+      return response;
     } catch (error) {
       console.log(error);
       throw error;

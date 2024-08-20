@@ -4,10 +4,10 @@ import Link from "next/link";
 export const EditAgain = () => {
   return (
     <div className="flex flex-col gap-2 bg-white rounded-xl p-2">
-      <h1 className="text-[22px] font-semibold px-5">Профиль</h1>
+      <h1 className="text-[22px] font-semibold px-2">Профиль</h1>
       <Link
         href="/edit"
-        className="w-full flex items-center justify-between bg-white rounded-xl px-5 py-2"
+        className="w-full flex items-center justify-between bg-white rounded-xl px-2 py-2"
       >
         <div className="flex items-center gap-3">
           <p className="text-[18px] ">Редактировать профиль</p>
@@ -16,7 +16,7 @@ export const EditAgain = () => {
       </Link>
       <Link
         href="/car"
-        className="w-full flex items-center justify-between bg-white rounded-xl px-5 py-2"
+        className="w-full flex items-center justify-between bg-white rounded-xl px-2 py-2"
       >
         <div className="flex items-center gap-3">
           <p className="text-[18px] ">Автомобиль</p>

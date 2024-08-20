@@ -6,8 +6,9 @@ import clsx from "clsx";
 import React from "react";
 interface P {
   setValue: (val: string) => void;
+  name: string | undefined;
 }
-export const Model = ({ setValue }: P) => {
+export const Model = ({ setValue, name }: P) => {
   const [openBrand, setOpenBrand] = React.useState<boolean>(false);
   const [carModels, setCarModels] = React.useState<ICarModel[]>([]);
   const [models, setModels] = React.useState<string>("");
@@ -83,6 +84,7 @@ export const Model = ({ setValue }: P) => {
         value={models}
         onChange={(e) => onChangeModel(e.target.value)}
         required
+        placeholder={name}
         type="text"
         className="rounded-2xl outline-none focus:border-[--brand-100] placeholder:text-black w-full py-3 border-[#AAAAAA] px-5 text-[18px] font-semibold border"
       />

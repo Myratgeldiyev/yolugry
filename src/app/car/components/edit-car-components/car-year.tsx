@@ -2,6 +2,7 @@ import React from "react";
 
 interface P {
   setVal: (val: string) => void;
+  title: string | undefined;
 }
 const years = [
   { id: 1, year: "2023" },
@@ -21,7 +22,7 @@ const years = [
   { id: 15, year: "2009" },
 ];
 
-export const CarYear = ({ setVal }: P) => {
+export const CarYear = ({ setVal, title }: P) => {
   const [isOpen, setIsOpen] = React.useState<boolean>(false);
   const [value, setValue] = React.useState<string>("");
   const handleClickOutside = (e: MouseEvent) => {
@@ -52,7 +53,7 @@ export const CarYear = ({ setVal }: P) => {
         className="rounded-2xl text-start outline-none py-3 h-[55px] focus:border-[--brand-100] placeholder:text-black w-full py-3 border-[#AAAAAA] px-5 text-[18px] font-semibold border"
         onClick={() => setIsOpen(true)}
       >
-        {value}
+        {value ? value : title}
       </button>
       {isOpen && (
         <div className="dropdown w-[250px] gap-2 absolute bottom-[180px] max-h-[250px] overflow-y-scroll border bg-white rounded-xl shadow-lg  min-h-[100px]  py-3 flex flex-col">

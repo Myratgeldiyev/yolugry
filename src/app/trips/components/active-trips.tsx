@@ -13,28 +13,32 @@ import { Loading } from "./loading";
 
 export const ActiveTrips = () => {
   const [driverTrips, setDriverTrips] = React.useState<IDriverTrips[]>([]);
-  const [clientTrips, setClientTrips] = React.useState<ITripResponse[]>([]);
+  const [clientTrips, setClientTrips] = React.useState<IDriverTrips[]>([]);
   const [loading, setLoading] = React.useState<boolean>(true);
   const [notFound, setNotFound] = React.useState<boolean>(false);
   const getDriverTrips = useDriverStore((state) => state.getDriverTrips);
   const getClientTrips = useClientTripStore((state) => state.getClientsTrips);
 
   React.useEffect(() => {
-    // Başlangıçta verilerin yüklenme durumunu gösterir
     setLoading(true);
 
-    // Sürücü ve müşteri seyahat geçmişini getirin
     Promise.all([getDriverTrips(), getClientTrips()])
       .then(([driverTripsData, clientTripsData]) => {
         setDriverTrips(driverTripsData);
         setClientTrips(clientTripsData);
 
-        // Eğer her iki trip verisi de boşsa notFound'u true yap
-        if (driverTripsData.length === 0 && clientTripsData.length === 0) {
+        if (
+          (driverTripsData.length === 0 || !driverTripsData) &&
+          (clientTripsData.length === 0 || !clientTripsData)
+        ) {
           setNotFound(true);
         } else {
           setNotFound(false);
         }
+      })
+      .catch((error) => {
+        console.error("Error fetching trips:", error);
+        setNotFound(true);
       })
       .finally(() => {
         setLoading(false);
@@ -48,15 +52,15 @@ export const ActiveTrips = () => {
       ) : (
         <>
           {notFound ? (
-            <div className="w-full flex flex-col gap-5 h-full items-center justify-center">
+            <div className="w-full flex flex-col gap-5 h-dvh  items-center justify-center">
               <Image
                 src="/my_trips.svg"
                 alt="empty"
                 width={100}
                 height={100}
-                className="w-[70%]"
+                className="w-full lg:w-[70%]"
               />
-              <h3 className="text-center w-[70%] text-black text-[24px] font-semibold">
+              <h3 className="text-center w-[70%] text-black text-[18px] lg:text-[24px] font-semibold">
                 Тут будут отображаться ваши отмененные поездки
               </h3>
             </div>
@@ -65,232 +69,14 @@ export const ActiveTrips = () => {
               {driverTrips?.map((result) => {
                 {
                   if (result.status === "active") {
-                    return (
-                      <Link
-                        href={`/trip/source?id=${result.id}`}
-                        className="w-full min-h-[200px] flex flex-col px-4 xl:px-7 py-4 bg-white rounded-2xl shadow-lg border mt-5 cursor-pointer hover:border-[--brand-100] "
-                        key={result.id}
-                      >
-                        <div className="h-[65%] flex items-start border-b justify-between">
-                          <div className="hidden xl:flex flex-col">
-                            <div className="flex items-center ">
-                              <p className="text-black font-medium">
-                                {result.start_time.toString().padStart(2, "0")}
-                              </p>
-                              <div className="ml-2 flex items-center">
-                                <Icon
-                                  type="circle"
-                                  className="w-3 h-3"
-                                  color="#f6a643"
-                                />
-                                <span className="h-1 bg-[--orange-50] w-[70px] rounded-tr-3xl rounded-br-3xl"></span>
-                              </div>
-                              <p className="text-black text-[12px]">6 hours</p>
-                              <div className="flex items-center mr-2">
-                                <span className="h-1 bg-[--orange-50] w-[70px] rounded-tl-3xl rounded-bl-3xl"></span>
-                                <Icon
-                                  type="circle"
-                                  className="w-3 h-3"
-                                  color="#f6a643"
-                                />
-                              </div>
-                              <p className="text-black font-medium">
-                                {result.end_time}
-                              </p>
-                            </div>
-                            <div className="flex w-[350px] justify-between">
-                              <div className="flex flex-col gap-y-1">
-                                <h6 className="text-black font-semibold">
-                                  {result.from_city.name}
-                                </h6>
-                              </div>
-                              <div className="flex flex-col gap-y-1">
-                                <h6 className="text-black font-semibold">
-                                  {result.to_city.name}
-                                </h6>
-                              </div>
-                            </div>
-                          </div>
-                          <div className="xl:hidden flex items-center gap-x-2 ">
-                            <div className="flex flex-col gap-y-1">
-                              <p className="text-black font-semibold">16:00</p>
-                              <span className="text-black font-medium text-[12px]">
-                                6 hours
-                              </span>
-                              <p className="text-black font-semibold">18:00</p>
-                            </div>
-                            <div>
-                              <div className="flex flex-col items-center ">
-                                <Icon
-                                  type="circle"
-                                  className="w-2 h-2"
-                                  color="#f6a643"
-                                />
-
-                                <span className="h-[55px] bg-[--orange-50] w-1 "></span>
-                                <Icon
-                                  type="circle"
-                                  className="w-2 h-2"
-                                  color="#f6a643"
-                                />
-                              </div>
-                            </div>
-                            <div className="flex flex-col gap-y-2 ">
-                              <div>
-                                <p className="text-black font-semibold">
-                                  {result.from_city.name}
-                                </p>
-                              </div>
-                              <div>
-                                <p className="text-black font-semibold">
-                                  {result.to_city.name}
-                                </p>
-                              </div>
-                            </div>
-                          </div>
-                          <h4 className="text-black font-semibold text-[20px] xl:text-[28px] self-start">
-                            {result.price}$
-                          </h4>
-                        </div>
-                        <div className="h-[35%] py-5 flex items-center gap-x-5">
-                          <Icon
-                            type="car-side"
-                            className="w-8 h-8"
-                            color="#f6a643"
-                          />
-                          <Image
-                            src="/user-avatar.svg"
-                            alt="user"
-                            className="w-[40px] h-[40px] rounded-full object-cover"
-                            width={80}
-                            height={80}
-                          />
-                          <p className="text-black  border-r-2 pr-4">
-                            {result.driver.first_name}
-                          </p>
-                          <span className="text-gray-500 text-[12px]">
-                            Максимум двое сзади
-                          </span>
-                        </div>
-                      </Link>
-                    );
+                    return <TripCard data={driverTrips} />;
                   }
                 }
               })}
               {clientTrips?.map((result) => {
                 {
                   if (result.status === "active") {
-                    return (
-                      <Link
-                        href={`/trip/source?id=${result.id}`}
-                        className="w-full min-h-[200px] flex flex-col px-4 xl:px-7 py-4 bg-white rounded-2xl shadow-lg border mt-5 cursor-pointer hover:border-[--brand-100] "
-                        key={result.id}
-                      >
-                        <div className="h-[65%] flex items-start border-b justify-between">
-                          <div className="hidden xl:flex flex-col">
-                            <div className="flex items-center ">
-                              <p className="text-black font-medium">
-                                {result.start_time.toString().padStart(2, "0")}
-                              </p>
-                              <div className="ml-2 flex items-center">
-                                <Icon
-                                  type="circle"
-                                  className="w-3 h-3"
-                                  color="#f6a643"
-                                />
-                                <span className="h-1 bg-[--orange-50] w-[70px] rounded-tr-3xl rounded-br-3xl"></span>
-                              </div>
-                              <p className="text-gray-500 text-[12px]">
-                                6 hours
-                              </p>
-                              <div className="flex items-center mr-2">
-                                <span className="h-1 bg-[--orange-50] w-[70px] rounded-tl-3xl rounded-bl-3xl"></span>
-                                <Icon
-                                  type="circle"
-                                  className="w-3 h-3"
-                                  color="#f6a643"
-                                />
-                              </div>
-                              <p className="text-black font-medium">
-                                {result.end_time}
-                              </p>
-                            </div>
-                            <div className="flex w-[350px] justify-between">
-                              <div className="flex flex-col gap-y-1">
-                                <h6 className="text-black font-semibold">
-                                  {result.from_city.name}
-                                </h6>
-                              </div>
-                              <div className="flex flex-col gap-y-1">
-                                <h6 className="text-black font-semibold">
-                                  {result.to_city.name}
-                                </h6>
-                              </div>
-                            </div>
-                          </div>
-                          <div className="xl:hidden flex items-center gap-x-2 ">
-                            <div className="flex flex-col gap-y-1">
-                              <p className="text-black font-semibold">16:00</p>
-                              <span className="text-black font-medium text-[12px]">
-                                6 hours
-                              </span>
-                              <p className="text-black font-semibold">18:00</p>
-                            </div>
-                            <div>
-                              <div className="flex flex-col items-center ">
-                                <Icon
-                                  type="circle"
-                                  className="w-2 h-2"
-                                  color="#f6a643"
-                                />
-
-                                <span className="h-[55px] bg-[--orange-50] w-1 "></span>
-                                <Icon
-                                  type="circle"
-                                  className="w-2 h-2"
-                                  color="#f6a643"
-                                />
-                              </div>
-                            </div>
-                            <div className="flex flex-col gap-y-2 ">
-                              <div>
-                                <p className="text-black font-semibold">
-                                  {result.from_city.name}
-                                </p>
-                              </div>
-                              <div>
-                                <p className="text-black font-semibold">
-                                  {result.to_city.name}
-                                </p>
-                              </div>
-                            </div>
-                          </div>
-                          <h4 className="text-black font-semibold text-[20px] xl:text-[28px] self-start">
-                            {result.price}$
-                          </h4>
-                        </div>
-                        <div className="h-[35%] py-5 flex items-center gap-x-5">
-                          <Icon
-                            type="car-side"
-                            className="w-8 h-8"
-                            color="#f6a643"
-                          />
-                          <Image
-                            src="/user-avatar.svg"
-                            alt="user"
-                            className="w-[40px] h-[40px] rounded-full object-cover"
-                            width={80}
-                            height={80}
-                          />
-                          <p className="text-gray-500  border-r-2 pr-4">
-                            {result.driver.first_name}
-                          </p>
-                          <span className="text-gray-500 text-[12px]">
-                            Максимум двое сзади
-                          </span>
-                        </div>
-                      </Link>
-                    );
+                    return <TripCard data={clientTrips} />;
                   }
                 }
               })}

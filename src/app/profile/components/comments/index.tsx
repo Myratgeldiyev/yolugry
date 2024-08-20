@@ -6,12 +6,23 @@ import Image from "next/image";
 import Link from "next/link";
 import React from "react";
 
-export const Comments = () => {
-  const [comments, setcomments] = React.useState<IReceivedComments>();
+interface P {
+  setOpen: (val: boolean) => void;
+}
+
+export const Comments = ({ setOpen }: P) => {
+  const [comments, setComments] = React.useState<IReceivedComments>();
   const getComments = useCommentStore((state) => state.getReceivedComments);
+
   React.useEffect(() => {
-    getComments("1", "10").then((comments) => setcomments(comments));
-  }, [getComments]);
+    getComments("1", "10").then((comments) => {
+      setComments(comments);
+      if (comments.results.length === 0) {
+        setOpen(true);
+      }
+    });
+  }, [getComments, setOpen]);
+
   return (
     <div className="w-full flex flex-col mt-5 gap-6">
       {comments?.results?.map((comment) => (

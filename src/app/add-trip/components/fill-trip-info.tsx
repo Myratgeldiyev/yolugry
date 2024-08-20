@@ -146,7 +146,7 @@ export const FillTripInfo = () => {
             </>
           ) : (
             <div className="w-full h-full flex flex-col gap-3 text-center items-center justify-center">
-              <h1 className="text-[26px] font-semibold">
+              <h1 className="text-[20px] w-[85%] font-semibold">
                 If you want to add trip you must be login!
               </h1>
               <Link href="/register" className="w-full">

@@ -81,21 +81,22 @@ export const TripInfo = () => {
     button = (
       <Button
         title="Поездка активные"
-        className="border !border-[--brand-100] !text-[--brand-100] w-[160px] h-[35px] mt-4"
+        icon={<Icon type="thunder" color="#fff" className="w-5 h-5" />}
+        className="bg-green-500 rounded-3xl  min-w-[120px] !px-0 max-w-[220px]  !py-0 mt-4"
       />
     );
   } else if (trip?.status === "completed") {
     button = (
       <Button
         title="Поездка виполнение"
-        className="border !border-green-400 !text-green-400 w-[160px] h-[35px] mt-4"
+        className="border !border-green-400 !text-green-400 min-w-[160px] max-w-[220px] h-[35px] mt-4"
       />
     );
   } else if (trip?.status === "cancelled") {
     button = (
       <Button
         title="Поездка отменена"
-        className="border !border-red-600 !text-red-600 w-[160px] h-[35px] mt-4"
+        className="border !border-red-600 !text-red-600 min-w-[160px] max-w-[220px] h-[35px] mt-4"
       />
     );
   }
@@ -114,7 +115,7 @@ export const TripInfo = () => {
           ) : (
             <>
               <div className="w-full flex items-center justify-between">
-                <h1 className="text-[26px] lg:text-[38px] font-semibold">
+                <h1 className="text-[20px] lg:text-[32px] font-semibold">
                   Информация о поездке
                 </h1>
                 <Button
@@ -124,48 +125,46 @@ export const TripInfo = () => {
                 />
               </div>
               {button}
-              <div className="flex flex-col w-full gap-5 mt-5 relative">
-                <div className="flex flex-col left-0 top-0 w-[50px] items-center absolute z-10">
-                  <Icon type="circle" color="#7445f6" className="w-5 h-5" />
-                  <span className="h-[50px] w-1 bg-[--purple-50]" />
-                  <Icon type="circle" color="#7445f6" className="w-5 h-5" />
-                </div>
-                <div className="flex w-full items-center ml-16">
-                  <div className="flex flex-col">
-                    <h3 className="text-[18px] lg:text-[26px] font-semibold">
-                      {trip?.from_city.name}
-                    </h3>
-                    <p className="text-[--gray-150] text-[12px]">
-                      {trip?.from_city.region.name}
-                    </p>
+              <div className="flex w-full gap-2 items-center mt-5 relative">
+                <Icon type="desk-way" />
+                <div className="flex flex-col w-full  relative">
+                  <div className="flex w-full items-center ">
+                    <div className="flex items-center gap-2">
+                      <h3 className="text-[18px]  font-semibold">
+                        {trip?.from_city.name}
+                      </h3>
+                      <p className="text-[--gray-150] text-[12px]">
+                        {`(${trip?.from_city.region.name})`}
+                      </p>
+                    </div>
                   </div>
-                </div>
-                <div className="flex w-full items-center ml-16">
-                  <div className="flex flex-col">
-                    <h3 className="text-[18px] lg:text-[26px] font-semibold">
-                      {trip?.to_city.name}
-                    </h3>
-                    <p className="text-[--gray-150] text-[12px]">
-                      {trip?.to_city.region.name}
-                    </p>
+                  <div className="flex w-full items-center ">
+                    <div className="flex items-center gap-2">
+                      <h3 className="text-[18px]  font-semibold">
+                        {trip?.to_city.name}
+                      </h3>
+                      <p className="text-[--gray-150] text-[12px]">
+                        {`(${trip?.to_city.region.name})`}
+                      </p>
+                    </div>
                   </div>
                 </div>
               </div>
-              <div className="flex items-center w-full border-b border-t mt-12 py-3 justify-between">
+              <div className="flex items-center w-full border-b border-t mt-3 py-3 justify-between">
                 <div className="flex flex-col w-[30%] items-center border-r ">
-                  <p className="text-[18px] lg:text-[26px] font-semibold">
+                  <p className="text-[18px] lg:text-[22px] font-semibold">
                     {trip?.start_time}
                   </p>
                   <span className="text-[--gray-150]">{trip?.date}</span>
                 </div>
                 <div className="flex flex-col w-[30%] items-center border-r ">
-                  <p className="text-[18px] lg:text-[26px] font-semibold">
+                  <p className="text-[18px] lg:text-[22px] font-semibold">
                     {trip?.max_passengers}
                   </p>
                   <span className="text-[--gray-150]">мест всего</span>
                 </div>
                 <div className="flex flex-col w-[30%] items-center ">
-                  <p className="text-[18px] lg:text-[26px] font-semibold">
+                  <p className="text-[18px] lg:text-[22px] font-semibold">
                     {trip?.price}
                   </p>
                   <span className="text-[--gray-150]">за место</span>
@@ -269,11 +268,14 @@ export const TripInfo = () => {
                 <SendReqModal id={id} setIsOpen={setIsOpenModal} />
               )}
               {isOpenMenu && (
-                <div className="w-[150px] px-1 py-1 items-center  z-10 bg-white flex flex-col rounded-xl shadow-lg absolute top-[50px] right-0">
+                <div className="w-[150px]  items-center border z-10 bg-white flex flex-col rounded-xl shadow-lg absolute top-[50px] right-0">
                   <Button
                     title="Cancel trip"
-                    className="w-full  !text-red-500 !self-start !justify-start"
-                    onClick={() => setIsOpenCancel((current) => !current)}
+                    className="w-full  !text-red-500 !self-start "
+                    onClick={() => {
+                      setIsOpenCancel((current) => !current),
+                        setIsOpenMenu(false);
+                    }}
                   />
                 </div>
               )}
