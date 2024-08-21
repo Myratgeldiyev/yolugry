@@ -19,13 +19,17 @@ export const Sidebar = () => {
     localStorage.removeItem("accessToken");
     localStorage.removeItem("refreshToken");
     localStorage.removeItem("information");
-    router.refresh();
+
     router.replace("/");
+    setTimeout(() => {
+      router.refresh();
+    }, 100);
   };
+
   const isActive = (path: string) => pathname === path;
   return (
     <form className="lg:flex flex-col gap-5 hidden w-[25%]">
-      <div className=" max-h-[380px] w-full items-center gap-y-3 flex flex-col bg-white py-3 px-4 rounded-3xl ">
+      <div className=" max-h-[450px] w-full items-center gap-y-3 flex flex-col bg-white py-3 px-4 rounded-3xl ">
         <Link
           href="/profile
 "
@@ -168,6 +172,30 @@ export const Sidebar = () => {
             )}
           >
             Уведомления
+          </div>
+        </Link>
+        <Link
+          href="/giftcard
+"
+          className={clsx(
+            "flex flex-col w-full  lg:flex-row gap-x-4 items-center py-2 px-3 rounded-xl",
+            isActive("/giftcard") ? "text-[--orange-50]" : ""
+          )}
+        >
+          <div className="w-6 h-6">
+            <Icon
+              type="gift-card"
+              color={isActive("/giftcard") ? "#f6a643" : "#000"}
+              className="w-6 h-6"
+            />
+          </div>
+          <div
+            className={clsx(
+              "text-[12px] lg:text-[16px] transition-all duration-150 cursor-pointer font-semibold",
+              isActive("/giftcard") ? "text-[--orange-50]" : "text-black"
+            )}
+          >
+            Гифткард
           </div>
         </Link>
         <div

@@ -35,7 +35,7 @@ export const User = () => {
     setLoading(false);
   }, [getUser]);
   return (
-    <>
+    <div className="w-full flex flex-col gap-3 h-full bg-white rounded-3xl py-8 px-3 lg:px-7">
       <div className="w-full   border-b pb-5 border-[--gray-50]">
         <div className="flex w-full items-center gap-x-6  lg:mt-0">
           <Image
@@ -47,7 +47,7 @@ export const User = () => {
           />
           <div className="flex flex-col ">
             <h3 className="text-[26px] font-semibold">{user?.first_name}</h3>
-            <p className="">{age}</p>
+            <p className="">Age {age}</p>
           </div>
         </div>
         <div className="w-full flex items-center gap-x-3 justify-between mt-5">
@@ -92,6 +92,6 @@ export const User = () => {
           )}
         </div>
       </div>
-    </>
+    </div>
   );
 };

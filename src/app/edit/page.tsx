@@ -20,7 +20,7 @@ export default function EditPage() {
           <h3 className="ml-5 font-semibold">Профиль</h3>
           <h3 className="text-white">Профиль</h3>
         </div>
-        <div className="w-full lg:mt-0 lg:w-[45%] lg:overflow-y-none overflow-y-scroll max-h-[850px] lg:max-h-auto lg:min-h-screen md:shadow-m flex flex-col md:bg-white rounded-3xl py-8 px-7">
+        <div className="w-full lg:mt-0 mt-10 lg:w-[45%]  flex flex-col ">
           <EditUser />
         </div>
       </div>

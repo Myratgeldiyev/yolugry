@@ -16,6 +16,7 @@ import useUserStore from "@/shared/store/user/userStore";
 import { IUserCarResponse } from "@/services/user/interfaces";
 import Image from "next/image";
 import { EditCar } from "./edit-car-components/edit-car";
+import { useRouter } from "next/navigation";
 interface FormProps {
   model_id: string;
   brand_id: string;
@@ -36,7 +37,7 @@ export const CarCreate = () => {
   const createCar = useCarStore((state) => state.addCar);
   const getCar = useUserStore((state) => state.getUserCars);
   const deleteCar = useCarStore((state) => state.removeCar);
-
+  const router = useRouter();
   const {
     register,
     handleSubmit,
@@ -53,7 +54,8 @@ export const CarCreate = () => {
       formData.append("seats", seats);
 
       console.log(formData);
-      const carData = await createCar(formData);
+      createCar(formData);
+      router.replace("/car");
     } catch (error) {
       console.error(error);
     }
@@ -72,17 +74,20 @@ export const CarCreate = () => {
       {!notFound ? (
         <form
           onSubmit={handleSubmit(onSubmit)}
-          className="flex flex-col w-full gap-8"
+          className="flex flex-col w-full gap-8 bg-white shadow-md rounded-3xl py-4 lg:py-8 px-4  lg:px-7 "
         >
-          <h1 className="text-[22px] lg:text-[36px] font-semibold">
-            Автомобиль
-          </h1>
           {isOpen ? (
             <div className="w-full flex flex-col gap-3 ">
+              <h1 className="text-[22px] flex self-start lg:text-[36px] font-semibold">
+                Автомобиль
+              </h1>
               <Brand setValue={setBrandId} />
               <Model setValue={setModelId} />
-              <CarYear setVal={setYear} />
-              <CarSeats setVal={setSeats} />
+              <div className="flex items-center gap-1 justify-between">
+                <CarYear setVal={setYear} />
+                <CarSeats setVal={setSeats} />
+              </div>
+
               <div className="w-full flex flex-col gap-2">
                 <label className="font-semibold text-[16px] pl-3">
                   Гос номер<span className="text-red-500">*</span>
@@ -101,7 +106,7 @@ export const CarCreate = () => {
               </div>
               <Button
                 title="Save changes"
-                className="w-full !rounded-xl bg-[--purple-50] mt-3 text-[20px]"
+                className="w-full !rounded-xl bg-[--black-100]  h-[55px] mt-3 text-[20px]"
                 onClick={handleSubmit(onSubmit)}
                 // disabled={disabled}
                 // isLoading={loading}
@@ -109,22 +114,37 @@ export const CarCreate = () => {
             </div>
           ) : (
             <>
-              <p className="text-[--gray-150]">
-                Вы еще не добавили свой автомобиль
-              </p>
-              <Button
-                title="Добавить"
-                className="bg-[--purple-50] !rounded-xl w-full h-[55px] "
-                onClick={() => setIsOpen(true)}
-              />
+              <div className="flex flex-col items-center gap-3">
+                <h1 className="text-[22px] flex self-start lg:text-[36px] font-semibold">
+                  Автомобиль
+                </h1>
+                <Image
+                  src="/not-foundcar.svg"
+                  alt="not found"
+                  width={120}
+                  height={120}
+                  className="w-full sm:w-[40%] lg:w-[60%]"
+                />
+                <h3 className="text-[22px] font-semibold text-center">
+                  No car found
+                </h3>
+                <p className="text-[--gray-150] text-center">
+                  Вы еще не добавили свой автомобиль
+                </p>
+                <Button
+                  title="Add car"
+                  className="bg-[--black-100] !rounded-lg w-full h-[55px] "
+                  onClick={() => setIsOpen(true)}
+                />
+              </div>
             </>
           )}
         </form>
       ) : (
-        <div className="flex flex-col w-full ">
+        <div className="flex flex-col w-full  bg-white shadow-md rounded-3xl py-4 lg:py-8 px-4  lg:px-7 ">
           {!isOpenEdit ? (
             <>
-              <h1 className="text-[22px] lg:text-[36px] font-semibold">
+              <h1 className="text-[22px] flex self-start lg:text-[36px] font-semibold">
                 Автомобиль
               </h1>
               <div className="flex w-full gap-5 mt-5 items-center">
@@ -141,28 +161,23 @@ export const CarCreate = () => {
                     width={100}
                     height={100}
                     alt=""
-                    className="w-[80px] h-[80px] lg:w-[130px] lg:h-[100px] rounded-xl"
+                    className="w-[80px] h-[80px]  rounded-xl"
                   />
                 </div>
-                <div className=" lg:text-[18px] font-semibold">
-                  <h1>
+                <div className=" lg:text-[24px] font-semibold">
+                  <h1 className="">
                     {car?.model.name},{car?.year}
                   </h1>
 
                   <p className="text-[--gray-150] text-[16px]">{car?.number}</p>
                 </div>
-                <Button
-                  icon={
-                    <Icon type="edit" className="ml-5 w-5 h-5 lg:w-8 lg:h-8" />
-                  }
-                  onClick={() => setIsOpenEdit(true)}
-                />
               </div>
 
               <Button
                 title="Delete"
-                className="w-full bg-red-600 mt-20  !rounded-xl"
+                className="w-full bg-red-600 mt-6 !rounded-xl"
                 onClick={deleteCar}
+                icon={<Icon type="bin" className="w-5 h-5" color="white" />}
               />
             </>
           ) : (

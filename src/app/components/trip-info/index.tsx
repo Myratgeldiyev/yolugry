@@ -252,14 +252,14 @@ export const TripInfo = () => {
                     />
 
                     <h3 className="text-[18px] font-semibold">
-                      {/* {trip?.car.brand},{trip?.car.model},{trip?.car.year} */}
+                      {/* {trip?.car.brand} , {trip?.car.model} */}
                     </h3>
                   </div>
                 </div>
                 {client && (
                   <Button
                     title="Add"
-                    className="bg-[--purple-50] !rounded-xl w-full mt-3"
+                    className="bg-[--orange-50] !rounded-xl w-full mt-3"
                     onClick={() => setIsOpenModal((current) => !current)}
                   />
                 )}
@@ -268,15 +268,27 @@ export const TripInfo = () => {
                 <SendReqModal id={id} setIsOpen={setIsOpenModal} />
               )}
               {isOpenMenu && (
-                <div className="w-[150px]  items-center border z-10 bg-white flex flex-col rounded-xl shadow-lg absolute top-[50px] right-0">
-                  <Button
-                    title="Cancel trip"
-                    className="w-full  !text-red-500 !self-start "
-                    onClick={() => {
-                      setIsOpenCancel((current) => !current),
-                        setIsOpenMenu(false);
-                    }}
-                  />
+                <div className="w-[150px]  border z-10 bg-white flex flex-col rounded-xl shadow-lg absolute top-[50px] right-0">
+                  {client && (
+                    <>
+                      <Button
+                        title="Cancel trip"
+                        className="w-full  !text-red-500 !self-start "
+                        onClick={() => {
+                          setIsOpenCancel((current) => !current),
+                            setIsOpenMenu(false);
+                        }}
+                      />
+                      <Link
+                        href={`/comment/send/driver?id=${trip?.driver.id}&tripId=${trip?.id}`}
+                      >
+                        <Button
+                          title="Send comment"
+                          className="w-full !text-black"
+                        />
+                      </Link>
+                    </>
+                  )}
                 </div>
               )}
               {isOpenCancel && (
