@@ -21,32 +21,30 @@
   --success-50: #ecfdf3;
   --success-700: #027a48;
 }
+
 *::-webkit-scrollbar {
   display: none;
 }
-body::-webkit-scrollbar {
-  width: 0px; /* remove scrollbar space */
-  background: transparent; /* optional: just make scrollbar invisible */
-}
-.scrollbar-hide::-webkit-scrollbar {
-  display: none;
+
+* {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 
-/* For IE, Edge and Firefox */
 .scrollbar-hide {
-  overflow: -moz-scrollbars-none;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 
 .no-scroll {
   overflow: hidden;
 }
 
-* {
-}
 body {
   background-color: #efeef3;
-  scrollbar-width: none;
 }
+
 @keyframes slideUp {
   from {
     transform: translateY(100%);

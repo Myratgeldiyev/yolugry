@@ -1,0 +1,124 @@
+"use client";
+import { Button } from "@/app/components/button";
+import { Icon } from "@/app/components/icon";
+import { ITripResponse } from "@/services/trips/interfaces";
+import useCommentStore from "@/shared/store/comments/commentStore";
+import useTripsStore from "@/shared/store/trips/tripsStore";
+import Image from "next/image";
+import { useRouter, useSearchParams } from "next/navigation";
+import React from "react";
+
+interface P {}
+
+export const SendComment = ({}) => {
+  const [trip, setTrip] = React.useState<ITripResponse>();
+  const [comment, setComment] = React.useState<string>("");
+  const [rating, setRating] = React.useState<number>(0);
+  const searchParams = useSearchParams();
+  const router = useRouter();
+  const getTripById = useTripsStore((state) => state.getTripById);
+  const createComment = useCommentStore((state) => state.createComment);
+  const tripId = searchParams.get("tripId") || "";
+  const id = searchParams.get("id") || "";
+
+  const handleSubmit = () => {
+    try {
+      const data = new FormData();
+      data.append("to_user_id", id);
+      data.append("rating", rating.toString());
+      data.append("text", comment);
+      createComment(data);
+      router.back();
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  React.useEffect(() => {
+    getTripById(tripId).then((trip) => setTrip(trip));
+  }, [getTripById]);
+
+  const handleRating = (value: number) => {
+    setRating(value);
+  };
+
+  return (
+    <div className="w-full flex flex-col h-full gap-3">
+      <div className="w-full flex-col flex gap-3">
+        <div className="flex w-full items-center justify-between border-b pb-3 w-full">
+          <div className="flex items-center gap-3 w-full">
+            <Button
+              className="!self-start w-7 h-8"
+              icon={
+                <Icon
+                  type="narrow-right"
+                  color="#000"
+                  className="rotate-180 w-6 h-8"
+                />
+              }
+            />
+            <p className="text-[22px] font-semibold">Оставить отзыв</p>
+          </div>
+        </div>
+        <div className="flex items-center border-b pb-3 gap-3 w-full">
+          <p className="text-[22px] w-[22%] font-semibold">To:</p>
+          <Image
+            src={trip?.driver.avatar || "/user-avatar.svg"}
+            alt="user"
+            width={80}
+            height={80}
+            className="w-[35px] h-[35px] rounded-full"
+          />
+          <h3 className="text-[20px] font-semibold">
+            {trip?.driver.first_name}
+          </h3>
+        </div>
+        <div className="flex items-center border-b pb-3 gap-3 w-full">
+          <p className="text-[22px] w-[30%] font-semibold">Trip:</p>
+          <div className="flex flex-col w-full mt-3 pb-3 w-full">
+            <p className="text-[18px] font-semibold">
+              {trip?.from_city.name} - {trip?.to_city.name}
+            </p>
+            <span className="text-[--gray-150]">{trip?.date}</span>
+          </div>
+        </div>
+
+        <div className="flex flex-col w-full h-full">
+          <h3 className="text-[18px] font-semibold">Оставите отзыв:</h3>
+          <div className="flex items-center mt-3 gap-2 justify-between border-t border-r border-l rounded-tl-xl rounded-tr-xl px-6 py-1">
+            {[1, 2, 3, 4, 5].map((star, index) => (
+              <Button
+                key={star}
+                className={`!p-0 flex items-center justify-center ${
+                  index !== 4 ? "border-r" : ""
+                }`}
+                icon={
+                  <Icon
+                    className="w-6 h-6"
+                    type={rating >= star ? "star-fill" : "star"}
+                    color="#FFBF3C"
+                  />
+                }
+                onClick={() => handleRating(star)}
+              />
+            ))}
+          </div>
+          <div className="w-full flex-grow flex px-6 py-3 border min-h-[150px] max-h-[150px] rounded-bl-xl rounded-br-xl">
+            <textarea
+              className="w-full h-full resize-none flex flex-col items-start justify-start outline-none"
+              placeholder="Type your comment here..."
+              value={comment}
+              onChange={(e) => setComment(e.target.value)}
+            />
+          </div>
+        </div>
+      </div>
+
+      <Button
+        title="Ugrat"
+        className="bg-[--black-100] mt-3 !rounded-lg h-[55px]"
+        onClick={handleSubmit}
+      />
+    </div>
+  );
+};

@@ -37,3 +37,10 @@ export interface ISentComments {
   text: string;
   time: string;
 }
+export interface ICreateComment {
+  id: string;
+  to_user_id: string;
+  rating: string;
+  text: string;
+  time: string;
+}

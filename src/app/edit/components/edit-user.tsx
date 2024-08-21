@@ -44,7 +44,7 @@ export const EditUser = () => {
     setLoading(false);
   }, [getUser]);
   return (
-    <div className="w-full h-full flex flex-col gap-y-2">
+    <div className="w-full h-full flex flex-col  gap-y-2 bg-white rounded-3xl py-8 px-3 shadow-md lg:px-7">
       <h1 className="text-[24px] lg:text-[28px] text-center lg:text-start lg:text-[36px] font-semibold ">
         Редактировать профиль
       </h1>
@@ -107,17 +107,20 @@ export const EditUser = () => {
               className="rounded-2xl outline-none bg-transparent focus:border-[--brand-100] placeholder:text-black w-full py-3 border-[#AAAAAA] px-5 text-[18px] font-semibold border"
             />
           </div>
-          <Button
-            title="Save changes"
-            className="w-full !rounded-xl bg-[--brand-100] mt-3 text-[16px] lg:text-[20px]"
-            onClick={saveNewValue}
-            disabled={disabled}
-            isLoading={loading}
-          />
-          <Button
-            title="Delete account"
-            className="w-full  !text-red-500 text-[16px] lg:text-[20px] font-medium"
-          />
+          <div className="flex items-center gap-3 mt-5">
+            <Button
+              title="Delete account"
+              className="w-full h-[50px] !border border-gray-400 !rounded-xl !text-[--black-100] text-[16px]  font-medium"
+            />
+
+            <Button
+              title="Save changes"
+              className="w-full !rounded-xl h-[50px] bg-[--black-100]  text-[16px] "
+              onClick={saveNewValue}
+              // disabled={disabled}
+              isLoading={loading}
+            />
+          </div>
         </div>
         {isOpen && <AddPhoto setIsOpen={setIsOpen} img={user?.avatar} />}
       </div>

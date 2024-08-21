@@ -9,6 +9,7 @@ import { FromSearchModal } from "./from-search-pop-up";
 import { ToSearchModal } from "./to-search-pop-up";
 import { DateInput } from "../date-input";
 import { MobDateInput } from "../mob-date-input";
+import { SearchHistory } from "@/app/search/components/search-history";
 
 export const MobileSearch = ({ className }: { className: string }) => {
   const [isOpenFrom, setIsOpenFrom] = useState<boolean>(false);
@@ -306,6 +307,7 @@ export const MobileSearch = ({ className }: { className: string }) => {
           className="bg-[--black-100] w-full xlg:w-[20%] py-[16px] rounded-2xl border-none outline-none hover:brightness-50 transition-all duration-200 ease-in-out mt-5 cursor-pointer h-[45px]"
         />
       </div>
+      <SearchHistory className="md:hidden " />
     </Suspense>
   );
 };

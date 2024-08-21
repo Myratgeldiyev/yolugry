@@ -53,7 +53,6 @@ export const EditCar = () => {
       <h1 className="text-[22px] lg:text-[36px] font-semibold mb-3">
         Редактировать Автомобиль
       </h1>
-
       <div className="flex flex-col gap-3 w-full ">
         <Brand setValue={setBrandId} name={car?.model.brand.name} />
         <Model setValue={setModelId} name={car?.model.name} />

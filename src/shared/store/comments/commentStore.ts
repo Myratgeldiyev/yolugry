@@ -1,5 +1,10 @@
-import { getReceivedComments, getSentComments } from "@/services/comments/api";
 import {
+  createComment,
+  getReceivedComments,
+  getSentComments,
+} from "@/services/comments/api";
+import {
+  ICreateComment,
   IReceivedComments,
   ISentComments,
 } from "@/services/comments/interfaces";
@@ -11,6 +16,7 @@ interface CommentState {
     limit: string
   ) => Promise<IReceivedComments>;
   getSentComments: () => Promise<ISentComments[]>;
+  createComment: (data: FormData) => Promise<ICreateComment>;
 }
 
 const useCommentStore = create<CommentState>((set) => ({
@@ -32,6 +38,15 @@ const useCommentStore = create<CommentState>((set) => ({
       return data;
     } catch (error) {
       console.error("Error fetching sent comments:", error);
+      throw error;
+    }
+  },
+  createComment: async (data: FormData): Promise<ICreateComment> => {
+    try {
+      const response = await createComment(data);
+      return response;
+    } catch (error) {
+      console.error("Error creating comment", error);
       throw error;
     }
   },

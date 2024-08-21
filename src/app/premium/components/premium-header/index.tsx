@@ -19,7 +19,7 @@ export const PremiumHeader: React.FC<P> = ({ setIsOpen }) => {
         onClick={() => handleButtonClick("first")}
         className={`py-2 px-4 w-[33%] rounded-lg  ${
           activeButton === "first"
-            ? "bg-black text-white"
+            ? "bg-[--black-100] text-white"
             : "bg-white text-black"
         }`}
       >
@@ -29,7 +29,7 @@ export const PremiumHeader: React.FC<P> = ({ setIsOpen }) => {
         onClick={() => handleButtonClick("second")}
         className={`py-2 px-4 w-[33%] rounded-lg  ${
           activeButton === "second"
-            ? "bg-black text-white"
+            ? "bg-[--black-100] text-white"
             : "bg-white text-black"
         }`}
       >
@@ -39,7 +39,7 @@ export const PremiumHeader: React.FC<P> = ({ setIsOpen }) => {
         onClick={() => handleButtonClick("third")}
         className={`py-2 px-4 w-[33%] rounded-lg  ${
           activeButton === "third"
-            ? "bg-black text-white"
+            ? "bg-[--black-100] text-white"
             : "bg-white text-black"
         }`}
       >

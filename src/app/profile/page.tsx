@@ -20,7 +20,7 @@ export default function ProfilePage() {
           <h3 className="font-semibold">Профиль</h3>
           <h3 className="text-white">Профиль</h3>
         </div>
-        <div className="w-full mt-10 lg:mt-0 lg:w-[45%] lg:overflow-y-none overflow-y-scroll max-h-[850px] lg:min-h-screen shadow-md flex flex-col bg-white rounded-3xl py-8 px-7">
+        <div className="w-full mt-10 lg:mt-0 lg:w-[45%] flex flex-col ">
           <User />
         </div>
       </div>

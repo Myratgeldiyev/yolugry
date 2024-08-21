@@ -287,7 +287,6 @@ export const MainSearch = ({ className }: P) => {
         </Container>
       </div>
       <MobileSearch className="" />
-      <SearchHistory className="md:hidden " />
     </Suspense>
   );
 };
