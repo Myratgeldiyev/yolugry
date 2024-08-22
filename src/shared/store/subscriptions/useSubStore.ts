@@ -9,6 +9,7 @@ import {
 import {
   IBank,
   ICancelReasons,
+  ICreatePay,
   IPlans,
   IUserSub,
 } from "@/services/subscriptions/interfaces";
@@ -17,9 +18,9 @@ import { activateGiftCard } from "../../../services/subscriptions/api";
 
 interface P {
   getBanks: () => Promise<IBank[]>;
-  getPlans: () => Promise<IPlans[]>;
+  getPlans: (id: string) => Promise<IPlans[]>;
   getUserSub: () => Promise<IUserSub>;
-  createPayment: (data: FormData) => Promise<void>;
+  createPayment: (data: FormData) => Promise<ICreatePay>;
   createSub: (data: FormData) => Promise<void>;
   activateGiftCard: (code: string) => Promise<void>;
   getCancelReasons: () => Promise<ICancelReasons[]>;
@@ -35,9 +36,9 @@ const useSubStore = create<P>((set) => ({
       throw error;
     }
   },
-  getPlans: async (): Promise<IPlans[]> => {
+  getPlans: async (id: string): Promise<IPlans[]> => {
     try {
-      const result = await getPlans();
+      const result = await getPlans(id);
       return result;
     } catch (error) {
       console.log(error);
@@ -53,9 +54,10 @@ const useSubStore = create<P>((set) => ({
       throw error;
     }
   },
-  createPayment: async (data: FormData) => {
+  createPayment: async (data: FormData): Promise<ICreatePay> => {
     try {
-      await createPayment(data);
+      const response = await createPayment(data);
+      return response;
     } catch (error) {
       throw error;
     }

@@ -18,6 +18,11 @@ const nextConfig = {
         hostname: "api-dev.yolugry.com",
         pathname: "/**",
       },
+      {
+        protocol: "https",
+        hostname: "images.yolugry.com",
+        pathname: "/**",
+      },
     ],
   },
 };

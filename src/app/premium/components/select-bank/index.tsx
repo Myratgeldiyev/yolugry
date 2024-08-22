@@ -1,11 +1,21 @@
 "use client";
 import { Icon } from "@/app/components/icon";
+import { IBank } from "@/services/subscriptions/interfaces";
+import useSubStore from "@/shared/store/subscriptions/useSubStore";
 import clsx from "clsx";
+import Image from "next/image";
 import React from "react";
-
-export const SelectBank = () => {
+interface P {
+  setVal: (val: string) => void;
+}
+export const SelectBank = ({ setVal }: P) => {
   const [value, setValue] = React.useState<string>("");
+  const [banks, setBanks] = React.useState<IBank[]>([]);
   const [isOpenModal, setIsOpenModal] = React.useState<boolean>(false);
+  const getBanks = useSubStore((state) => state.getBanks);
+  React.useEffect(() => {
+    getBanks().then((banks) => setBanks(banks));
+  }, [getBanks]);
   return (
     <div className="flex flex-col relative w-full gap-3">
       <h3 className="">
@@ -35,27 +45,28 @@ export const SelectBank = () => {
       </div>
       {isOpenModal && (
         <div className="w-full absolute top-[90px] gap-3  border z-10 flex flex-col bg-white shadow-lg rounded-xl p-4">
-          <div
-            className="flex items-center gap-3 cursor-pointer"
-            onClick={() => [setValue("Halk bank"), setIsOpenModal(false)]}
-          >
-            <Icon type="halkbank" />
-            <p className="">Halk bank PTB</p>
-          </div>
-          <div
-            className="flex items-center gap-3 cursor-pointer"
-            onClick={() => [setValue("Halk bank"), setIsOpenModal(false)]}
-          >
-            <Icon type="halkbank" />
-            <p className="">Halk bank PTB</p>
-          </div>
-          <div
-            className="flex items-center gap-3 cursor-pointer"
-            onClick={() => [setValue("Halk bank"), setIsOpenModal(false)]}
-          >
-            <Icon type="halkbank" />
-            <p className="">Halk bank PTB</p>
-          </div>
+          {banks.map((bank) => {
+            return (
+              <div
+                key={bank.id}
+                className="flex items-center gap-3 cursor-pointer"
+                onClick={() => [
+                  setValue(bank.name),
+                  setIsOpenModal(false),
+                  setVal(bank.id.toString()),
+                ]}
+              >
+                <Image
+                  src={bank.icon}
+                  alt={bank.name}
+                  width={80}
+                  height={80}
+                  className="w-[30px]"
+                />
+                <p className="">{bank.name}</p>
+              </div>
+            );
+          })}
         </div>
       )}
     </div>

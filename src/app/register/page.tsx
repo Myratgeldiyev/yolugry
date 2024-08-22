@@ -101,11 +101,11 @@ export default function RegisterPage() {
     <>
       {!isVerified ? (
         <form
-          className="min-h-screen flex flex-col justify-center items-center pt-[100px] px-3 lg:px-0"
+          className="min-h-[calc(100vh-15vh)] md:min-h-[calc(100vh-10vh)] flex flex-col justify-center items-center pt-[100px] px-3 lg:px-0"
           onSubmit={handleSubmit(onSubmit)}
         >
-          <div className="flex flex-col justify-center items-center bg-[url('/patternssetka.png')] bg-no-repeat bg-center  w-full h-[40%]">
-            <div className="flex shadow-lg rounded-3xl flex-col  lg:w-[27%]  py-5 px-8 justify-center items-center bg-white">
+          <div className="flex flex-col justify-center items-center md:bg-[url('/patternssetka.png')] bg-no-repeat bg-center  w-full h-[40%]">
+            <div className="flex shadow-lg max-w-[600px] rounded-3xl flex-col w-full lg:w-[45%] xl:w-[27%]  py-5 px-8 justify-center items-center bg-white">
               {!loading ? (
                 <>
                   <div className="flex flex-col border-b pb-5 w-full  items-center">
