@@ -30,7 +30,7 @@ export const DriverBookRequest = ({ setIsOpen, id, tripId }: P) => {
   };
   React.useEffect(() => {
     getUserProfile(id).then((user) => setUser(user));
-  }, [getUserProfile]);
+  }, [getUserProfile, id]);
   return (
     <div className="flex w-full flex-col">
       <Button

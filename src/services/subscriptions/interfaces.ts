@@ -33,3 +33,8 @@ export interface ICancelReasons {
   id: string;
   description: string;
 }
+export interface ICreatePay {
+  errorCode: string;
+  orderId: string;
+  formUrl: string;
+}

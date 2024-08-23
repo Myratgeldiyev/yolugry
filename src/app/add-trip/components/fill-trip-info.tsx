@@ -29,15 +29,16 @@ export const FillTripInfo = () => {
   const [seats, setSeats] = React.useState<string>("");
   const [price, setPrice] = React.useState<string>("");
   const [carId, setCarId] = React.useState<string>("");
+  const [isCarAvailable, setIscarAvailble] = React.useState<boolean>(false);
   const [isRegistered, setIsRegistered] = React.useState<boolean>(false);
   const accessToken = getAccessToken();
+  const router = useRouter();
 
   React.useEffect(() => {
     if (accessToken) {
       setIsRegistered(true);
     }
   }, [accessToken]);
-  const router = useRouter();
 
   const createTrip = useDriverStore((state) => state.createTrip);
 
@@ -105,7 +106,9 @@ export const FillTripInfo = () => {
                 <DateTime setValue={setDate} />
                 <StartTime setValue={setStartTime} />
                 <SeatsTrips setValue={setSeats} />
+
                 <UserCar setValue={setCarId} />
+
                 <Price setValue={setPrice} />
                 <div className=" flex items-center w-full">
                   {instantBooking ? (

@@ -56,7 +56,7 @@ export const SeatsTrips = ({ setValue }: P) => {
     return () => {
       document.removeEventListener("click", handleClickOutside);
     };
-  }, [isOpen, isOpen]);
+  }, [isOpen]);
   React.useEffect(() => {
     setValue(pasNum.toString());
   });

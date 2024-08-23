@@ -3,10 +3,13 @@ import { Button } from "@/app/components/button";
 import { IDriverRequest } from "@/services/driver-trip/interfaces";
 import useDriverStore from "@/shared/store/driver-trip/driverTripsStore";
 import Image from "next/image";
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import React, { Suspense } from "react";
 
 export const Notifications = () => {
+  const [isRegistered, setIsRegistered] = React.useState<boolean>(false);
+
   const [requests, setRequests] = React.useState<IDriverRequest[]>([]);
   const [notfound, setNotFound] = React.useState<boolean>(false);
   const searchParams = useSearchParams();
@@ -14,18 +17,31 @@ export const Notifications = () => {
   const getBookReq = useDriverStore((state) => state.getDriverBookReqs);
   const acceptReq = useDriverStore((state) => state.acceptTrip);
   const declineReq = useDriverStore((state) => state.declineTrip);
-  React.useEffect(() => {
-    getBookReq(id).then((requests) => setRequests(requests));
-    if (requests.length === 0) {
-      setNotFound(true);
-    }
-  }, [getBookReq]);
   const handleAccept = (req: string) => {
     acceptReq(req, id);
   };
   const handleDecline = (req: string) => {
     declineReq(req, id);
   };
+  React.useEffect(() => {
+    if (typeof window !== "undefined") {
+      const registered = localStorage.getItem("isRegistered") || "";
+      if (registered === "true") {
+        setIsRegistered(true);
+      } else if (registered === "false") {
+        setIsRegistered(false);
+      } else {
+        setIsRegistered(false);
+      }
+    }
+  }, []);
+
+  React.useEffect(() => {
+    getBookReq(id).then((requests) => setRequests(requests));
+    if (requests.length === 0) {
+      setNotFound(true);
+    }
+  }, [getBookReq, id, requests.length]);
   return (
     <Suspense>
       <div className="flex flex-col w-full gap-5">

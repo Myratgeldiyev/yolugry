@@ -21,7 +21,7 @@ export const SearchHistory = ({ className }: P) => {
     if (accessToken) {
       getHistory().then((history) => setHistory(history));
     }
-  }, [getHistory]);
+  }, [getHistory, accessToken]);
 
   return (
     <Container>

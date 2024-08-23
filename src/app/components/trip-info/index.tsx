@@ -47,7 +47,7 @@ export const TripInfo = () => {
         setNotFound(true);
       }
     }
-  }, [getBookReq]);
+  }, [getBookReq, id, requests.length, trip?.is_driver]);
 
   const handleShowReq = (id: string, tripId: string) => {
     setUserId(id);
@@ -63,7 +63,7 @@ export const TripInfo = () => {
     }
 
     setLoading(false);
-  }, [getTripById, getClientTripHistoryById, client]);
+  }, [getTripById, getClientTripHistoryById, client, trip?.status, id]);
   React.useEffect(() => {
     if (trip) {
       console.log("is_driver ", trip?.is_driver);
@@ -74,7 +74,7 @@ export const TripInfo = () => {
         setClient(true);
       }
     }
-  }, [trip]);
+  }, [trip, id, trip?.status]);
 
   let button;
   if (trip?.status === "active") {

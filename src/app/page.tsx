@@ -1,15 +1,14 @@
 import { Suspense } from "react";
 import { Banner } from "./components/banner";
 import { ServiceAd } from "./components/service-ad";
+import { Footer } from "@/widgets/footer";
 
 export default function Home() {
   return (
     <Suspense>
-      <main className="w-full flex gap-y-12 md:mt-20 flex-col relative">
+      <main className="w-full flex gap-y-12 h-[calc(100vh-10vh)] md:mt-20 flex-col relative">
         <Banner />
-        <div className="w-full mt-[250px]">
-          <ServiceAd />
-        </div>
+        <Footer />
       </main>
     </Suspense>
   );

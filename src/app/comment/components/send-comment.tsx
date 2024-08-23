@@ -36,7 +36,7 @@ export const SendComment = ({}) => {
 
   React.useEffect(() => {
     getTripById(tripId).then((trip) => setTrip(trip));
-  }, [getTripById]);
+  }, [getTripById, tripId]);
 
   const handleRating = (value: number) => {
     setRating(value);

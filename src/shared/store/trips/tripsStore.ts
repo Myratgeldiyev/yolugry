@@ -1,5 +1,11 @@
-import { getSearchHistory, getTrip, searchTrips } from "@/services/trips/api";
 import {
+  getPopularRoutes,
+  getSearchHistory,
+  getTrip,
+  searchTrips,
+} from "@/services/trips/api";
+import {
+  IPopularRoutes,
   ISearchHistory,
   ITripResponse,
   ITrips,
@@ -15,6 +21,7 @@ interface TripsState {
   ) => Promise<ITrips>;
   getTripById: (id: string) => Promise<ITripResponse>;
   getSearchHistory: () => Promise<ISearchHistory[]>;
+  getPopularRoutes: () => Promise<IPopularRoutes[]>;
 }
 
 const useTripsStore = create<TripsState>((set) => ({
@@ -49,6 +56,15 @@ const useTripsStore = create<TripsState>((set) => ({
   getSearchHistory: async (): Promise<ISearchHistory[]> => {
     try {
       const response = await getSearchHistory();
+      return response;
+    } catch (error) {
+      console.log(error);
+      throw error;
+    }
+  },
+  getPopularRoutes: async (): Promise<IPopularRoutes[]> => {
+    try {
+      const response = await getPopularRoutes();
       return response;
     } catch (error) {
       console.log(error);

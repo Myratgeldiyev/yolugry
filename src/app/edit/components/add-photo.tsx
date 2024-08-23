@@ -62,12 +62,12 @@ export const AddPhoto = ({ img, setIsOpen }: P) => {
     } else {
       setCurrentImg("/user-avatar.svg");
     }
-  }, [currentImg, selectedImage, setBtnText]);
+  }, [selectedImage, setBtnText, setCurrentImg]);
   React.useEffect(() => {
     if (img) {
       setBtnText("Изменить");
     }
-  });
+  }, [img, setBtnText]);
   return (
     <form
       onSubmit={saveNewValue}
