@@ -5,28 +5,27 @@ import "swiper/css/navigation";
 import "swiper/css/pagination";
 
 import { Navigation, Pagination } from "swiper/modules";
-import { useRef } from "react";
+import React, { useRef } from "react";
 import type { Swiper as SwiperType } from "swiper";
 import { Container } from "@/shared/ui/container";
 import Image from "next/image";
 import { Button } from "../button";
 import { Icon } from "../icon";
+import useTripsStore from "@/shared/store/trips/tripsStore";
+import { IPopularRoutes } from "@/services/trips/interfaces";
+import Link from "next/link";
 
 const Slider = () => {
-  const cards = [
-    { id: 1, img: "/img1.jpg", title: "Card 1", desc: "Description 1" },
-    { id: 2, img: "/img2.jpg", title: "Card 2", desc: "Description 2" },
-    { id: 3, img: "/img3.jpg", title: "Card 3", desc: "Description 3" },
-    { id: 4, img: "/img4.jpg", title: "Card 4", desc: "Description 4" },
-    { id: 5, img: "/img4.jpg", title: "Card 5", desc: "Description 5" },
-    { id: 6, img: "/img4.jpg", title: "Card 6", desc: "Description 6" },
-    { id: 7, img: "/img4.jpg", title: "Card 7", desc: "Description 7" },
-    { id: 8, img: "/img4.jpg", title: "Card 8", desc: "Description 8" },
-    { id: 9, img: "/img4.jpg", title: "Card 9", desc: "Description 9" },
-    { id: 10, img: "/img4.jpg", title: "Card 10", desc: "Description 10" },
-    { id: 11, img: "/img4.jpg", title: "Card 11", desc: "Description 11" },
-  ];
+  const getCurrentDate = (): string => {
+    const today = new Date();
+    const year = today.getFullYear();
+    const month = String(today.getMonth() + 1).padStart(2, "0");
+    const day = String(today.getDate()).padStart(2, "0");
 
+    return `${year}-${month}-${day}`;
+  };
+  const [routes, setRoutes] = React.useState<IPopularRoutes[]>([]);
+  const getRoutes = useTripsStore((state) => state.getPopularRoutes);
   const swiperRef = useRef<SwiperType | null>(null);
 
   const handleNext = () => {
@@ -41,6 +40,9 @@ const Slider = () => {
     }
   };
 
+  React.useEffect(() => {
+    getRoutes().then((routes) => setRoutes(routes));
+  }, [getRoutes]);
   return (
     <div className="hidden lg:flex flex-col relative top-[200px] left-0 w-full ">
       <Container>
@@ -50,15 +52,25 @@ const Slider = () => {
             <div className="flex gap-x-3 items-center">
               <Button
                 icon={
-                  <Icon type="arrow-right" className="rotate-180 w-9 h-9" />
+                  <Icon
+                    type="arrow-right"
+                    color="#f6a643"
+                    className="rotate-180 w-9 h-9"
+                  />
                 }
-                className="bg-white shadow-md w-11 h-11 !pr-1 !items-center !justify-center"
+                className="bg-white shadow-md w-11 h-11 !pr-1 !rounded-full !items-center !justify-center"
                 onClick={handlePrev}
               />
               <Button
-                icon={<Icon type="arrow-right" className="w-9 h-9" />}
+                icon={
+                  <Icon
+                    type="arrow-right"
+                    color="#f6a643"
+                    className="w-9 h-9"
+                  />
+                }
                 onClick={handleNext}
-                className="bg-white shadow-md w-11 h-11 !pr-0 !items-center !justify-center"
+                className="bg-white shadow-md w-11 h-11 !pr-0 !rounded-full !items-center !justify-center"
               />
             </div>
           </div>
@@ -72,25 +84,37 @@ const Slider = () => {
               }}
               slidesPerView={3}
             >
-              {cards.map((card) => (
-                <SwiperSlide key={card.id} className="!w-[250px] mt-7">
-                  <div className="w-full h-[350px] bg-white rounded-2xl">
+              {routes.map((card) => (
+                <SwiperSlide
+                  key={card.trip_count}
+                  className="!w-[250px] mt-7 cursor-pointer shadow-lg  rounded-2xl"
+                >
+                  <Link
+                    href={`/search/trips?fn=${
+                      card.from_city.name
+                    }&from_cityId=${card.from_city.id}&tn=${
+                      card.to_city.name
+                    }&to_cityId=${
+                      card.to_city.id
+                    }&db=${getCurrentDate()}&seats=1`}
+                    className="w-full h-[350px] bg-white"
+                  >
                     <Image
                       src="/asss.jpg"
-                      alt={card.title}
+                      alt={card.from_city.name}
                       width={250}
                       height={200}
                       className="w-full rounded-tl-2xl rounded-tr-2xl h-[60%] object-cover"
                     />
                     <div className="flex flex-col py-2 px-3 ">
-                      <h1 className="text-gray-600">{card.title}</h1>
-                      <p className="font-semibold mt-2">{card.desc}</p>
+                      <h1 className="text-gray-600">{card.from_city.name}</h1>
+                      <p className="font-semibold mt-2">{card.to_city.name}</p>
                       <p className="text-[12px] text-gray-600 mt-3">
                         Medium price passsengers
                       </p>
                       <span className="font-bold mt-1">1200$</span>
                     </div>
-                  </div>
+                  </Link>
                 </SwiperSlide>
               ))}
             </Swiper>

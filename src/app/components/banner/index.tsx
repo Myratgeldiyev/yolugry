@@ -8,7 +8,7 @@ import Slider from "../swiper";
 
 export const Banner = () => {
   return (
-    <section className="w-full  flex flex-col bg-[#F6A643] h-[250px]  md:h-[650px]  lg:px-0">
+    <section className="w-full  flex flex-col bg-[#F6A643]  h-[250px]  md:h-[450px]  lg:px-0">
       <Container>
         <div className="w-full flex flex-col  lg:px-0 gap-y-1 md:gap-y-5 md:items-center font-semibold  justify-center text-white mt-3 lg:mt-[50px]">
           <h1 className="text-[46px] hidden md:flex ">
@@ -24,7 +24,6 @@ export const Banner = () => {
         </div>
         <MainSearch className="" />
       </Container>
-      <Slider />
     </section>
   );
 };

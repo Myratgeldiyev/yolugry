@@ -14,9 +14,17 @@ export const NavItems = () => {
   React.useEffect(() => {
     if (accessToken) {
       setIsRegistered(true);
+    } else {
+      setIsRegistered(false);
     }
   }, [accessToken]);
-
+  React.useEffect(() => {
+    if (!accessToken) {
+      localStorage.setItem("isRegistred", "false");
+    } else {
+      localStorage.setItem("isRegistred", "true");
+    }
+  }, [accessToken]);
   return (
     <div className="flex md:flex-row flex-col gap-y-6 xlg:gap-x-8 items-start xlg:items-center ml-5 w-full justify-between">
       <div className="flex items-center gap-x-8 lg:ml-20">
@@ -31,7 +39,7 @@ export const NavItems = () => {
           </div>
         </Link>
         <Link
-          href="/add-trip"
+          href={isRegistered ? "/add-trip" : "/register"}
           className="flex flex-row transtion-all duration-200 easi-in-out  gap-x-4 py-2 px-3 rounded-xl  items-center hover:bg-black/25 hover:bg-opacity-50"
         >
           <Icon type="add circle" color="white" className="!h-[22px]" />
@@ -41,7 +49,7 @@ export const NavItems = () => {
           </div>
         </Link>
         <Link
-          href="/trips"
+          href={isRegistered ? "/trips" : "/register"}
           className="flex transtion-all duration-200 easi-in-out  hover:bg-black/25 hover:bg-opacity-50 flex-row gap-x-4 py-2 px-3 rounded-xl items-center"
         >
           <Icon type="wayto" color="white" className="!h-[22px]" />
@@ -66,7 +74,7 @@ export const NavItems = () => {
         </Link>
         {isRegistered ? (
           <Link
-            href="/profile"
+            href={isRegistered ? "/profile" : "/register"}
             className="flex transtion-all duration-200 easi-in-out  hover:bg-black/25 hover:bg-opacity-50 flex-row gap-x-4 py-2 px-3 rounded-xl items-center"
           >
             <Icon type="user" color="white" className="!h-[22px]" />

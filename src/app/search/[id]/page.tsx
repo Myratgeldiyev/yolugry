@@ -14,14 +14,8 @@ export default function TripsPage() {
       const handleResize = () => {
         setIsOpenSort(window.innerWidth >= 1056);
       };
-
-      // Set the initial state based on the current window size
       handleResize();
-
-      // Listen for resize events
       window.addEventListener("resize", handleResize);
-
-      // Clean up the event listener on component unmount
       return () => {
         window.removeEventListener("resize", handleResize);
       };

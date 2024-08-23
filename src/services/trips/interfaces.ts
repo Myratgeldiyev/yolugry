@@ -130,3 +130,22 @@ export interface ISearchHistory {
   person_count: string;
   created_at: string;
 }
+export interface IPopularRoutes {
+  from_city: {
+    id: string;
+    region: {
+      id: string;
+      name: string;
+    };
+    name: string;
+  };
+  to_city: {
+    id: string;
+    region: {
+      id: string;
+      name: string;
+    };
+    name: string;
+  };
+  trip_count: string;
+}

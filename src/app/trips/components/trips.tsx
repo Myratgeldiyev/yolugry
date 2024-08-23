@@ -5,6 +5,10 @@ import React from "react";
 import { ActiveTrips } from "./active-trips";
 import { FinishedTrips } from "./finished-trips";
 import { CanceledTrips } from "./canceled-trips";
+import { getAccessToken } from "@/shared/lib/cookies/token";
+import { useRouter } from "next/navigation";
+import Link from "next/link";
+import Image from "next/image";
 
 export const Trips = () => {
   const [isActive, setIsActive] = React.useState<boolean>(true);

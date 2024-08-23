@@ -1,5 +1,10 @@
 import fetchRequest from "@/shared/api/fetchRequest";
-import { IBookTrip, ISearchHistory, ITripResponse, ITrips } from "./interfaces";
+import {
+  IPopularRoutes,
+  ISearchHistory,
+  ITripResponse,
+  ITrips,
+} from "./interfaces";
 
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_IP;
 
@@ -19,4 +24,8 @@ export const getTrip = async (id: string): Promise<ITripResponse> => {
 export const getSearchHistory = async (): Promise<ISearchHistory[]> => {
   const url = `${BASE_URL}api/v1/trips/search-history`;
   return fetchRequest<ISearchHistory[]>(url, {});
+};
+export const getPopularRoutes = async (): Promise<IPopularRoutes[]> => {
+  const url = `${BASE_URL}api/v1/popular-routes`;
+  return fetchRequest<IPopularRoutes[]>(url, {});
 };

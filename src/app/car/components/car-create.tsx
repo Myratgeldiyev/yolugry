@@ -25,6 +25,8 @@ interface FormProps {
   seats: string;
 }
 export const CarCreate = () => {
+  const [disabled, setDisabled] = React.useState<boolean>(false);
+  const [loading, setLoading] = React.useState<boolean>(false);
   const [car, setCar] = React.useState<IUserCarResponse>();
   const [notFound, setNotFound] = React.useState<boolean>(false);
   const [isOpen, setIsOpen] = React.useState<boolean>(false);
@@ -46,6 +48,8 @@ export const CarCreate = () => {
   } = useForm<FormProps>();
   const onSubmit: SubmitHandler<FormProps> = async ({ carNumber }) => {
     try {
+      setLoading(true);
+      setDisabled(true);
       const formData = new FormData();
       formData.append("model_id", modelId);
       formData.append("brand_id", brand_id);
@@ -55,9 +59,23 @@ export const CarCreate = () => {
 
       console.log(formData);
       createCar(formData);
-      router.replace("/car");
     } catch (error) {
       console.error(error);
+    } finally {
+      router.refresh();
+    }
+  };
+  const handleDeleteCar = () => {
+    try {
+      setLoading(true);
+      setDisabled(true);
+      deleteCar();
+    } catch (error) {
+      console.log(error);
+    } finally {
+      setDisabled(false);
+      setLoading(false);
+      router.refresh();
     }
   };
   React.useEffect(() => {
@@ -108,8 +126,8 @@ export const CarCreate = () => {
                 title="Save changes"
                 className="w-full !rounded-xl bg-[--black-100]  h-[55px] mt-3 text-[20px]"
                 onClick={handleSubmit(onSubmit)}
-                // disabled={disabled}
-                // isLoading={loading}
+                disabled={disabled}
+                isLoading={loading}
               />
             </div>
           ) : (
@@ -174,9 +192,11 @@ export const CarCreate = () => {
               </div>
 
               <Button
+                disabled={disabled}
+                isLoading={loading}
                 title="Delete"
                 className="w-full bg-red-600 mt-6 !rounded-xl"
-                onClick={deleteCar}
+                onClick={handleDeleteCar}
                 icon={<Icon type="bin" className="w-5 h-5" color="white" />}
               />
             </>

@@ -27,8 +27,7 @@ export const Premium = () => {
   }, [activeComponent]);
   React.useEffect(() => {
     getplans(activeComponent).then((plans) => setPlans(plans));
-  }, []);
-
+  }, [activeComponent, getplans]);
   return (
     <div className="w-full flex flex-col ">
       {open ? (

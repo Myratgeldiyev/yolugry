@@ -15,7 +15,7 @@ export const Logo = () => {
 
   React.useEffect(() => {
     getLogo(theme).then((logo) => setLogo(logo));
-  }, [getLogo]);
+  }, [getLogo, theme]);
 
   return (
     <Link className="text-white text-[26px] font-semibold" href="/">

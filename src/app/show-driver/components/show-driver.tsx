@@ -15,7 +15,7 @@ export const ShowDriver = () => {
 
   React.useEffect(() => {
     getUserProfile(id).then((driver) => setDriver(driver));
-  }, [getUserProfile]);
+  }, [getUserProfile, id]);
   return (
     <div className="w-full flex flex-col gap-3 ">
       <div className="flex items-center w-full gap-5">

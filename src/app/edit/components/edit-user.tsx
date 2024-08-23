@@ -35,6 +35,7 @@ export const EditUser = () => {
       console.error("Error updating user:", error);
     }
   };
+
   React.useEffect(() => {
     getUser().then((user) => {
       setUser(user), setName(user.first_name), setlast(user.last_name);
