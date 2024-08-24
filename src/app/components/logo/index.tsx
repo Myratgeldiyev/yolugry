@@ -1,30 +1,35 @@
 "use client";
 import Link from "next/link";
-import { Icon } from "../icon";
 import React from "react";
-import { Ilogo } from "@/services/settings/interfaces";
-import { getLogo } from "@/services/settings/api";
 import Image from "next/image";
+import useSWR from "swr";
 import useSettingsStore from "@/shared/store/settings/settingsStore";
+import { fetcher } from "@/shared/api/fetcher";
+import { Ilogo } from "@/services/settings/interfaces";
 
 export const Logo = () => {
-  const [logo, setLogo] = React.useState<Ilogo>();
+  const [logos, setLogo] = React.useState<Ilogo>();
 
-  const getlogo = useSettingsStore((state) => state.getLogo);
+  const getLogo = useSettingsStore((state) => state.getLogo);
   const [theme, setTheme] = React.useState<string>("light");
+
+  const { data: logo, error } = useSWR(
+    `${process.env.NEXT_PUBLIC_BASE_IP}api/v1/settings/logo?type=web&theme=${theme}`,
+    fetcher
+  );
 
   React.useEffect(() => {
     getLogo(theme).then((logo) => setLogo(logo));
   }, [getLogo, theme]);
 
   return (
-    <Link className="text-white text-[26px] font-semibold" href="/">
+    <Link className="text-white text-[26px] font-semibold !w-[200px]" href="/">
       <Image
-        src={logo?.logo || ""}
+        src={logos?.logo || ""}
         alt="logo"
         width={100}
         height={100}
-        className="w-[200px]"
+        className="w-full"
       />
     </Link>
   );

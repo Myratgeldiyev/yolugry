@@ -44,7 +44,7 @@ export const DateTime = ({ setValue }: P) => {
       {isOpen && (
         <div ref={dateRef} className="w-full ">
           <DateInput
-            className="left-0 shadow-lg mt-6 !border w-[80%] z-50"
+            className="left-0 shadow-lg mt-6 !border w-full max-w-[355px] md:w-[60%] z-50"
             setIsOpen={setIsOpen}
             onDateSelect={(date) =>
               setDateVal(date ? date.toISOString().split("T")[0] : "")

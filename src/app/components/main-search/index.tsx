@@ -126,7 +126,7 @@ export const MainSearch = ({ className }: P) => {
     }
   }, [fromParams, toParams, dateParams, seatsParams]);
 
-  useEffect(() => {
+  React.useEffect(() => {
     if (isOpenPassenger || isOpenDate) {
       document.addEventListener("click", handleClickOutside);
     } else {
@@ -137,7 +137,7 @@ export const MainSearch = ({ className }: P) => {
     };
   }, [isOpenPassenger, isOpenDate]);
 
-  useEffect(() => {
+  React.useEffect(() => {
     if (dateVal) {
       const date = new Date(dateVal);
       const formattedDate = new Intl.DateTimeFormat("en-US", {
@@ -149,11 +149,18 @@ export const MainSearch = ({ className }: P) => {
       setFormattedDateVal("Today");
     }
   }, [dateVal]);
+  React.useEffect(() => {
+    if (isOpenDate) {
+      setIsOpenPassenger(false);
+    } else {
+      setIsOpenDate(false);
+    }
+  }, [isOpenDate, setIsOpenPassenger]);
   return (
     <Suspense fallback={<div>Loading...</div>}>
       <div
         className={clsx(
-          "hidden xlg:flex md:bg-[--orange-50] mt-10 flex-col z-10 left-0 absolute justify-center  xlg:flex-row items-center w-full   justify-between",
+          "hidden xlg:flex  mt-10 flex-col z-10 left-0 absolute justify-center  xlg:flex-row items-center w-full   justify-between",
           className
         )}
       >
@@ -238,7 +245,9 @@ export const MainSearch = ({ className }: P) => {
               )}
               <div
                 className="flex  gap-x-1 items-center px-4 xlg:px-2 w-full xlg:w-[20%] focus-within:bg-gray-200 border-b lg:border-none xlg:pb-0 transition-all duration-200 h-[56px] xlg:h-auto xlg:mt-0 relative cursor-pointer"
-                onClick={() => setIsOpenPassenger(true)}
+                onClick={() => {
+                  setIsOpenPassenger(true), setIsOpenDate(false);
+                }}
               >
                 <Icon type="user" color="#ffcd57" />
                 <p className="text-black font-semibold text-[16px]">
@@ -246,7 +255,7 @@ export const MainSearch = ({ className }: P) => {
                 </p>
                 {isOpenPassenger && (
                   <>
-                    <div className="dropdown absolute top-0 xl:top-[50px] left-0 xlg:right-0 xlg:mt-5 p-4 xlg:rounded-lg bg-white xlg:w-[300px] shadow-lg justify-between flex items-center w-full xlg:h-auto">
+                    <div className="passenger absolute top-0 xl:top-[50px] left-0 xlg:right-0 xlg:mt-5 p-4 xlg:rounded-lg bg-white xlg:w-[300px] shadow-lg justify-between flex items-center w-full xlg:h-auto">
                       <p className="text-black text-[14px] font-semibold">
                         Passengers
                       </p>
@@ -270,7 +279,9 @@ export const MainSearch = ({ className }: P) => {
                     </div>
                     <button
                       className="xlg:hidden bg-[--brand-100] w-full bottom-[-40px] left-0 h-[40px] absolute items-center rounded-br-2xl rounded-bl-2xl pt-3 flex justify-center"
-                      onClick={() => setIsOpenPassenger(false)}
+                      onClick={() => {
+                        setIsOpenPassenger(false);
+                      }}
                     >
                       <p className="text-[22px] text-white">Next</p>
                     </button>

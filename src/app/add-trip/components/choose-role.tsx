@@ -1,0 +1,43 @@
+import { Icon } from "@/app/components/icon";
+import Image from "next/image";
+import Link from "next/link";
+
+export const ChooseRole = () => {
+  return (
+    <div className="w-full h-full flex lg:pt-20 gap-2 flex-col justify-between">
+      <Link
+        href="/add-trip/driver"
+        className="w-full h-[45%] relative cursor-pointer  md:p-12 flex flex-col gap-1 items-center justify-center"
+      >
+        <Image
+          src="/trip-driver.svg"
+          alt="trip-driver"
+          width={200}
+          height={200}
+          className="md:w-[90%] sm:w-[80%] w-full"
+        />
+        <h1 className="text-[20px] font-semibold">Я водитель</h1>
+        <p className="text-[16px] text-[--gray-150]">
+          У меня есть свободные места
+        </p>
+        <Icon
+          type="arrow-right"
+          className="w-8 h-8 absolute right-0 md:right-[60px]"
+          color="#000"
+        />
+      </Link>
+      <span className="bg-[#e3e3e3] mx-auto h-[4px] w-[90%]"></span>
+      <div className="w-full h-[45%]  md:p-12 flex flex-col gap-1 items-center justify-center">
+        <Image
+          src="/trip-client.svg"
+          alt="trip-client"
+          width={200}
+          height={200}
+          className="md:w-[90%] sm:w-[80%] w-full"
+        />
+        <h1 className="text-[20px] font-semibold">Я пассажир</h1>
+        <p className="text-[16px] text-[--gray-150]">Coming soon...</p>
+      </div>
+    </div>
+  );
+};

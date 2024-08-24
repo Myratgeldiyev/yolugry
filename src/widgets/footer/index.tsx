@@ -4,14 +4,14 @@ import Image from "next/image";
 
 export const Footer = () => {
   return (
-    <div className="w-full absolute justify-center bottom-0 hidden lg:flex flex-col py-12 min-h-[55%] bg-white rounded-tl-[72px] rounded-tr-[72px]">
+    <div className="w-full absolute justify-center  bottom-0 hidden lg:flex flex-col py-12 max-h-[55%]  lg:max-h-[55%] xl:min-h-[55%] bg-white ">
       <Container>
         <div className="flex items-center justify-between w-full h-full">
           <div className="flex text-black flex-col w-[30%] gap-5">
             <Image
               src="/yollogo.png"
               alt="logo"
-              className="w-[180px]"
+              className="2xl:w-[180px] w-[150px] "
               width={180}
               height={180}
             />
@@ -22,7 +22,7 @@ export const Footer = () => {
             <p className="">Обратная связь</p>
           </div>
           <div className="flex text-black flex-col  w-[30%] gap-5">
-            <h1 className="text-[26px] font-semibold mb-2">
+            <h1 className="xl:text-[18px] 2xl:text-[26px] font-semibold mb-2">
               Популярные маршруты
             </h1>
             <p className="">Ashgabat-Murgap</p>
@@ -32,13 +32,15 @@ export const Footer = () => {
             <p className="">Ashgabat-Murgap</p>
           </div>
           <div className="flex  text-black flex-col w-[30%] gap-5">
-            <h1 className="text-[26px] font-semibold">Скачивай приложение</h1>
+            <h1 className="xl:text-[18px] 2xl:text-[26px] font-semibold">
+              Скачивай приложение
+            </h1>
             <Image
               src="/rectab.png"
               alt="qr"
               width={120}
               height={120}
-              className="w-[180px] mt-4"
+              className="w-[150px] xl:w-[180px] mt-4"
             />
           </div>
         </div>
