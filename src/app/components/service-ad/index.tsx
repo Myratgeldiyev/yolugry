@@ -23,7 +23,7 @@ export const ServiceAd = () => {
           </p>
           <Button
             title="Search"
-            className="bg-[#F4AE34]  w-[150px]   text-[16px] font-medium rounded-none rounded-br-2xl rounded-bl-2xl  md:rounded-2xl border-none outline-none hover:brightness-50 transition-all duration-200 ease-in-out cursor-pointer h-full md:!h-[55px]"
+            className="bg-[--orange-50]  w-[150px]   text-[16px] font-medium rounded-none rounded-br-2xl rounded-bl-2xl  md:rounded-2xl border-none outline-none hover:brightness-50 transition-all duration-200 ease-in-out cursor-pointer h-full md:!h-[55px]"
           />
         </div>
       </div>
@@ -46,7 +46,7 @@ export const ServiceAd = () => {
           </p>
           <Button
             title="Create"
-            className="bg-[#7445F6] w-[150px]   text-[16px] font-medium rounded-none rounded-br-2xl rounded-bl-2xl  md:rounded-2xl border-none outline-none hover:brightness-50 transition-all duration-200 ease-in-out cursor-pointer h-full md:!h-[55px]"
+            className="bg-[--orange-50] w-[150px]   text-[16px] font-medium rounded-none rounded-br-2xl rounded-bl-2xl  md:rounded-2xl border-none outline-none hover:brightness-50 transition-all duration-200 ease-in-out cursor-pointer h-full md:!h-[55px]"
           />
         </div>
       </div>

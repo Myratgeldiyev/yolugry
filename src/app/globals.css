@@ -7,7 +7,8 @@
   --brand-50: #01aff5;
   --brand-100: #01aff5;
   --yellow-50: #ffcd57;
-  --orange-50: #d47203;
+  --black-100: #161616;
+  --orange-50: #f6a643;
   --green-100: #6f8b90;
   --green-200: #054751;
   --purple-50: #7445f6;
@@ -20,30 +21,63 @@
   --success-50: #ecfdf3;
   --success-700: #027a48;
 }
+
 *::-webkit-scrollbar {
   display: none;
 }
-body::-webkit-scrollbar {
-  width: 0px; /* remove scrollbar space */
-  background: transparent; /* optional: just make scrollbar invisible */
-}
-.scrollbar-hide::-webkit-scrollbar {
-  display: none;
+
+* {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 
-/* For IE, Edge and Firefox */
 .scrollbar-hide {
-  overflow: -moz-scrollbars-none;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 
 .no-scroll {
   overflow: hidden;
 }
 
-* {
-  font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
-}
 body {
-  background-color: #f7f7f7;
-  scrollbar-width: none;
+  background-color: #efeef3;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideDown {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+}
+
+.slide-up {
+  animation: slideUp 0.3s forwards;
+}
+
+.slide-down {
+  animation: slideDown 0.3s forwards;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
 }

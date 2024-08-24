@@ -1,4 +1,3 @@
-import { Button } from "@headlessui/react";
 import React from "react";
 import { Brand } from "./brand";
 import { Model } from "./model";
@@ -8,6 +7,7 @@ import { SubmitHandler, useForm } from "react-hook-form";
 import { updateCar } from "@/services/car/api";
 import useUserStore from "@/shared/store/user/userStore";
 import { IUserCarResponse } from "@/services/user/interfaces";
+import { Button } from "@/app/components/button";
 interface FormProps {
   model_id: string;
   brand_id: string;
@@ -33,7 +33,7 @@ export const EditCar = () => {
     try {
       const formData = new FormData();
       formData.append("model_id", modelId);
-      formData.append("brand_id", brand_id);
+      formData.append("user", "3fa85f64-5717-4562-b3fc-2c963f66afa6");
       formData.append("year", year);
       formData.append("number", carNumber);
       formData.append("seats", seats);
@@ -46,14 +46,18 @@ export const EditCar = () => {
   };
   console.log(car?.model.name);
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col w-full ">
-      <h1 className="text-[36px] font-semibold">Редактировать Автомобиль</h1>
-
+    <form
+      onSubmit={handleSubmit(onSubmit)}
+      className="flex flex-col w-full h-full"
+    >
+      <h1 className="text-[22px] lg:text-[36px] font-semibold mb-3">
+        Редактировать Автомобиль
+      </h1>
       <div className="flex flex-col gap-3 w-full ">
-        <Brand setValue={setBrandId} />
-        <Model setValue={setModelId} />
-        <CarYear setVal={setYear} />
-        <CarSeats setVal={setSeats} />{" "}
+        <Brand setValue={setBrandId} name={car?.model.brand.name} />
+        <Model setValue={setModelId} name={car?.model.name} />
+        <CarYear setVal={setYear} title={car?.year} />
+        <CarSeats setVal={setSeats} title={car?.seats} />
         <div className="w-full flex flex-col gap-2">
           <label className="font-semibold text-[16px] pl-3">
             Гос номер<span className="text-red-500">*</span>
@@ -65,21 +69,20 @@ export const EditCar = () => {
             type="text"
             maxLength={8}
             minLength={8}
-            placeholder="AH0000AG"
+            placeholder={car?.number}
             onChange={(e) => setCarNumber(e.target.value)}
             className="rounded-2xl uppercase outline-none focus:border-[--brand-100] w-full py-3 border-[#AAAAAA] px-5 text-[18px] font-semibold border"
           />
         </div>
         <Button
           title="Save changes"
-          className="w-full !rounded-xl bg-[--brand-100] mt-3 text-[20px]"
-          // onClick={saveNewValue}
-          // disabled={disabled}
-          // isLoading={loading}
+          className="w-full !rounded-xl !bg-[--orange-50] mt-3 lg:text-[18px]"
+          onClick={handleSubmit(onSubmit)}
         />
+
         <Button
           title="Delete account"
-          className="w-full  !text-red-500 text-[20px] font-medium"
+          className="w-full !bg-red-600 !rounded-xl   lg:text-[18px] font-medium"
         />
       </div>
     </form>

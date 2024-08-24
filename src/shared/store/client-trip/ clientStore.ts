@@ -6,24 +6,27 @@ import {
   cancelTrip,
   getClientTripById,
   getClientTripHistory,
+  getClientTripHistoryById,
   getClientTrips,
 } from "../../../services/client-trip/api";
+import { IDriverTrips } from "@/services/driver-trip/interfaces";
 
 interface ClientTripsState {
-  getClientsTrips: () => Promise<ITripResponse[]>;
-  getClientsTripHistory: () => Promise<ITripResponse[]>;
+  getClientsTrips: () => Promise<IDriverTrips[]>;
+  getClientsTripHistory: () => Promise<IDriverTrips[]>;
   getClientTripById: (id: string) => Promise<ITripResponse>;
+  getClientTripHistoryById: (id: string) => Promise<ITripResponse>;
   bookTheTrip: (
     id: string,
     data: FormData,
     accessToken: string
   ) => Promise<IBookReq>;
-  cancelTrip: (id: string) => Promise<void>;
+  cancelTrip: (id: string, data: FormData) => Promise<void>;
   error?: string;
 }
 
 const useClientTripStore = create<ClientTripsState>((set) => ({
-  getClientsTrips: async (): Promise<ITripResponse[]> => {
+  getClientsTrips: async (): Promise<IDriverTrips[]> => {
     try {
       const result = await getClientTrips();
       return result;
@@ -32,7 +35,7 @@ const useClientTripStore = create<ClientTripsState>((set) => ({
       throw error;
     }
   },
-  getClientsTripHistory: async (): Promise<ITripResponse[]> => {
+  getClientsTripHistory: async (): Promise<IDriverTrips[]> => {
     try {
       const result = await getClientTripHistory();
       return result;
@@ -44,6 +47,15 @@ const useClientTripStore = create<ClientTripsState>((set) => ({
   getClientTripById: async (id: string): Promise<ITripResponse> => {
     try {
       const result = await getClientTripById(id);
+      return result;
+    } catch (error) {
+      console.log(error);
+      throw error;
+    }
+  },
+  getClientTripHistoryById: async (id: string): Promise<ITripResponse> => {
+    try {
+      const result = await getClientTripHistoryById(id);
       return result;
     } catch (error) {
       console.log(error);
@@ -63,9 +75,9 @@ const useClientTripStore = create<ClientTripsState>((set) => ({
       throw error;
     }
   },
-  cancelTrip: async (id: string): Promise<void> => {
+  cancelTrip: async (id: string, data: FormData): Promise<void> => {
     try {
-      const result = await cancelTrip(id);
+      const result = await cancelTrip(id, data);
       return result;
     } catch (error) {
       console.log(error);

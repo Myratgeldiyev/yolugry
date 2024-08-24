@@ -5,6 +5,10 @@ import React from "react";
 import { ActiveTrips } from "./active-trips";
 import { FinishedTrips } from "./finished-trips";
 import { CanceledTrips } from "./canceled-trips";
+import { getAccessToken } from "@/shared/lib/cookies/token";
+import { useRouter } from "next/navigation";
+import Link from "next/link";
+import Image from "next/image";
 
 export const Trips = () => {
   const [isActive, setIsActive] = React.useState<boolean>(true);
@@ -40,29 +44,29 @@ export const Trips = () => {
 
   return (
     <div className="flex flex-col w-full h-full">
-      <h1 className="text-[36px] font-semibold">Поездки</h1>
-      <div className="flex w-full mt-5 justify-between items-center">
+      <h1 className="text-[22px] lg:text-[36px] font-semibold">Поездки</h1>
+      <div className="flex w-full mt-5 bg-white lg:bg-[#e3e3e3] p-1 gap-1 rounded-lg justify-between items-center">
         <Button
           title="Активные"
           className={clsx(
-            "w-[31%] !text-[#7C7C7C] !h-[38px] !text-[18px] font-semibold",
-            { "bg-[#ECECEC] !text-black": isActive }
+            "  w-[33%] !rounded-lg lg:bg-white !text-[#000] !h-[45px]  sm:!text-[18px] !text-[12px] font-semibold",
+            { "!bg-[--black-100] !text-white": isActive }
           )}
           onClick={handleSetActive}
         />
         <Button
           title="Завершенные"
           className={clsx(
-            "w-[31%] !text-[#7C7C7C] !h-[38px] !text-[18px] font-semibold",
-            { "bg-[#ECECEC] !text-black": isEnded }
+            "  w-[33%] !rounded-lg lg:bg-white !text-[#000] !h-[45px]  sm:!text-[18px] !text-[12px] font-semibold",
+            { "!bg-[--black-100] !text-white": isEnded }
           )}
           onClick={handleSetEnded}
         />
         <Button
           title="Отмененные"
           className={clsx(
-            "w-[31%] !text-[#7C7C7C] !h-[38px] !text-[18px] font-semibold",
-            { "bg-[#ECECEC] !text-black": isCanceled }
+            "  w-[33%] !rounded-lg lg:bg-white !text-[#000] !h-[45px]  sm:!text-[18px] !text-[12px] font-semibold",
+            { "!bg-[--black-100] !text-white": isCanceled }
           )}
           onClick={handleSetCanceled}
         />

@@ -108,12 +108,12 @@ export const DateInput: React.FC<DateInputProps> = ({
   return (
     <div
       className={clsx(
-        "flex bg-white rounded-2xl shadow-lg absolute top-[80px] right-[750px]",
+        "flex bg-white rounded-2xl  shadow-lg absolute top-[80px] lg:right-[750px]",
         className
       )}
     >
       <div className="flex flex-col w-full">
-        <div className="flex divide-x">
+        <div className="flex divide-x w-full">
           <div className="flex flex-col px-6 pt-5 pb-6 border-b border-gray-100">
             <div className="flex items-center justify-between">
               <Button

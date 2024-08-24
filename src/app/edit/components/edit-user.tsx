@@ -7,6 +7,7 @@ import useUserStore from "@/shared/store/user/userStore";
 import Image from "next/image";
 import React, { use } from "react";
 import { AddPhoto } from "./add-photo";
+import Link from "next/link";
 
 export const EditUser = () => {
   const [user, setUser] = React.useState<IUserProfile>();
@@ -34,6 +35,7 @@ export const EditUser = () => {
       console.error("Error updating user:", error);
     }
   };
+
   React.useEffect(() => {
     getUser().then((user) => {
       setUser(user), setName(user.first_name), setlast(user.last_name);
@@ -43,8 +45,10 @@ export const EditUser = () => {
     setLoading(false);
   }, [getUser]);
   return (
-    <div className="w-full flex flex-col gap-y-2">
-      <h1 className="text-[36px] font-semibold ">Редактировать профиль</h1>
+    <div className="w-full h-full flex flex-col  gap-y-2 bg-white rounded-3xl py-8 px-3 shadow-md lg:px-7">
+      <h1 className="text-[24px] lg:text-[28px] text-center lg:text-start lg:text-[36px] font-semibold ">
+        Редактировать профиль
+      </h1>
       <div className="flex flex-col gap-2 items-center w-full">
         <div className="relative flex flex-col justify-center mt-2 mb-5">
           <Image
@@ -52,11 +56,11 @@ export const EditUser = () => {
             alt="user"
             width={120}
             height={120}
-            className="w-[210px] h-[210px] rounded-full border "
+            className="w-[160px] h-[160px] lg:w-[210px] lg:h-[210px] rounded-full border "
           />
           <Button
             title="Добавить"
-            className="w-[130px] border !border-[--gray-50] !absolute bottom-[-20px] right-10 bg-white font-semibold h-[50px] text-[18px] !text-black shadow-md !rounded-2xl"
+            className="w-[130px] border !border-[--gray-50] !absolute bottom-[-20px] right-4 lg:right-10 bg-white font-semibold h-[50px] text-[16px] lg:text-[18px] !text-black shadow-md !rounded-2xl"
             icon={<Icon type="camera" className="" color="#000" />}
             onClick={() => setIsOpen(true)}
           />
@@ -75,7 +79,7 @@ export const EditUser = () => {
               onChange={(e) => {
                 setName(e.target.value), setDisabled(false);
               }}
-              className="rounded-2xl outline-none focus:border-[--brand-100] placeholder:text-black w-full py-3 border-[#AAAAAA] px-5 text-[18px] font-semibold border"
+              className="rounded-2xl outline-none bg-transparent focus:border-[--brand-100] placeholder:text-black w-full py-3 border-[#AAAAAA] px-5 text-[18px] font-semibold border"
             />
           </div>
           <div className="w-full flex flex-col gap-2">
@@ -87,7 +91,7 @@ export const EditUser = () => {
               onChange={(e) => {
                 setlast(e.target.value), setDisabled(false);
               }}
-              className="rounded-2xl outline-none focus:border-[--brand-100] placeholder:text-black w-full py-3 border-[#AAAAAA] px-5 text-[18px] font-semibold border"
+              className="rounded-2xl outline-none bg-transparent focus:border-[--brand-100] placeholder:text-black w-full py-3 border-[#AAAAAA] px-5 text-[18px] font-semibold border"
             />
           </div>
           <div className="w-full flex flex-col gap-2">
@@ -101,20 +105,23 @@ export const EditUser = () => {
                 setbirth(e.target.value), setDisabled(false);
               }}
               type="text"
-              className="rounded-2xl outline-none focus:border-[--brand-100] placeholder:text-black w-full py-3 border-[#AAAAAA] px-5 text-[18px] font-semibold border"
+              className="rounded-2xl outline-none bg-transparent focus:border-[--brand-100] placeholder:text-black w-full py-3 border-[#AAAAAA] px-5 text-[18px] font-semibold border"
             />
           </div>
-          <Button
-            title="Save changes"
-            className="w-full !rounded-xl bg-[--brand-100] mt-3 text-[20px]"
-            onClick={saveNewValue}
-            disabled={disabled}
-            isLoading={loading}
-          />
-          <Button
-            title="Delete account"
-            className="w-full  !text-red-500 text-[20px] font-medium"
-          />
+          <div className="flex items-center gap-3 mt-5">
+            <Button
+              title="Delete account"
+              className="w-full h-[50px] !border border-gray-400 !rounded-xl !text-[--black-100] text-[16px]  font-medium"
+            />
+
+            <Button
+              title="Save changes"
+              className="w-full !rounded-xl h-[50px] bg-[--black-100]  text-[16px] "
+              onClick={saveNewValue}
+              // disabled={disabled}
+              isLoading={loading}
+            />
+          </div>
         </div>
         {isOpen && <AddPhoto setIsOpen={setIsOpen} img={user?.avatar} />}
       </div>

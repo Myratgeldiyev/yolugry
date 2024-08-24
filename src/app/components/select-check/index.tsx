@@ -26,11 +26,11 @@ export const SelectCheck = ({ plans }: P) => {
                 )}
               >
                 <div className="flex items-center w-full gap-x-3 justify-between">
-                  <p className="text-[--green-200] ">{plan.name}</p>
+                  <p className="text-black ">{plan.name}</p>
                   {checked ? (
                     <Icon
                       type="check-fill"
-                      color="#7445f6"
+                      color="#f6a643"
                       className="w-5 h-5"
                     />
                   ) : (

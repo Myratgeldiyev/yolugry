@@ -1,7 +1,4 @@
 export interface ITrips {
-  count: number;
-  next: null;
-  previous: null;
   results: [
     {
       id: number;
@@ -94,6 +91,7 @@ export interface ITripResponse {
     number: string;
     thumbnail: string;
   };
+
   is_client: boolean;
   is_driver: boolean;
   status: string;
@@ -108,4 +106,46 @@ export interface ITripResponse {
 
 export interface IBookTrip {
   message: string;
+}
+
+export interface ISearchHistory {
+  id: string;
+  from_city: {
+    id: string;
+    region: {
+      id: string;
+      name: string;
+    };
+    name: string;
+  };
+  to_city: {
+    id: string;
+    region: {
+      id: string;
+      name: string;
+    };
+    name: string;
+  };
+  date: string;
+  person_count: string;
+  created_at: string;
+}
+export interface IPopularRoutes {
+  from_city: {
+    id: string;
+    region: {
+      id: string;
+      name: string;
+    };
+    name: string;
+  };
+  to_city: {
+    id: string;
+    region: {
+      id: string;
+      name: string;
+    };
+    name: string;
+  };
+  trip_count: string;
 }

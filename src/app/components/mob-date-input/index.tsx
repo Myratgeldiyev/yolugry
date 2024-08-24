@@ -63,9 +63,11 @@ export const MobDateInput: React.FC<DateInputProps> = ({
 
   const handleDateClick = (day: number) => {
     const newDate = new Date(currentYear, currentMonth, day);
-    setSelectedDate(newDate);
-    onDateSelect(newDate);
-    setIsOpen(false);
+    if (newDate >= today) {
+      setSelectedDate(newDate);
+      onDateSelect(newDate);
+      setIsOpen(false);
+    }
   };
 
   const renderDays = (month: number, year: number) => {
@@ -73,6 +75,7 @@ export const MobDateInput: React.FC<DateInputProps> = ({
     const daysInCurrentMonth = daysInMonth(month, year);
 
     for (let day = 1; day <= daysInCurrentMonth; day++) {
+      const date = new Date(year, month, day);
       const isToday =
         day === today.getDate() &&
         month === today.getMonth() &&
@@ -84,16 +87,19 @@ export const MobDateInput: React.FC<DateInputProps> = ({
         selectedDate.getMonth() === month &&
         selectedDate.getFullYear() === year;
 
+      const isPast = date < today;
+
       days.push(
         <span
           key={day}
-          onClick={() => handleDateClick(day)}
+          onClick={() => !isPast && handleDateClick(day)}
           className={clsx(
             "flex items-center text-[16px] justify-center w-10 h-10 rounded-full font-semibold cursor-pointer",
             {
               "bg-[--brand-100] text-white": isSelected,
               "bg-gray-200": isToday && !isSelected,
-              "hover:bg-gray-200": !isToday && !isSelected,
+              "hover:bg-gray-200": !isToday && !isSelected && !isPast,
+              "text-gray-400 cursor-not-allowed": isPast,
             }
           )}
         >
@@ -111,7 +117,7 @@ export const MobDateInput: React.FC<DateInputProps> = ({
   return (
     <div
       className={clsx(
-        "flex bg-white rounded-2xl shadow-lg absolute z-10 h-screen top-0 mt-3 left-0",
+        "flex bg-white rounded-2xl shadow-lg w-full absolute z-10 h-screen top-0 mt-3 left-0",
         className
       )}
     >
