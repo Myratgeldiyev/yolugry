@@ -24,6 +24,7 @@ export interface IUserSub {
     plan_id: string;
     subscription_type: string;
     price: string;
+    duration: string
   };
   is_active: false;
   start_date: string;

@@ -29,10 +29,19 @@ export const FinishedTrips = () => {
 
     Promise.all([getDriverTripHistory(), getClientTripHistory()])
       .then(([driverTripsData, clientTripsData]) => {
-        setDriverTrips(driverTripsData);
-        setClientTrips(clientTripsData);
+        const completedDriverTripsData = driverTripsData.filter(
+          (trip) => trip.status === "completed"
+        );
+        const completedClientTripsData = clientTripsData.filter(
+          (trip) => trip.status === "completed"
+        );
+        setDriverTrips(completedDriverTripsData);
+        setClientTrips(completedClientTripsData);
 
-        if (driverTripsData.length === 0 && clientTripsData.length === 0) {
+        if (
+          completedDriverTripsData.length === 0 &&
+          completedClientTripsData.length === 0
+        ) {
           setNotFound(true);
         } else {
           setNotFound(false);
@@ -44,7 +53,7 @@ export const FinishedTrips = () => {
   }, [getDriverTripHistory, getClientTripHistory]);
 
   return (
-    <div className="w-full h-full flex flex-col">
+    <div className="w-full h-full max-h-[calc(100vh-20vh)] mt-1 pb-12 lg:pb-0 flex flex-col">
       {loading ? (
         <Loading />
       ) : (
@@ -64,8 +73,16 @@ export const FinishedTrips = () => {
             </div>
           ) : (
             <>
-              <TripCard data={driverTrips} />
-              <TripCard data={clientTrips} />
+              {driverTrips?.map((result) =>
+                result.status === "completed" ? (
+                  <TripCard key={result.id} data={driverTrips} />
+                ) : null
+              )}
+              {clientTrips?.map((result) =>
+                result.status === "completed" ? (
+                  <TripCard key={result.id} data={clientTrips} />
+                ) : null
+              )}
             </>
           )}
         </>
