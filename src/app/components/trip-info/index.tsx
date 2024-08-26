@@ -58,8 +58,8 @@ export const TripInfo = () => {
 
   React.useEffect(() => {
     getTripById(id).then((trip) => setTrip(trip));
-    if (trip?.status === "") {
-      getClientTripHistoryById(id).then((trip) => setTrip(trip));
+    if (trip?.status === "completed" || "cancelled") {
+      getDriverTripHistoryById(id).then((trip) => setTrip(trip));
     }
 
     setLoading(false);
@@ -171,42 +171,48 @@ export const TripInfo = () => {
                 </div>
               </div>
               <div className="flex w-full flex-col gap-3 mt-5 border-b pb-3">
-                <h3 className="text-[18px] lg:text-[22px] font-semibold mb-1">
-                  Запросы
-                </h3>
-                {requests.map((req) => {
-                  return (
-                    <div
-                      key={req.id}
-                      className="flex cursor-pointer items-center gap-3 w-full justify-between"
-                      onClick={() => handleShowReq(req.user.id, req.id)}
-                    >
-                      <div className="flex items-center gap-3">
-                        <Image
-                          src={req.user.avatar || "/user-avatar.svg"}
-                          alt="user"
-                          width={80}
-                          height={80}
-                          className="w-[60px] h-[60px] rounded-full"
-                        />
-                        <div className="flex flex-col gap-2">
-                          <h4>{req.user.first_name}</h4>
-                          <p className="text-[--gray-150]">13 august 14:29</p>
-                        </div>
-                      </div>
-                      <Button
-                        icon={
-                          <Icon
-                            type="arrow-right"
-                            className="w-12 h-12"
-                            color="#161616"
+                {trip?.is_driver && (
+                  <>
+                    <h3 className="text-[18px] lg:text-[22px] font-semibold mb-1">
+                      Запросы
+                    </h3>
+                    {requests.map((req) => {
+                      return (
+                        <div
+                          key={req.id}
+                          className="flex cursor-pointer items-center gap-3 w-full justify-between"
+                          onClick={() => handleShowReq(req.user.id, req.id)}
+                        >
+                          <div className="flex items-center gap-3">
+                            <Image
+                              src={req.user.avatar || "/user-avatar.svg"}
+                              alt="user"
+                              width={80}
+                              height={80}
+                              className="w-[60px] h-[60px] rounded-full"
+                            />
+                            <div className="flex flex-col gap-2">
+                              <h4>{req.user.first_name}</h4>
+                              <p className="text-[--gray-150]">
+                                13 august 14:29
+                              </p>
+                            </div>
+                          </div>
+                          <Button
+                            icon={
+                              <Icon
+                                type="arrow-right"
+                                className="w-12 h-12"
+                                color="#161616"
+                              />
+                            }
+                            className="w-9 h-9"
                           />
-                        }
-                        className="w-9 h-9"
-                      />
-                    </div>
-                  );
-                })}
+                        </div>
+                      );
+                    })}
+                  </>
+                )}
                 {/* <p className="text-[--gray-150] text-[18px]">
               Нет запросов на поездку
             </p> */}

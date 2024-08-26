@@ -26,3 +26,13 @@ export const createComment = async (
   });
   return response;
 };
+export const createFeedback = async (
+  data: FormData
+): Promise<ICreateComment> => {
+  const url = `${BASE_URL}api/v1/feedback`;
+  const response = fetchRequest<ICreateComment>(url, {
+    method: "POST",
+    body: data,
+  });
+  return response;
+};

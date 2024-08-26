@@ -12,11 +12,15 @@ import React from "react";
 import { Loading } from "./loading";
 
 export const CanceledTrips = () => {
-  const [driverTrips, setDriverTrips] = React.useState<IDriverTrips[]>([]);
-  const [clientTrips, setClientTrips] = React.useState<IDriverTrips[]>([]);
+  const [cancelledDriverTrips, setCancelledDriverTrips] = React.useState<
+    IDriverTrips[]
+  >([]);
+  const [cancelledClientTrips, setCancelledClientTrips] = React.useState<
+    IDriverTrips[]
+  >([]);
   const [loading, setLoading] = React.useState<boolean>(true);
-
   const [notFound, setNotFound] = React.useState<boolean>(false);
+
   const getDriverTripHistory = useDriverStore(
     (state) => state.getDriverTripHistory
   );
@@ -29,10 +33,20 @@ export const CanceledTrips = () => {
 
     Promise.all([getDriverTripHistory(), getClientTripHistory()])
       .then(([driverTripsData, clientTripsData]) => {
-        setDriverTrips(driverTripsData);
-        setClientTrips(clientTripsData);
+        const cancelledDriverTripsData = driverTripsData.filter(
+          (trip) => trip.status === "cancelled"
+        );
+        const cancelledClientTripsData = clientTripsData.filter(
+          (trip) => trip.status === "cancelled"
+        );
 
-        if (driverTripsData.length === 0 && clientTripsData.length === 0) {
+        setCancelledDriverTrips(cancelledDriverTripsData);
+        setCancelledClientTrips(cancelledClientTripsData);
+
+        if (
+          cancelledDriverTripsData.length === 0 &&
+          cancelledClientTripsData.length === 0
+        ) {
           setNotFound(true);
         } else {
           setNotFound(false);
@@ -44,7 +58,7 @@ export const CanceledTrips = () => {
   }, [getDriverTripHistory, getClientTripHistory]);
 
   return (
-    <div className="w-full h-full flex flex-col">
+    <div className="w-full max-h-[calc(100vh-20vh)] mt-1 pb-12 lg:pb-0 h-full flex flex-col">
       {loading ? (
         <Loading />
       ) : (
@@ -64,8 +78,12 @@ export const CanceledTrips = () => {
             </div>
           ) : (
             <>
-              <TripCard data={driverTrips} />
-              <TripCard data={clientTrips} />
+              {cancelledDriverTrips.map((result) => (
+                <TripCard key={result.id} data={cancelledDriverTrips} />
+              ))}
+              {cancelledClientTrips.map((result) => (
+                <TripCard key={result.id} data={cancelledDriverTrips} />
+              ))}
             </>
           )}
         </>

@@ -13,6 +13,7 @@ import Image from "next/image";
 import { Icon } from "@/app/components/icon";
 import { useRouter } from "next/navigation";
 import clsx from "clsx";
+import { PremiumCard } from "@/app/components/premium-card";
 
 export const Parameter = () => {
   const [isRegistered, setIsRegistered] = React.useState<boolean>(false);
@@ -55,30 +56,8 @@ export const Parameter = () => {
       {isRegistered ? (
         <>
           <ProfileHeader />
-          <Link
-            href="/premium"
-            className="w-full flex items-center justify-between bg-white rounded-2xl"
-          >
-            <Image
-              src="/Group 8.svg"
-              alt="group"
-              className="w-[40px] h-[60px]"
-              width={80}
-              height={80}
-            />
-            <Button
-              title="Get premium"
-              className="!text-black font-semibold"
-              icon={<Icon type="pre-star" className="" />}
-            />
-            <Image
-              src="/Group 9.svg"
-              alt="group"
-              className="w-[40px] h-[60px]"
-              width={80}
-              height={80}
-            />
-          </Link>
+
+          <PremiumCard />
           <EditAgain />
           <div
             className={clsx(

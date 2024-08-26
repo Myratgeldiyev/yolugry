@@ -1,6 +1,7 @@
 "use client";
 import { Button } from "@/app/components/button";
 import { Icon } from "@/app/components/icon";
+import { PremiumCard } from "@/app/components/premium-card";
 import {
   removeAccessToken,
   removeRefreshToken,
@@ -29,14 +30,28 @@ export const Sidebar = () => {
 
   const isActive = (path: string) => pathname === path;
 
+  const allowedPaths = [
+    "/profile",
+    "/edit",
+    "/driver-license",
+    "/car",
+    "/trips",
+    "/chat",
+    "/notifications",
+  ];
+
+  React.useEffect(() => {
+    if (!allowedPaths.includes(pathname)) {
+    }
+  });
+
   return (
     <form className="lg:flex flex-col gap-5 hidden w-[25%]">
-      <div className=" max-h-[450px] w-full items-center gap-y-3 flex flex-col bg-white py-3 px-4 rounded-3xl ">
+      <div className="max-h-[450px] w-full items-center gap-y-3 flex flex-col bg-white py-3 px-4 rounded-3xl ">
         <Link
-          href="/profile
-"
+          href="/profile"
           className={clsx(
-            "flex flex-col w-full  lg:flex-row gap-x-4 items-center py-2 px-3 rounded-xl",
+            "flex flex-col w-full lg:flex-row gap-x-4 items-center py-2 px-3 rounded-xl",
             isActive("/profile") ? "text-[--orange-50]" : ""
           )}
         >
@@ -57,10 +72,9 @@ export const Sidebar = () => {
           </div>
         </Link>
         <Link
-          href="/edit
-"
+          href="/edit"
           className={clsx(
-            "flex flex-col w-full  lg:flex-row gap-x-4 items-center py-2 px-3 rounded-xl",
+            "flex flex-col w-full lg:flex-row gap-x-4 items-center py-2 px-3 rounded-xl",
             isActive("/edit") ? "text-[--orange-50]" : ""
           )}
         >
@@ -81,10 +95,9 @@ export const Sidebar = () => {
           </div>
         </Link>
         <Link
-          href="/driver-license
-"
+          href="/driver-license"
           className={clsx(
-            "flex flex-col w-full  lg:flex-row gap-x-4 items-center py-2 px-3 rounded-xl",
+            "flex flex-col w-full lg:flex-row gap-x-4 items-center py-2 px-3 rounded-xl",
             isActive("/driver-license") ? "text-[--orange-50]" : ""
           )}
         >
@@ -101,14 +114,13 @@ export const Sidebar = () => {
               isActive("/driver-license") ? "text-[--orange-50]" : "text-black"
             )}
           >
-            Verify your driver license
+            Driver license
           </div>
         </Link>
         <Link
-          href="/car
-"
+          href="/car"
           className={clsx(
-            "flex flex-col w-full  lg:flex-row gap-x-4 items-center py-2 px-3 rounded-xl",
+            "flex flex-col w-full lg:flex-row gap-x-4 items-center py-2 px-3 rounded-xl",
             isActive("/car") ? "text-[--orange-50]" : ""
           )}
         >
@@ -129,10 +141,9 @@ export const Sidebar = () => {
           </div>
         </Link>
         <Link
-          href="/trips
-"
+          href="/trips"
           className={clsx(
-            "flex flex-col w-full  lg:flex-row gap-x-4 items-center py-2 px-3 rounded-xl",
+            "flex flex-col w-full lg:flex-row gap-x-4 items-center py-2 px-3 rounded-xl",
             isActive("/trips") ? "text-[--orange-50]" : ""
           )}
         >
@@ -153,10 +164,9 @@ export const Sidebar = () => {
           </div>
         </Link>
         <Link
-          href="/chat
-"
+          href="/chat"
           className={clsx(
-            "flex flex-col w-full  lg:flex-row gap-x-4 items-center py-2 px-3 rounded-xl",
+            "flex flex-col w-full lg:flex-row gap-x-4 items-center py-2 px-3 rounded-xl",
             isActive("/chat") ? "text-[--orange-50]" : ""
           )}
         >
@@ -177,10 +187,9 @@ export const Sidebar = () => {
           </div>
         </Link>
         <Link
-          href="/notifications
-"
+          href="/notifications"
           className={clsx(
-            "flex flex-col w-full  lg:flex-row gap-x-4 items-center py-2 px-3 rounded-xl",
+            "flex flex-col w-full lg:flex-row gap-x-4 items-center py-2 px-3 rounded-xl",
             isActive("/notifications") ? "text-[--orange-50]" : ""
           )}
         >
@@ -203,7 +212,7 @@ export const Sidebar = () => {
 
         <div
           className={clsx(
-            "flex flex-col w-full  lg:flex-row gap-x-4 cursor-pointer items-center py-2 px-3 rounded-xl"
+            "flex flex-col w-full lg:flex-row gap-x-4 cursor-pointer items-center py-2 px-3 rounded-xl"
           )}
           onClick={handleLogOut}
         >
@@ -223,30 +232,8 @@ export const Sidebar = () => {
           </div>
         </div>
       </div>
-      <Link
-        href="/premium"
-        className="w-full flex items-center justify-between bg-white rounded-2xl"
-      >
-        <Image
-          src="/Group 8.svg"
-          alt="group"
-          className="w-[40px] h-[60px]"
-          width={80}
-          height={80}
-        />
-        <Button
-          title="Get premium"
-          className="!text-black font-semibold"
-          icon={<Icon type="pre-star" className="" />}
-        />
-        <Image
-          src="/Group 9.svg"
-          alt="group"
-          className="w-[40px] h-[60px]"
-          width={80}
-          height={80}
-        />
-      </Link>
+
+      <PremiumCard />
     </form>
   );
 };
