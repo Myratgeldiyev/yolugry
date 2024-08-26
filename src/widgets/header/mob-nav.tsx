@@ -4,22 +4,46 @@ import clsx from "clsx";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import React from "react";
-
-export const MobItems = () => {
-  const [isOpen, setIsOpen] = React.useState<boolean>(false);
+interface P {
+  setIsOpen: (val: boolean) => void;
+}
+export const MobItems = ({ setIsOpen }: P) => {
   const pathname = usePathname();
 
   const isActive = (path: string) => pathname === path;
+  const allowedPaths = [
+    "/profile",
+    "/edit",
+    "/driver-license",
+    "/car",
+    "/trips",
+    "/chat",
+    "/notifications",
+  ];
 
-  // React.useEffect(() => {
-  //   if (pathname.includes("/search")) [setIsOpen(false)];
-  // });
+  React.useEffect(() => {
+    const checkConditions = () => {
+      if (typeof window !== "undefined") {
+        if (window.innerWidth < 1056 || !allowedPaths.includes(pathname)) {
+          setIsOpen(false);
+        }
+      }
+    };
+
+    checkConditions();
+
+    window.addEventListener("resize", checkConditions);
+
+    return () => {
+      window.removeEventListener("resize", checkConditions);
+    };
+  }, [pathname, allowedPaths, setIsOpen]);
   return (
     <div className="flex gap-y-6 xlg:gap-x-8 items-start xlg:items-center w-full">
       <div className="flex w-full items-center gap-x-2 justify-between lg:ml-20">
         <Link
           href="/
-          "
+         "
           className={clsx(
             "flex flex-col w-[15%] gap-y-1 lg:flex-row gap-x-4 items-center py-2 px-3 rounded-xl",
             isActive("/") ? "text-[--orange-50]" : ""

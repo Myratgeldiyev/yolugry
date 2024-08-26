@@ -1,15 +1,10 @@
-"use client";
-
-import { Icon } from "@/app/components/icon";
-import { TripCard } from "@/app/components/trip-card";
-import { IDriverTrips } from "@/services/driver-trip/interfaces";
-import { ITripResponse } from "@/services/trips/interfaces";
-import useClientTripStore from "@/shared/store/client-trip/ clientStore";
-import useDriverStore from "@/shared/store/driver-trip/driverTripsStore";
 import Image from "next/image";
-import Link from "next/link";
-import React from "react";
 import { Loading } from "./loading";
+import React from "react";
+import { IDriverTrips } from "@/services/driver-trip/interfaces";
+import useDriverStore from "@/shared/store/driver-trip/driverTripsStore";
+import { TripCard } from "@/app/components/trip-card";
+import useClientTripStore from "@/shared/store/client-trip/ clientStore";
 
 export const ActiveTrips = () => {
   const [driverTrips, setDriverTrips] = React.useState<IDriverTrips[]>([]);
@@ -24,13 +19,18 @@ export const ActiveTrips = () => {
 
     Promise.all([getDriverTrips(), getClientTrips()])
       .then(([driverTripsData, clientTripsData]) => {
-        setDriverTrips(driverTripsData);
-        setClientTrips(clientTripsData);
+        const activeDriverTrips = driverTripsData.filter(
+          (trip) =>
+            !["completed", "verifying", "cancelled"].includes(trip.status)
+        );
+        const activeClientTrips = clientTripsData.filter(
+          (trip) =>
+            !["completed", "verifying", "cancelled"].includes(trip.status)
+        );
+        setDriverTrips(activeDriverTrips);
+        setClientTrips(activeClientTrips);
 
-        if (
-          (driverTripsData.length === 0 || !driverTripsData) &&
-          (clientTripsData.length === 0 || !clientTripsData)
-        ) {
+        if (activeDriverTrips.length === 0 && activeClientTrips.length === 0) {
           setNotFound(true);
         } else {
           setNotFound(false);
@@ -46,42 +46,30 @@ export const ActiveTrips = () => {
   }, [getDriverTrips, getClientTrips]);
 
   return (
-    <div className="w-full h-full flex flex-col">
+    <div className="w-full max-h-[calc(100vh-20vh)] mt-1 pb-12 lg:pb-0 overflow-y-scroll flex flex-col">
       {loading ? (
         <Loading />
+      ) : notFound ? (
+        <div className="w-full flex flex-col gap-5 h-full items-center justify-center">
+          <Image
+            src="/my_trips.svg"
+            alt="empty"
+            width={100}
+            height={100}
+            className="w-full lg:w-[70%]"
+          />
+          <h3 className="text-center w-[70%] text-black text-[18px] lg:text-[24px] font-semibold">
+            Тут будут отображаться ваши отмененные поездки
+          </h3>
+        </div>
       ) : (
         <>
-          {notFound ? (
-            <div className="w-full flex flex-col gap-5 h-dvh  items-center justify-center">
-              <Image
-                src="/my_trips.svg"
-                alt="empty"
-                width={100}
-                height={100}
-                className="w-full lg:w-[70%]"
-              />
-              <h3 className="text-center w-[70%] text-black text-[18px] lg:text-[24px] font-semibold">
-                Тут будут отображаться ваши отмененные поездки
-              </h3>
-            </div>
-          ) : (
-            <>
-              {driverTrips?.map((result) => {
-                {
-                  if (result.status === "active") {
-                    return <TripCard data={driverTrips} />;
-                  }
-                }
-              })}
-              {clientTrips?.map((result) => {
-                {
-                  if (result.status === "active") {
-                    return <TripCard data={clientTrips} />;
-                  }
-                }
-              })}
-            </>
-          )}
+          {driverTrips.map((trip) => (
+            <TripCard key={trip.id} data={driverTrips} />
+          ))}
+          {clientTrips.map((trip) => (
+            <TripCard key={trip.id} data={clientTrips} />
+          ))}
         </>
       )}
     </div>

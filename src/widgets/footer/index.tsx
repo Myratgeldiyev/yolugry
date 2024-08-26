@@ -1,12 +1,13 @@
 import { Icon } from "@/app/components/icon";
 import { Container } from "@/shared/ui/container";
 import Image from "next/image";
+import Link from "next/link";
 
 export const Footer = () => {
   return (
     <div className="w-full absolute justify-center  bottom-0 hidden lg:flex flex-col py-12 max-h-[55%]  lg:max-h-[55%] xl:min-h-[55%] bg-white ">
       <Container>
-        <div className="flex items-center justify-between w-full h-full">
+        <div className="flex items-start justify-between w-full h-full">
           <div className="flex text-black flex-col w-[30%] gap-5">
             <Image
               src="/yollogo.png"
@@ -18,8 +19,12 @@ export const Footer = () => {
             <p className="">Пассажирам</p>
             <p className="">Водителям</p>
             <p className="">Пользовательское соглашение</p>
-            <p className="">Политика конфиденциальности</p>
-            <p className="">Обратная связь</p>
+            <Link href="terms-of-use" className="">
+              Политика конфиденциальности
+            </Link>
+            <Link href="/feedback" className="">
+              Обратная связь
+            </Link>
           </div>
           <div className="flex text-black flex-col  w-[30%] gap-5">
             <h1 className="xl:text-[18px] 2xl:text-[26px] font-semibold mb-2">

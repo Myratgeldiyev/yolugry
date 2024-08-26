@@ -44,3 +44,7 @@ export interface ICreateComment {
   text: string;
   time: string;
 }
+export interface IFeedback {
+  phone: string;
+  text: string;
+}

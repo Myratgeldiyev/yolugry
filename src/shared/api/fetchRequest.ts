@@ -5,6 +5,11 @@ interface FetchOptions extends RequestInit {
   headers?: Record<string, string>;
 }
 
+interface FetchError {
+  status: number;
+  message: string;
+}
+
 const fetchRequest = async <T>(
   url: string,
   options: FetchOptions = {},
@@ -38,6 +43,7 @@ const fetchRequest = async <T>(
       if (response.status === 401 && requiresAuth) {
         const newAccessToken = await sendRefreshToken(accessToken);
         if (newAccessToken) {
+          setAccessToken(newAccessToken.accessToken);
           const retryHeaders = {
             ...defaultHeaders,
             Authorization: `Bearer ${newAccessToken}`,
@@ -50,27 +56,37 @@ const fetchRequest = async <T>(
           });
 
           if (!retryResponse.ok) {
-            throw new Error("Failed to fetch after refreshing access token");
+            const errorMessage = await extractErrorMessage(retryResponse);
+            throw { status: retryResponse.status, message: errorMessage };
           }
 
           return retryResponse.json();
         } else {
-          throw new Error("Unable to refresh access token");
+          throw { status: 401, message: "Unable to refresh access token" };
         }
       } else {
-        let errorMessage = "Something went wrong";
-        try {
-          const error = await response.json();
-          errorMessage = error.message || errorMessage;
-        } catch (e) {}
-        throw new Error(errorMessage);
+        const errorMessage = await extractErrorMessage(response);
+        throw { status: response.status, message: errorMessage };
       }
     }
 
     return response.json();
-  } catch (error) {
+  } catch (error: any) {
     console.error("Fetch error:", error);
-    throw new Error("Network error");
+    if (error.status && error.message) {
+      throw error;
+    } else {
+      throw { status: 0, message: "Network error" };
+    }
+  }
+};
+
+const extractErrorMessage = async (response: Response): Promise<string> => {
+  try {
+    const errorData = await response.json();
+    return errorData.message || "Something went wrong";
+  } catch {
+    return "Something went wrong";
   }
 };
 

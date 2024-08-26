@@ -61,7 +61,7 @@ export const CancelTrip = ({
   }, [cancelReasons]);
 
   return (
-    <div className="absolute w-full flex flex-col h-full z-10 bg-white gap-3">
+    <div className="absolute w-full flex flex-col h-full justify-between z-10 bg-white gap-3">
       <div className="w-full flex-col flex gap-3">
         <div className="flex w-full items-center justify-between border-b pb-3 w-full">
           <div className="flex items-center gap-3 w-full">
@@ -121,21 +121,11 @@ export const CancelTrip = ({
           })}
         </div>
       </div>
-      <div className="flex w-full rounded-xl px-2 py-1 mt-3 items-center bg-[#ECECEC] justify-between">
-        <p className="w-full flex items-center px-5">
-          {val ? val : "Select a reason"}
-        </p>
-        <Button
-          icon={
-            <Icon
-              type="send"
-              className="w-6 h-6"
-              color={active ? "#000" : "#B4B4B6"}
-            />
-          }
-          onClick={handleSend}
-        />
-      </div>
+      <Button
+        title="Send"
+        className="w-full h-[55px] bg-[--black-100] !rounded-lg"
+        onClick={handleSend}
+      />
     </div>
   );
 };
