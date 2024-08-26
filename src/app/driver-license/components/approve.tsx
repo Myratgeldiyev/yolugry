@@ -1,39 +1,137 @@
-import { Button } from "@/app/components/button";
-import { Icon } from "@/app/components/icon";
-import Image from "next/image";
+import { Button } from '@/app/components/button'
+import { Icon } from '@/app/components/icon'
+import { IUserProfile } from '@/services/user/interfaces'
+import useUserStore from '@/shared/store/user/userStore'
+import Link from 'next/link'
+import { useRouter } from 'next/router'
+import React from 'react'
 interface P {}
 export const Approve = () => {
-  return (
-    <div className="flex flex-col w-full">
-      {/* side by side */}
-      <div className="flex items-center gap-3 mt-5 w-full">
-        <div className="flex items-center  gap-2 ">
-          <span className="bg-[--black-100]  rounded-full px-[9px] pb-[2px] flex items-center justify-center text-center text-white">
-            1
-          </span>
-          <p className="text-[18px] font-semibold flex  items-center">
-            Learn
-            <Icon type="new-arrow" className="w-4 h-4 ml-1" color="#000" />
-          </p>
-        </div>
-        <div className="flex items-center  gap-2 text-[#525866]">
-          <span className="bg-white border border-[#525866] rounded-full px-[9px] pb-[2px] flex items-center justify-center text-center ">
-            2
-          </span>
-          <p className="text-[18px]  flex  items-center">
-            Upload
-            <Icon type="new-arrow" className="w-4 h-4 ml-1" color="#525866" />
-          </p>
-        </div>
-        <div className="flex items-center  gap-2 text-[#525866]">
-          <span className="bg-white border border-[#525866] rounded-full px-[9px] pb-[2px] flex items-center justify-center text-center ">
-            3
-          </span>
-          <p className="text-[18px]  flex  items-center">Approve</p>
-        </div>
-      </div>
-      {/* Content */}
-      <div className="w-full flex flex-col gap-3 mt-8"></div>
-    </div>
-  );
-};
+	const [content, setContent] = React.useState<string>('pending')
+
+	const [user, setUser] = React.useState<IUserProfile>()
+	const getUser = useUserStore(state => state.getUser)
+
+	const renderContent = () => {
+		if (content === 'pending') {
+			return <Pending />
+		} else if (content === 'verified') {
+			return <Verified />
+		} else if (content === 'rejected') {
+			return <Rejected />
+		} else {
+			return <Pending />
+		}
+	}
+	React.useEffect(() => {
+		getUser().then(res => setUser(res))
+	}, [getUser])
+	React.useEffect(() => {
+		if (user?.driver_license_status === 'verified') {
+			setContent('verified')
+		} else if (user?.driver_license_status === 'rejected') {
+			setContent('rejected')
+		} else if (user?.driver_license_status === 'pending') {
+			setContent('pending')
+			console.log(user?.driver_license_status)
+		} else {
+			setContent('pending')
+			console.log(user?.driver_license_status)
+		}
+	}, [user?.driver_license_status])
+	return (
+		<div className='flex flex-col w-full'>
+			{/* side by side */}
+			<div className='flex items-center gap-3 mt-5 w-full'>
+				<div className='flex items-center gap-2 text-[#525866]'>
+					<Icon type='check-upload' className='w-7 h-7 ml-1' color='#525866' />
+					<p className='text-[18px] flex items-center'>
+						Driver license
+						<Icon type='new-arrow' className='w-4 h-4 ml-1' color='#525866' />
+					</p>
+				</div>
+				<div className='flex items-center gap-2 text-[#525866]'>
+					<Icon type='check-upload' className='w-7 h-7 ml-1' color='#525866' />
+					<p className='text-[18px] flex items-center'>
+						Selfie
+						<Icon type='new-arrow' className='w-4 h-4 ml-1' color='#525866' />
+					</p>
+				</div>
+				<div className='flex items-center gap-2 text-[#525866]'>
+					<span className='bg-[--black-100] text-white rounded-full px-[9px] pb-[2px] flex items-center justify-center text-center'>
+						3
+					</span>
+					<p className='text-[18px] flex items-center'>Approve</p>
+				</div>
+			</div>
+			{/* Content */}
+			<div className='w-full flex flex-col gap-3 mt-8'>{renderContent()}</div>
+		</div>
+	)
+}
+
+const Pending = () => {
+	return (
+		<div className='flex flex-col gap-6 w-full items-center justify-center'>
+			<div>
+				<Icon type='pending-driver' />
+			</div>
+			<p className='text-[##6B6B6B] text-center'>
+				Your verification is checking now, we need some time to recognate that
+				you are.
+			</p>
+			<Link href='/' className='w-full'>
+				<Button
+					title='Home'
+					className='!bg-[--black-100] w-full !rounded-lg h-[55px]'
+				/>
+			</Link>
+		</div>
+	)
+}
+const Verified = () => {
+	return (
+		<div className='flex flex-col gap-6 w-full items-center justify-center'>
+			<div>
+				<Icon type='verified-driver' />
+			</div>
+			<p className='text-[##6B6B6B] text-center'>
+				Congratulations your verification is approved
+			</p>
+			<Link href='/' className='w-full'>
+				<Button
+					title='Home'
+					className='!bg-[--black-100] w-full !rounded-lg h-[55px]'
+				/>
+			</Link>
+		</div>
+	)
+}
+const Rejected = () => {
+	const router = useRouter()
+
+	return (
+		<div className='flex flex-col gap-6 w-full items-center justify-center'>
+			<div>
+				<Icon type='rejected-driver' />
+			</div>
+			<p className='text-[#6B6B6B] text-center'>
+				Your verification is not approved. Due to the low quality of the photos
+				you uploaded, recognition was not possible. Try again.
+			</p>
+			<Link href='' className='w-full'>
+				<Button
+					onClick={() => router.replace(router.asPath)}
+					title='Try again'
+					className='!bg-[--black-100] w-full !rounded-lg h-[55px]'
+				/>
+			</Link>
+			<Link href='/' className='w-full'>
+				<Button
+					title='Home'
+					className='!border-[--black-100] border !text-[--black-100] w-full !rounded-lg h-[55px]'
+				/>
+			</Link>
+		</div>
+	)
+}
