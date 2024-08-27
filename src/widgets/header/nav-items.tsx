@@ -27,8 +27,8 @@ export const NavItems = () => {
   }, [accessToken]);
   return (
     <div className="flex md:flex-row flex-col gap-y-6 xlg:gap-x-8 items-start xlg:items-center ml-5 w-full justify-between">
-      <div className="flex items-center gap-x-8 lg:ml-20">
-        <Link
+      <div className="flex items-center gap-x-8 lg:ml-10">
+        {/* <Link
           href="/search"
           className="flex flex-row transtion-all duration-200 easi-in-out hover:bg-black/25 hover:bg-opacity-50  gap-x-4 items-center hover:bg- py-2 px-3 rounded-xl"
         >
@@ -37,7 +37,7 @@ export const NavItems = () => {
           <div className="text-[12px] lg:text-[16px] text-gray-600 md:text-white   xl:text-[14px]  transition-all duration-150  xl:pb-0   cursor-pointer font-semibold">
             Найти
           </div>
-        </Link>
+        </Link> */}
         <Link
           href={isRegistered ? "/add-trip" : "/register"}
           className="flex flex-row transtion-all duration-200 easi-in-out  gap-x-4 py-2 px-3 rounded-xl  items-center hover:bg-black/25 hover:bg-opacity-50"

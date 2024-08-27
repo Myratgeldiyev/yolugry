@@ -38,15 +38,11 @@ export const SearchHistory = ({ className }: P) => {
                 <Link
                   href={`/search/trips?fn=${his.from_city.name}&from_cityId=${his.from_city.id}&tn=${his.to_city.name}&to_cityId=${his.to_city.id}&db=${his.date}&seats=${his.person_count}`}
                   key={his.id}
-                  className="text-[--orange-50] flex items-center gap-3 hover:text-black transition-all duration-150 ease-in-out"
+                  className="text-[--black-100] flex items-center gap-3 hover:text-black transition-all duration-150 ease-in-out"
                   onMouseOver={() => setActiveId(his.id)}
                   onMouseOut={() => setActiveId(null)}
                 >
-                  <Icon
-                    type="time"
-                    className="w-4 h-4"
-                    color={activeId === his.id ? "#000" : "#f6a643"}
-                  />
+                  <Icon type="history" className="w-4 h-4" color="#999999" />
                   <p>
                     {his.from_city.name} - {his.to_city.name}
                   </p>

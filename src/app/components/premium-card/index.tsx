@@ -62,7 +62,7 @@ export const PremiumCard = () => {
                 </div>
               </div>
               <div className="flex items-center w-full">
-                <div className="relative w-[60px] h-[60px] lg:w-[100px] lg:h-[100px] mt-4 flex items-center justify-center">
+                <div className="relative w-[80px] h-[80px] lg:w-[110px] lg:h-[110px] mt-4 flex items-center justify-center">
                   <svg
                     className="absolute w-full h-full -rotate-90"
                     viewBox="0 0 36 36"
@@ -94,36 +94,44 @@ export const PremiumCard = () => {
                     </span>
                   </div>
                 </div>
-                <p className="ml-5">{durationInDays} days left</p>
+                <p style={{ color: strokeColor }} className="ml-5 text-[22px]">
+                  {durationInDays} days left
+                </p>
               </div>
             </div>
           )}
         </>
       ) : (
-        <Link
-          href="/premium"
-          className="w-full flex items-center justify-between bg-white rounded-2xl"
-        >
-          <Image
-            src="/Group 8.svg"
-            alt="group"
-            className="w-[40px] h-[60px]"
-            width={80}
-            height={80}
-          />
-          <Button
-            title="Get premium"
-            className="!text-black font-semibold"
-            icon={<Icon type="pre-star" className="" />}
-          />
-          <Image
-            src="/Group 9.svg"
-            alt="group"
-            className="w-[40px] h-[60px]"
-            width={80}
-            height={80}
-          />
-        </Link>
+        <div>
+          {isLoading ? (
+            <div className="flex w-full min-h-[70px] lg:min-h-[70px] flex-col bg-gray-100 animate-pulse gap-3 p-5 rounded-2xl"></div>
+          ) : (
+            <Link
+              href="/premium"
+              className="w-full flex items-center justify-between bg-white rounded-2xl"
+            >
+              <Image
+                src="/Group 8.svg"
+                alt="group"
+                className="w-[40px] h-[60px]"
+                width={80}
+                height={80}
+              />
+              <Button
+                title="Get premium"
+                className="!text-black font-semibold"
+                icon={<Icon type="pre-star" className="" />}
+              />
+              <Image
+                src="/Group 9.svg"
+                alt="group"
+                className="w-[40px] h-[60px]"
+                width={80}
+                height={80}
+              />
+            </Link>
+          )}
+        </div>
       )}
     </>
   );

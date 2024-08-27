@@ -110,8 +110,8 @@ export const EditUser = () => {
           </div>
           <div className="flex items-center gap-3 mt-5">
             <Button
-              title="Delete account"
-              className="w-full h-[50px] !border border-gray-400 !rounded-xl !text-[--black-100] text-[16px]  font-medium"
+              title="Discard"
+              className="w-full h-[50px] !border !border-gray-400 !rounded-xl !text-[--black-100] text-[16px]  font-medium"
             />
 
             <Button
