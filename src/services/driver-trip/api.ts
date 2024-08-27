@@ -53,9 +53,27 @@ export const createTrip = async (data: FormData): Promise<IDriverTrips> => {
   });
   return response;
 };
+
+export const cancelDriverTrip = async (
+  id: string,
+  data: FormData
+): Promise<IDriverTrips> => {
+  const url = `${BASE_URL}api/v1/driver-trips/${id}/status`;
+  const response = fetchRequest<IDriverTrips>(url, {
+    method: "POST",
+    body: data,
+  });
+  return response;
+};
 export const getDriverTrip = async (id: string): Promise<ITripResponse> => {
   const url = `${BASE_URL}api/v1/driver-trips/${id}`;
   return fetchRequest<ITripResponse>(url, {});
+};
+export const deleteDriverTrip = async (id: string): Promise<void> => {
+  const url = `${BASE_URL}api/v1/driver-trips/${id}`;
+  return fetchRequest<void>(url, {
+    method: "DELETE",
+  });
 };
 export const getDriverTripHistoryById = async (
   id: string

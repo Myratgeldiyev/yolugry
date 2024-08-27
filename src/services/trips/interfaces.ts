@@ -84,16 +84,49 @@ export interface ITripResponse {
     verified: boolean;
   };
   car: {
-    id: number;
-    brand: string;
-    model: string;
-    year: number;
-    number: string;
-    thumbnail: string;
+    id: string;
+    model: {
+      id: string;
+      brand: {
+        id: string;
+        icon: string;
+        name: string;
+      };
+      name: string;
+    };
+    photos: string;
+    seats: string;
+    year: string;
+    number: boolean;
   };
 
   is_client: boolean;
   is_driver: boolean;
+  book_requests: [];
+  passengers: [
+    {
+      id: string;
+      user: {
+        phone: string;
+        id: string;
+        first_name: string;
+        level: string;
+        avatar: string;
+        about: string;
+        created_at: string;
+        received_comments: [];
+        completed_trips_as_driver: string;
+        completed_trips_as_passenger: string;
+        passport_verified: boolean;
+        driver_license_verified: boolean;
+        verified: boolean;
+        is_online: boolean;
+        last_seen: string;
+        person_count: string;
+      };
+    }
+  ];
+
   status: string;
   date: string;
   start_time: string;

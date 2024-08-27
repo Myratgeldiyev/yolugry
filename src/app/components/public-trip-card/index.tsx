@@ -17,7 +17,7 @@ export const PublicTripCard: FC<P> = ({ data, status }) => {
       {data?.results.map((trip) => {
         return (
           <Link
-            href={`/trip/source?id=${trip.id}`}
+            href={`/trip/source?id=${trip.id}&isDriver=${trip.is_driver}`}
             className="w-full min-h-[180px] justify-center flex flex-col px-4 xl:px-7 py-4 bg-white rounded-2xl shadow-lg border mt-5 cursor-pointer hover:border-[--brand-100] "
             key={trip.id}
           >

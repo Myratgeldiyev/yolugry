@@ -6,16 +6,22 @@ import { Icon } from "../icon";
 import useTripsStore from "@/shared/store/trips/tripsStore";
 import React, { useState } from "react";
 import { ITripResponse } from "@/services/trips/interfaces";
-import { usePathname, useSearchParams } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import useClientTripStore from "@/shared/store/client-trip/ clientStore";
 import useDriverStore from "@/shared/store/driver-trip/driverTripsStore";
 import { BaseSkeleton } from "@/shared/ui/loading-skeleton";
 import { time } from "console";
-import { IDriverRequest } from "@/services/driver-trip/interfaces";
+import {
+  IDriverRequest,
+  IDriverTrips,
+} from "@/services/driver-trip/interfaces";
 import { DriverBookRequest } from "../driver-book-request";
 import { SendReqModal } from "../send-req-modal";
 import { CancelTrip } from "../cancel-trip";
+import { stat } from "fs";
+import { cancelTrip } from "@/services/client-trip/api";
+import { cancelDriverTrip } from "@/services/driver-trip/api";
 
 export const TripInfo = () => {
   const [tripId, setTripId] = React.useState<string>("");
@@ -29,17 +35,39 @@ export const TripInfo = () => {
   const [loading, setLoading] = React.useState<boolean>(true);
   const [requests, setRequests] = React.useState<IDriverRequest[]>([]);
   const [notfound, setNotFound] = React.useState<boolean>(false);
-  const getBookReq = useDriverStore((state) => state.getDriverBookReqs);
-
   const searchparams = useSearchParams();
+  const { replace } = useRouter();
   const id = searchparams.get("id") || "";
+  const isDriver = searchparams.get("isDriver") || "";
+  const deleteTrip = useDriverStore((state) => state.deleteTrip);
+  const getBookReq = useDriverStore((state) => state.getDriverBookReqs);
   const getTripById = useTripsStore((state) => state.getTripById);
+  const getDriverTrip = useDriverStore((state) => state.getDriverTripById);
   const getClientTripHistoryById = useClientTripStore(
     (state) => state.getClientTripHistoryById
   );
   const getDriverTripHistoryById = useDriverStore(
     (state) => state.getDriverTripHistoryById
   );
+  // Driver for requests
+  const handleShowReq = (id: string, tripId: string) => {
+    setUserId(id);
+    setTripId(tripId);
+    console.log(tripId);
+    setIsOpenShow(true);
+  };
+  // For driver delete the trip
+  const handleDeleteDriverTrip = (id: string) => {
+    deleteTrip(id);
+    replace("/trips");
+  };
+  // For driver cancel the trip
+  const handleCancelDriverTrip = (id: string) => {
+    const data = new FormData();
+    data.append("status", "cancelled");
+    cancelDriverTrip(id, data);
+    replace("/trips");
+  };
   React.useEffect(() => {
     if (trip?.is_driver) {
       getBookReq(id).then((requests) => setRequests(requests));
@@ -49,25 +77,31 @@ export const TripInfo = () => {
     }
   }, [getBookReq, id, requests.length, trip?.is_driver]);
 
-  const handleShowReq = (id: string, tripId: string) => {
-    setUserId(id);
-    setTripId(tripId);
-    console.log(tripId);
-    setIsOpenShow(true);
-  };
-
   React.useEffect(() => {
-    getTripById(id).then((trip) => setTrip(trip));
-    if (trip?.status === "completed" || "cancelled") {
-      getDriverTripHistoryById(id).then((trip) => setTrip(trip));
+    if (isDriver === "true") {
+      getDriverTrip(id).then((trip) => setTrip(trip));
+      if (trip?.status === "completed" || "cancelled") {
+        getDriverTripHistoryById(id).then((trip) => setTrip(trip));
+      }
+    } else if (isDriver === "false") {
+      getTripById(id).then((trip) => setTrip(trip));
+      if (trip?.status === "completed" || "cancelled") {
+        getClientTripHistoryById(id).then((trip) => setTrip(trip));
+      }
     }
 
     setLoading(false);
-  }, [getTripById, getClientTripHistoryById, client, trip?.status, id]);
+  }, [
+    isDriver,
+    getDriverTrip,
+    getTripById,
+    getClientTripHistoryById,
+    client,
+    trip?.status,
+    id,
+  ]);
   React.useEffect(() => {
     if (trip) {
-      console.log("is_driver ", trip?.is_driver);
-
       if (trip.is_driver === true) {
         setClient(false);
       } else if (trip.is_driver === false) {
@@ -126,7 +160,7 @@ export const TripInfo = () => {
               </div>
               {button}
               <div className="flex w-full gap-2 items-center mt-5 relative">
-                <Icon type="desk-way" />
+                <Icon type="desk-way" color="#f6a643" />
                 <div className="flex flex-col w-full  relative">
                   <div className="flex w-full items-center ">
                     <div className="flex items-center gap-2">
@@ -217,14 +251,43 @@ export const TripInfo = () => {
               Нет запросов на поездку
             </p> */}
               </div>
-              <div className="flex w-full flex-col gap-3 mt-5 border-b pb-3">
-                <h3 className="text-[18px] lg:text-[22px] font-semibold">
-                  Пассажиры
-                </h3>
-                <p className="text-[--gray-150]  lg:text-[18px]">
-                  Нет пассажиров
-                </p>
-              </div>
+              {isDriver === "true" && (
+                <div className="flex w-full flex-col gap-3 mt-5 border-b pb-3">
+                  <h3 className="text-[18px] lg:text-[22px] font-semibold">
+                    Пассажиры
+                  </h3>
+
+                  {trip?.passengers.map((passenger) => {
+                    return (
+                      <Link
+                        key={passenger.id}
+                        href={`/show-driver/client?id=${passenger.user.id}`}
+                        className="flex items-center w-full justify-between cursor-pointer"
+                      >
+                        <div className="flex gap-5 items-center">
+                          <Image
+                            src={passenger.user.avatar || "/user-avatar.svg"}
+                            alt="user"
+                            className="w-[40px] lg:w-[60px] h-[40px] lg:h-[60px] rounded-full"
+                            width={80}
+                            height={80}
+                          />
+                          <h3 className="font-semibold">
+                            {" "}
+                            {passenger.user.first_name}
+                          </h3>
+                        </div>
+                        <Icon
+                          type="arrow-right"
+                          color="#000"
+                          className="w-9 lg:w-12 h-9 lg:h-12"
+                        />
+                      </Link>
+                    );
+                  })}
+                </div>
+              )}
+
               <div className="flex w-full flex-col gap-3 mt-5 ">
                 <h3 className="text-[18px] lg:text-[22px] font-semibold">
                   Водитель
@@ -241,7 +304,9 @@ export const TripInfo = () => {
                       width={80}
                       height={80}
                     />
-                    <h3 className="text-[18px] font-semibold">Yunus</h3>
+                    <h3 className="text-[18px] font-semibold">
+                      {trip?.driver.first_name}
+                    </h3>
                   </div>
                   <Icon
                     type="arrow-right"
@@ -251,14 +316,16 @@ export const TripInfo = () => {
                 </Link>
                 <div className="flex items-center w-full mt-3 justify-between cursor-pointer">
                   <div className="flex gap-5 items-center">
-                    <Icon
-                      type="car"
-                      className="w-6 h-6 ml-1 lg:w-8 lg:h-8 "
-                      color="#000"
-                    />
+                    <div className="w-[40px] lg:w-[60px] ">
+                      <Icon
+                        type="car"
+                        className="w-8 h-8 ml-1 lg:w-12 lg:h-12 "
+                        color="#000"
+                      />
+                    </div>
 
-                    <h3 className="text-[18px] font-semibold">
-                      {/* {trip?.car.brand} , {trip?.car.model} */}
+                    <h3 className="text-[18px]  font-semibold">
+                      {trip?.car.model.name},{trip?.car.model.brand.name}
                     </h3>
                   </div>
                 </div>
@@ -294,6 +361,24 @@ export const TripInfo = () => {
                         />
                       </Link>
                     </>
+                  )}
+                  {isDriver === "true" && (
+                    <div className="flex flex-col w-full">
+                      <Button
+                        title="Delete"
+                        className="w-full !text-red-500"
+                        onClick={() =>
+                          handleDeleteDriverTrip(trip?.id.toString() || "")
+                        }
+                      />
+                      <Button
+                        title="Cancel"
+                        className="w-full !text-red-500"
+                        onClick={() =>
+                          handleCancelDriverTrip(trip?.id.toString() || "")
+                        }
+                      />
+                    </div>
                   )}
                 </div>
               )}
