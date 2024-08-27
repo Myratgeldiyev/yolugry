@@ -2,7 +2,6 @@ import { Container } from "@/shared/ui/container";
 import { Sidebar } from "@/widgets/sidebar";
 import Link from "next/link";
 import { Icon } from "../components/icon";
-import { Chat } from "./components/chat";
 
 export default function ChatPage() {
   return (
@@ -20,9 +19,7 @@ export default function ChatPage() {
           <h3 className="font-semibold">Профиль</h3>
           <h3 className="text-white">Профиль</h3>
         </div>
-        <div className="w-full mt-10 lg:mt-0 lg:w-[45%] lg:overflow-y-none overflow-y-scroll max-h-[850px] lg:min-h-screen shadow-md flex flex-col bg-white rounded-3xl py-8 px-7">
-          <Chat />
-        </div>
+        <div className="w-full mt-10 lg:mt-0 lg:w-[45%] lg:overflow-y-none overflow-y-scroll max-h-[850px] lg:min-h-screen shadow-md flex flex-col bg-white rounded-3xl py-8 px-7"></div>
       </div>
     </Container>
   );
