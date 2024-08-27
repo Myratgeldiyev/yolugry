@@ -6,51 +6,65 @@ import useDriverStore from "@/shared/store/driver-trip/driverTripsStore";
 import { TripCard } from "@/app/components/trip-card";
 import useClientTripStore from "@/shared/store/client-trip/ clientStore";
 
-export const ActiveTrips = () => {
+interface P {
+  filter: string;
+}
+
+export const ActiveTrips = ({ filter }: P) => {
   const [driverTrips, setDriverTrips] = React.useState<IDriverTrips[]>([]);
   const [clientTrips, setClientTrips] = React.useState<IDriverTrips[]>([]);
   const [loading, setLoading] = React.useState<boolean>(true);
   const [notFound, setNotFound] = React.useState<boolean>(false);
+
   const getDriverTrips = useDriverStore((state) => state.getDriverTrips);
   const getClientTrips = useClientTripStore((state) => state.getClientsTrips);
 
   React.useEffect(() => {
     setLoading(true);
+    setNotFound(false);
 
-    Promise.all([getDriverTrips(), getClientTrips()])
-      .then(([driverTripsData, clientTripsData]) => {
-        const activeDriverTrips = driverTripsData.filter(
-          (trip) =>
-            !["completed", "verifying", "cancelled"].includes(trip.status)
-        );
-        const activeClientTrips = clientTripsData.filter(
-          (trip) =>
-            !["completed", "verifying", "cancelled"].includes(trip.status)
-        );
-        setDriverTrips(activeDriverTrips);
-        setClientTrips(activeClientTrips);
-
-        if (activeDriverTrips.length === 0 && activeClientTrips.length === 0) {
-          setNotFound(true);
+    const fetchTrips = async () => {
+      try {
+        if (filter === "driver") {
+          const driverTripsData = await getDriverTrips();
+          const activeDriverTrips = driverTripsData.filter(
+            (trip) =>
+              !["completed", "verifying", "cancelled"].includes(trip.status)
+          );
+          setDriverTrips(activeDriverTrips);
+          setClientTrips([]);
+          setNotFound(activeDriverTrips.length === 0);
+        } else if (filter === "client") {
+          const clientTripsData = await getClientTrips();
+          const activeClientTrips = clientTripsData.filter(
+            (trip) =>
+              !["completed", "verifying", "cancelled"].includes(trip.status)
+          );
+          setClientTrips(activeClientTrips);
+          setDriverTrips([]);
+          setNotFound(activeClientTrips.length === 0);
         } else {
-          setNotFound(false);
+          setDriverTrips([]);
+          setClientTrips([]);
+          setNotFound(true);
         }
-      })
-      .catch((error) => {
+      } catch (error) {
         console.error("Error fetching trips:", error);
         setNotFound(true);
-      })
-      .finally(() => {
+      } finally {
         setLoading(false);
-      });
-  }, [getDriverTrips, getClientTrips]);
+      }
+    };
+
+    fetchTrips();
+  }, [filter, getDriverTrips, getClientTrips]);
 
   return (
     <div className="w-full max-h-[calc(100vh-20vh)] mt-1 pb-12 lg:pb-0 overflow-y-scroll flex flex-col">
       {loading ? (
         <Loading />
       ) : notFound ? (
-        <div className="w-full flex flex-col gap-5 h-full items-center justify-center">
+        <div className="w-full flex flex-col gap-5 h-full lg:mt-8 items-center justify-center">
           <Image
             src="/my_trips.svg"
             alt="empty"
@@ -64,12 +78,14 @@ export const ActiveTrips = () => {
         </div>
       ) : (
         <>
-          {driverTrips.map((trip) => (
-            <TripCard key={trip.id} data={driverTrips} />
-          ))}
-          {clientTrips.map((trip) => (
-            <TripCard key={trip.id} data={clientTrips} />
-          ))}
+          {filter === "driver" &&
+            driverTrips.map((_, idx) => (
+              <TripCard key={idx} data={driverTrips} />
+            ))}
+          {filter === "client" &&
+            clientTrips.map((_, idx) => (
+              <TripCard key={idx} data={driverTrips} />
+            ))}
         </>
       )}
     </div>

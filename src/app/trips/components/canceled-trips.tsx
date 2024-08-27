@@ -3,15 +3,17 @@
 import { Icon } from "@/app/components/icon";
 import { TripCard } from "@/app/components/trip-card";
 import { IDriverTrips } from "@/services/driver-trip/interfaces";
-import { ITripResponse } from "@/services/trips/interfaces";
-import useClientTripStore from "@/shared/store/client-trip/ clientStore";
 import useDriverStore from "@/shared/store/driver-trip/driverTripsStore";
 import Image from "next/image";
-import Link from "next/link";
 import React from "react";
 import { Loading } from "./loading";
+import useClientTripStore from "@/shared/store/client-trip/ clientStore";
 
-export const CanceledTrips = () => {
+interface P {
+  filter: string;
+}
+
+export const CanceledTrips = ({ filter }: P) => {
   const [cancelledDriverTrips, setCancelledDriverTrips] = React.useState<
     IDriverTrips[]
   >([]);
@@ -30,32 +32,41 @@ export const CanceledTrips = () => {
 
   React.useEffect(() => {
     setLoading(true);
+    setNotFound(false);
 
-    Promise.all([getDriverTripHistory(), getClientTripHistory()])
-      .then(([driverTripsData, clientTripsData]) => {
-        const cancelledDriverTripsData = driverTripsData.filter(
-          (trip) => trip.status === "cancelled"
-        );
-        const cancelledClientTripsData = clientTripsData.filter(
-          (trip) => trip.status === "cancelled"
-        );
-
-        setCancelledDriverTrips(cancelledDriverTripsData);
-        setCancelledClientTrips(cancelledClientTripsData);
-
-        if (
-          cancelledDriverTripsData.length === 0 &&
-          cancelledClientTripsData.length === 0
-        ) {
-          setNotFound(true);
+    const fetchTrips = async () => {
+      try {
+        if (filter === "driver") {
+          const driverTripsData = await getDriverTripHistory();
+          const cancelledDriverTripsData = driverTripsData.filter(
+            (trip) => trip.status === "cancelled"
+          );
+          setCancelledDriverTrips(cancelledDriverTripsData);
+          setCancelledClientTrips([]);
+          setNotFound(cancelledDriverTripsData.length === 0);
+        } else if (filter === "client") {
+          const clientTripsData = await getClientTripHistory();
+          const cancelledClientTripsData = clientTripsData.filter(
+            (trip) => trip.status === "cancelled"
+          );
+          setCancelledClientTrips(cancelledClientTripsData);
+          setCancelledDriverTrips([]);
+          setNotFound(cancelledClientTripsData.length === 0);
         } else {
-          setNotFound(false);
+          setCancelledDriverTrips([]);
+          setCancelledClientTrips([]);
+          setNotFound(true);
         }
-      })
-      .finally(() => {
+      } catch (error) {
+        console.error("Error fetching trips:", error);
+        setNotFound(true);
+      } finally {
         setLoading(false);
-      });
-  }, [getDriverTripHistory, getClientTripHistory]);
+      }
+    };
+
+    fetchTrips();
+  }, [filter, getDriverTripHistory, getClientTripHistory]);
 
   return (
     <div className="w-full max-h-[calc(100vh-20vh)] mt-1 pb-12 lg:pb-0 h-full flex flex-col">
@@ -78,12 +89,14 @@ export const CanceledTrips = () => {
             </div>
           ) : (
             <>
-              {cancelledDriverTrips.map((result) => (
-                <TripCard key={result.id} data={cancelledDriverTrips} />
-              ))}
-              {cancelledClientTrips.map((result) => (
-                <TripCard key={result.id} data={cancelledDriverTrips} />
-              ))}
+              {filter === "driver" &&
+                cancelledDriverTrips.map((_, idx) => (
+                  <TripCard key={idx} data={cancelledDriverTrips} />
+                ))}
+              {filter === "client" &&
+                cancelledClientTrips.map((_, idx) => (
+                  <TripCard key={idx} data={cancelledClientTrips} />
+                ))}
             </>
           )}
         </>
