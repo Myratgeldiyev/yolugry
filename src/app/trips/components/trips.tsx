@@ -9,12 +9,13 @@ import { getAccessToken } from "@/shared/lib/cookies/token";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
+import { Filter } from "./filter";
 
 export const Trips = () => {
   const [isActive, setIsActive] = React.useState<boolean>(true);
   const [isEnded, setIsEnded] = React.useState<boolean>(false);
   const [isCanceled, setIsCanceled] = React.useState<boolean>(false);
-
+  const [filter, setFilter] = React.useState<string>("driver");
   const handleSetActive = () => {
     setIsActive(true);
     setIsEnded(false);
@@ -35,16 +36,21 @@ export const Trips = () => {
 
   let content;
   if (isActive) {
-    content = <ActiveTrips />;
+    content = <ActiveTrips filter={filter} />;
   } else if (isEnded) {
-    content = <FinishedTrips />;
+    content = <FinishedTrips filter={filter} />;
   } else if (isCanceled) {
-    content = <CanceledTrips />;
+    content = <CanceledTrips filter={filter} />;
   }
 
   return (
-    <div className="flex flex-col w-full h-full">
-      <h1 className="text-[22px] lg:text-[36px] font-semibold">Поездки</h1>
+    <div className="flex flex-col w-full mt-3 h-full">
+      <div className="flex w-full items-center justify-between">
+        <h1 className="text-[22px] lg:text-[36px] font-semibold">Поездки</h1>
+        <div className="w-[40%] max-w-[200px] lg:w-[20%]">
+          <Filter setFilter={setFilter} />
+        </div>
+      </div>
       <div className="flex w-full mt-5 bg-white lg:bg-[#e3e3e3] p-1 gap-1 rounded-lg justify-between items-center">
         <Button
           title="Активные"
@@ -71,7 +77,7 @@ export const Trips = () => {
           onClick={handleSetCanceled}
         />
       </div>
-      <div className="w-full h-full">{content}</div>
+      <div className="w-full lg:h-[calc(100vh-38vh)]">{content}</div>
     </div>
   );
 };

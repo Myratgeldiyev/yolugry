@@ -5,6 +5,7 @@ import { Icon } from "@/app/components/icon";
 import { IUserCarResponse } from "@/services/user/interfaces";
 import useUserStore from "@/shared/store/user/userStore";
 import Image from "next/image";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import React from "react";
 interface P {
@@ -48,12 +49,13 @@ export const UserCar = ({ setValue }: P) => {
           </div>
         </div>
       ) : (
-        <Button
-          title="Add car"
-          icon={<Icon type="add circle" color="#000" className="" />}
-          className="!self-start !text-black !px-1 "
-          onClick={() => router.push("car")}
-        />
+        <Link href="/car">
+          <Button
+            title="Add car"
+            icon={<Icon type="add circle" color="#000" className="" />}
+            className="!self-start !text-black !px-1 "
+          />
+        </Link>
       )}
     </div>
   );
