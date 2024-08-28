@@ -21,6 +21,7 @@ messaging.onBackgroundMessage(function (payload) {
     "[firebase-messaging-sw.js] Background Message received ",
     payload
   );
+
   const notificationTitle = payload.notification.title;
   const notificationOptions = {
     body: payload.notification.body,

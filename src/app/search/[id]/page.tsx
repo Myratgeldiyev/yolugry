@@ -8,7 +8,10 @@ import { Trips } from "../components/trips";
 
 export default function TripsPage() {
   const [isOpenSort, setIsOpenSort] = useState<boolean>(false);
-
+  const [filterValue, setIsFilterValue] = React.useState<string>("");
+  const [filterGoingTimeFrom, setIsFilterGoingfrom] =
+    React.useState<string>("");
+  const [filterGoingTimeTo, setIsFilterGoingTo] = React.useState<string>("");
   useEffect(() => {
     if (typeof window !== "undefined") {
       const handleResize = () => {
@@ -29,8 +32,20 @@ export default function TripsPage() {
       </div>
       <Container>
         <div className="flex  lg:mt-[120px] fixed lg:static left-0  h-screen z-30 w-full gap-x-8">
-          <Sort setIsOpen={setIsOpenSort} isOpen={isOpenSort} />
-          <Trips setIsOpen={setIsOpenSort} isOpen={isOpenSort} />
+          <Sort
+            setGoingTimeFrom={setIsFilterGoingfrom}
+            setGoingTimeTo={setIsFilterGoingTo}
+            setIsOpen={setIsOpenSort}
+            isOpen={isOpenSort}
+            setIsFilterValue={setIsFilterValue}
+          />
+          <Trips
+            setIsOpen={setIsOpenSort}
+            isOpen={isOpenSort}
+            filterValue={filterValue}
+            filterGoingTimeFrom={filterGoingTimeFrom}
+            filterGoingTimeTo={filterGoingTimeTo}
+          />
         </div>
       </Container>
     </div>

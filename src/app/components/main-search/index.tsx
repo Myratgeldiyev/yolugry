@@ -35,7 +35,7 @@ export const MainSearch = ({ className }: P) => {
   const [destinationModal, setDestinationModal] = useState<boolean>(false);
   const [isOpenPassenger, setIsOpenPassenger] = useState<boolean>(false);
   const [pasNum, setPasNum] = useState<number>(1);
-  const [addColor, setAddColor] = useState<string>("#01aff5");
+  const [addColor, setAddColor] = useState<string>("#f6a643");
   const [minColor, setMinColor] = useState<string>("#6f8b90");
   const cityRef = useRef<HTMLInputElement>(null);
   const destinationRef = useRef<HTMLInputElement>(null);
@@ -48,11 +48,11 @@ export const MainSearch = ({ className }: P) => {
   const handleAddPasNum = () => {
     if (pasNum < 8) {
       setPasNum(pasNum + 1);
-      setMinColor("#01aff5");
+      setMinColor("#f6a643");
       if (pasNum + 1 === 8) {
         setAddColor("#6f8b90");
       } else {
-        setAddColor("#01aff5");
+        setAddColor("#f6a643");
       }
     }
   };
@@ -65,8 +65,8 @@ export const MainSearch = ({ className }: P) => {
       } else if (pasNum < 1) {
         setMinColor("#6f8b90");
       } else {
-        setMinColor("#01aff5");
-        setAddColor("#01aff5");
+        setMinColor("#f6a643");
+        setAddColor("#f6a643");
       }
     }
   };
