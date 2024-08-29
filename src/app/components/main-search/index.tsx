@@ -165,7 +165,7 @@ export const MainSearch = ({ className }: P) => {
         )}
       >
         <Container>
-          <div className="flex flex-col h-[55px] self-center xlg:flex-row ">
+          <div className="flex flex-colz h-[55px] self-center xlg:flex-row ">
             <div className="flex flex-col h-[55px] self-center xlg:flex-row bg-white mx-auto rounded-2xl w-full xlg:shadow-lg shadow-xl xlg:p-0 pt-3">
               <div
                 className={clsx(

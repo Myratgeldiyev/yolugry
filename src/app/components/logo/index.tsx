@@ -25,7 +25,7 @@ export const Logo = () => {
   return (
     <Link className="text-white text-[26px] font-semibold !w-[200px]" href="/">
       <Image
-        src={logos?.logo || ""}
+        src={logos?.logo || "/yollogo.png"}
         alt="logo"
         width={100}
         height={100}

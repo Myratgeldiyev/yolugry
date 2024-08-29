@@ -87,12 +87,6 @@ export const Price = ({ setValue }: P) => {
             </div>
           </div>
         </div>
-        <button
-          className="xlg:hidden bg-[--brand-100] w-full bottom-[-40px] left-0 h-[40px] absolute items-center rounded-br-2xl rounded-bl-2xl pt-3 flex justify-center"
-          onClick={() => setIsOpen(false)}
-        >
-          <p className="text-[22px] text-white">Next</p>
-        </button>
       </div>
     </div>
   );

@@ -58,19 +58,19 @@ export const FillInformation = () => {
       let accessToken = getAccessToken();
       let refreshToken = getRefreshToken();
 
-      if (!accessToken && refreshToken) {
-        const refreshResponse = await refreshAccessToken(refreshToken);
-        if (refreshResponse && "accessToken" in refreshResponse) {
-          accessToken = refreshResponse.accessToken;
-          setAccessToken(accessToken); //
-        } else {
-          removeAccessToken();
-          removeRefreshToken();
-          throw new Error(
-            "Failed to refresh access token. Please log in again."
-          );
-        }
-      }
+      // if (!accessToken && refreshToken) {
+      //   const refreshResponse = await refreshAccessToken(refreshToken);
+      //   if (refreshResponse && "accessToken" in refreshResponse) {
+      //     accessToken = refreshResponse.accessToken;
+      //     setAccessToken(accessToken); //
+      //   } else {
+      //     removeAccessToken();
+      //     removeRefreshToken();
+      //     throw new Error(
+      //       "Failed to refresh access token. Please log in again."
+      //     );
+      //   }
+      // }
 
       if (!accessToken) {
         throw new Error("Access token is missing");

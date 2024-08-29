@@ -3,6 +3,9 @@ import { Banner } from "./components/banner";
 import { ServiceAd } from "./components/service-ad";
 import { Footer } from "@/widgets/footer";
 import Notification from "./components/notification";
+import { Container } from "@/shared/ui/container";
+import { BaseSkeleton } from "@/shared/ui/loading-skeleton";
+import Loading from "./loading";
 
 export default function Home() {
   return (
