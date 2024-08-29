@@ -6,27 +6,28 @@ import clsx from "clsx";
 import { useEffect, useState } from "react";
 
 const planlist = [
-  { icon: "time", name: "Самые ранние поездки" },
-  { icon: "database", name: "Самые дешевые поездки" },
-  { icon: "walk", name: "Близко к месту отправления" },
-  { icon: "walk", name: "Близко к месту прибытия" },
-  { icon: "timer-sand", name: "Самые короткие поездки" },
+  { icon: "time", name: "Самые ранние поездки", type: "-price" },
+  { icon: "database", name: "Самые дешевые поездки", type: "price" },
 ];
 const checkList = [
-  { number: "9", name: "12:01-18:00" },
-  { number: "3", name: "После 18:00" },
+  { number: "9", name: "12:00-18:00", valueFrom: "12:00", valueTo: "18:00" },
+  { number: "3", name: "После 18:00", valueFrom: "18:00", valueTo: "22:00" },
 ];
-const facialaityList = [
-  { number: "4", name: "Максимум двое сзади" },
-  { number: "1", name: "Мгновенное бронирование" },
-  { number: "4", name: "Можно курить" },
-  { number: "3", name: "Можно с животными" },
-];
+
 interface P {
   isOpen: boolean;
   setIsOpen: (isOpen: boolean) => void;
+  setIsFilterValue: (val: string) => void;
+  setGoingTimeFrom: (val: string) => void;
+  setGoingTimeTo: (val: string) => void;
 }
-export const Sort = ({ setIsOpen, isOpen }: P) => {
+export const Sort = ({
+  setIsOpen,
+  isOpen,
+  setIsFilterValue,
+  setGoingTimeFrom,
+  setGoingTimeTo,
+}: P) => {
   const [animate, setAnimate] = useState<string>("");
 
   useEffect(() => {
@@ -53,7 +54,7 @@ export const Sort = ({ setIsOpen, isOpen }: P) => {
         <section className="absolute top-10 lg:min-h-auto lg:justify-start lg:max-h-[200px] bg-black/25 h-full lg:h-auto bg-opacity-25 justify-end inset-0 left-0 lg:z-0 lg:static w-full z-30 xl:px-0 xl:bg-transparent lg:bg-white xl:w-[30%] flex flex-col min-h-screen ">
           <div
             className={clsx(
-              "flex flex-col w-full bg-white lg:h-[40%] h-[70%]  bg-black rounded-tl-2xl rounded-tr-2xl transition-all duration-300",
+              "flex flex-col w-full bg-white lg:h-[40%] h-[70%]  bg-black rounded-2xl transition-all duration-300",
               animate
             )}
           >
@@ -75,7 +76,10 @@ export const Sort = ({ setIsOpen, isOpen }: P) => {
                   Sorting
                 </h3>
               </div>
-              <SelectRadio plans={planlist} />
+              <SelectRadio
+                plans={planlist}
+                setIsFilterValue={setIsFilterValue}
+              />
             </div>
             <div className="flex flex-col w-full mt-5 bg-white px-3 py-5 rounded-2xl">
               <div className="w-full flex justify-between items-center px-3">
@@ -83,7 +87,11 @@ export const Sort = ({ setIsOpen, isOpen }: P) => {
                   Going time
                 </h3>
               </div>
-              <SelectCheck plans={checkList} />
+              <SelectCheck
+                plans={checkList}
+                setGoingTimeFrom={setGoingTimeFrom}
+                setGoingTimeTo={setGoingTimeTo}
+              />
               <Button
                 title="Select"
                 className="bg-[--orange-50] w-full mt-5 lg:hidden"

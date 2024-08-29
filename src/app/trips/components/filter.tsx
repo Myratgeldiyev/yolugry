@@ -33,7 +33,7 @@ export const Filter = ({ setFilter }: P) => {
         <span
           className={clsx(
             "w-6 h-6 bg-white rounded-full left-1 transtion-all duration-200  absolute",
-            { "left-[27px]": isOpen }
+            { "left-[30px]": isOpen }
           )}
         ></span>
       </div>

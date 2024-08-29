@@ -4,10 +4,11 @@ import clsx from "clsx";
 import React, { Fragment } from "react";
 import { Icon } from "../icon";
 interface P {
-  plans: { icon: string; name: string }[];
+  plans: { icon: string; name: string; type: string }[];
+  setIsFilterValue: (val: string) => void;
 }
 
-export const SelectRadio = ({ plans }: P) => {
+export const SelectRadio = ({ plans, setIsFilterValue }: P) => {
   let [selected, setSelected] = React.useState(plans[0]);
 
   return (
@@ -24,6 +25,7 @@ export const SelectRadio = ({ plans }: P) => {
                 className={clsx(
                   "flex items-center w-full justify-between rounded-2xl px-3 cursor-pointer"
                 )}
+                onClick={() => setIsFilterValue(plan.type)}
               >
                 <div className="flex items-center w-full py-2 gap-x-3 justify-between">
                   <p className="text-black font-medium text-[16px]">

@@ -6,18 +6,28 @@ import { PublicTripCard } from "@/app/components/public-trip-card";
 import { ITrips } from "@/services/trips/interfaces";
 import useTripsStore from "@/shared/store/trips/tripsStore";
 import Image from "next/image";
-import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import React from "react";
+import { LoadingTripCard } from "../loading/loading-trip-card";
 
 interface P {
   isOpen: boolean;
   setIsOpen: (isOpen: boolean) => void;
+  filterValue?: string;
+  filterGoingTimeFrom?: string;
+  filterGoingTimeTo?: string;
 }
 
-export const Trips = ({ setIsOpen, isOpen }: P) => {
+export const Trips = ({
+  setIsOpen,
+  isOpen,
+  filterValue,
+  filterGoingTimeFrom,
+  filterGoingTimeTo,
+}: P) => {
   const [trips, setTrips] = React.useState<ITrips>();
   const [notFound, setNotFound] = React.useState<boolean>(false);
+  const [loading, setLoading] = React.useState<boolean>(true);
   const [selectedDate, setSelectedDate] = React.useState<string>("");
   const [scrollPosition, setScrollPosition] = React.useState<number>(0);
   const [maxScrollWidth, setMaxScrollWidth] = React.useState<number>(0);
@@ -26,54 +36,30 @@ export const Trips = ({ setIsOpen, isOpen }: P) => {
   const getTrips = useTripsStore((state) => state.searchTrips);
   const router = useRouter();
   const searchParams = useSearchParams();
-  const fromParams = searchParams?.get("fn") || "";
-  const toParams = searchParams?.get("tn") || "";
-  const dateParams = searchParams?.get("db") || "";
-  const seatsParams = searchParams?.get("seats") || "";
   const from_cityId = searchParams?.get("from_cityId") || "";
   const to_cityId = searchParams?.get("to_cityId") || "";
+  const dateParams = searchParams?.get("db") || "";
+  const seatsParams = searchParams?.get("seats") || "";
   const [isOpenSort, setIsOpenSort] = React.useState<boolean>(true);
   const [windowWidth, setWindowWidth] = React.useState<number>(
     typeof window !== "undefined" ? window.innerWidth : 0
   );
 
   React.useEffect(() => {
-    const handleResize = () => {
-      setWindowWidth(window.innerWidth);
-    };
-
-    window.addEventListener("resize", handleResize);
-
-    return () => {
-      window.removeEventListener("resize", handleResize);
-    };
-  }, [windowWidth]);
-
-  React.useEffect(() => {
-    if (typeof window !== "undefined") {
-      if (windowWidth < 1056) {
-        setIsOpenSort(false);
-      }
-    }
-  }, [windowWidth]);
-
-  React.useEffect(() => {
-    getTrips(from_cityId, to_cityId, dateParams, seatsParams).then((data) => {
-      setTrips(data);
-    });
-  }, [getTrips, dateParams, from_cityId, to_cityId, seatsParams]);
-
-  React.useEffect(() => {
-    if (scrollRef.current) {
-      setMaxScrollWidth(
-        scrollRef.current.scrollWidth - scrollRef.current.clientWidth
-      );
-    }
-  }, [scrollRef]);
+    setSelectedDate(dateParams);
+  }, [dateParams]);
 
   const handleDateClick = (date: string) => {
     setSelectedDate(date);
-    console.log("Selected date:", date);
+
+    const updatedSearchParams = new URLSearchParams(searchParams.toString());
+    updatedSearchParams.set("db", date);
+
+    const newUrl = `${
+      window.location.pathname
+    }?${updatedSearchParams.toString()}`;
+
+    router.push(newUrl);
   };
 
   const handleScroll = (direction: "left" | "right") => {
@@ -128,8 +114,80 @@ export const Trips = ({ setIsOpen, isOpen }: P) => {
     return months[month];
   };
 
+  const getDatesWithResults = () => {
+    const datesWithResults = new Set<string>();
+    trips?.results.forEach((trip) => {
+      const tripDate = new Date(trip.date).toISOString().split("T")[0];
+      datesWithResults.add(tripDate);
+    });
+    return datesWithResults;
+  };
+
+  React.useEffect(() => {
+    const handleResize = () => {
+      setWindowWidth(window.innerWidth);
+    };
+
+    window.addEventListener("resize", handleResize);
+
+    return () => {
+      window.removeEventListener("resize", handleResize);
+    };
+  }, [windowWidth]);
+
+  React.useEffect(() => {
+    if (typeof window !== "undefined") {
+      if (windowWidth < 1056) {
+        setIsOpenSort(false);
+      }
+    }
+  }, [windowWidth]);
+
+  React.useEffect(() => {
+    const dateToUse = selectedDate || dateParams;
+
+    getTrips(
+      from_cityId,
+      to_cityId,
+      dateToUse,
+      seatsParams,
+      "10",
+      "1",
+      filterValue,
+      filterGoingTimeFrom,
+      filterGoingTimeTo
+    ).then((data) => {
+      setTrips(data);
+      if (data.results.length <= 0) {
+        setNotFound(true);
+        setLoading(false);
+      } else {
+        setNotFound(false);
+        setLoading(false);
+      }
+    });
+  }, [
+    getTrips,
+    dateParams,
+    selectedDate,
+    from_cityId,
+    to_cityId,
+    seatsParams,
+    filterValue,
+    filterGoingTimeFrom,
+    filterGoingTimeTo,
+  ]);
+
+  React.useEffect(() => {
+    if (scrollRef.current) {
+      setMaxScrollWidth(
+        scrollRef.current.scrollWidth - scrollRef.current.clientWidth
+      );
+    }
+  }, [scrollRef]);
+
   return (
-    <div className="w-full lg:w-[45%] min-h-screen mb-20 shadow-lg flex flex-col-reverse justify-between lg:justify-start lg:flex-col bg-white rounded-2xl pb-8 px-3 lg:px-7">
+    <div className="w-full lg:w-[45%] min-h-screen lg:h-[calc(100vh-50vh)] lg:min-h-auto lg:max-h-[calc(100vh-50vh)] mb-20 shadow-lg flex flex-col-reverse justify-between lg:justify-start lg:flex-col bg-white rounded-2xl pb-8 px-3 lg:px-7">
       <div className="relative w-full flex items-center justify-center mt-5">
         <button
           className="absolute left-0 z-10 rounded-full"
@@ -154,14 +212,20 @@ export const Trips = ({ setIsOpen, isOpen }: P) => {
             const dateString = date.toISOString().split("T")[0];
             const isActive = selectedDate === dateString;
             const monthName = formatMonth(date.getMonth());
+            const datesWithResults = getDatesWithResults();
+            const showRedDot = datesWithResults.has(dateString);
+
             return (
               <span
                 key={dateString}
-                className={`font-semibold text-[#66667f] text-[14px] h-[40px] px-2 py-1 flex items-center justify-center rounded-3xl min-w-[85px] cursor-pointer ${
+                className={`relative font-semibold text-[#66667f] text-[14px] h-[40px] px-2 py-1 flex items-center justify-center rounded-3xl min-w-[85px] cursor-pointer ${
                   isActive ? "bg-[#ECECEC] text-black" : "bg-transparent"
                 }`}
                 onClick={() => handleDateClick(dateString)}
               >
+                {showRedDot && (
+                  <span className="absolute top-0 right-0 h-2 w-2 bg-red-500 rounded-full"></span>
+                )}
                 {date.getDate()} {monthName}
               </span>
             );
@@ -175,15 +239,15 @@ export const Trips = ({ setIsOpen, isOpen }: P) => {
         </button>
       </div>
       {notFound ? (
-        <div className="w-full flex flex-col items-center mt-10 gap-y-3">
+        <div className="w-full flex flex-col justify-center h-full items-center mt-10 gap-y-3">
           <Image
             src="/carsv.svg"
             alt="not-found"
             width={80}
             height={80}
-            className="w-[200px]"
+            className="w-[60%]"
           />
-          <p className="font-semibold text-[20px] w-[50%] text-center">
+          <p className="font-semibold text-[18px] lg:text-[28px] w-[80%] lg:w-[50%] text-center">
             По такому маршруту пока нет поездок
           </p>
         </div>
@@ -211,7 +275,7 @@ export const Trips = ({ setIsOpen, isOpen }: P) => {
                 onClick={() => setIsOpen(!isOpen)}
               />
             </div>
-            <PublicTripCard data={trips} />
+            {loading ? <LoadingTripCard /> : <PublicTripCard data={trips} />}
           </div>
         </>
       )}

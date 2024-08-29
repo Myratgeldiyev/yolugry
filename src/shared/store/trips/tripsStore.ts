@@ -17,7 +17,12 @@ interface TripsState {
     from_city: string,
     to_city: string,
     date: string,
-    person_count: string
+    person_count: string,
+    limit?: string,
+    page?: string,
+    ordering?: string,
+    start_time_from?: string,
+    start_time_to?: string
   ) => Promise<ITrips>;
   getTripById: (id: string) => Promise<ITripResponse>;
   getSearchHistory: () => Promise<ISearchHistory[]>;
@@ -29,14 +34,24 @@ const useTripsStore = create<TripsState>((set) => ({
     from_city: string,
     to_city: string,
     date: string,
-    person_count: string
+    person_count: string,
+    limit?: string,
+    page?: string,
+    ordering?: string,
+    start_time_from?: string,
+    start_time_to?: string
   ): Promise<ITrips> => {
     try {
       const response = await searchTrips(
         from_city,
         to_city,
         date,
-        person_count
+        person_count,
+        limit,
+        page,
+        ordering,
+        start_time_from,
+        start_time_to
       );
       return response;
     } catch (error) {

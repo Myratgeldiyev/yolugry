@@ -26,30 +26,32 @@ export const SearchHistory = ({ className }: P) => {
   return (
     <Container>
       <div className={clsx("flex  flex-col  gap-y-2", className)}>
-        <h3 className="lg:text-[30px] text-[20px] font-semibold">
-          Search history
-        </h3>
         {history.length === 0 ? (
-          <p className="text-gray-500">Not Found</p>
+          <></>
         ) : (
-          <div className="flex flex-col gap-3 w-full max-h-[150px] overflow-y-scroll">
-            {history.map((his) => {
-              return (
-                <Link
-                  href={`/search/trips?fn=${his.from_city.name}&from_cityId=${his.from_city.id}&tn=${his.to_city.name}&to_cityId=${his.to_city.id}&db=${his.date}&seats=${his.person_count}`}
-                  key={his.id}
-                  className="text-[--black-100] flex items-center gap-3 hover:text-black transition-all duration-150 ease-in-out"
-                  onMouseOver={() => setActiveId(his.id)}
-                  onMouseOut={() => setActiveId(null)}
-                >
-                  <Icon type="history" className="w-4 h-4" color="#999999" />
-                  <p>
-                    {his.from_city.name} - {his.to_city.name}
-                  </p>
-                </Link>
-              );
-            })}
-          </div>
+          <>
+            <h3 className="lg:text-[30px] text-[20px] font-semibold">
+              Search history
+            </h3>
+            <div className="flex flex-col gap-3 w-full max-h-[150px] overflow-y-scroll">
+              {history.map((his) => {
+                return (
+                  <Link
+                    href={`/search/trips?fn=${his.from_city.name}&from_cityId=${his.from_city.id}&tn=${his.to_city.name}&to_cityId=${his.to_city.id}&db=${his.date}&seats=${his.person_count}`}
+                    key={his.id}
+                    className="text-[--black-100] flex items-center gap-3 hover:text-black transition-all duration-150 ease-in-out"
+                    onMouseOver={() => setActiveId(his.id)}
+                    onMouseOut={() => setActiveId(null)}
+                  >
+                    <Icon type="history" className="w-4 h-4" color="#999999" />
+                    <p>
+                      {his.from_city.name} - {his.to_city.name}
+                    </p>
+                  </Link>
+                );
+              })}
+            </div>
+          </>
         )}
       </div>
     </Container>

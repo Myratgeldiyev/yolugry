@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { Header } from "@/widgets/header";
+import { GeneralLayout } from "@/widgets/general-layout";
 
 export const metadata: Metadata = {
   title: "Yolugry",
@@ -14,9 +15,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      <link rel="icon" href="/favicon.svg" sizes="any" />
       <body className="scrollbar-hide">
-        <Header />
-
+        <GeneralLayout />
         {children}
       </body>
     </html>

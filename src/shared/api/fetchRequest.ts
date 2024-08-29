@@ -1,5 +1,9 @@
 import { sendRefreshToken } from "@/services/auth/api";
-import { getAccessToken, setAccessToken } from "@/shared/lib/cookies/token";
+import {
+  getAccessToken,
+  setAccessToken,
+  setRefreshToken,
+} from "@/shared/lib/cookies/token";
 
 interface FetchOptions extends RequestInit {
   headers?: Record<string, string>;
@@ -40,13 +44,24 @@ const fetchRequest = async <T>(
     });
 
     if (!response.ok) {
-      if (response.status === 401 && requiresAuth) {
-        const newAccessToken = await sendRefreshToken(accessToken);
+      if (response.status === 401 || requiresAuth) {
+        const refresh = (localStorage.getItem("refreshToken") || "").replace(
+          /"/g,
+          ""
+        );
+        const data = new FormData();
+        data.append("refresh", refresh);
+        const newAccessToken = await sendRefreshToken(data);
         if (newAccessToken) {
-          setAccessToken(newAccessToken.accessToken);
+          setAccessToken(newAccessToken.access);
+          setRefreshToken(newAccessToken.refresh);
+          localStorage.setItem("accessToken", newAccessToken.access);
+          localStorage.setItem("refreshToken", newAccessToken.refresh);
+          console.log(newAccessToken.access, "access");
+          console.log(newAccessToken.refresh, "refresh");
           const retryHeaders = {
             ...defaultHeaders,
-            Authorization: `Bearer ${newAccessToken}`,
+            Authorization: `Bearer ${newAccessToken.access}`,
             ...options.headers,
           } as HeadersInit;
 

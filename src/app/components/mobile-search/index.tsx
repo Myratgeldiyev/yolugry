@@ -10,6 +10,7 @@ import { ToSearchModal } from "./to-search-pop-up";
 import { DateInput } from "../date-input";
 import { MobDateInput } from "../mob-date-input";
 import { SearchHistory } from "@/app/search/components/search-history";
+import { Container } from "@/shared/ui/container";
 
 export const MobileSearch = ({ className }: { className: string }) => {
   const [isOpenFrom, setIsOpenFrom] = useState<boolean>(false);
@@ -122,192 +123,194 @@ export const MobileSearch = ({ className }: { className: string }) => {
 
   return (
     <Suspense fallback={<div>Loading...</div>}>
-      <div
-        className={clsx("flex flex-col w-full xlg:hidden my-5 px-3", className)}
-      >
-        <div className="flex flex-col xlg:flex-row bg-white rounded-2xl w-full xlg:shadow-lg shadow-xl xlg:p-0 ">
-          <Button
-            title={fromVal || "From"}
-            className="w-full  !text-gray-400 border-[--gray-50] h-[56px] border-b-2 rounded-none text-start !justify-start px-4"
-            icon={
-              <Icon
-                type="circle-fill"
-                color="#000"
-                className="w-[17px] mr-2 h-[17px]"
-              />
-            }
-            onClick={handleOpenFromModal}
-          />
-          {isOpenFrom && (
-            <div
-              className={clsx(
-                "flex flex-col pt-3 gap-x-1 fixed w-screen top-0 left-0 z-10 h-screen items-center xlg:w-[30%] bg-white rounded-tr-3xl rounded-tl-3xl mt-1 transition-transform px-3 duration-500 ease-out transform",
-                isOpenFrom ? "translate-y-0" : "translate-y-full"
-              )}
-            >
-              <>
-                <div className="flex flex-col items-center w-full rounded-2xl">
-                  <div className="w-full flex items-center justify-between px-2">
-                    <p className="text-[18px]">From</p>
-                    <button
-                      className="h-full flex self-end"
-                      onClick={handleOpenFromModal}
-                    >
-                      <Icon
-                        type="close"
-                        color="#000"
-                        className="w-7 self-end h-full flex items-center"
-                      />
-                    </button>
-                  </div>
-
-                  <div className="flex items-center w-full border rounded-xl mt-5 px-3 gap-x-3">
-                    <Icon type="circle-fill" />
-                    <input
-                      value={fromVal}
-                      ref={cityRef}
-                      placeholder="From"
-                      className="px-1 py-3 placeholder:text-[#6f8b90] text-[#6f8b90] outline-none xlg:border-r w-full bg-transparent focus:rounded-xl pr-2"
-                      onChange={(e) => handleFromValue(e)}
-                    />
-                  </div>
-                </div>
-                {cityModal && (
-                  <FromSearchModal
-                    setCityValue={setfromCityValue}
-                    params={debounceFromVal}
-                    setValue={setFromVal}
-                    setModalOpen={setIsOpenFrom}
-                  />
+      <Container>
+        <div
+          className={clsx("flex flex-col w-full xlg:hidden my-5 ", className)}
+        >
+          <div className="flex flex-col xlg:flex-row bg-white rounded-2xl w-full xlg:shadow-lg shadow-xl xlg:p-0 ">
+            <Button
+              title={fromVal || "From"}
+              className="w-full  !text-gray-400 border-[--gray-50] h-[56px] border-b-2 rounded-none text-start !justify-start px-4"
+              icon={
+                <Icon
+                  type="circle-fill"
+                  color="#000"
+                  className="w-[17px] mr-2 h-[17px]"
+                />
+              }
+              onClick={handleOpenFromModal}
+            />
+            {isOpenFrom && (
+              <div
+                className={clsx(
+                  "flex flex-col pt-3 gap-x-1 fixed w-screen top-0 left-0 z-10 h-screen items-center xlg:w-[30%] bg-white rounded-tr-3xl rounded-tl-3xl mt-1 transition-transform px-3 duration-500 ease-out transform",
+                  isOpenFrom ? "translate-y-0" : "translate-y-full"
                 )}
-              </>
-            </div>
-          )}
-
-          <Button
-            title={whereVal || "Where"}
-            className="w-full  !text-gray-400 h-[56px] border-[--gray-50] border-b-2 rounded-none text-start !justify-start px-4"
-            icon={
-              <Icon
-                type="circle-fill"
-                color="#000"
-                className="w-[17px] mr-2 h-[17px]"
-              />
-            }
-            onClick={handleOpenWhereModal}
-          />
-          {isOpenWhere && (
-            <div
-              className={clsx(
-                "flex flex-col pt-3 gap-x-1 fixed w-screen top-0 left-0 z-10 h-screen items-center   xlg:w-[30%] bg-white rounded-tr-3xl rounded-tl-3xl mt-1  transition-all duration-200 px-3"
-              )}
-            >
-              <>
-                <div className="flex flex-col items-center w-full  rounded-2xl ">
-                  <div className="w-full flex items-center justify-between px-2">
-                    <p className="text-[18px]">Where</p>
-                    <button
-                      className="h-full flex self-end"
-                      onClick={handleOpenWhereModal}
-                    >
-                      <Icon
-                        type="close"
-                        color="#000"
-                        className="w-7 self-end h-full
-					  flex items-center "
-                      />
-                    </button>
-                  </div>
-                  <div className="flex items-center w-full border rounded-xl mt-5 px-3 gap-x-3">
-                    <Icon type="circle-fill" color="#ffcd57" />
-                    <input
-                      value={whereVal}
-                      ref={destinationRef}
-                      placeholder="Where"
-                      className="px-1 py-3 placeholder:!text-gray-400 !text-gray-400 outline-none w-full  bg-transparent focus:rounded-xl pr-2"
-                      onChange={(e) => handleWhereValue(e)}
-                    />
-                  </div>
-                </div>
-                {destinationModal && (
-                  <ToSearchModal
-                    setCityValue={setToCityValue}
-                    params={debounceWhereVal}
-                    setValue={setWhereVal}
-                    setModalOpen={setIsOpenWhere}
-                  />
-                )}
-              </>
-            </div>
-          )}
-          <div
-            className="flex gap-x-3 items-center hover:bg-gray-200 cursor-pointer px-4 xlg:px-2 w-full xlg:w-[25%] focus-within:bg-gray-200 border-b xl:border-none xlg:pb-0 transition-all duration-200 h-[56px] xlg:h-auto xl:rounded-xl"
-            onClick={() => setIsOpenDate((current) => !current)}
-          >
-            <Icon type="search-calendar" color="#000" className="w-5 h-5" />
-            <div className="!text-gray-400 font-medium text-[16px]">
-              {formattedDateVal || "Today"}
-            </div>
-          </div>
-          {isOpenDate && (
-            <div ref={dateRef}>
-              <MobDateInput
-                setIsOpen={setIsOpenDate}
-                onDateSelect={(date) =>
-                  setDateVal(date ? date.toISOString().split("T")[0] : "")
-                }
-              />
-            </div>
-          )}
-          <div
-            className="flex gap-x-3 items-center px-4 xlg:px-2 w-full xlg:w-[20%] focus-within:bg-gray-200 border-b  xlg:border-b-none xlg:pb-0 transition-all duration-200 h-[56px] xlg:h-auto  xlg:mt-0 relative cursor-pointer"
-            onClick={() => {
-              setIsOpenPassenger(true);
-            }}
-          >
-            <Icon type="user" color="#000" className="w-5 h-5" />
-            <p className="!text-gray-400">{pasNum} passenger</p>
-            {isOpenPassenger && (
-              <>
-                <div className="dropdown absolute rounded-bl-2xl rounded-br-2xl top-0 left-0  p-4  bg-white  shadow-lg justify-between flex items-center w-full   ">
-                  <p className="!text-gray-400 text-[14px] font-semibold">
-                    Passengers
-                  </p>
-                  <div className="flex gap-x-5">
-                    <div onClick={handleRemovePasNum}>
-                      <Icon
-                        type="min circle"
-                        color={minColor}
-                        className="cursor-pointer"
-                      />
+              >
+                <>
+                  <div className="flex flex-col items-center w-full rounded-2xl">
+                    <div className="w-full flex items-center justify-between px-2">
+                      <p className="text-[18px]">From</p>
+                      <button
+                        className="h-full flex self-end"
+                        onClick={handleOpenFromModal}
+                      >
+                        <Icon
+                          type="close"
+                          color="#000"
+                          className="w-7 self-end h-full flex items-center"
+                        />
+                      </button>
                     </div>
-                    {pasNum}
-                    <div onClick={handleAddPasNum}>
-                      <Icon
-                        type="add circle"
-                        color={addColor}
-                        className="cursor-pointer"
+
+                    <div className="flex items-center w-full border rounded-xl mt-5 px-3 gap-x-3">
+                      <Icon type="circle-fill" />
+                      <input
+                        value={fromVal}
+                        ref={cityRef}
+                        placeholder="From"
+                        className="px-1 py-3 placeholder:text-[#6f8b90] text-[#6f8b90] outline-none xlg:border-r w-full bg-transparent focus:rounded-xl pr-2"
+                        onChange={(e) => handleFromValue(e)}
                       />
                     </div>
                   </div>
-                </div>
-                <button
-                  className="xlg:hidden bg-[--brand-100] w-full bottom-[-70px] left-0 h-[52px] absolute items-center rounded-2xl    flex justify-center"
-                  onClick={() => setIsOpenPassenger(false)}
-                >
-                  <p className="text-[18px] text-white ">Next</p>
-                </button>
-              </>
+                  {cityModal && (
+                    <FromSearchModal
+                      setCityValue={setfromCityValue}
+                      params={debounceFromVal}
+                      setValue={setFromVal}
+                      setModalOpen={setIsOpenFrom}
+                    />
+                  )}
+                </>
+              </div>
             )}
+
+            <Button
+              title={whereVal || "Where"}
+              className="w-full  !text-gray-400 h-[56px] border-[--gray-50] border-b-2 rounded-none text-start !justify-start px-4"
+              icon={
+                <Icon
+                  type="circle-fill"
+                  color="#000"
+                  className="w-[17px] mr-2 h-[17px]"
+                />
+              }
+              onClick={handleOpenWhereModal}
+            />
+            {isOpenWhere && (
+              <div
+                className={clsx(
+                  "flex flex-col pt-3 gap-x-1 fixed w-screen top-0 left-0 z-10 h-screen items-center   xlg:w-[30%] bg-white rounded-tr-3xl rounded-tl-3xl mt-1  transition-all duration-200 px-3"
+                )}
+              >
+                <>
+                  <div className="flex flex-col items-center w-full  rounded-2xl ">
+                    <div className="w-full flex items-center justify-between px-2">
+                      <p className="text-[18px]">Where</p>
+                      <button
+                        className="h-full flex self-end"
+                        onClick={handleOpenWhereModal}
+                      >
+                        <Icon
+                          type="close"
+                          color="#000"
+                          className="w-7 self-end h-full
+					  flex items-center "
+                        />
+                      </button>
+                    </div>
+                    <div className="flex items-center w-full border rounded-xl mt-5 px-3 gap-x-3">
+                      <Icon type="circle-fill" color="#ffcd57" />
+                      <input
+                        value={whereVal}
+                        ref={destinationRef}
+                        placeholder="Where"
+                        className="px-1 py-3 placeholder:!text-gray-400 !text-gray-400 outline-none w-full  bg-transparent focus:rounded-xl pr-2"
+                        onChange={(e) => handleWhereValue(e)}
+                      />
+                    </div>
+                  </div>
+                  {destinationModal && (
+                    <ToSearchModal
+                      setCityValue={setToCityValue}
+                      params={debounceWhereVal}
+                      setValue={setWhereVal}
+                      setModalOpen={setIsOpenWhere}
+                    />
+                  )}
+                </>
+              </div>
+            )}
+            <div
+              className="flex gap-x-3 items-center hover:bg-gray-200 cursor-pointer px-4 xlg:px-2 w-full xlg:w-[25%] focus-within:bg-gray-200 border-b xl:border-none xlg:pb-0 transition-all duration-200 h-[56px] xlg:h-auto xl:rounded-xl"
+              onClick={() => setIsOpenDate((current) => !current)}
+            >
+              <Icon type="search-calendar" color="#000" className="w-5 h-5" />
+              <div className="!text-gray-400 font-medium text-[16px]">
+                {formattedDateVal || "Today"}
+              </div>
+            </div>
+            {isOpenDate && (
+              <div ref={dateRef}>
+                <MobDateInput
+                  setIsOpen={setIsOpenDate}
+                  onDateSelect={(date) =>
+                    setDateVal(date ? date.toISOString().split("T")[0] : "")
+                  }
+                />
+              </div>
+            )}
+            <div
+              className="flex gap-x-3 items-center px-4 xlg:px-2 w-full xlg:w-[20%] focus-within:bg-gray-200 border-b  xlg:border-b-none xlg:pb-0 transition-all duration-200 h-[56px] xlg:h-auto  xlg:mt-0 relative cursor-pointer"
+              onClick={() => {
+                setIsOpenPassenger(true);
+              }}
+            >
+              <Icon type="user" color="#000" className="w-5 h-5" />
+              <p className="!text-gray-400">{pasNum} passenger</p>
+              {isOpenPassenger && (
+                <>
+                  <div className="dropdown absolute rounded-bl-2xl rounded-br-2xl top-0 left-0  p-4  bg-white  shadow-lg justify-between flex items-center w-full   ">
+                    <p className="!text-gray-400 text-[14px] font-semibold">
+                      Passengers
+                    </p>
+                    <div className="flex gap-x-5">
+                      <div onClick={handleRemovePasNum}>
+                        <Icon
+                          type="min circle"
+                          color={minColor}
+                          className="cursor-pointer"
+                        />
+                      </div>
+                      {pasNum}
+                      <div onClick={handleAddPasNum}>
+                        <Icon
+                          type="add circle"
+                          color={addColor}
+                          className="cursor-pointer"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                  <button
+                    className="xlg:hidden bg-[--brand-100] w-full bottom-[-70px] left-0 h-[52px] absolute items-center rounded-2xl    flex justify-center"
+                    onClick={() => setIsOpenPassenger(false)}
+                  >
+                    <p className="text-[18px] text-white ">Next</p>
+                  </button>
+                </>
+              )}
+            </div>
           </div>
+          <Button
+            title="Search"
+            onClick={handleSearchTakenValue}
+            className="bg-[--black-100] w-full xlg:w-[20%] py-[16px] rounded-2xl border-none outline-none hover:brightness-50 transition-all duration-200 ease-in-out mt-5 cursor-pointer h-[45px]"
+          />
         </div>
-        <Button
-          title="Search"
-          onClick={handleSearchTakenValue}
-          className="bg-[--black-100] w-full xlg:w-[20%] py-[16px] rounded-2xl border-none outline-none hover:brightness-50 transition-all duration-200 ease-in-out mt-5 cursor-pointer h-[45px]"
-        />
-      </div>
-      <SearchHistory className="md:hidden " />
+        <SearchHistory className="md:hidden " />
+      </Container>
     </Suspense>
   );
 };

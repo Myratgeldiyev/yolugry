@@ -1,34 +1,27 @@
-import { Icon } from "@/app/components/icon";
+"use client";
+
+import { getTerms } from "@/services/settings/api";
+import { ITerms } from "@/services/settings/interfaces";
+import React from "react";
 
 export const TermsOfUse = () => {
+  const [terms, setTerms] = React.useState<ITerms | null>(null);
+
+  React.useEffect(() => {
+    getTerms().then((res) => setTerms(res));
+  }, []);
+
+  if (!terms) {
+    return <></>;
+  }
+
   return (
-    <div className="w-full flex flex-col   gap-3 h-auto bg-transparent">
-      <div className="">
-        <h1 className="font-semibold text-[20px]">
-          Соглашение об использовании сервиса Yolugry
-        </h1>
-        <p className="text-[--gray-150] ">
-          Настоящий документ представляет собой предложение Общества с
-          ограниченной ответственностью «Yolugry» далее – Лицензиар Пользователю
-          использовать Сервис Yolugry на изложенных ниже словиях. Использование
-          Сервиса разрешается только на условиях настоящего Соглашения и только
-          лицам, достигшим 18 лет. Если Пользователь не принимает условия
-          Соглашения в полном объёме или не достиг указанного возраста,
-          Пользователь не имеет права использовать Сервис в каких-либо целях.
-        </p>
-      </div>
-      <div className="">
-        <h1 className="font-semibold text-[20px]">Термины и определения</h1>
-        <p className="text-[--gray-150] ">
-          Настоящий документ представляет собой предложение Общества с
-          ограниченной ответственностью «Yolugry» далее – Лицензиар Пользователю
-          использовать Сервис Yolugry на изложенных ниже словиях. Использование
-          Сервиса разрешается только на условиях настоящего Соглашения и только
-          лицам, достигшим 18 лет. Если Пользователь не принимает условия
-          Соглашения в полном объёме или не достиг указанного возраста,
-          Пользователь не имеет права использовать Сервис в каких-либо целях.
-        </p>
-      </div>
+    <div className="w-full flex flex-col gap-3 h-auto bg-transparent">
+      <div
+        className=""
+        key={terms.id}
+        dangerouslySetInnerHTML={{ __html: terms.description }}
+      />
     </div>
   );
 };

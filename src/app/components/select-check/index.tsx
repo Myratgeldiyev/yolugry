@@ -4,10 +4,12 @@ import clsx from "clsx";
 import React, { Fragment } from "react";
 import { Icon } from "../icon";
 interface P {
-  plans: { number: string; name: string }[];
+  plans: { number: string; name: string; valueFrom: string; valueTo: string }[];
+  setGoingTimeFrom: (val: string) => void;
+  setGoingTimeTo: (val: string) => void;
 }
 
-export const SelectCheck = ({ plans }: P) => {
+export const SelectCheck = ({ plans, setGoingTimeFrom, setGoingTimeTo }: P) => {
   let [selected, setSelected] = React.useState(plans[0]);
 
   return (
@@ -24,6 +26,10 @@ export const SelectCheck = ({ plans }: P) => {
                 className={clsx(
                   "flex items-center w-full justify-between py-4 hover:bg-[--gray-50] rounded-2xl px-3 cursor-pointer"
                 )}
+                onClick={() => {
+                  setGoingTimeFrom(plan.valueFrom),
+                    setGoingTimeTo(plan.valueTo);
+                }}
               >
                 <div className="flex items-center w-full gap-x-3 justify-between">
                   <p className="text-black ">{plan.name}</p>
