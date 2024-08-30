@@ -14,7 +14,7 @@ export const MobLayout = ({ children }: { children: ReactNode }) => {
   return (
     <>
       {isOpen && (
-        <div className="w-full  fixed min-h-screen lg:min-h-auto  justify-between   flex  flex-col items-center">
+        <div className="w-full  min-h-screen lg:min-h-auto  justify-between   flex  flex-col items-center">
           <div className="w-full h-full flex flex-col">{children}</div>
 
           <MobItems setIsOpen={setIsOpen} isOpen={isOpen} />

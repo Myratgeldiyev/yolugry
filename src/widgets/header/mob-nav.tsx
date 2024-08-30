@@ -20,7 +20,7 @@ export const MobItems = ({ setIsOpen, isOpen }: P) => {
     }
   }, [pathname, setIsOpen]);
   return (
-    <div className="flex md:hidden px-3 gap-y-6 bg-white xlg:gap-x-8 items-start xlg:items-center w-full">
+    <div className="flex md:hidden px-3 fixed bottom-0 gap-y-6 bg-white xlg:gap-x-8 items-start xlg:items-center w-full">
       <div className="flex w-full items-center  justify-between lg:ml-20">
         <Link
           href="/"
