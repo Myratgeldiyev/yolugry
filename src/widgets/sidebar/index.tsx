@@ -46,7 +46,7 @@ export const Sidebar = () => {
   });
 
   return (
-    <form className="lg:flex flex-col gap-5 hidden w-[25%]">
+    <form className="lg:flex flex-col gap-5 hidden w-[25%] ">
       <div className="max-h-[450px] w-full items-center gap-y-3 flex flex-col bg-white py-3 px-4 rounded-3xl ">
         <Link
           href="/profile"

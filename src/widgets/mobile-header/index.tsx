@@ -14,7 +14,7 @@ export const MobHeader = () => {
   return (
     <>
       {isOpen && (
-        <div className="w-full bg-[#f7f7f7]  fixed bottom-0 border-t  h-[70px]  py-2 flex md:hidden flex-col items-center">
+        <div className="w-full bg-[#f7f7f7]  fixed bottom-0 z-20 border-t  h-[70px]  py-2 flex md:hidden flex-col items-center">
           <Container>
             <div className="md:hidden  w-full h-full text-black px-3">
               <MobItems setIsOpen={setIsOpen} isOpen={isOpen} />
