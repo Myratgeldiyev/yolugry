@@ -5,9 +5,10 @@ import React, { useRef } from "react";
 
 interface P {
   setFilter: (val: string) => void;
+  filter: string;
 }
 
-export const Filter = ({ setFilter }: P) => {
+export const Filter = ({ setFilter, filter }: P) => {
   const [isOpen, setIsOpen] = React.useState<boolean>(false);
   const modalRef = useRef<HTMLDivElement>(null);
 
@@ -21,21 +22,29 @@ export const Filter = ({ setFilter }: P) => {
   return (
     <div
       ref={modalRef}
-      className="w-full  rounded-xl flex flex-col text-[#525866] items-center relative"
+      className="w-full bg-[#F6F8FA] gap-1  p-1 h-[45px] rounded-xl flex text-[#525866] items-center relative"
     >
       <div
         className={clsx(
-          "w-full h-8 flex items-center cursor-pointer p-1 bg-[#c0c0c0] transition-all duration-200 relative rounded-3xl",
-          { "!bg-[--orange-50]": isOpen }
+          "flex items-center text-center transition-all duration-200  justify-center rounded-lg cursor-pointer w-[100px] px-2 h-full",
+          {
+            "bg-[--black-100] text-white": filter === "driver",
+          }
         )}
-        onClick={() => setIsOpen((current) => !current)}
+        onClick={() => setFilter("driver")}
       >
-        <span
-          className={clsx(
-            "w-6 h-6 bg-white rounded-full left-1 transtion-all duration-200  absolute",
-            { "left-[30px]": isOpen }
-          )}
-        ></span>
+        Driver
+      </div>
+      <div
+        className={clsx(
+          "flex items-center text-center transition-all duration-200  justify-center rounded-lg cursor-pointer w-[100px] px-2 h-full",
+          {
+            "bg-[--black-100] text-white": filter === "client",
+          }
+        )}
+        onClick={() => setFilter("client")}
+      >
+        Passenger
       </div>
     </div>
   );

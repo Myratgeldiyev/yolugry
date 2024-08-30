@@ -76,6 +76,7 @@ interface P {
     | "rejected-driver"
     | "history"
     | "premium-user"
+    | "warning-logut"
     | string;
   color?: string;
   className?: string;
@@ -84,6 +85,34 @@ interface P {
 export const Icon: FC<P> = ({ type, color = "#054751", className }) => {
   return (
     <>
+      {type === "warning-logout" && (
+        <svg
+          width="66"
+          height="61"
+          viewBox="0 0 66 61"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          className={className}
+        >
+          <path
+            d="M33 61H11.6947C3.30733 61 -1.99431 51.9898 2.07893 44.6579L23.3843 6.30831C27.5753 -1.23559 38.4247 -1.23558 42.6157 6.30832L63.9211 44.6579C67.9943 51.9898 62.6927 61 54.3053 61H33Z"
+            fill="url(#paint0_linear_665_3887)"
+          />
+          <defs>
+            <linearGradient
+              id="paint0_linear_665_3887"
+              x1="-7"
+              y1="-11"
+              x2="73"
+              y2="61"
+              gradientUnits="userSpaceOnUse"
+            >
+              <stop offset="0.187925" stop-color="#FE9C93" />
+              <stop offset="1" stop-color="#E54545" />
+            </linearGradient>
+          </defs>
+        </svg>
+      )}
       {type === "premium-user" && (
         <svg
           width="24"

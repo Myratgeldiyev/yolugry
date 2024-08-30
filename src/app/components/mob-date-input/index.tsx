@@ -35,12 +35,80 @@ export const MobDateInput: React.FC<DateInputProps> = ({
   className,
 }) => {
   const today = new Date();
+  const maxSelectableDate = new Date(today);
+  maxSelectableDate.setDate(today.getDate() + 14);
+
   const [selectedDate, setSelectedDate] = useState<Date | null>(null);
   const [currentMonth, setCurrentMonth] = useState<number>(today.getMonth());
   const [currentYear, setCurrentYear] = useState<number>(today.getFullYear());
 
+  const isLeapYear = (year: number) =>
+    (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
+
   const daysInMonth = (month: number, year: number) => {
+    if (month === 1) {
+      return isLeapYear(year) ? 29 : 28;
+    }
     return new Date(year, month + 1, 0).getDate();
+  };
+
+  const handleDateClick = (day: number, month: number, year: number) => {
+    const newDate = new Date(year, month, day + 1);
+    console.log(`Clicked Date: ${newDate.toDateString()}`);
+    console.log(
+      `Selected Date: ${selectedDate ? selectedDate.toDateString() : "None"}`
+    );
+
+    if (newDate >= today && newDate <= maxSelectableDate) {
+      setSelectedDate(newDate);
+      onDateSelect(newDate);
+      setIsOpen(false);
+    }
+  };
+
+  const renderDays = (month: number, year: number) => {
+    const days = [];
+    const daysInCurrentMonth = daysInMonth(month, year);
+
+    for (let day = 1; day <= daysInCurrentMonth; day++) {
+      const date = new Date(year, month, day);
+      const isToday =
+        date.getUTCDate() === today.getUTCDate() &&
+        date.getUTCMonth() === today.getUTCMonth() &&
+        date.getUTCFullYear() === today.getUTCFullYear();
+
+      const isSelected =
+        selectedDate &&
+        date.getUTCDate() === selectedDate.getUTCDate() &&
+        date.getUTCMonth() === selectedDate.getUTCMonth() &&
+        date.getUTCFullYear() === selectedDate.getUTCFullYear();
+
+      const isPast = date < today;
+      const isBeyondMaxDate = date > maxSelectableDate;
+
+      days.push(
+        <span
+          key={day}
+          onClick={() =>
+            !isPast && !isBeyondMaxDate && handleDateClick(day, month, year)
+          }
+          className={clsx(
+            "flex items-center text-[16px] justify-center w-10 h-10 rounded-full font-semibold cursor-pointer",
+            {
+              "bg-[--brand-100] text-white": isSelected,
+              "bg-gray-200": isToday && !isSelected,
+              "hover:bg-gray-200":
+                !isToday && !isSelected && !isPast && !isBeyondMaxDate,
+              "text-gray-400 cursor-not-allowed": isPast || isBeyondMaxDate,
+            }
+          )}
+        >
+          {day}
+        </span>
+      );
+    }
+
+    return days;
   };
 
   const handlePrevMonth = () => {
@@ -61,56 +129,6 @@ export const MobDateInput: React.FC<DateInputProps> = ({
     }
   };
 
-  const handleDateClick = (day: number) => {
-    const newDate = new Date(currentYear, currentMonth, day);
-    if (newDate >= today) {
-      setSelectedDate(newDate);
-      onDateSelect(newDate);
-      setIsOpen(false);
-    }
-  };
-
-  const renderDays = (month: number, year: number) => {
-    const days = [];
-    const daysInCurrentMonth = daysInMonth(month, year);
-
-    for (let day = 1; day <= daysInCurrentMonth; day++) {
-      const date = new Date(year, month, day);
-      const isToday =
-        day === today.getDate() &&
-        month === today.getMonth() &&
-        year === today.getFullYear();
-
-      const isSelected =
-        selectedDate &&
-        selectedDate.getDate() === day &&
-        selectedDate.getMonth() === month &&
-        selectedDate.getFullYear() === year;
-
-      const isPast = date < today;
-
-      days.push(
-        <span
-          key={day}
-          onClick={() => !isPast && handleDateClick(day)}
-          className={clsx(
-            "flex items-center text-[16px] justify-center w-10 h-10 rounded-full font-semibold cursor-pointer",
-            {
-              "bg-[--brand-100] text-white": isSelected,
-              "bg-gray-200": isToday && !isSelected,
-              "hover:bg-gray-200": !isToday && !isSelected && !isPast,
-              "text-gray-400 cursor-not-allowed": isPast,
-            }
-          )}
-        >
-          {day}
-        </span>
-      );
-    }
-
-    return days;
-  };
-
   const nextMonth = (currentMonth + 1) % 12;
   const nextMonthYear = nextMonth === 0 ? currentYear + 1 : currentYear;
 
@@ -122,29 +140,15 @@ export const MobDateInput: React.FC<DateInputProps> = ({
       )}
     >
       <div className="flex flex-col w-full">
+        {/* Current Month */}
         <div className="flex justify-between px-6 pt-5 items-center pb-6 border-b border-gray-100">
-          <Button
-            icon={
-              <Icon
-                type="arrow-right"
-                color="#01aff5"
-                className="w-9 h-9 rotate-180 hover:bg-gray-50"
-              />
-            }
-            onClick={handlePrevMonth}
-          />
-          <div className="text-[15px] font-semibold">
+          <div className="text-[15px] text-center w-full font-semibold">
             {months[currentMonth].name} {currentYear}
           </div>
           <Button
-            icon={
-              <Icon
-                color="#01aff5"
-                type="arrow-right"
-                className="w-9 h-9 hover:bg-gray-50"
-              />
-            }
-            onClick={handleNextMonth}
+            className="!px-0 w-0"
+            icon={<Icon type="close" color="#000" />}
+            onClick={() => setIsOpen(false)}
           />
         </div>
         <div className="grid grid-cols-7 text-[18px] text-center text-gray-900 gap-1 px-6">
@@ -159,8 +163,9 @@ export const MobDateInput: React.FC<DateInputProps> = ({
           {renderDays(currentMonth, currentYear)}
         </div>
 
-        <div className="flex justify-between px-6 pt-5 items-center  pb-6 border-t border-gray-100 mt-4">
-          <div className="text-[15px] text-center font-semibold">
+        {/* Next Month */}
+        <div className="flex justify-between px-6 pt-5 items-center pb-6 border-t border-gray-100 mt-4">
+          <div className="text-[15px] text-center w-full font-semibold">
             {months[nextMonth].name} {nextMonthYear}
           </div>
         </div>

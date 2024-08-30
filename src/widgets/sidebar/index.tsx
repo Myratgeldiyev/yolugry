@@ -15,6 +15,7 @@ import React from "react";
 export const Sidebar = () => {
   const pathname = usePathname();
   const router = useRouter();
+  const isApprove = localStorage.getItem("approve") || "";
   const handleLogOut = () => {
     removeAccessToken();
     removeRefreshToken();
@@ -95,23 +96,47 @@ export const Sidebar = () => {
           </div>
         </Link>
         <Link
-          href="/driver-license"
+          href={
+            isApprove === "approve"
+              ? "/driver-license/approve"
+              : "/driver-license"
+          }
           className={clsx(
             "flex flex-col w-full lg:flex-row gap-x-4 items-center py-2 px-3 rounded-xl",
-            isActive("/driver-license") ? "text-[--orange-50]" : ""
+            isActive(
+              isApprove === "approve"
+                ? "/driver-license/approve"
+                : "/driver-license"
+            )
+              ? "text-[--orange-50]"
+              : ""
           )}
         >
           <div className="w-6 h-6">
             <Icon
               type="driver-license"
-              color={isActive("/driver-license") ? "#f6a643" : "#000"}
+              color={
+                isActive(
+                  isApprove === "approve"
+                    ? "/driver-license/approve"
+                    : "/driver-license"
+                )
+                  ? "#f6a643"
+                  : "#000"
+              }
               className="w-6 h-6"
             />
           </div>
           <div
             className={clsx(
               "text-[12px] lg:text-[16px] transition-all duration-150 cursor-pointer font-semibold",
-              isActive("/driver-license") ? "text-[--orange-50]" : "text-black"
+              isActive(
+                isApprove === "approve"
+                  ? "/driver-license/approve"
+                  : "/driver-license"
+              )
+                ? "text-[--orange-50]"
+                : "text-black"
             )}
           >
             Driver license

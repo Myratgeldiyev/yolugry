@@ -40,6 +40,9 @@ export const DateInput: React.FC<DateInputProps> = ({
   const [currentYear, setCurrentYear] = useState<number>(today.getFullYear());
 
   const daysInMonth = (month: number, year: number) => {
+    if (month === 1) {
+      return (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0 ? 29 : 28;
+    }
     return new Date(year, month + 1, 0).getDate();
   };
 
@@ -62,7 +65,13 @@ export const DateInput: React.FC<DateInputProps> = ({
   };
 
   const handleDateClick = (day: number) => {
-    const newDate = new Date(currentYear, currentMonth, day);
+    const newDate = new Date(Date.UTC(currentYear, currentMonth, day));
+    console.log(`Clicked day: ${day}`);
+    console.log(`New Date: ${newDate.toISOString()}`);
+    console.log(
+      `Selected Date: ${selectedDate ? selectedDate.toISOString() : "None"}`
+    );
+
     setSelectedDate(newDate);
     onDateSelect(newDate);
     setIsOpen(false);
@@ -74,15 +83,15 @@ export const DateInput: React.FC<DateInputProps> = ({
 
     for (let day = 1; day <= daysInCurrentMonth; day++) {
       const isToday =
-        day === today.getDate() &&
-        currentMonth === today.getMonth() &&
-        currentYear === today.getFullYear();
+        day === today.getUTCDate() &&
+        currentMonth === today.getUTCMonth() &&
+        currentYear === today.getUTCFullYear();
 
       const isSelected =
         selectedDate &&
-        selectedDate.getDate() === day &&
-        selectedDate.getMonth() === currentMonth &&
-        selectedDate.getFullYear() === currentYear;
+        selectedDate.getUTCDate() === day &&
+        selectedDate.getUTCMonth() === currentMonth &&
+        selectedDate.getUTCFullYear() === currentYear;
 
       days.push(
         <span
@@ -108,7 +117,7 @@ export const DateInput: React.FC<DateInputProps> = ({
   return (
     <div
       className={clsx(
-        "flex bg-white rounded-2xl  shadow-lg absolute top-[80px] lg:right-[750px]",
+        "flex bg-white rounded-2xl shadow-lg absolute top-[80px] lg:right-[750px]",
         className
       )}
     >
@@ -120,7 +129,7 @@ export const DateInput: React.FC<DateInputProps> = ({
                 icon={
                   <Icon
                     type="arrow-right"
-                    color="#01aff5"
+                    color="#f6a643"
                     className="w-9 h-9 rotate-180 hover:bg-gray-50"
                   />
                 }
@@ -132,7 +141,7 @@ export const DateInput: React.FC<DateInputProps> = ({
               <Button
                 icon={
                   <Icon
-                    color="#01aff5"
+                    color="#f6a643"
                     type="arrow-right"
                     className="w-9 h-9 hover:bg-gray-50"
                   />

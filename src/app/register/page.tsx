@@ -52,29 +52,25 @@ export default function RegisterPage() {
       setError("Phone number submission failed");
     }
   };
-
   const startChecking = (unique_id: string) => {
     const interval = setInterval(async () => {
       try {
         const res = await checkVerification(unique_id);
         setLoading(true);
-        if (res.is_new_user === false) {
+
+        if (res.access) {
           clearInterval(interval);
-          setAccessToken(res?.access);
-          setRefreshToken(res?.refresh);
+          setAccessToken(res.access);
+          setRefreshToken(res.refresh);
           setIsVerified(true);
-          localStorage.setItem("accessToken", JSON.stringify(res?.access));
-          localStorage.setItem("refreshToken", JSON.stringify(res?.refresh));
-          router.push("/");
+          localStorage.setItem("accessToken", JSON.stringify(res.access));
+          localStorage.setItem("refreshToken", JSON.stringify(res.refresh));
+
           setLoading(false);
-        } else if (res.access && res.is_new_user === true) {
-          clearInterval(interval);
-          setAccessToken(res?.access);
-          setRefreshToken(res?.refresh);
-          setIsVerified(true);
-          localStorage.setItem("accessToken", JSON.stringify(res?.access));
-          localStorage.setItem("refreshToken", JSON.stringify(res?.refresh));
-          setLoading(false);
+
+          if (res.is_new_user === false) {
+            window.location.href = "/";
+          }
         }
       } catch (error) {
         console.error("Error during verification check:", error);
@@ -87,9 +83,6 @@ export default function RegisterPage() {
     if (!error) {
       onLogin(phone);
     }
-  };
-  const handleBack = () => {
-    router.back();
   };
 
   React.useEffect(() => {

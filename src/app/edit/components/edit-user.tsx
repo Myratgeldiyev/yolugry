@@ -36,7 +36,11 @@ export const EditUser = () => {
       console.error("Error updating user:", error);
     }
   };
-
+  const handleDiscard = () => {
+    setName("");
+    setlast("");
+    setbirth("");
+  };
   React.useEffect(() => {
     getUser().then((user) => {
       setUser(user), setName(user.first_name), setlast(user.last_name);
@@ -117,6 +121,7 @@ export const EditUser = () => {
                 <Button
                   title="Discard"
                   className="w-full h-[50px] !border !border-gray-400 !rounded-xl !text-[--black-100] text-[16px]  font-medium"
+                  onClick={handleDiscard}
                 />
 
                 <Button
