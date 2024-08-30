@@ -4,22 +4,20 @@ import Link from "next/link";
 
 import { Icon } from "@/app/components/icon";
 import { Logo } from "@/app/components/logo";
-import React from "react";
+import React, { ReactNode } from "react";
 import { MobItems } from "../header/mob-nav";
 import { usePathname } from "next/navigation";
 
-export const MobHeader = () => {
+export const MobLayout = ({ children }: { children: ReactNode }) => {
   const [isOpen, setIsOpen] = React.useState<boolean>(true);
 
   return (
     <>
       {isOpen && (
-        <div className="w-full bg-[#f7f7f7]  fixed bottom-0 z-20 border-t  h-[70px]  py-2 flex md:hidden flex-col items-center">
-          <Container>
-            <div className="md:hidden  w-full h-full text-black px-3">
-              <MobItems setIsOpen={setIsOpen} isOpen={isOpen} />
-            </div>
-          </Container>
+        <div className="w-full  fixed min-h-screen lg:min-h-auto  justify-between   flex  flex-col items-center">
+          <div className="w-full h-full flex flex-col">{children}</div>
+
+          <MobItems setIsOpen={setIsOpen} isOpen={isOpen} />
         </div>
       )}
     </>

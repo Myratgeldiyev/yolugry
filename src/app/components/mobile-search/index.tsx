@@ -125,7 +125,7 @@ export const MobileSearch = ({ className }: { className: string }) => {
     <Suspense fallback={<div>Loading...</div>}>
       <Container>
         <div
-          className={clsx("flex flex-col w-full xlg:hidden my-5 ", className)}
+          className={clsx("flex flex-col w-full  xlg:hidden my-5 ", className)}
         >
           <div className="flex flex-col xlg:flex-row bg-white rounded-2xl w-full xlg:shadow-lg shadow-xl xlg:p-0 ">
             <Button

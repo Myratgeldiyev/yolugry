@@ -69,7 +69,7 @@ export const CanceledTrips = ({ filter }: P) => {
   }, [filter, getDriverTripHistory, getClientTripHistory]);
 
   return (
-    <div className="w-full max-h-[calc(100vh-20vh)] mt-1 pb-12 lg:pb-0 h-full flex flex-col">
+    <div className="w-full max-h-[calc(100vh-30vh)] mt-1 pb-12 lg:pb-0 h-[calc(100vh-30vh)] flex flex-col">
       {loading ? (
         <Loading />
       ) : (
@@ -81,7 +81,7 @@ export const CanceledTrips = ({ filter }: P) => {
                 alt="empty"
                 width={100}
                 height={100}
-                className="w-full lg:w-[70%]"
+                className="w-full sm:w-[70%]"
               />
               <h3 className="text-center w-[70%] text-black text-[18px] lg:text-[24px] font-semibold">
                 Тут будут отображаться ваши отмененные поездки

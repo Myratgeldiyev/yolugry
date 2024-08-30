@@ -10,6 +10,7 @@ import { Button } from "../button";
 
 export const PremiumCard = () => {
   const [isLoading, setIsloading] = React.useState<boolean>(true);
+  const [notFound, setFound] = React.useState<boolean>(true);
   const [sub, setSub] = React.useState<IUserSub>();
   const getUserSub = useSubStore((state) => state.getUserSub);
   const duration = Number(sub?.plan.duration);
@@ -40,13 +41,17 @@ export const PremiumCard = () => {
   const endTime = formatDate(new Date(end));
   React.useEffect(() => {
     getUserSub().then((res) => setSub(res));
-    if (sub?.start_date) {
+    if (sub?.is_active === false) {
       setIsloading(false);
+      setFound(true);
+    } else if (sub?.is_active === true) {
+      setIsloading(false);
+      setFound(false);
     }
-  }, [getUserSub, sub?.start_date]);
+  }, [getUserSub, sub?.is_active]);
   return (
     <>
-      {sub?.is_active ? (
+      {!notFound ? (
         <>
           {isLoading ? (
             <div className="flex w-full min-h-[120px] lg:min-h-[200px] flex-col bg-gray-100 animate-pulse gap-3 p-5 rounded-2xl"></div>

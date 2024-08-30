@@ -78,7 +78,7 @@ export const FillTripInfo = () => {
     }
   }, [fromCity, toCity, date, startTime, price, carId, instantBooking, seats]);
   return (
-    <div className="w-full overflow-y-scroll h-[calc(100vh-10vh)] lg:h-[820px] flex flex-col">
+    <div className="w-full overflow-y-scroll h-[calc(100vh-10vh)] lg:h-full flex flex-col">
       {layout ? (
         <BaseSkeleton className="w-full h-full" />
       ) : (
