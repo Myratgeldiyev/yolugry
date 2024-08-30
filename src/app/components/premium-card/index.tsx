@@ -9,17 +9,25 @@ import Image from "next/image";
 import { Button } from "../button";
 
 export const PremiumCard = () => {
-  const [isLoading, setIsloading] = React.useState<boolean>(true);
+  const [isLoading, setIsLoading] = React.useState<boolean>(true);
   const [notFound, setFound] = React.useState<boolean>(true);
   const [sub, setSub] = React.useState<IUserSub>();
   const getUserSub = useSubStore((state) => state.getUserSub);
-  const duration = Number(sub?.plan.duration);
-  const durationInDays = duration / (60 * 60 * 24);
-  const progress = durationInDays;
+
+  const calculateDaysLeft = (endDate: Date): number => {
+    const today = new Date();
+    const diffTime = endDate.getTime() - today.getTime();
+    return Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+  };
+
+  const calculateProgress = (startDate: Date, endDate: Date): number => {
+    const totalDuration = endDate.getTime() - startDate.getTime();
+    const elapsedTime = new Date().getTime() - startDate.getTime();
+    return Math.min((elapsedTime / totalDuration) * 100, 100);
+  };
 
   const radius = 16;
   const circumference = 2 * Math.PI * radius;
-  const offset = circumference - (progress / 100) * circumference;
 
   const getStrokeColor = (progress: number) => {
     if (progress <= 50) return "#21BE79";
@@ -27,28 +35,33 @@ export const PremiumCard = () => {
     return "#E54545";
   };
 
-  const strokeColor = getStrokeColor(progress);
   const formatDate = (date: Date) => {
     const day = String(date.getUTCDate()).padStart(2, "0");
     const month = String(date.getUTCMonth() + 1).padStart(2, "0");
-    1;
     const year = date.getUTCFullYear();
     return `${day}.${month}.${year}`;
   };
-  const start = sub?.start_date ? new Date(sub.start_date) : "";
-  const end = sub?.end_date ? new Date(sub.end_date) : "";
-  const startTime = formatDate(new Date(start));
-  const endTime = formatDate(new Date(end));
+
   React.useEffect(() => {
-    getUserSub().then((res) => setSub(res));
-    if (sub?.is_active === false) {
-      setIsloading(false);
-      setFound(true);
-    } else if (sub?.is_active === true) {
-      setIsloading(false);
-      setFound(false);
-    }
-  }, [getUserSub, sub?.is_active]);
+    getUserSub().then((res) => {
+      setSub(res);
+      if (res?.is_active === false) {
+        setIsLoading(false);
+        setFound(true);
+      } else if (res?.is_active === true) {
+        setIsLoading(false);
+        setFound(false);
+      }
+    });
+  }, [getUserSub]);
+
+  const start = sub?.start_date ? new Date(sub.start_date) : null;
+  const end = sub?.end_date ? new Date(sub.end_date) : null;
+  const daysLeft = end ? calculateDaysLeft(end) : 0;
+  const progress = start && end ? calculateProgress(start, end) : 0;
+  const strokeColor = getStrokeColor(progress);
+  const offset = circumference - (progress / 100) * circumference;
+
   return (
     <>
       {!notFound ? (
@@ -63,7 +76,8 @@ export const PremiumCard = () => {
                   <p className="text-[18px] font-semibold">Premium</p>
                 </div>
                 <div className="flex text-[12px] items-center gap-1">
-                  <span>{endTime}</span> - <span>{startTime}</span>
+                  <span>{end ? formatDate(end) : "N/A"}</span> -{" "}
+                  <span>{start ? formatDate(start) : "N/A"}</span>
                 </div>
               </div>
               <div className="flex items-center w-full">
@@ -94,13 +108,13 @@ export const PremiumCard = () => {
                     />
                   </svg>
                   <div className="absolute top-1/2 left-1/2 transform -translate-y-1/2 -translate-x-1/2">
-                    <span className={`text-center text-sm font-bold `}>
-                      {progress}%
+                    <span className={`text-center text-sm font-bold`}>
+                      {Math.round(progress)}%
                     </span>
                   </div>
                 </div>
                 <p style={{ color: strokeColor }} className="ml-5 text-[22px]">
-                  {durationInDays} days left
+                  {daysLeft} days left
                 </p>
               </div>
             </div>

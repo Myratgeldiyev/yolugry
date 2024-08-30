@@ -97,6 +97,20 @@ export const MobileSearch = ({ className }: { className: string }) => {
   const handleOpenWhereModal = () => {
     setIsOpenWhere((current) => !current);
   };
+  const formatDate = (dateString: string): string => {
+    const date = new Date(dateString);
+    const options: Intl.DateTimeFormatOptions = {
+      weekday: "long",
+      day: "2-digit",
+      month: "short",
+    };
+    return new Intl.DateTimeFormat("en-GB", options).format(date);
+  };
+  React.useEffect(() => {
+    if (dateVal) {
+      setFormattedDateVal(formatDate(dateVal));
+    }
+  }, [dateVal]);
   React.useEffect(() => {
     if (fromParams && toParams && dateParams && seatsParams) {
       setFromVal(fromParams);

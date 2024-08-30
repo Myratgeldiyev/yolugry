@@ -14,37 +14,14 @@ import { Icon } from "@/app/components/icon";
 import { useRouter } from "next/navigation";
 import clsx from "clsx";
 import { PremiumCard } from "@/app/components/premium-card";
+import { LogOutPopup } from "@/app/components/logout-popup";
 
 export const Parameter = () => {
+  const [isLogout, setIsLogout] = React.useState<boolean>(false);
   const [isRegistered, setIsRegistered] = React.useState<boolean>(false);
   const [isWide, setIsWide] = React.useState<boolean>(false);
   const router = useRouter();
   const accessToken = getAccessToken();
-  const handleLogOut = () => {
-    removeAccessToken();
-    removeRefreshToken();
-    localStorage.removeItem("accessToken");
-    localStorage.removeItem("refreshToken");
-    localStorage.removeItem("information");
-    router.refresh();
-    router.replace("/");
-  };
-  React.useEffect(() => {
-    if (typeof window !== "undefined") {
-      const handleResize = () => {
-        if (window.innerWidth > 800) {
-          router.push("/");
-          setIsWide(true);
-        }
-      };
-
-      handleResize();
-
-      window.addEventListener("resize", handleResize);
-
-      return () => window.removeEventListener("resize", handleResize);
-    }
-  }, [router]);
 
   React.useEffect(() => {
     if (accessToken) {
@@ -63,7 +40,7 @@ export const Parameter = () => {
             className={clsx(
               "flex w-full w-full  justify-between bg-white lg:flex-row gap-x-4 cursor-pointer  py-3 px-3 rounded-xl"
             )}
-            onClick={handleLogOut}
+            onClick={() => setIsLogout(true)}
           >
             <div
               className={clsx(
@@ -82,6 +59,7 @@ export const Parameter = () => {
           />
         </Link>
       )}
+      {isLogout && <LogOutPopup setIsOpen={setIsLogout} isOpen={isLogout} />}
     </div>
   );
 };

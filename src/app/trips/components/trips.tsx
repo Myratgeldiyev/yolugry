@@ -47,8 +47,8 @@ export const Trips = () => {
     <div className="flex flex-col w-full mt-3 h-full">
       <div className="flex w-full items-center justify-between">
         <h1 className="text-[22px] lg:text-[36px] font-semibold">Поездки</h1>
-        <div className="w-[60px]  max-w-[200px] ">
-          <Filter setFilter={setFilter} />
+        <div className=" ">
+          <Filter setFilter={setFilter} filter={filter} />
         </div>
       </div>
       <div className="flex w-full mt-5 bg-white lg:bg-[#e3e3e3] p-1 gap-1 rounded-lg justify-between items-center">

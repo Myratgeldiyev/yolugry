@@ -55,27 +55,6 @@ export const FillInformation = () => {
   }) => {
     setLoading(true);
     try {
-      let accessToken = getAccessToken();
-      let refreshToken = getRefreshToken();
-
-      // if (!accessToken && refreshToken) {
-      //   const refreshResponse = await refreshAccessToken(refreshToken);
-      //   if (refreshResponse && "accessToken" in refreshResponse) {
-      //     accessToken = refreshResponse.accessToken;
-      //     setAccessToken(accessToken); //
-      //   } else {
-      //     removeAccessToken();
-      //     removeRefreshToken();
-      //     throw new Error(
-      //       "Failed to refresh access token. Please log in again."
-      //     );
-      //   }
-      // }
-
-      if (!accessToken) {
-        throw new Error("Access token is missing");
-      }
-
       const formData = new FormData();
       formData.append("first_name", firstName);
       formData.append("last_name", lastName);
@@ -92,8 +71,7 @@ export const FillInformation = () => {
         birth_date: date,
       };
       setInformation(JSON.stringify(formDataObject));
-      router.replace("/");
-      router.refresh();
+      window.location.href = "/";
       setLoading(false);
     } catch (error) {
       console.error(error);

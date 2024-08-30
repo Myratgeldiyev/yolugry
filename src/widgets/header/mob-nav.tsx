@@ -12,13 +12,6 @@ export const MobItems = ({ setIsOpen, isOpen }: P) => {
   const pathname = usePathname();
   const isActive = (path: string) => pathname === path;
 
-  const validPaths = ["/", "/trips", "/add-trip", "/messages", "/parameter"];
-
-  React.useEffect(() => {
-    if (!validPaths.includes(pathname)) {
-      setIsOpen(!isOpen);
-    }
-  }, [pathname, setIsOpen]);
   return (
     <div className="flex md:hidden px-3 fixed bottom-0 gap-y-6 bg-white xlg:gap-x-8 items-start xlg:items-center w-full">
       <div className="flex w-full items-center  justify-between lg:ml-20">
