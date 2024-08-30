@@ -4,9 +4,9 @@ import Link from "next/link";
 
 export const ChooseRole = () => {
   return (
-    <div className="w-full h-full flex lg:pt-20 gap-2 flex-col justify-between">
+    <div className="w-full max-w-[400px]  lg:max-w-[90%] 2xl:max-w-[80%] self-center items-center h-[calc(100vh-15vh)] lg:h-full flex lg:pt-20 gap-2 flex-col justify-between">
       <Link
-        href="/add-trip/driver"
+        href="/add-driver-trip"
         className="w-full h-[45%] relative cursor-pointer  md:p-12 flex flex-col gap-1 items-center justify-center"
       >
         <Image

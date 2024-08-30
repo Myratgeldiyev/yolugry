@@ -160,13 +160,13 @@ export const MainSearch = ({ className }: P) => {
     <Suspense fallback={<div>Loading...</div>}>
       <div
         className={clsx(
-          "hidden xlg:flex  mt-10 flex-col z-10 left-0 absolute justify-center  xlg:flex-row items-center w-full   justify-between",
+          "hidden xlg:flex  mt-10 flex-col z-10  left-0 absolute justify-center  xlg:flex-row items-center w-full   justify-between",
           className
         )}
       >
         <Container>
-          <div className="flex flex-colz h-[55px] self-center xlg:flex-row ">
-            <div className="flex flex-col h-[55px] self-center xlg:flex-row bg-white mx-auto rounded-2xl w-full xlg:shadow-lg shadow-xl xlg:p-0 pt-3">
+          <div className="flex flex-colz h-[55px] self-center xlg:flex-row  ">
+            <div className="flex flex-col h-[55px] self-center xlg:flex-row  bg-white mx-auto rounded-2xl w-full xlg:shadow-lg shadow-xl xlg:p-0 pt-3">
               <div
                 className={clsx(
                   "flex gap-x-1 relative items-center px-4 xlg:px-2 w-full md:w-[25%] focus-within:bg-gray-200 border-b rounded-xl lg:border-none xlg:pb-0 transition-all duration-200 xlg:ml-2 h-[70px] m-2 xlg:h-auto  "

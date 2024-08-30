@@ -102,9 +102,9 @@ export const FillInformation = () => {
   };
 
   return (
-    <section className="min-h-screen flex px-8 xl:px-0 flex-col items-center justify-center pt-[100px] w-full">
+    <section className="min-h-screen flex px-3 xl:px-0 flex-col items-center justify-center lg:pt-[100px] w-full">
       <div className="flex flex-col w-full h-full items-center justify-center ">
-        <div className="flex flex-col lg:w-[35%] w-full bg-white p-8 rounded-3xl">
+        <div className="flex flex-col lg:w-[35%] w-full bg-white p-4 lg:p-8 rounded-3xl">
           <h1 className="text-black border-b pb-5 text-center text-[28px] xl:text-[36px] font-semibold">
             Fill your information
           </h1>
