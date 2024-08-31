@@ -1,6 +1,8 @@
 "use client";
-import { Icon } from "@/app/components/icon";
+import { Icon } from "@/app/[locale]/components/icon";
 import clsx from "clsx";
+import { useLocale, useTranslations } from "next-intl";
+import { handleWebpackExternalForEdgeRuntime } from "next/dist/build/webpack/plugins/middleware-plugin";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import React from "react";
@@ -11,12 +13,15 @@ interface P {
 export const MobItems = ({ setIsOpen, isOpen }: P) => {
   const pathname = usePathname();
   const isActive = (path: string) => pathname === path;
-
+  const locale = useLocale();
+  const localepath = (path: string) => `/${locale}${path}`;
+  const t = useTranslations("IndexPage");
+  const h = useTranslations("Header");
   return (
     <div className="flex md:hidden px-3 fixed bottom-0 gap-y-6 bg-white xlg:gap-x-8 items-start xlg:items-center w-full">
       <div className="flex w-full items-center  justify-between lg:ml-20">
         <Link
-          href="/"
+          href={localepath("/")}
           className={clsx(
             "flex flex-col w-[15%] gap-y-1 lg:flex-row gap-x-4 items-center py-2 px-3 rounded-xl",
             isActive("/") ? "text-[--orange-50]" : ""
@@ -33,70 +38,76 @@ export const MobItems = ({ setIsOpen, isOpen }: P) => {
               isActive("/") ? "text-[--orange-50]" : "text-[#8E9AA7]"
             )}
           >
-            Найти
+            {h("Search")}
           </div>
         </Link>
 
         <Link
-          href="/trips"
+          href={localepath("/trips")}
           className={clsx(
             "flex flex-col w-[15%] gap-y-1 lg:flex-row gap-x-4 items-center py-2 px-3 rounded-xl",
-            isActive("/trips") ? " text-[--orange-50]" : ""
+            isActive(localepath("/trips")) ? " text-[--orange-50]" : ""
           )}
         >
           <Icon
             type="wayto"
-            color={isActive("/trips") ? "#f6a643" : "#8E9AA7"}
+            color={isActive(localepath("/trips")) ? "#f6a643" : "#8E9AA7"}
             className="!h-[22px]"
           />
           <div
             className={clsx(
               "text-[12px] lg:text-[16px] transition-all duration-150 cursor-pointer font-semibold",
-              isActive("/trips") ? "text-[--orange-50]" : "text-[#8E9AA7]"
+              isActive(localepath("/trips"))
+                ? "text-[--orange-50]"
+                : "text-[#8E9AA7]"
             )}
           >
-            Поездки
+            {h("Trips")}
           </div>
         </Link>
 
         <Link
-          href="/add-trip"
+          href={localepath("/add-trip")}
           className={clsx(
             "flex flex-col w-[15%] gap-y-1 lg:flex-row gap-x-4 items-center py-2 px-3 rounded-xl",
-            isActive("/add-trip") ? "text-[--orange-50]" : ""
+            isActive(localepath("/add-trip")) ? "text-[--orange-50]" : ""
           )}
         >
           <Icon
             type="add circle"
-            color={isActive("/add-trip") ? "#f6a643" : "#8E9AA7"}
+            color={isActive(localepath("/add-trip")) ? "#f6a643" : "#8E9AA7"}
             className="!h-[22px]"
           />
           <div
             className={clsx(
-              "text-[12px] lg:text-[16px] transition-all duration-150 cursor-pointer font-semibold",
-              isActive("/add-trip") ? "text-[--orange-50]" : "text-[#8E9AA7]"
+              "text-[12px] lg:text-[16px] transition-all overflow-hidden duration-150 cursor-pointer font-semibold",
+              isActive(localepath("/add-trip"))
+                ? "text-[--orange-50]"
+                : "text-[#8E9AA7]"
             )}
           >
-            Создать
+            {h("Create")}
           </div>
         </Link>
 
         <Link
-          href="/messages"
+          href={localepath("/messages")}
           className={clsx(
             "flex flex-col w-[15%] gap-y-1 lg:flex-row gap-x-4 items-center py-2 px-3 rounded-xl",
-            isActive("/messages") ? "text-[--orange-50]" : ""
+            isActive(localepath("/messages")) ? "text-[--orange-50]" : ""
           )}
         >
           <Icon
             type="message"
-            color={isActive("/messages") ? "#f6a643" : "#8E9AA7"}
+            color={isActive(localepath("/messages")) ? "#f6a643" : "#8E9AA7"}
             className="!h-[22px]"
           />
           <div
             className={clsx(
               "text-[12px] lg:text-[16px] transition-all duration-150 cursor-pointer font-semibold",
-              isActive("/messages") ? "text-[--orange-50]" : "text-[#8E9AA7]"
+              isActive(localepath("/messages"))
+                ? "text-[--orange-50]"
+                : "text-[#8E9AA7]"
             )}
           >
             Чаты
@@ -104,24 +115,26 @@ export const MobItems = ({ setIsOpen, isOpen }: P) => {
         </Link>
 
         <Link
-          href="/parameter"
+          href={localepath("/parameter")}
           className={clsx(
             "flex flex-col w-[15%] gap-y-1 lg:flex-row gap-x-4 items-center py-2 px-3 rounded-xl",
-            isActive("/parameter") ? "text-[--orange-50]" : ""
+            isActive(localepath("/parameter")) ? "text-[--orange-50]" : ""
           )}
         >
           <Icon
             type="user"
-            color={isActive("/parameter") ? "#f6a643" : "#8E9AA7"}
+            color={isActive(localepath("/parameter")) ? "#f6a643" : "#8E9AA7"}
             className="!h-[22px]"
           />
           <div
             className={clsx(
               "text-[12px] lg:text-[16px] transition-all duration-150 cursor-pointer font-semibold",
-              isActive("/parameter") ? "text-[--orange-50]" : "text-[#8E9AA7]"
+              isActive(localepath("/parameter"))
+                ? "text-[--orange-50]"
+                : "text-[#8E9AA7]"
             )}
           >
-            Профиль
+            {h("Profile")}
           </div>
         </Link>
       </div>

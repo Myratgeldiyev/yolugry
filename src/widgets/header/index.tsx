@@ -3,13 +3,13 @@ import { Container } from "@/shared/ui/container";
 import Link from "next/link";
 import { NavItems } from "./nav-items";
 import { MobItems } from "./mob-nav";
-import { Icon } from "@/app/components/icon";
-import { Logo } from "@/app/components/logo";
+import { Icon } from "@/app/[locale]/components/icon";
+import { Logo } from "@/app/[locale]/components/logo";
 import React from "react";
+import { useTranslations } from "next-intl";
 
 export const Header = () => {
-  const [isOpen, setIsOpen] = React.useState<boolean>(false);
-
+  const t = useTranslations("IndexPage");
   return (
     <div className="w-full z-20 bg-[#f7f7f7] fixed hidden border-t lg:border-none md:top-0 md:bg-[--orange-50] h-[70px] md:h-[80px] py-2 lg:flex md:!flex-row flex-col items-center">
       <Container>
