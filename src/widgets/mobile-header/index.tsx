@@ -2,8 +2,8 @@
 import { Container } from "@/shared/ui/container";
 import Link from "next/link";
 
-import { Icon } from "@/app/components/icon";
-import { Logo } from "@/app/components/logo";
+import { Icon } from "@/app/[locale]/components/icon";
+import { Logo } from "@/app/[locale]/components/logo";
 import React, { ReactNode } from "react";
 import { MobItems } from "../header/mob-nav";
 import { usePathname } from "next/navigation";

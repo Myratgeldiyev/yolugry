@@ -1,9 +1,11 @@
-import { Icon } from "@/app/components/icon";
+import { Icon } from "@/app/[locale]/components/icon";
 import { Container } from "@/shared/ui/container";
+import { useTranslations } from "next-intl";
 import Image from "next/image";
 import Link from "next/link";
 
 export const Footer = () => {
+  const t = useTranslations("IndexPage");
   return (
     <div className="w-full absolute justify-center  bottom-0 hidden lg:flex flex-col py-12 max-h-[55%]  lg:max-h-[55%] xl:min-h-[55%] bg-white ">
       <Container>
@@ -16,19 +18,19 @@ export const Footer = () => {
               width={180}
               height={180}
             />
-            <p className="">Пассажирам</p>
-            <p className="">Водителям</p>
-            <p className="">Пользовательское соглашение</p>
+            <p className="">{t("ForPassengers")}</p>
+            <p className="">{t("ForDrivers")}</p>
+            <p className="">{t("UserAgreement")}</p>
             <Link href="terms-of-use" className="">
-              Политика конфиденциальности
+              {t("PrivacyPolicy")}
             </Link>
             <Link href="/feedback" className="">
-              Обратная связь
+              {t("Feedback")}
             </Link>
           </div>
           <div className="flex text-black flex-col  w-[30%] gap-5">
             <h1 className="xl:text-[18px] 2xl:text-[26px] font-semibold mb-2">
-              Популярные маршруты
+              {t("PopularRoutes")}
             </h1>
             <p className="">Ashgabat-Murgap</p>
             <p className="">Ashgabat-Murgap</p>
@@ -38,7 +40,7 @@ export const Footer = () => {
           </div>
           <div className="flex  text-black flex-col w-[30%] gap-5">
             <h1 className="xl:text-[18px] 2xl:text-[26px] font-semibold">
-              Скачивай приложение
+              {t("DownloadApp")}
             </h1>
             <Image
               src="/rectab.png"
