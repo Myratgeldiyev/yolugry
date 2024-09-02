@@ -25,7 +25,8 @@ export const SearchHistory = ({ className }: P) => {
 
   return (
     <Container>
-      <div className={clsx("flex  flex-col  gap-y-2", className)}>
+      <div></div>
+      {/* <div className={clsx("flex  flex-col  gap-y-2", className)}>
         {history.length === 0 ? (
           <></>
         ) : (
@@ -53,7 +54,7 @@ export const SearchHistory = ({ className }: P) => {
             </div>
           </>
         )}
-      </div>
+      </div> */}
     </Container>
   );
 };
