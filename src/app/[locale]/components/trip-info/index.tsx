@@ -68,6 +68,23 @@ export const TripInfo = () => {
     cancelDriverTrip(id, data);
     replace("/trips");
   };
+
+  const handleClickOutside = (e: MouseEvent) => {
+    if (!(e.target as HTMLElement).closest(".modal")) {
+      setIsOpenMenu(false);
+    }
+  };
+  React.useEffect(() => {
+    if (isOpenMenu) {
+      document.addEventListener("click", handleClickOutside);
+    } else {
+      document.removeEventListener("click", handleClickOutside);
+    }
+    return () => {
+      document.removeEventListener("click", handleClickOutside);
+    };
+  }, [isOpenMenu]);
+
   React.useEffect(() => {
     if (trip?.is_driver) {
       getBookReq(id).then((requests) => setRequests(requests));
@@ -89,17 +106,21 @@ export const TripInfo = () => {
         getClientTripHistoryById(id).then((trip) => setTrip(trip));
       }
     }
-
-    setLoading(false);
   }, [
     isDriver,
     getDriverTrip,
     getTripById,
     getClientTripHistoryById,
+    getDriverTripHistoryById,
     client,
     trip?.status,
     id,
   ]);
+  React.useEffect(() => {
+    if (trip?.id) {
+      setLoading(false);
+    }
+  }, [trip?.id]);
   React.useEffect(() => {
     if (trip) {
       if (trip.is_driver === true) {
@@ -137,7 +158,7 @@ export const TripInfo = () => {
   return (
     <div className="w-full flex relative flex-col ">
       {loading ? (
-        <BaseSkeleton className="w-full min-h-screen" />
+        <BaseSkeleton className="w-full h-[calc(100vh-35vh)]" />
       ) : (
         <>
           {isOpenShow ? (
@@ -384,6 +405,7 @@ export const TripInfo = () => {
               )}
               {isOpenCancel && (
                 <CancelTrip
+                  isOpen={isOpenCancel}
                   setIsopen={setIsOpenCancel}
                   id={id}
                   avatar={trip?.driver.avatar}

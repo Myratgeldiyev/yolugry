@@ -47,7 +47,7 @@ export const Trips = () => {
   }
 
   return (
-    <div className="flex flex-col w-full mt-3 h-full">
+    <div className="flex flex-col w-full  h-[calc(100vh-15vh)] overflow-y-scroll lg:bg-white p-2 lg:p-5 rounded-3xl">
       <div className="flex w-full items-center justify-between">
         <h1 className="text-[22px] lg:text-[36px] font-semibold">
           {h("Trips")}
@@ -82,7 +82,7 @@ export const Trips = () => {
           onClick={handleSetCanceled}
         />
       </div>
-      <div className="w-full lg:h-[calc(100vh-38vh)]">{content}</div>
+      <div className="w-full lg:h-full overflow-y-scroll">{content}</div>
     </div>
   );
 };

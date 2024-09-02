@@ -4,7 +4,7 @@ import { Button } from "@/app/[locale]/components/button";
 import { Icon } from "@/app/[locale]/components/icon";
 import { IUserCarResponse } from "@/services/user/interfaces";
 import useUserStore from "@/shared/store/user/userStore";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -17,7 +17,7 @@ export const UserCar = ({ setValue }: P) => {
   const [available, setAvailable] = React.useState<boolean>(false);
   const getCar = useUserStore((state) => state.getUserCars);
   const t = useTranslations("IndexPage");
-
+  const locale = useLocale();
   const router = useRouter();
   React.useEffect(() => {
     getCar().then((car) => setCar(car));
@@ -52,7 +52,7 @@ export const UserCar = ({ setValue }: P) => {
           </div>
         </div>
       ) : (
-        <Link href="/car">
+        <Link href={`/${locale}/car`}>
           <Button
             title={t("AddCar")}
             icon={<Icon type="add circle" color="#000" className="" />}

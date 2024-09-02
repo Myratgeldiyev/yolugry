@@ -8,6 +8,7 @@ import useClientTripStore from "@/shared/store/client-trip/ clientStore";
 
 interface P {
   setIsopen: (val: boolean) => void;
+  isOpen: boolean;
   id: string;
   user?: string;
   avatar?: string;
@@ -18,6 +19,7 @@ interface P {
 
 export const CancelTrip = ({
   setIsopen,
+  isOpen,
   id,
   user,
   avatar,
@@ -61,8 +63,8 @@ export const CancelTrip = ({
   }, [cancelReasons]);
 
   return (
-    <div className="absolute w-full flex flex-col h-full justify-between z-10 bg-white gap-3">
-      <div className="w-full flex-col flex gap-3">
+    <div className="absolute  w-full flex flex-col h-full justify-between z-10 bg-white gap-3">
+      <div className="w-full modal flex-col flex gap-3">
         <div className="flex w-full items-center justify-between border-b pb-3 w-full">
           <div className="flex items-center gap-3 w-full">
             <Button

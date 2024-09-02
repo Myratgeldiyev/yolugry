@@ -51,7 +51,7 @@ export const CarSeats = ({ setVal }: P) => {
         {value}
       </button>
       {isOpen && (
-        <div className="dropdown w-[150px] gap-2 absolute bottom-[70px] max-h-[250px] overflow-y-scroll border bg-white rounded-xl shadow-lg  min-h-[100px]  py-3 flex flex-col">
+        <div className="dropdown w-[150px] gap-2 absolute bottom-[210px] max-h-[250px] overflow-y-scroll border bg-white rounded-xl shadow-lg  min-h-[100px]  py-3 flex flex-col">
           {years.map((year) => {
             return (
               <p

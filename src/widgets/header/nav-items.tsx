@@ -56,7 +56,7 @@ export const NavItems = () => {
           </div>
         </Link>
         <Link
-          href={localpath(isRegistered ? "/trips" : "/register")}
+          href={localpath(isRegistered ? "/user/trips" : "/register")}
           className="flex transtion-all duration-200 easi-in-out  hover:bg-black/25 hover:bg-opacity-50 flex-row gap-x-4 py-2 px-3 rounded-xl items-center"
         >
           <Icon type="wayto" color="white" className="!h-[22px]" />
@@ -77,7 +77,7 @@ export const NavItems = () => {
         <LangDropDown isOpen={isOpen} setIsOpen={setIsOpen} />
         {isRegistered ? (
           <Link
-            href={localpath(isRegistered ? "/profile" : "/register")}
+            href={localpath(isRegistered ? "/user/profile" : "/register")}
             className="flex transtion-all duration-200 easi-in-out  hover:bg-black/25 hover:bg-opacity-50 flex-row gap-x-4 py-2 px-3 rounded-xl items-center"
           >
             <Icon type="user" color="white" className="!h-[22px]" />
