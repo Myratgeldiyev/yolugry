@@ -52,7 +52,8 @@ export default function RegisterPage() {
       resetField("phone");
     } catch (error) {
       console.error(error);
-      setError("Phone number submission failed");
+
+      setError("Please write correctly");
     }
   };
   const startChecking = (unique_id: string) => {
@@ -68,7 +69,7 @@ export default function RegisterPage() {
           setIsVerified(true);
           localStorage.setItem("accessToken", JSON.stringify(res.access));
           localStorage.setItem("refreshToken", JSON.stringify(res.refresh));
-
+          setError(null);
           setLoading(false);
 
           if (res.is_new_user === false) {
@@ -77,7 +78,11 @@ export default function RegisterPage() {
         }
       } catch (error) {
         console.error("Error during verification check:", error);
-        setError("Error during verification check");
+        if (error instanceof Error) {
+          setError(error.message || "Введите корректный номер телефона.");
+        } else {
+          setError("Введите корректный номер телефона.");
+        }
       }
     }, 3000);
   };
@@ -120,7 +125,7 @@ export default function RegisterPage() {
                     >
                       {t("Login")}
                     </h1>
-                    <p className=" lg:text-[16px] text-gray-600">
+                    <p className=" lg:text-[16px]  flex w-full items-center justify-center text-center text-gray-600">
                       {t("EnterPhoneNumber")}
                     </p>
                   </div>
@@ -143,7 +148,7 @@ export default function RegisterPage() {
                     {t("SendSMS")}
                     <span className="text-[--brand-100]">{smsNumber}</span>
                   </h1>
-                  <p className=" lg:text-[16px] text-gray-600">
+                  <p className=" lg:text-[16px] text-center text-gray-600">
                     {t("WaitForVerification")}
                   </p>
                 </div>
@@ -182,6 +187,18 @@ export default function RegisterPage() {
                       className="bg-transparent text-[16px] lg:text-[20px] pl-1 outline-none w-full rounded-tr-2xl rounded-br-2xl"
                     />
                   </div>
+                  {error ? (
+                    <div className="flex items-center gap-1 text-red-500 text-[12px] mt-2">
+                      <Icon
+                        type="error-warning"
+                        color="#EF4444"
+                        className="w-4 h-4"
+                      />
+                      {error}
+                    </div>
+                  ) : (
+                    ""
+                  )}
                 </div>
               )}
               {!loading && (

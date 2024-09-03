@@ -108,7 +108,9 @@
     "Notification": "Bildiriş",
     "Today": "Bugün",
     "PopularRoutes": "Meşhur ugurlar",
-    "Language": "Dil"
+    "Language": "Dil",
+    "UserMustbeOlder": "Ulanyjy 16 ýaşdan uly bolmaly",
+    "FirstName": "Ady"
   },
   "Header": {
     "Create": "Doretmek",

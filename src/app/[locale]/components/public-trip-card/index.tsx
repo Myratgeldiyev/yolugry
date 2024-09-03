@@ -6,6 +6,7 @@ import { Icon } from "../icon";
 import { IDriverTrips } from "@/services/driver-trip/interfaces";
 import { ITrips } from "@/services/trips/interfaces";
 import clsx from "clsx";
+import { useLocale } from "next-intl";
 
 interface P {
   data: ITrips | undefined;
@@ -13,6 +14,8 @@ interface P {
 }
 
 export const PublicTripCard: FC<P> = ({ data, status }) => {
+  const locale = useLocale();
+
   return (
     <>
       {data?.results.map((trip) => {
@@ -20,8 +23,8 @@ export const PublicTripCard: FC<P> = ({ data, status }) => {
           <Link
             href={
               trip.is_driver
-                ? `/trip/source?id=${trip.id}&isDriver=true`
-                : `/trip/source?id=${trip.id}&isDriver=false`
+                ? `/${locale}/trip/source?id=${trip.id}&isDriver=true`
+                : `/${locale}/trip/source?id=${trip.id}&isDriver=false`
             }
             className={clsx(
               "w-full min-h-[180px] justify-center flex flex-col px-4 xl:px-7 py-4 bg-white transtion-all duration-100 rounded-2xl shadow-lg border mt-5 cursor-pointer hover:border-[--black-100] ",

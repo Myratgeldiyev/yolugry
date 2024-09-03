@@ -1,6 +1,7 @@
 "use client";
 import { Button } from "@/app/[locale]/components/button";
 import { Icon } from "@/app/[locale]/components/icon";
+import { LogOutPopup } from "@/app/[locale]/components/logout-popup";
 import { PremiumCard } from "@/app/[locale]/components/premium-card";
 import {
   removeAccessToken,
@@ -22,6 +23,7 @@ export const Sidebar = () => {
   const locale = useLocale();
   const localepath = (path: string) => `/${locale}${path}`;
   const [isApprove, setIsApprove] = React.useState<string>("");
+  const [isOpenlogOut, setisOpenlogout] = React.useState<boolean>(false);
 
   React.useEffect(() => {
     if (typeof window !== "undefined") {
@@ -30,13 +32,7 @@ export const Sidebar = () => {
     }
   }, []);
   const handleLogOut = () => {
-    removeAccessToken();
-    removeRefreshToken();
-    localStorage.removeItem("accessToken");
-    localStorage.removeItem("refreshToken");
-    localStorage.removeItem("information");
-
-    router.replace("/");
+    setisOpenlogout(true);
     setTimeout(() => {
       router.refresh();
     }, 100);
@@ -249,6 +245,9 @@ export const Sidebar = () => {
       </div>
 
       <PremiumCard />
+      {isOpenlogOut && (
+        <LogOutPopup isOpen={isOpenlogOut} setIsOpen={setisOpenlogout} />
+      )}
     </form>
   );
 };

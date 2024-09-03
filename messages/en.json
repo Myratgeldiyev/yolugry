@@ -108,7 +108,10 @@
     "Notification": "Notification",
     "Today": "Today",
     "Language": "Language",
-    "PopularRoutes": "Popular routes"
+    "PopularRoutes": "Popular routes",
+    "Discard": "Discard",
+    "UserMustbeOlder": "User must be older than 16 years",
+    "FirstName": "Firstname"
   },
   "Header": {
     "Create": "Create",

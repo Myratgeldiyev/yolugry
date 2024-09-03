@@ -11,8 +11,10 @@ interface P {
   setIsOpen: (isOpen: boolean) => void;
 }
 export const LogOutPopup = ({ isOpen, setIsOpen }: P) => {
+  const [isLoading, setIsLoading] = React.useState<boolean>(false);
   const router = useRouter();
   const handleLogOut = () => {
+    setIsLoading(true);
     removeAccessToken();
     removeRefreshToken();
     localStorage.removeItem("accessToken");
@@ -22,22 +24,7 @@ export const LogOutPopup = ({ isOpen, setIsOpen }: P) => {
     router.refresh();
     router.replace("/");
   };
-  React.useEffect(() => {
-    if (typeof window !== "undefined") {
-      const handleResize = () => {
-        if (window.innerWidth > 800) {
-          setIsOpen(false);
-          router.push("/");
-        }
-      };
 
-      handleResize();
-
-      window.addEventListener("resize", handleResize);
-
-      return () => window.removeEventListener("resize", handleResize);
-    }
-  }, [router, setIsOpen]);
   return (
     <section className="absolute transition-all duration-200 ease-in-out  bg-black/25 bg-opacity-25  inset-0 left-0  w-full z-30 items-center justify-center px-7 flex flex-col h-screen ">
       <div className="bg-white w-full max-w-[400px] p-4 gap-2 rounded-2xl items-center justify-center shadow-xl flex flex-col">
@@ -53,6 +40,7 @@ export const LogOutPopup = ({ isOpen, setIsOpen }: P) => {
             title="Log out"
             className="bg-[#E54545] w-full h-[55px] !rounded-lg !text-white"
             onClick={handleLogOut}
+            isLoading={isLoading}
           />
           <Button
             title="Cancel"

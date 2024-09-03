@@ -22,23 +22,34 @@ import { CancelTrip } from "../cancel-trip";
 import { stat } from "fs";
 import { cancelTrip } from "@/services/client-trip/api";
 import { cancelDriverTrip } from "@/services/driver-trip/api";
+import { useLocale } from "next-intl";
 
 export const TripInfo = () => {
+  // data objects
   const [tripId, setTripId] = React.useState<string>("");
   const [userId, setUserId] = React.useState<string>("");
+
+  // for modals
   const [isOpenShow, setIsOpenShow] = React.useState<boolean>(false);
   const [isOpenModal, setIsOpenModal] = React.useState<boolean>(false);
   const [isOpenMenu, setIsOpenMenu] = React.useState<boolean>(false);
   const [isOpenCancel, setIsOpenCancel] = React.useState<boolean>(false);
+
+  // for trip
   const [trip, setTrip] = React.useState<ITripResponse>();
   const [client, setClient] = React.useState<boolean>(false);
-  const [loading, setLoading] = React.useState<boolean>(true);
   const [requests, setRequests] = React.useState<IDriverRequest[]>([]);
+
+  // feature
+  const [loading, setLoading] = React.useState<boolean>(true);
   const [notfound, setNotFound] = React.useState<boolean>(false);
   const searchparams = useSearchParams();
   const { replace } = useRouter();
+  const locale = useLocale();
   const id = searchparams.get("id") || "";
   const isDriver = searchparams.get("isDriver") || "";
+
+  // api requests
   const deleteTrip = useDriverStore((state) => state.deleteTrip);
   const getBookReq = useDriverStore((state) => state.getDriverBookReqs);
   const getTripById = useTripsStore((state) => state.getTripById);
@@ -49,6 +60,7 @@ export const TripInfo = () => {
   const getDriverTripHistoryById = useDriverStore(
     (state) => state.getDriverTripHistoryById
   );
+
   // Driver for requests
   const handleShowReq = (id: string, tripId: string) => {
     setUserId(id);
@@ -74,6 +86,7 @@ export const TripInfo = () => {
       setIsOpenMenu(false);
     }
   };
+
   React.useEffect(() => {
     if (isOpenMenu) {
       document.addEventListener("click", handleClickOutside);
@@ -116,11 +129,13 @@ export const TripInfo = () => {
     trip?.status,
     id,
   ]);
+
   React.useEffect(() => {
     if (trip?.id) {
       setLoading(false);
     }
   }, [trip?.id]);
+
   React.useEffect(() => {
     if (trip) {
       if (trip.is_driver === true) {
@@ -314,7 +329,7 @@ export const TripInfo = () => {
                   Водитель
                 </h3>
                 <Link
-                  href={`/show-driver/driver?id=${trip?.driver.id}`}
+                  href={`/${locale}/show-driver/driver?id=${trip?.driver.id}`}
                   className="flex items-center w-full justify-between cursor-pointer"
                 >
                   <div className="flex gap-5 items-center">
@@ -374,7 +389,7 @@ export const TripInfo = () => {
                         }}
                       />
                       <Link
-                        href={`/comment/send/driver?id=${trip?.driver.id}&tripId=${trip?.id}`}
+                        href={`/${locale}/comment/send/driver?id=${trip?.driver.id}&tripId=${trip?.id}`}
                       >
                         <Button
                           title="Send comment"
