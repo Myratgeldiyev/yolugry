@@ -36,7 +36,7 @@ export const MobileSearch = ({ className }: { className: string }) => {
   const dateRef = useRef<HTMLDivElement>(null);
 
   const [pasNum, setPasNum] = useState<number>(1);
-  const [addColor, setAddColor] = useState<string>("#01aff5");
+  const [addColor, setAddColor] = useState<string>("#f6a643");
   const [minColor, setMinColor] = useState<string>("#6f8b90");
   const cityRef = useRef<HTMLInputElement>(null);
 
@@ -46,11 +46,11 @@ export const MobileSearch = ({ className }: { className: string }) => {
   const handleAddPasNum = () => {
     if (pasNum < 8) {
       setPasNum(pasNum + 1);
-      setMinColor("#01aff5");
+      setMinColor("#f6a643");
       if (pasNum + 1 === 8) {
         setAddColor("#6f8b90");
       } else {
-        setAddColor("#01aff5");
+        setAddColor("#f6a643");
       }
     }
   };
@@ -63,8 +63,8 @@ export const MobileSearch = ({ className }: { className: string }) => {
       } else if (pasNum < 1) {
         setMinColor("#6f8b90");
       } else {
-        setMinColor("#01aff5");
-        setAddColor("#01aff5");
+        setMinColor("#f6a643");
+        setAddColor("#f6a643");
       }
     }
   };
@@ -308,7 +308,7 @@ export const MobileSearch = ({ className }: { className: string }) => {
                     </div>
                   </div>
                   <button
-                    className="xlg:hidden bg-[--brand-100] w-full bottom-[-70px] left-0 h-[52px] absolute items-center rounded-2xl    flex justify-center"
+                    className="xlg:hidden bg-[--orange-50] w-full bottom-[-70px] left-0 h-[52px] absolute items-center rounded-2xl    flex justify-center"
                     onClick={() => setIsOpenPassenger(false)}
                   >
                     <p className="text-[18px] text-white ">Next</p>
@@ -320,7 +320,7 @@ export const MobileSearch = ({ className }: { className: string }) => {
           <Button
             title="Search"
             onClick={handleSearchTakenValue}
-            className="bg-[--black-100] w-full xlg:w-[20%] py-[16px] rounded-2xl border-none outline-none hover:brightness-50 transition-all duration-200 ease-in-out mt-5 cursor-pointer h-[45px]"
+            className="bg-[--black-100] w-full xlg:w-[20%] py-[16px] rounded-2xl border-none outline-none hover:brightness-50 transition-all duration-200 ease-in-out mt-5 cursor-pointer h-[48px]"
           />
         </div>
         <SearchHistory className="md:hidden " />

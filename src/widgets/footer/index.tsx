@@ -1,11 +1,30 @@
+"use client";
 import { Icon } from "@/app/[locale]/components/icon";
+import { IPopularRoutes } from "@/services/trips/interfaces";
+import useTripsStore from "@/shared/store/trips/tripsStore";
 import { Container } from "@/shared/ui/container";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
 import Link from "next/link";
+import React from "react";
 
 export const Footer = () => {
+  const locale = useLocale();
   const t = useTranslations("IndexPage");
+  const [routes, setRoutes] = React.useState<IPopularRoutes[]>([]);
+  const getRoutes = useTripsStore((state) => state.getPopularRoutes);
+
+  const getCurrentDate = () => {
+    const today = new Date();
+    const year = today.getFullYear();
+    const month = String(today.getMonth() + 1).padStart(2, "0");
+    const day = String(today.getDate()).padStart(2, "0");
+
+    return `${year}-${month}-${day}`;
+  };
+  React.useEffect(() => {
+    getRoutes().then((res) => setRoutes(res));
+  }, [getRoutes]);
   return (
     <div className="w-full absolute justify-center  bottom-0 hidden lg:flex flex-col py-12 max-h-[55%]  lg:max-h-[55%] xl:min-h-[55%] bg-white ">
       <Container>
@@ -32,11 +51,23 @@ export const Footer = () => {
             <h1 className="xl:text-[18px] 2xl:text-[26px] font-semibold mb-2">
               {t("PopularRoutes")}
             </h1>
-            <p className="">Ashgabat-Murgap</p>
-            <p className="">Ashgabat-Murgap</p>
-            <p className="">Ashgabat-Murgap</p>
-            <p className="">Ashgabat-Murgap</p>
-            <p className="">Ashgabat-Murgap</p>
+            {routes.map((route) => {
+              return (
+                <Link
+                  href={`/${locale}/search/trips?fn=${
+                    route.from_city.name
+                  }&from_cityId=${route.from_city.id}&tn=${
+                    route.to_city.name
+                  }&to_cityId=${
+                    route.to_city.id
+                  }&db=${getCurrentDate()}&seats=1`}
+                  key={route.trip_count}
+                  className=""
+                >
+                  {route.from_city.name} - {route.to_city.name}
+                </Link>
+              );
+            })}
           </div>
           <div className="flex  text-black flex-col w-[30%] gap-5">
             <h1 className="xl:text-[18px] 2xl:text-[26px] font-semibold">

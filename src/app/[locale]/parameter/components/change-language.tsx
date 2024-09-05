@@ -1,11 +1,14 @@
 import { useLocale } from "use-intl";
 import { Icon } from "../../components/icon";
-import React from "react";
+import React, { startTransition, useTransition } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 interface P {
   isOpen: boolean;
   setIsOpen: (isOpen: boolean) => void;
 }
 export const ChangeLanguage = ({ isOpen, setIsOpen }: P) => {
+  const t = useTranslations("IndexPage");
   return (
     <>
       <div className="flex flex-col cursor-pointer w-full h-full">
@@ -14,7 +17,7 @@ export const ChangeLanguage = ({ isOpen, setIsOpen }: P) => {
           onClick={() => setIsOpen(true)}
         >
           <div className="flex items-center gap-3">
-            <p className="text-[18px] ">Language</p>
+            <p className="text-[18px] ">{t("Language")}</p>
           </div>
           <Icon type="arrow-right" className="w-8 h-8" color="#000" />
         </div>
@@ -32,10 +35,22 @@ const LanguageModal = ({ setIsOpen }: L) => {
   const [tk, setTk] = React.useState<boolean>(false);
   const [ru, setRu] = React.useState<boolean>(false);
   const [en, setEn] = React.useState<boolean>(false);
-  const locale = useLocale();
-  const handleSelect = () => {
+  const [isPending, startTransition] = useTransition();
+  const pathname = usePathname();
+  const router = useRouter();
+
+  const onSelectChange = (name: string) => {
+    const nextLocale = name;
+
+    const pathWithoutLocale = pathname.split("/").slice(2).join("/");
+
+    startTransition(() => {
+      router.replace(`/${nextLocale}/${pathWithoutLocale}`);
+    });
     setIsOpen(false);
   };
+  const locale = useLocale();
+
   React.useEffect(() => {
     if (locale === "tk") {
       setTk(true);
@@ -50,7 +65,7 @@ const LanguageModal = ({ setIsOpen }: L) => {
       <div className="bg-white rounded-tl-3xl gap-5 flex flex-col rounded-tr-3xl px-7 py-9 w-full h-[200px] ">
         <div
           className="flex items-center w-full gap-3 cursor-pointer justify-between"
-          onClick={handleSelect}
+          onClick={() => onSelectChange("tk")}
         >
           <p className="text-[18px] font-semibold">Turkmen</p>
           <Icon
@@ -61,7 +76,7 @@ const LanguageModal = ({ setIsOpen }: L) => {
         </div>
         <div
           className="flex items-center w-full gap-3 cursor-pointer justify-between"
-          onClick={handleSelect}
+          onClick={() => onSelectChange("ru")}
         >
           <p className="text-[18px] font-semibold">Russian</p>
           <Icon
@@ -72,7 +87,7 @@ const LanguageModal = ({ setIsOpen }: L) => {
         </div>
         <div
           className="flex items-center w-full gap-3 cursor-pointer justify-between"
-          onClick={handleSelect}
+          onClick={() => onSelectChange("en")}
         >
           <p className="text-[18px] font-semibold">English</p>
           <Icon

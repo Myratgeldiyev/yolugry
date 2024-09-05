@@ -1,6 +1,7 @@
 "use client";
 import { Button } from "@/app/[locale]/components/button";
 import { Icon } from "@/app/[locale]/components/icon";
+import { LogOutPopup } from "@/app/[locale]/components/logout-popup";
 import { PremiumCard } from "@/app/[locale]/components/premium-card";
 import {
   removeAccessToken,
@@ -21,15 +22,17 @@ export const Sidebar = () => {
 
   const locale = useLocale();
   const localepath = (path: string) => `/${locale}${path}`;
-  const isApprove = localStorage.getItem("approve") || "";
-  const handleLogOut = () => {
-    removeAccessToken();
-    removeRefreshToken();
-    localStorage.removeItem("accessToken");
-    localStorage.removeItem("refreshToken");
-    localStorage.removeItem("information");
+  const [isApprove, setIsApprove] = React.useState<string>("");
+  const [isOpenlogOut, setisOpenlogout] = React.useState<boolean>(false);
 
-    router.replace("/");
+  React.useEffect(() => {
+    if (typeof window !== "undefined") {
+      const approveStatus = localStorage.getItem("approve") || "";
+      setIsApprove(approveStatus);
+    }
+  }, []);
+  const handleLogOut = () => {
+    setisOpenlogout(true);
     setTimeout(() => {
       router.refresh();
     }, 100);
@@ -41,23 +44,23 @@ export const Sidebar = () => {
     <form className="lg:flex flex-col gap-5 hidden w-[25%] ">
       <div className="max-h-[450px] w-full items-center gap-y-3 flex flex-col bg-white py-3 px-4 rounded-3xl ">
         <Link
-          href={localepath("/profile")}
+          href={localepath("/user/profile")}
           className={clsx(
             "flex flex-col w-full lg:flex-row gap-x-4 items-center py-2 px-3 rounded-xl",
-            isActive(localepath("/profile")) ? "text-[--orange-50]" : ""
+            isActive(localepath("/user/profile")) ? "text-[--orange-50]" : ""
           )}
         >
           <div className="w-6 h-6">
             <Icon
               type="user"
-              color={isActive(localepath("/profile")) ? "#f6a643" : "#000"}
+              color={isActive(localepath("/user/profile")) ? "#f6a643" : "#000"}
               className="w-6 h-6"
             />
           </div>
           <div
             className={clsx(
               "text-[12px] lg:text-[16px] transition-all duration-150 cursor-pointer font-semibold",
-              isActive(localepath("/profile"))
+              isActive(localepath("/user/profile"))
                 ? "text-[--orange-50]"
                 : "text-black"
             )}
@@ -66,23 +69,23 @@ export const Sidebar = () => {
           </div>
         </Link>
         <Link
-          href={localepath("/edit")}
+          href={localepath("/user/edit")}
           className={clsx(
             "flex flex-col w-full lg:flex-row gap-x-4 items-center py-2 px-3 rounded-xl",
-            isActive(localepath("/edit")) ? "text-[--orange-50]" : ""
+            isActive(localepath("/user/edit")) ? "text-[--orange-50]" : ""
           )}
         >
           <div className="w-6 h-6">
             <Icon
               type="burger"
-              color={isActive(localepath("/edit")) ? "#f6a643" : "#000"}
+              color={isActive(localepath("/user/edit")) ? "#f6a643" : "#000"}
               className="w-6 h-6"
             />
           </div>
           <div
             className={clsx(
               "text-[12px] lg:text-[16px] transition-all duration-150 cursor-pointer font-semibold",
-              isActive(localepath("/edit"))
+              isActive(localepath("/user/edit"))
                 ? "text-[--orange-50]"
                 : "text-black"
             )}
@@ -93,15 +96,15 @@ export const Sidebar = () => {
         <Link
           href={
             isApprove === "approve"
-              ? localepath("/driver-license/approve")
-              : localepath("/driver-license")
+              ? localepath("/user/driver-license/approve")
+              : localepath("/user/driver-license")
           }
           className={clsx(
             "flex flex-col w-full lg:flex-row gap-x-4 items-center py-2 px-3 rounded-xl",
             isActive(
               isApprove === "approve"
-                ? localepath("/driver-license/approve")
-                : localepath("/driver-license")
+                ? localepath("/user/driver-license/approve")
+                : localepath("/user/driver-license")
             )
               ? "text-[--orange-50]"
               : ""
@@ -113,8 +116,8 @@ export const Sidebar = () => {
               color={
                 isActive(
                   isApprove === "approve"
-                    ? localepath("/driver-license/approve")
-                    : localepath("/driver-license")
+                    ? localepath("/user/driver-license/approve")
+                    : localepath("/user/driver-license")
                 )
                   ? "#f6a643"
                   : "#000"
@@ -127,8 +130,8 @@ export const Sidebar = () => {
               "text-[12px] lg:text-[16px] transition-all duration-150 cursor-pointer font-semibold",
               isActive(
                 isApprove === "approve"
-                  ? localepath("/driver-license/approve")
-                  : localepath("/driver-license")
+                  ? localepath("/user/driver-license/approve")
+                  : localepath("/user/driver-license")
               )
                 ? "text-[--orange-50]"
                 : "text-black"
@@ -138,46 +141,48 @@ export const Sidebar = () => {
           </div>
         </Link>
         <Link
-          href={localepath("/car")}
+          href={localepath("/user/car")}
           className={clsx(
             "flex flex-col w-full lg:flex-row gap-x-4 items-center py-2 px-3 rounded-xl",
-            isActive(localepath("/car")) ? "text-[--orange-50]" : ""
+            isActive(localepath("/user/car")) ? "text-[--orange-50]" : ""
           )}
         >
           <div className="w-6 h-6">
             <Icon
               type="car"
-              color={isActive(localepath("/car")) ? "#f6a643" : "#000"}
+              color={isActive(localepath("/user/car")) ? "#f6a643" : "#000"}
               className="w-6 h-6"
             />
           </div>
           <div
             className={clsx(
               "text-[12px] lg:text-[16px] transition-all duration-150 cursor-pointer font-semibold",
-              isActive(localepath("/car")) ? "text-[--orange-50]" : "text-black"
+              isActive(localepath("/user/car"))
+                ? "text-[--orange-50]"
+                : "text-black"
             )}
           >
             {t("Car")}
           </div>
         </Link>
         <Link
-          href={localepath("/trips")}
+          href={localepath("/user/trips")}
           className={clsx(
             "flex flex-col w-full lg:flex-row gap-x-4 items-center py-2 px-3 rounded-xl",
-            isActive(localepath("/trips")) ? "text-[--orange-50]" : ""
+            isActive(localepath("/user/trips")) ? "text-[--orange-50]" : ""
           )}
         >
           <div className="w-6 h-6">
             <Icon
               type="location"
-              color={isActive(localepath("/trips")) ? "#f6a643" : "#000"}
+              color={isActive(localepath("/user/trips")) ? "#f6a643" : "#000"}
               className="w-6 h-6"
             />
           </div>
           <div
             className={clsx(
               "text-[12px] lg:text-[16px] transition-all duration-150 cursor-pointer font-semibold",
-              isActive(localepath("/trips"))
+              isActive(localepath("/user/trips"))
                 ? "text-[--orange-50]"
                 : "text-black"
             )}
@@ -187,17 +192,19 @@ export const Sidebar = () => {
         </Link>
 
         <Link
-          href={localepath("/notifications")}
+          href={localepath("/user/notifications")}
           className={clsx(
             "flex flex-col w-full lg:flex-row gap-x-4 items-center py-2 px-3 rounded-xl",
-            isActive(localepath("/notifications")) ? "text-[--orange-50]" : ""
+            isActive(localepath("/user/notifications"))
+              ? "text-[--orange-50]"
+              : ""
           )}
         >
           <div className="w-6 h-6">
             <Icon
               type="bell"
               color={
-                isActive(localepath("/notifications")) ? "#f6a643" : "#000"
+                isActive(localepath("/user/notifications")) ? "#f6a643" : "#000"
               }
               className="w-6 h-6"
             />
@@ -205,7 +212,7 @@ export const Sidebar = () => {
           <div
             className={clsx(
               "text-[12px] lg:text-[16px] transition-all duration-150 cursor-pointer font-semibold",
-              isActive(localepath("/notifications"))
+              isActive(localepath("/user/notifications"))
                 ? "text-[--orange-50]"
                 : "text-black"
             )}
@@ -223,7 +230,7 @@ export const Sidebar = () => {
           <div className="w-6 h-6">
             <Icon
               type="logout"
-              color={isActive("/message") ? "#f6a643" : "#000"}
+              color={isActive("/user/message") ? "#f6a643" : "#000"}
               className="w-6 h-6"
             />
           </div>
@@ -238,6 +245,9 @@ export const Sidebar = () => {
       </div>
 
       <PremiumCard />
+      {isOpenlogOut && (
+        <LogOutPopup isOpen={isOpenlogOut} setIsOpen={setisOpenlogout} />
+      )}
     </form>
   );
 };

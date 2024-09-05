@@ -21,21 +21,21 @@ export const MobItems = ({ setIsOpen, isOpen }: P) => {
     <div className="flex md:hidden px-3 fixed bottom-0 gap-y-6 bg-white xlg:gap-x-8 items-start xlg:items-center w-full">
       <div className="flex w-full items-center  justify-between lg:ml-20">
         <Link
-          href={localepath("/")}
+          href={localepath(`/`)}
           className={clsx(
             "flex flex-col w-[15%] gap-y-1 lg:flex-row gap-x-4 items-center py-2 px-3 rounded-xl",
-            isActive("/") ? "text-[--orange-50]" : ""
+            isActive(`/${locale}`) ? "text-[--orange-50]" : ""
           )}
         >
           <Icon
             type="search"
-            color={isActive("/") ? "#f6a643" : "#8E9AA7"}
+            color={isActive(`/${locale}`) ? "#f6a643" : "#8E9AA7"}
             className="!h-[22px]"
           />
           <div
             className={clsx(
               "text-[12px] lg:text-[16px] transition-all duration-150 cursor-pointer font-semibold",
-              isActive("/") ? "text-[--orange-50]" : "text-[#8E9AA7]"
+              isActive(`/${locale}`) ? "text-[--orange-50]" : "text-[#8E9AA7]"
             )}
           >
             {h("Search")}
@@ -43,21 +43,21 @@ export const MobItems = ({ setIsOpen, isOpen }: P) => {
         </Link>
 
         <Link
-          href={localepath("/trips")}
+          href={localepath("/user/trips")}
           className={clsx(
             "flex flex-col w-[15%] gap-y-1 lg:flex-row gap-x-4 items-center py-2 px-3 rounded-xl",
-            isActive(localepath("/trips")) ? " text-[--orange-50]" : ""
+            isActive(localepath("/user/trips")) ? " text-[--orange-50]" : ""
           )}
         >
           <Icon
             type="wayto"
-            color={isActive(localepath("/trips")) ? "#f6a643" : "#8E9AA7"}
+            color={isActive(localepath("/user/trips")) ? "#f6a643" : "#8E9AA7"}
             className="!h-[22px]"
           />
           <div
             className={clsx(
               "text-[12px] lg:text-[16px] transition-all duration-150 cursor-pointer font-semibold",
-              isActive(localepath("/trips"))
+              isActive(localepath("/user/trips"))
                 ? "text-[--orange-50]"
                 : "text-[#8E9AA7]"
             )}

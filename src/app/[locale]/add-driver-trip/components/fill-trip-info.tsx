@@ -118,7 +118,7 @@ export const FillTripInfo = () => {
                       icon={
                         <Icon
                           type="check-fill"
-                          color="#01aff5"
+                          color="#f6a643"
                           className="w-6 h-6"
                         />
                       }
@@ -129,7 +129,7 @@ export const FillTripInfo = () => {
                       icon={
                         <Icon
                           type="square"
-                          color="#01aff5"
+                          color="#f6a643"
                           className="w-6 h-6"
                         />
                       }

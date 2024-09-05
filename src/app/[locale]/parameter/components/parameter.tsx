@@ -17,8 +17,10 @@ import { PremiumCard } from "@/app/[locale]/components/premium-card";
 import { LogOutPopup } from "@/app/[locale]/components/logout-popup";
 import { useLocale, useTranslations } from "next-intl";
 import { ChangeLanguage } from "./change-language";
+import { BaseSkeleton } from "@/shared/ui/loading-skeleton";
 
 export const Parameter = () => {
+  const [isLoading, setIsLoading] = React.useState<boolean>(true);
   const [isOpenLanguage, setIsOpenLanguage] = React.useState<boolean>(false);
   const [isLogout, setIsLogout] = React.useState<boolean>(false);
   const [isRegistered, setIsRegistered] = React.useState<boolean>(false);

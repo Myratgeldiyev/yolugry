@@ -36,8 +36,12 @@ export const User = () => {
   const age = user?.birth_date ? calculateAge(user.birth_date) : null;
   React.useEffect(() => {
     getUser().then((user) => setUser(user));
-    setLoading(false);
   }, [getUser]);
+  React.useEffect(() => {
+    if (user?.first_name) {
+      setLoading(false);
+    }
+  }, [user?.first_name]);
   return (
     <div className="w-full flex flex-col gap-3 h-full bg-white rounded-3xl py-8 px-3 lg:px-7">
       {loading ? (

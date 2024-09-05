@@ -149,7 +149,7 @@ export const MainSearch = ({ className }: P) => {
     } else {
       setFormattedDateVal(t("Today"));
     }
-  }, [dateVal]);
+  }, [dateVal, t]);
   React.useEffect(() => {
     if (isOpenDate) {
       setIsOpenPassenger(false);

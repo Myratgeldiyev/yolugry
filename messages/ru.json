@@ -107,7 +107,10 @@
     "Logout": "Выйти",
     "Notification": "Уведомление",
     "Today": "Сегодня",
-    "PopularRoutes": "Популярные маршруты"
+    "PopularRoutes": "Популярные маршруты",
+    "Language": "Язык",
+    "UserMustbeOlder": "Пользователь должен быть старше 16 лет",
+    "FirstName": "Имя"
   },
   "Header": {
     "Create": "Создать",

@@ -1,4 +1,5 @@
 import {
+  getPopularRoutes as fetchPopularRoutes,
   getPopularRoutes,
   getSearchHistory,
   getTrip,
@@ -27,9 +28,12 @@ interface TripsState {
   getTripById: (id: string) => Promise<ITripResponse>;
   getSearchHistory: () => Promise<ISearchHistory[]>;
   getPopularRoutes: () => Promise<IPopularRoutes[]>;
+  popularRoutes: IPopularRoutes[];
 }
 
 const useTripsStore = create<TripsState>((set) => ({
+  popularRoutes: [],
+
   searchTrips: async (
     from_city: string,
     to_city: string,
@@ -59,6 +63,7 @@ const useTripsStore = create<TripsState>((set) => ({
       throw error;
     }
   },
+
   getTripById: async (id: string): Promise<ITripResponse> => {
     try {
       const response = await getTrip(id);
@@ -68,6 +73,7 @@ const useTripsStore = create<TripsState>((set) => ({
       throw error;
     }
   },
+
   getSearchHistory: async (): Promise<ISearchHistory[]> => {
     try {
       const response = await getSearchHistory();
@@ -77,9 +83,17 @@ const useTripsStore = create<TripsState>((set) => ({
       throw error;
     }
   },
+
   getPopularRoutes: async (): Promise<IPopularRoutes[]> => {
+    const { popularRoutes } = useTripsStore.getState();
+
+    if (popularRoutes.length > 0) {
+      return popularRoutes;
+    }
+
     try {
       const response = await getPopularRoutes();
+      set({ popularRoutes: response });
       return response;
     } catch (error) {
       console.log(error);

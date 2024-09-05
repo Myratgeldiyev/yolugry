@@ -1,12 +1,13 @@
 import fetchRequest from "@/shared/api/fetchRequest";
 import { CheckingProps, IRefreshToken, VerifyResponse } from "./interfaces";
+import { API_ENDPOINTS } from "@/shared/api/endpoint";
 
 export const sendPhoneNumber = async (
   phone: string
 ): Promise<VerifyResponse> => {
   try {
-    const data = await fetchRequest<VerifyResponse>(
-      `${process.env.NEXT_PUBLIC_BASE_IP}api/v1/auth/verify`,
+    const response = await fetch(
+      `${process.env.NEXT_PUBLIC_BASE_IP}api/v1/${API_ENDPOINTS.AUTH}/${API_ENDPOINTS.VERIFY}`,
       {
         method: "POST",
         body: JSON.stringify({ phone }),
@@ -15,9 +16,23 @@ export const sendPhoneNumber = async (
         },
       }
     );
+
+    if (!response.ok) {
+      if (response.status === 400) {
+        const errorData = await response.json();
+        throw new Error(
+          errorData.message ||
+            "Invalid phone number format. Please check and try again."
+        );
+      }
+
+      throw new Error("Failed to send phone number. Please try again.");
+    }
+
+    const data = await response.json();
     return data;
   } catch (error) {
-    console.error(error);
+    console.error("Error in sendPhoneNumber:", error);
     throw error;
   }
 };
@@ -27,7 +42,7 @@ export const checkVerification = async (
 ): Promise<CheckingProps> => {
   try {
     const data = await fetchRequest<CheckingProps>(
-      `${process.env.NEXT_PUBLIC_BASE_IP}api/v1/auth/verify/check`,
+      `${process.env.NEXT_PUBLIC_BASE_IP}api/v1/${API_ENDPOINTS.AUTH}/${API_ENDPOINTS.VERIFY}/${API_ENDPOINTS.CHECK}`,
       {
         method: "POST",
         body: JSON.stringify({ unique_id }),
@@ -50,7 +65,7 @@ export const sendRefreshToken = async (
 ): Promise<IRefreshToken> => {
   try {
     const response = await fetchRequest<IRefreshToken>(
-      `${process.env.NEXT_PUBLIC_BASE_IP}api/v1/auth/token/refresh`,
+      `${process.env.NEXT_PUBLIC_BASE_IP}api/v1/${API_ENDPOINTS.AUTH}/${API_ENDPOINTS.TOKEN}/${API_ENDPOINTS.REFRESH}`,
       {
         method: "POST",
         body: data,

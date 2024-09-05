@@ -49,9 +49,12 @@ export const EditUser = () => {
       setUser(user), setName(user.first_name), setlast(user.last_name);
       setbirth(user.birth_date);
     });
-
-    setLoading(false);
   }, [getUser]);
+  React.useEffect(() => {
+    if (user?.first_name) {
+      setLoading(false);
+    }
+  }, [user?.first_name]);
   return (
     <div className="w-full h-full flex flex-col  gap-y-2 bg-white rounded-3xl py-8 px-3 shadow-md lg:px-7">
       {loading ? (

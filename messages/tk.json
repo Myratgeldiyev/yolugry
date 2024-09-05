@@ -107,7 +107,10 @@
     "Logout": "Çykmak",
     "Notification": "Bildiriş",
     "Today": "Bugün",
-    "PopularRoutes": "Meşhur ugurlar"
+    "PopularRoutes": "Meşhur ugurlar",
+    "Language": "Dil",
+    "UserMustbeOlder": "Ulanyjy 16 ýaşdan uly bolmaly",
+    "FirstName": "Ady"
   },
   "Header": {
     "Create": "Doretmek",

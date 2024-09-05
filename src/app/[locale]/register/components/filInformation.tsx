@@ -14,6 +14,7 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import React, { useRef } from "react";
 import { SubmitHandler, useForm } from "react-hook-form";
+import { Icon } from "../../components/icon";
 
 interface FormProps {
   firstName: string;
@@ -28,6 +29,7 @@ export const FillInformation = () => {
   const [loading, setLoading] = React.useState<boolean>(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const [selectedImage, setSelectedImage] = React.useState<string | null>(null);
+  const [dateError, setDateError] = React.useState<string | null>(null);
   const { register, handleSubmit, setValue } = useForm<FormProps>();
   const router = useRouter();
   const updateUser = useUserStore((state) => state.updateUser);
@@ -49,7 +51,18 @@ export const FillInformation = () => {
       setValue("avatar", files);
     }
   };
-
+  const handleDateChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    let input = e.target.value.replace(/\D/g, "");
+    if (input.length > 2) input = input.replace(/^(\d{2})(\d)/, "$1/$2");
+    if (input.length > 5)
+      input = input.replace(/^(\d{2})\/(\d{2})(\d+)/, "$1/$2/$3");
+    if (input.length > 10) input = input.slice(0, 10);
+    setValue("date", input);
+  };
+  const convertToYYYYMMDD = (date: string): string => {
+    const [day, month, year] = date.split("/");
+    return `${year}-${month}-${day}`;
+  };
   const onSubmit: SubmitHandler<FormProps> = async ({
     firstName,
     lastName,
@@ -58,10 +71,11 @@ export const FillInformation = () => {
   }) => {
     setLoading(true);
     try {
+      const formattedDate = convertToYYYYMMDD(date);
       const formData = new FormData();
       formData.append("first_name", firstName);
       formData.append("last_name", lastName);
-      formData.append("birth_date", date);
+      formData.append("birth_date", formattedDate);
       if (avatar && avatar.length > 0) {
         formData.append("avatar", avatar[0]);
       }
@@ -75,9 +89,18 @@ export const FillInformation = () => {
       };
       setInformation(JSON.stringify(formDataObject));
       window.location.href = "/";
-      setLoading(false);
     } catch (error) {
       console.error(error);
+      if (error instanceof Error) {
+        if (error.message.includes("birth_date")) {
+          setDateError(t("UserMustbeOlder"));
+        } else {
+          setDateError(t("UserMustbeOlder"));
+        }
+      } else {
+        setDateError("An unknown error occurred");
+      }
+    } finally {
       setLoading(false);
     }
   };
@@ -86,7 +109,7 @@ export const FillInformation = () => {
     <section className="min-h-screen flex px-3 xl:px-0 flex-col items-center justify-center lg:pt-[100px] w-full">
       <div className="flex flex-col w-full h-full items-center justify-center ">
         <div className="flex flex-col lg:w-[35%] w-full bg-white p-4 lg:p-8 rounded-3xl">
-          <h1 className="text-black border-b pb-5 text-center text-[28px] xl:text-[36px] font-semibold">
+          <h1 className="text-black border-b pb-5 text-center text-[24px] xl:text-[36px] font-semibold">
             {t("FillYourInformation")}
           </h1>
           <form
@@ -103,7 +126,7 @@ export const FillInformation = () => {
                   className="rounded-full border w-[80px] h-[80px] xl:w-[100px] xl:h-[100px]"
                 />
               ) : (
-                <div className="rounded-full border bg-gray-200 flex items-center justify-center w-[80px] h-[80px] xl:w-[100px] xl:h-[100px] text-[12px]">
+                <div className="rounded-full border bg-gray-200 flex items-center justify-center w-[80px] h-[80px] xl:w-[100px] xl:h-[100px] text-center text-[10px]">
                   {t("NoImage")}
                 </div>
               )}
@@ -145,15 +168,29 @@ export const FillInformation = () => {
                 />
               </div>
               <div className="flex flex-col gap-y-2 w-full">
-                <label className=" font-semibold" htmlFor="date">
+                <label className="font-semibold" htmlFor="date">
                   Birth date
                 </label>
                 <input
                   {...register("date")}
-                  type="date"
-                  placeholder="DD/MM/YY"
+                  type="text"
+                  placeholder="DD/MM/YYYY"
+                  maxLength={10}
+                  onChange={handleDateChange}
                   className="w-full rounded-lg outline-none bg-transparent pl-2 focus:border-[--orange-50] focus:border border py-3"
                 />
+                {dateError ? (
+                  <div className="flex items-center gap-1 text-red-500 text-[12px] mt-2">
+                    <Icon
+                      type="error-warning"
+                      color="#EF4444"
+                      className="w-4 h-4"
+                    />
+                    {dateError}
+                  </div>
+                ) : (
+                  ""
+                )}
               </div>
               <Button
                 type="submit"

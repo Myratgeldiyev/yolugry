@@ -14,7 +14,7 @@ export const Price = ({ setValue }: P) => {
   const [pasNum, setPasNum] = React.useState<number>(50);
   const t = useTranslations("IndexPage");
 
-  const [addColor, setAddColor] = React.useState<string>("#01aff5");
+  const [addColor, setAddColor] = React.useState<string>("#f6a643");
   const [minColor, setMinColor] = React.useState<string>("#6f8b90");
   const [isOpen, setIsOpen] = React.useState<boolean>(false);
   const handleChangeValue = (e: string) => {
@@ -24,11 +24,11 @@ export const Price = ({ setValue }: P) => {
   const handleAddPasNum = () => {
     if (pasNum < 200) {
       setPasNum(pasNum + 50);
-      setMinColor("#01aff5");
+      setMinColor("#f6a643");
       if (pasNum + 50 === 200) {
         setAddColor("#6f8b90");
       } else {
-        setAddColor("#01aff5");
+        setAddColor("#f6a643");
       }
     }
   };
@@ -41,8 +41,8 @@ export const Price = ({ setValue }: P) => {
       } else if (pasNum < 50) {
         setMinColor("#6f8b90");
       } else {
-        setMinColor("#01aff5");
-        setAddColor("#01aff5");
+        setMinColor("#f6a643");
+        setAddColor("#6f8b90");
       }
     }
   };

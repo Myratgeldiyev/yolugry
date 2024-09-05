@@ -83,13 +83,13 @@ export const CarCreate = () => {
   };
   React.useEffect(() => {
     getCar().then((car) => setCar(car));
-    console.log("eee");
   }, [getCar]);
   React.useEffect(() => {
     if (car) {
       setNotFound(true);
     }
   }, [car]);
+
   return (
     <>
       {!notFound ? (
