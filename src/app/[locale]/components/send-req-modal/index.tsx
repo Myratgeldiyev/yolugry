@@ -4,6 +4,7 @@ import { Button } from "../button";
 import { Icon } from "../icon";
 import useClientTripStore from "@/shared/store/client-trip/ clientStore";
 import { getAccessToken } from "@/shared/lib/cookies/token";
+import toast, { Toaster } from "react-hot-toast";
 
 interface P {
   setIsOpen: (val: boolean) => void;
@@ -46,20 +47,27 @@ export const SendReqModal = ({ setIsOpen, id }: P) => {
       }
     }
   };
-  const bookTrip = () => {
-    console.log("clikedc");
-    console.log(accessToken);
+  const bookTrip = async () => {
     try {
       const data = new FormData();
       data.append("person_count", pasNum.toString());
       data.append("wait_hour", "1");
+
       if (accessToken) {
-        bookTheTrip(id, data, accessToken).then((message) =>
-          setMessage(message.message)
-        );
+        const response = await bookTheTrip(id, data, accessToken);
+
+        if (response.message === "You already booked that trip") {
+          toast.error("You already booked that trip");
+        } else if (response.message === "Unexpected response format.") {
+          toast.error("Unexpected response format.");
+        } else {
+          toast.success("You successfully booked that trip");
+        }
+
         setIsOpen(false);
       }
     } catch (error) {
+      toast.error("Network or server error.");
       setIsOpen(false);
     }
   };

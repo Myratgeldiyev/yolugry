@@ -24,6 +24,7 @@ import { cancelTrip } from "@/services/client-trip/api";
 import { cancelDriverTrip } from "@/services/driver-trip/api";
 import { useLocale } from "next-intl";
 import clsx from "clsx";
+import { Toaster } from "react-hot-toast";
 
 export const TripInfo = () => {
   // data objects
@@ -220,8 +221,7 @@ export const TripInfo = () => {
                   className={clsx("w-9 h-9", {
                     hidden:
                       trip?.status === "cancelled" ||
-                      trip?.status === "completed" ||
-                      isDriver !== "true",
+                      trip?.status === "completed",
                   })}
                   icon={<Icon type="menu" className="w-8 h-8" color="#000" />}
                   onClick={() => setIsOpenMenu((current) => !current)}
@@ -397,6 +397,7 @@ export const TripInfo = () => {
                       {trip?.car.model.name},{trip?.car.model.brand.name}
                     </h3>
                   </div>
+                  <Toaster position="bottom-center" />
                 </div>
                 {client && (
                   <Button
@@ -421,14 +422,16 @@ export const TripInfo = () => {
                             setIsOpenMenu(false);
                         }}
                       />
-                      <Link
-                        href={`/${locale}/comment/send/driver?id=${trip?.driver.id}&tripId=${trip?.id}`}
-                      >
-                        <Button
-                          title="Send comment"
-                          className="w-full !text-black"
-                        />
-                      </Link>
+                      {trip?.status === "completed" && (
+                        <Link
+                          href={`/${locale}/comment/send/driver?id=${trip?.driver.id}&tripId=${trip?.id}`}
+                        >
+                          <Button
+                            title="Send comment"
+                            className="w-full !text-black"
+                          />
+                        </Link>
+                      )}
                     </>
                   )}
                   {isDriver === "true" && (
@@ -438,13 +441,6 @@ export const TripInfo = () => {
                         className="w-full !text-red-500"
                         onClick={() =>
                           handleDeleteDriverTrip(trip?.id.toString() || "")
-                        }
-                      />
-                      <Button
-                        title="Cancel"
-                        className="w-full !text-red-500"
-                        onClick={() =>
-                          handleCancelDriverTrip(trip?.id.toString() || "")
                         }
                       />
                     </div>

@@ -39,6 +39,25 @@ export const EditUser = () => {
       console.error("Error updating user:", error);
     }
   };
+  const handleDateChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    let input = e.target.value.replace(/\D/g, "");
+    if (input.length > 2) input = input.replace(/^(\d{2})(\d)/, "$1/$2");
+    if (input.length > 5)
+      input = input.replace(/^(\d{2})\/(\d{2})(\d+)/, "$1/$2/$3");
+    if (input.length > 10) input = input.slice(0, 10);
+    setbirth(input);
+    setDisabled(false);
+  };
+  const dateChange = (e: string) => {
+    let input = e.replace(/\D/g, "");
+    if (input.length > 2) input = input.replace(/^(\d{2})(\d)/, "$1/$2");
+    if (input.length > 5)
+      input = input.replace(/^(\d{2})\/(\d{2})(\d+)/, "$1/$2/$3");
+    if (input.length > 10) input = input.slice(0, 10);
+    setbirth(input);
+    setDisabled(false);
+  };
+
   const handleDiscard = () => {
     setName("");
     setlast("");
@@ -117,9 +136,7 @@ export const EditUser = () => {
                 <input
                   value={birth}
                   required
-                  onChange={(e) => {
-                    setbirth(e.target.value), setDisabled(false);
-                  }}
+                  onChange={handleDateChange}
                   type="text"
                   className="rounded-2xl outline-none bg-transparent focus:border-[--brand-100] placeholder:text-black w-full py-3 border-[#AAAAAA] px-5 text-[18px] font-semibold border"
                 />

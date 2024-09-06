@@ -24,9 +24,9 @@ export const SendComment = ({}) => {
   const handleSubmit = () => {
     try {
       const data = new FormData();
-      data.append("to_user_id", id);
       data.append("rating", rating.toString());
       data.append("text", comment);
+      data.append("trip_id", tripId);
       createComment(data);
       router.back();
     } catch (error) {
