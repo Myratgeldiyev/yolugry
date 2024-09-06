@@ -40,10 +40,10 @@ export const Footer = () => {
             <p className="">{t("ForPassengers")}</p>
             <p className="">{t("ForDrivers")}</p>
             <p className="">{t("UserAgreement")}</p>
-            <Link href="terms-of-use" className="">
+            <Link href={`/${locale}/terms-of-use`} className="">
               {t("PrivacyPolicy")}
             </Link>
-            <Link href="/feedback" className="">
+            <Link href={`/${locale}/feedback`} className="">
               {t("Feedback")}
             </Link>
           </div>
