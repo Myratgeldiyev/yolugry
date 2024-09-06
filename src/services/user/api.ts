@@ -22,24 +22,58 @@ export const getUserProfile = async (id: string): Promise<IShowUser> => {
 };
 export const updateUser = async (userData: FormData): Promise<void> => {
   const url = `${BASE_URL}api/v1/user`;
-  await fetchRequest<void>(url, {
-    method: "PUT",
+  try {
+    const response = await fetch(url, {
+      method: "PUT",
+      body: userData,
+    });
 
-    body: userData,
-  });
+    if (!response.ok) {
+      if (response.status === 400) {
+        const errorData = await response.json();
+        const errorMessage = errorData.message || "Must be older than 16 years";
+        throw new Error(errorMessage);
+      } else {
+        throw new Error("An unexpected error occurred");
+      }
+    }
+  } catch (error) {
+    console.error("Error updating user:", error);
+    if (error instanceof Error) {
+      throw new Error(error.message);
+    } else {
+      throw new Error("An unknown error occurred");
+    }
+  }
 };
-
 export const updateUserPartially = async (
   userData: FormData
 ): Promise<void> => {
   const url = `${BASE_URL}api/v1/user`;
-  await fetchRequest<void>(url, {
-    method: "PATCH",
+  try {
+    const response = await fetch(url, {
+      method: "PATCH",
+      body: userData,
+    });
 
-    body: userData,
-  });
+    if (!response.ok) {
+      if (response.status === 400) {
+        const errorData = await response.json();
+        const errorMessage = errorData.message || "Must be older than 16 years";
+        throw new Error(errorMessage);
+      } else {
+        throw new Error("An unexpected error occurred");
+      }
+    }
+  } catch (error) {
+    console.error("Error updating user:", error);
+    if (error instanceof Error) {
+      throw new Error(error.message);
+    } else {
+      throw new Error("An unknown error occurred");
+    }
+  }
 };
-
 export const getUserCars = async (): Promise<IUserCarResponse> => {
   const url = `${BASE_URL}api/v1/user/car`;
   return fetchRequest<IUserCarResponse>(url, {});

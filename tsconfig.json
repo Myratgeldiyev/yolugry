@@ -26,7 +26,8 @@
     "**/*.ts",
     "**/*.tsx",
     ".next/types/**/*.ts",
-    "firebase-messaging-sw.js"
+    "public/firebase-messaging-sw.js",
+    "firebase.js"
   ],
   "exclude": ["node_modules"]
 }

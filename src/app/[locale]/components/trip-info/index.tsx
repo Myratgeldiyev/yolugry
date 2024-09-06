@@ -1,0 +1,472 @@
+"use client";
+
+import Image from "next/image";
+import { Button } from "../button";
+import { Icon } from "../icon";
+import useTripsStore from "@/shared/store/trips/tripsStore";
+import React, { useState } from "react";
+import { ITripResponse } from "@/services/trips/interfaces";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import Link from "next/link";
+import useClientTripStore from "@/shared/store/client-trip/ clientStore";
+import useDriverStore from "@/shared/store/driver-trip/driverTripsStore";
+import { BaseSkeleton } from "@/shared/ui/loading-skeleton";
+import { time } from "console";
+import {
+  IDriverRequest,
+  IDriverTrips,
+} from "@/services/driver-trip/interfaces";
+import { DriverBookRequest } from "../driver-book-request";
+import { SendReqModal } from "../send-req-modal";
+import { CancelTrip } from "../cancel-trip";
+import { stat } from "fs";
+import { cancelTrip } from "@/services/client-trip/api";
+import { cancelDriverTrip } from "@/services/driver-trip/api";
+import { useLocale } from "next-intl";
+import clsx from "clsx";
+
+export const TripInfo = () => {
+  // data objects
+  const [tripId, setTripId] = React.useState<string>("");
+  const [userId, setUserId] = React.useState<string>("");
+
+  // for modals
+  const [isOpenShow, setIsOpenShow] = React.useState<boolean>(false);
+  const [isOpenModal, setIsOpenModal] = React.useState<boolean>(false);
+  const [isOpenMenu, setIsOpenMenu] = React.useState<boolean>(false);
+  const [isOpenCancel, setIsOpenCancel] = React.useState<boolean>(false);
+
+  // for trip
+  const [trip, setTrip] = React.useState<ITripResponse>();
+  const [client, setClient] = React.useState<boolean>(false);
+  const [requests, setRequests] = React.useState<IDriverRequest[]>([]);
+
+  // feature
+  const [loading, setLoading] = React.useState<boolean>(true);
+  const [notfound, setNotFound] = React.useState<boolean>(false);
+  const searchparams = useSearchParams();
+  const { replace } = useRouter();
+  const locale = useLocale();
+  const id = searchparams.get("id") || "";
+  const isDriver = searchparams.get("isDriver") || "";
+
+  // api requests
+  const deleteTrip = useDriverStore((state) => state.deleteTrip);
+  const getBookReq = useDriverStore((state) => state.getDriverBookReqs);
+  const getTripById = useTripsStore((state) => state.getTripById);
+  const getDriverTrip = useDriverStore((state) => state.getDriverTripById);
+  const getClientTripHistoryById = useClientTripStore(
+    (state) => state.getClientTripHistoryById
+  );
+  const getDriverTripHistoryById = useDriverStore(
+    (state) => state.getDriverTripHistoryById
+  );
+
+  // Driver for requests
+  const handleShowReq = (id: string, tripId: string) => {
+    setUserId(id);
+    setTripId(tripId);
+    console.log(tripId);
+    setIsOpenShow(true);
+  };
+  // For driver delete the trip
+  const handleDeleteDriverTrip = (id: string) => {
+    deleteTrip(id);
+    replace("/trips");
+  };
+  // For driver cancel the trip
+  const handleCancelDriverTrip = (id: string) => {
+    const data = new FormData();
+    data.append("status", "cancelled");
+    cancelDriverTrip(id, data);
+    replace("/trips");
+  };
+
+  const handleClickOutside = (e: MouseEvent) => {
+    if (!(e.target as HTMLElement).closest(".modal")) {
+      setIsOpenMenu(false);
+    }
+  };
+
+  React.useEffect(() => {
+    if (isOpenMenu) {
+      document.addEventListener("click", handleClickOutside);
+    } else {
+      document.removeEventListener("click", handleClickOutside);
+    }
+    return () => {
+      document.removeEventListener("click", handleClickOutside);
+    };
+  }, [isOpenMenu]);
+
+  React.useEffect(() => {
+    if (trip?.is_driver) {
+      getBookReq(id).then((requests) => setRequests(requests));
+      if (requests.length === 0) {
+        setNotFound(true);
+      }
+    }
+  }, [getBookReq, id, requests.length, trip?.is_driver]);
+
+  React.useEffect(() => {
+    if (isDriver === "true") {
+      getDriverTrip(id).then((trip) => setTrip(trip));
+      if (trip?.status === "completed" || "cancelled") {
+        getDriverTripHistoryById(id).then((trip) => setTrip(trip));
+      }
+    } else if (isDriver === "false") {
+      getTripById(id).then((trip) => setTrip(trip));
+      if (trip?.status === "completed" || "cancelled") {
+        getClientTripHistoryById(id).then((trip) => setTrip(trip));
+      }
+    }
+  }, [
+    isDriver,
+    getDriverTrip,
+    getTripById,
+    getClientTripHistoryById,
+    getDriverTripHistoryById,
+    client,
+    trip?.status,
+    id,
+  ]);
+
+  React.useEffect(() => {
+    if (trip?.id) {
+      setLoading(false);
+    }
+  }, [trip?.id]);
+
+  React.useEffect(() => {
+    if (trip) {
+      if (trip.is_driver === true) {
+        setClient(false);
+      } else if (trip.is_driver === false) {
+        setClient(true);
+      }
+    }
+  }, [trip, id, trip?.status]);
+
+  let button;
+  if (trip?.status === "active") {
+    button = (
+      <Button
+        title="Поездка активные"
+        icon={<Icon type="thunder" color="#fff" className="w-5 h-5" />}
+        className="bg-[#21BE79] rounded-3xl  h-[32px] min-w-[120px] !px-0 max-w-[220px]  !py-0 mt-4"
+      />
+    );
+  } else if (trip?.status === "completed") {
+    button = (
+      <Button
+        title="Поездка завершен"
+        icon={<Icon type="completed-trip" color="#fff" className="w-5 h-5" />}
+        className="border !border-green-400 !text-green-400 min-w-[160px] max-w-[220px] h-[35px] mt-4"
+      />
+    );
+  } else if (trip?.status === "cancelled") {
+    button = (
+      <Button
+        title="Поездка отменена"
+        icon={<Icon type="cancel-trip" className="w-4 h-4" />}
+        className=" bg-[#E54545] !rounded-[80px]  min-w-[160px] max-w-[220px] h-[32px] mt-4"
+      />
+    );
+  } else if (trip?.status === "verifying") {
+    button = (
+      <Button
+        title="Поездка проверяется"
+        icon={<Icon type="verify-trip" className="w-4 h-4" />}
+        className=" bg-[#FFB356] !rounded-[80px]  min-w-[160px] max-w-[220px] h-[32px] mt-4"
+      />
+    );
+  } else if (trip?.status === "full") {
+    button = (
+      <Button
+        title="Полный"
+        icon={<Icon type="full-trip" className="w-4 h-4" />}
+        className=" bg-[#898989] !rounded-[80px] w-[120px] h-[32px] mt-4"
+      />
+    );
+  } else if (trip?.status === "continue") {
+    button = (
+      <Button
+        title="Поездка продолжается"
+        icon={<Icon type="thunder" color="#fff" className="w-5 h-5" />}
+        className="bg-[#4585E5] rounded-3xl  h-[32px] min-w-[120px] !px-0 max-w-[220px]  !py-0 mt-4"
+      />
+    );
+  }
+
+  return (
+    <div className="w-full flex relative flex-col ">
+      {loading ? (
+        <BaseSkeleton className="w-full h-[calc(100vh-35vh)]" />
+      ) : (
+        <>
+          {isOpenShow ? (
+            <DriverBookRequest
+              setIsOpen={setIsOpenShow}
+              id={userId}
+              tripId={tripId}
+            />
+          ) : (
+            <>
+              <div className="w-full flex items-center justify-between">
+                <h1 className="text-[20px] lg:text-[32px] font-semibold">
+                  Информация о поездке
+                </h1>
+                <Button
+                  className={clsx("w-9 h-9", {
+                    hidden:
+                      trip?.status === "cancelled" ||
+                      trip?.status === "completed" ||
+                      isDriver !== "true",
+                  })}
+                  icon={<Icon type="menu" className="w-8 h-8" color="#000" />}
+                  onClick={() => setIsOpenMenu((current) => !current)}
+                />
+              </div>
+              {button}
+              <div className="flex w-full gap-2 items-center mt-5 relative">
+                <Icon type="desk-way" color="#f6a643" />
+                <div className="flex flex-col w-full  relative">
+                  <div className="flex w-full items-center ">
+                    <div className="flex items-center gap-2">
+                      <h3 className="text-[18px]  font-semibold">
+                        {trip?.from_city.name}
+                      </h3>
+                      <p className="text-[--gray-150] text-[12px]">
+                        {`(${trip?.from_city.region.name})`}
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex w-full items-center ">
+                    <div className="flex items-center gap-2">
+                      <h3 className="text-[18px]  font-semibold">
+                        {trip?.to_city.name}
+                      </h3>
+                      <p className="text-[--gray-150] text-[12px]">
+                        {`(${trip?.to_city.region.name})`}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div className="flex items-center w-full border-b border-t mt-3 py-3 justify-between">
+                <div className="flex flex-col w-[30%] items-center border-r ">
+                  <p className="text-[18px] lg:text-[22px] font-semibold">
+                    {trip?.start_time}
+                  </p>
+                  <span className="text-[--gray-150]">{trip?.date}</span>
+                </div>
+                <div className="flex flex-col w-[30%] items-center border-r ">
+                  <p className="text-[18px] lg:text-[22px] font-semibold">
+                    {trip?.max_passengers}
+                  </p>
+                  <span className="text-[--gray-150]">мест всего</span>
+                </div>
+                <div className="flex flex-col w-[30%] items-center ">
+                  <p className="text-[18px] lg:text-[22px] font-semibold">
+                    {trip?.price}
+                  </p>
+                  <span className="text-[--gray-150]">за место</span>
+                </div>
+              </div>
+              <div className="flex w-full flex-col gap-3 mt-5 border-b pb-3">
+                {trip?.is_driver && (
+                  <>
+                    <h3 className="text-[18px] lg:text-[22px] font-semibold mb-1">
+                      Запросы
+                    </h3>
+                    {requests.map((req) => {
+                      return (
+                        <div
+                          key={req.id}
+                          className="flex cursor-pointer items-center gap-3 w-full justify-between"
+                          onClick={() => handleShowReq(req.user.id, req.id)}
+                        >
+                          <div className="flex items-center gap-3">
+                            <Image
+                              src={req.user.avatar || "/user-avatar.svg"}
+                              alt="user"
+                              width={80}
+                              height={80}
+                              className="w-[60px] h-[60px] rounded-full"
+                            />
+                            <div className="flex flex-col gap-2">
+                              <h4>{req.user.first_name}</h4>
+                              <p className="text-[--gray-150]">
+                                13 august 14:29
+                              </p>
+                            </div>
+                          </div>
+                          <Button
+                            icon={
+                              <Icon
+                                type="arrow-right"
+                                className="w-12 h-12"
+                                color="#161616"
+                              />
+                            }
+                            className="w-9 h-9"
+                          />
+                        </div>
+                      );
+                    })}
+                  </>
+                )}
+                {/* <p className="text-[--gray-150] text-[18px]">
+              Нет запросов на поездку
+            </p> */}
+              </div>
+              {isDriver === "true" && trip?.status === "active" && (
+                <div className="flex w-full flex-col gap-3 mt-5 border-b pb-3">
+                  <h3 className="text-[18px] lg:text-[22px] font-semibold">
+                    Пассажиры
+                  </h3>
+
+                  {trip?.passengers.map((passenger) => {
+                    return (
+                      <Link
+                        key={passenger.id}
+                        href={`/show-driver/client?id=${passenger.user.id}`}
+                        className="flex items-center w-full justify-between cursor-pointer"
+                      >
+                        <div className="flex gap-5 items-center">
+                          <Image
+                            src={passenger.user.avatar || "/user-avatar.svg"}
+                            alt="user"
+                            className="w-[40px] lg:w-[60px] h-[40px] lg:h-[60px] rounded-full"
+                            width={80}
+                            height={80}
+                          />
+                          <h3 className="font-semibold">
+                            {" "}
+                            {passenger.user.first_name}
+                          </h3>
+                        </div>
+                        <Icon
+                          type="arrow-right"
+                          color="#000"
+                          className="w-9 lg:w-12 h-9 lg:h-12"
+                        />
+                      </Link>
+                    );
+                  })}
+                </div>
+              )}
+
+              <div className="flex w-full flex-col gap-3 mt-5 ">
+                <h3 className="text-[18px] lg:text-[22px] font-semibold">
+                  Водитель
+                </h3>
+                <Link
+                  href={`/${locale}/show-driver/driver?id=${trip?.driver.id}`}
+                  className="flex items-center w-full justify-between cursor-pointer"
+                >
+                  <div className="flex gap-5 items-center">
+                    <Image
+                      src={trip?.driver.avatar || "/user-avatar.svg"}
+                      alt="user"
+                      className="w-[40px] lg:w-[60px] h-[40px] lg:h-[60px] rounded-full"
+                      width={80}
+                      height={80}
+                    />
+                    <h3 className="text-[18px] font-semibold">
+                      {trip?.driver.first_name}
+                    </h3>
+                  </div>
+                  <Icon
+                    type="arrow-right"
+                    color="#000"
+                    className="w-9 lg:w-12 h-9 lg:h-12"
+                  />
+                </Link>
+                <div className="flex items-center w-full mt-3 justify-between cursor-pointer">
+                  <div className="flex gap-5 items-center">
+                    <div className="w-[40px] lg:w-[60px] ">
+                      <Icon
+                        type="car"
+                        className="w-8 h-8 ml-1 lg:w-12 lg:h-12 "
+                        color="#000"
+                      />
+                    </div>
+
+                    <h3 className="text-[18px]  font-semibold">
+                      {trip?.car.model.name},{trip?.car.model.brand.name}
+                    </h3>
+                  </div>
+                </div>
+                {client && (
+                  <Button
+                    title="Add"
+                    className="bg-[--orange-50] !rounded-xl w-full mt-3"
+                    onClick={() => setIsOpenModal((current) => !current)}
+                  />
+                )}
+              </div>
+              {isOpenModal && (
+                <SendReqModal id={id} setIsOpen={setIsOpenModal} />
+              )}
+              {isOpenMenu && (
+                <div className="w-[150px]  border z-10 bg-white flex flex-col rounded-xl shadow-lg absolute top-[50px] right-0">
+                  {client && (
+                    <>
+                      <Button
+                        title="Cancel trip"
+                        className="w-full  !text-red-500 !self-start "
+                        onClick={() => {
+                          setIsOpenCancel((current) => !current),
+                            setIsOpenMenu(false);
+                        }}
+                      />
+                      <Link
+                        href={`/${locale}/comment/send/driver?id=${trip?.driver.id}&tripId=${trip?.id}`}
+                      >
+                        <Button
+                          title="Send comment"
+                          className="w-full !text-black"
+                        />
+                      </Link>
+                    </>
+                  )}
+                  {isDriver === "true" && (
+                    <div className="flex flex-col w-full">
+                      <Button
+                        title="Delete"
+                        className="w-full !text-red-500"
+                        onClick={() =>
+                          handleDeleteDriverTrip(trip?.id.toString() || "")
+                        }
+                      />
+                      <Button
+                        title="Cancel"
+                        className="w-full !text-red-500"
+                        onClick={() =>
+                          handleCancelDriverTrip(trip?.id.toString() || "")
+                        }
+                      />
+                    </div>
+                  )}
+                </div>
+              )}
+              {isOpenCancel && (
+                <CancelTrip
+                  isOpen={isOpenCancel}
+                  setIsopen={setIsOpenCancel}
+                  id={id}
+                  avatar={trip?.driver.avatar}
+                  user={trip?.driver.first_name}
+                  from_city={trip?.from_city.name}
+                  to_city={trip?.to_city.name}
+                  date={trip?.date}
+                />
+              )}
+            </>
+          )}
+        </>
+      )}
+    </div>
+  );
+};

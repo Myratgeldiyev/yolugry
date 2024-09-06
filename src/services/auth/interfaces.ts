@@ -5,7 +5,8 @@ export interface VerifyResponse {
   verification_number: string;
 }
 export interface IRefreshToken {
-  accessToken: string;
+  access: string;
+  refresh: string;
 }
 
 export interface CheckingProps {

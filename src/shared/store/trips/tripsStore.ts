@@ -1,4 +1,5 @@
 import {
+  getPopularRoutes as fetchPopularRoutes,
   getPopularRoutes,
   getSearchHistory,
   getTrip,
@@ -17,26 +18,44 @@ interface TripsState {
     from_city: string,
     to_city: string,
     date: string,
-    person_count: string
+    person_count: string,
+    limit?: string,
+    page?: string,
+    ordering?: string,
+    start_time_from?: string,
+    start_time_to?: string
   ) => Promise<ITrips>;
   getTripById: (id: string) => Promise<ITripResponse>;
   getSearchHistory: () => Promise<ISearchHistory[]>;
   getPopularRoutes: () => Promise<IPopularRoutes[]>;
+  popularRoutes: IPopularRoutes[];
 }
 
 const useTripsStore = create<TripsState>((set) => ({
+  popularRoutes: [],
+
   searchTrips: async (
     from_city: string,
     to_city: string,
     date: string,
-    person_count: string
+    person_count: string,
+    limit?: string,
+    page?: string,
+    ordering?: string,
+    start_time_from?: string,
+    start_time_to?: string
   ): Promise<ITrips> => {
     try {
       const response = await searchTrips(
         from_city,
         to_city,
         date,
-        person_count
+        person_count,
+        limit,
+        page,
+        ordering,
+        start_time_from,
+        start_time_to
       );
       return response;
     } catch (error) {
@@ -44,6 +63,7 @@ const useTripsStore = create<TripsState>((set) => ({
       throw error;
     }
   },
+
   getTripById: async (id: string): Promise<ITripResponse> => {
     try {
       const response = await getTrip(id);
@@ -53,6 +73,7 @@ const useTripsStore = create<TripsState>((set) => ({
       throw error;
     }
   },
+
   getSearchHistory: async (): Promise<ISearchHistory[]> => {
     try {
       const response = await getSearchHistory();
@@ -62,9 +83,17 @@ const useTripsStore = create<TripsState>((set) => ({
       throw error;
     }
   },
+
   getPopularRoutes: async (): Promise<IPopularRoutes[]> => {
+    const { popularRoutes } = useTripsStore.getState();
+
+    if (popularRoutes.length > 0) {
+      return popularRoutes;
+    }
+
     try {
       const response = await getPopularRoutes();
+      set({ popularRoutes: response });
       return response;
     } catch (error) {
       console.log(error);
