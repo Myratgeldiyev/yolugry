@@ -4,6 +4,7 @@ import { Icon } from "@/app/[locale]/components/icon";
 import { ICity } from "@/services/cities/interfaces";
 import { useDebounce } from "@/shared/hooks/useDebounce";
 import useCitiesStore from "@/shared/store/cities/cititesStore";
+import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import React from "react";
 
@@ -22,7 +23,7 @@ export const ToCity = ({ setValue }: P) => {
   const getCities = useCitiesStore((state) => state.getCities);
   const searchCities = useCitiesStore((state) => state.searchCities);
   const router = useRouter();
-
+  const t = useTranslations("IndexPage");
   const handleChooseCity = (id: string, name: string) => {
     setCityVal(name);
     setValue(id);
@@ -65,7 +66,7 @@ export const ToCity = ({ setValue }: P) => {
   }, [debouncedValue, searchCities]);
   return (
     <div className="w-full flex flex-col gap-2 relative">
-      <label className="text-[18px] font-medium ml-3">Куда</label>
+      <label className="text-[18px] font-medium ml-3">{t("Where")}</label>
       <div className="flex w-full border-[#AAAAAA] cursor-pointer gap-3 border rounded-2xl px-3 py-4 items-center">
         <Icon type="circle-fill" color="#000" className="w-5 h-5" />
         <input

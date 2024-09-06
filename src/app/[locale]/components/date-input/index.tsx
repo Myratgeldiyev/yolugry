@@ -35,6 +35,9 @@ export const DateInput: React.FC<DateInputProps> = ({
   className,
 }) => {
   const today = new Date();
+  const maxSelectableDate = new Date(today);
+  maxSelectableDate.setDate(today.getDate() + 14);
+
   const [selectedDate, setSelectedDate] = useState<Date | null>(null);
   const [currentMonth, setCurrentMonth] = useState<number>(today.getMonth());
   const [currentYear, setCurrentYear] = useState<number>(today.getFullYear());
@@ -47,6 +50,12 @@ export const DateInput: React.FC<DateInputProps> = ({
   };
 
   const handlePrevMonth = () => {
+    if (
+      currentMonth === today.getMonth() &&
+      currentYear === today.getFullYear()
+    ) {
+      return;
+    }
     if (currentMonth === 0) {
       setCurrentMonth(11);
       setCurrentYear(currentYear - 1);
@@ -56,6 +65,12 @@ export const DateInput: React.FC<DateInputProps> = ({
   };
 
   const handleNextMonth = () => {
+    if (
+      currentMonth === today.getMonth() + 1 &&
+      currentYear === today.getFullYear()
+    ) {
+      return;
+    }
     if (currentMonth === 11) {
       setCurrentMonth(0);
       setCurrentYear(currentYear + 1);
@@ -65,13 +80,7 @@ export const DateInput: React.FC<DateInputProps> = ({
   };
 
   const handleDateClick = (day: number) => {
-    const newDate = new Date(Date.UTC(currentYear, currentMonth, day));
-    console.log(`Clicked day: ${day}`);
-    console.log(`New Date: ${newDate.toISOString()}`);
-    console.log(
-      `Selected Date: ${selectedDate ? selectedDate.toISOString() : "None"}`
-    );
-
+    const newDate = new Date(currentYear, currentMonth, day + 1);
     setSelectedDate(newDate);
     onDateSelect(newDate);
     setIsOpen(false);
@@ -82,27 +91,40 @@ export const DateInput: React.FC<DateInputProps> = ({
     const daysInCurrentMonth = daysInMonth(currentMonth, currentYear);
 
     for (let day = 1; day <= daysInCurrentMonth; day++) {
+      const currentDay = new Date(currentYear, currentMonth, day);
+
       const isToday =
-        day === today.getUTCDate() &&
-        currentMonth === today.getUTCMonth() &&
-        currentYear === today.getUTCFullYear();
+        day === today.getDate() &&
+        currentMonth === today.getMonth() &&
+        currentYear === today.getFullYear();
 
       const isSelected =
         selectedDate &&
-        selectedDate.getUTCDate() === day &&
-        selectedDate.getUTCMonth() === currentMonth &&
-        selectedDate.getUTCFullYear() === currentYear;
+        selectedDate.getDate() === day &&
+        selectedDate.getMonth() === currentMonth &&
+        selectedDate.getFullYear() === currentYear;
+
+      const isBeforeToday = currentDay < today;
+      const isAfterMaxSelectableDate = currentDay > maxSelectableDate;
 
       days.push(
         <span
           key={day}
-          onClick={() => handleDateClick(day)}
+          onClick={() =>
+            !isBeforeToday && !isAfterMaxSelectableDate && handleDateClick(day)
+          }
           className={clsx(
             "flex items-center text-[16px] justify-center w-10 h-10 rounded-full font-semibold cursor-pointer",
             {
               "bg-[--brand-100] text-white": isSelected,
               "bg-gray-200": isToday && !isSelected,
-              "hover:bg-gray-200": !isToday && !isSelected,
+              "hover:bg-gray-200":
+                !isToday &&
+                !isSelected &&
+                !isBeforeToday &&
+                !isAfterMaxSelectableDate,
+              "text-gray-400 cursor-not-allowed":
+                isBeforeToday || isAfterMaxSelectableDate,
             }
           )}
         >

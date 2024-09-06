@@ -43,7 +43,7 @@ export const User = () => {
     }
   }, [user?.first_name]);
   return (
-    <div className="w-full flex flex-col gap-3 h-full bg-white rounded-3xl py-8 px-3 lg:px-7">
+    <div className="w-full flex  h-[calc(120vh-24vh)] lg:h-full flex-col gap-3 h-full bg-white rounded-3xl py-8 px-3 lg:px-7">
       {loading ? (
         <Loading />
       ) : (
@@ -60,8 +60,8 @@ export const User = () => {
               <div className="flex flex-col ">
                 <h3 className="text-[26px] flex items-center  gap-2 font-semibold">
                   {user?.first_name}{" "}
-                  {user?.passport_verified && (
-                    <Icon type="premium-user" className="mt-1" />
+                  {user?.verified && (
+                    <Icon type="premium-user" className="mt-1 h-5 w-5" />
                   )}
                 </h3>
                 <p className="">

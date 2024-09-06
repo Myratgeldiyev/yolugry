@@ -4,6 +4,7 @@ import { Header } from "@/widgets/header";
 import { GeneralLayout } from "@/widgets/general-layout";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages } from "next-intl/server";
+import { Notification } from "./components/notification";
 
 export const metadata: Metadata = {
   title: "Yolugry",
@@ -26,6 +27,8 @@ export default async function RootLayout({
       <body className="scrollbar-hide">
         <NextIntlClientProvider messages={messages}>
           <GeneralLayout />
+          <Notification />
+
           {children}
         </NextIntlClientProvider>
       </body>

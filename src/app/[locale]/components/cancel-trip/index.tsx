@@ -51,7 +51,7 @@ export const CancelTrip = ({
 
   const handleSend = () => {
     const data = new FormData();
-    data.append("reason-id", selectedReasonId);
+    data.append("reason_id", selectedReasonId);
     data.append("cancel_text", val);
     data.append("trip_id", id);
     cancelTrip(id, data);
