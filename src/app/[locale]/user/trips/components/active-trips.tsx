@@ -28,8 +28,7 @@ export const ActiveTrips = ({ filter }: P) => {
         if (filter === "driver") {
           const driverTripsData = await getDriverTrips();
           const activeDriverTrips = driverTripsData.filter(
-            (trip) =>
-              !["completed", "verifying", "cancelled"].includes(trip.status)
+            (trip) => !["completed", "cancelled"].includes(trip.status)
           );
           setDriverTrips(activeDriverTrips);
           setClientTrips([]);
@@ -37,8 +36,7 @@ export const ActiveTrips = ({ filter }: P) => {
         } else if (filter === "client") {
           const clientTripsData = await getClientTrips();
           const activeClientTrips = clientTripsData.filter(
-            (trip) =>
-              !["completed", "verifying", "cancelled"].includes(trip.status)
+            (trip) => !["completed", "cancelled"].includes(trip.status)
           );
           setClientTrips(activeClientTrips);
           setDriverTrips([]);

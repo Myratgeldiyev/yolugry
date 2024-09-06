@@ -136,9 +136,15 @@ export const FillTripInfo = () => {
                       onClick={() => setInstantBooking(true)}
                     />
                   )}
-                  <p className=" text-[16px] font-medium">
-                    {t("EnableInstantBooking")}
-                  </p>
+                  <div className="">
+                    <p className=" text-[16px] font-medium">
+                      {t("EnableInstantBooking")}
+                    </p>
+                    <p className="text-[#525866] text-[12px]">
+                      Accepting booking without the passenger sending you a
+                      request
+                    </p>
+                  </div>
                 </div>
                 <Button
                   onClick={handleTripCreation}
