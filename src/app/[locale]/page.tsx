@@ -13,7 +13,6 @@ export default function Home() {
       <MobLayout>
         <main className="w-full flex gap-y-12 h-[calc(100vh-10vh)] md:mt-20 flex-col relative">
           <Banner />
-          <Notification />
           <Footer />
         </main>
       </MobLayout>

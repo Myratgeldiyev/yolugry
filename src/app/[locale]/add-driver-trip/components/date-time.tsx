@@ -13,6 +13,19 @@ export const DateTime = ({ setValue }: P) => {
   const t = useTranslations("IndexPage");
   const [isOpen, setIsOpen] = React.useState<boolean>(false);
   const [dateVal, setDateVal] = React.useState<string>("");
+  const formatDate = (dateString: string): string => {
+    if (!dateString) return t("SelectDate");
+    const date = new Date(dateString);
+    if (isNaN(date.getTime())) return t("InvalidDate");
+
+    const options: Intl.DateTimeFormatOptions = {
+      weekday: "long",
+      day: "2-digit",
+      month: "short",
+    };
+    return new Intl.DateTimeFormat("en-GB", options).format(date);
+  };
+
   React.useEffect(() => {
     setValue(dateVal);
   }, [dateVal, setValue]);
@@ -30,7 +43,7 @@ export const DateTime = ({ setValue }: P) => {
             className="w-full py-4 text-start h-full"
             onClick={() => setIsOpen((current) => !current)}
           >
-            {dateVal}
+            {formatDate(dateVal)}
           </button>
         </div>
         <div className="">
