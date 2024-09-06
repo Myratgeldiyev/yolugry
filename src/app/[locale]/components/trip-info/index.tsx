@@ -23,6 +23,7 @@ import { stat } from "fs";
 import { cancelTrip } from "@/services/client-trip/api";
 import { cancelDriverTrip } from "@/services/driver-trip/api";
 import { useLocale } from "next-intl";
+import clsx from "clsx";
 
 export const TripInfo = () => {
   // data objects
@@ -152,13 +153,14 @@ export const TripInfo = () => {
       <Button
         title="Поездка активные"
         icon={<Icon type="thunder" color="#fff" className="w-5 h-5" />}
-        className="bg-green-500 rounded-3xl  min-w-[120px] !px-0 max-w-[220px]  !py-0 mt-4"
+        className="bg-[#21BE79] rounded-3xl  h-[32px] min-w-[120px] !px-0 max-w-[220px]  !py-0 mt-4"
       />
     );
   } else if (trip?.status === "completed") {
     button = (
       <Button
-        title="Поездка виполнение"
+        title="Поездка завершен"
+        icon={<Icon type="completed-trip" color="#fff" className="w-5 h-5" />}
         className="border !border-green-400 !text-green-400 min-w-[160px] max-w-[220px] h-[35px] mt-4"
       />
     );
@@ -166,10 +168,36 @@ export const TripInfo = () => {
     button = (
       <Button
         title="Поездка отменена"
-        className="border !border-red-600 !text-red-600 min-w-[160px] max-w-[220px] h-[35px] mt-4"
+        icon={<Icon type="cancel-trip" className="w-4 h-4" />}
+        className=" bg-[#E54545] !rounded-[80px]  min-w-[160px] max-w-[220px] h-[32px] mt-4"
+      />
+    );
+  } else if (trip?.status === "verifying") {
+    button = (
+      <Button
+        title="Поездка проверяется"
+        icon={<Icon type="verify-trip" className="w-4 h-4" />}
+        className=" bg-[#FFB356] !rounded-[80px]  min-w-[160px] max-w-[220px] h-[32px] mt-4"
+      />
+    );
+  } else if (trip?.status === "full") {
+    button = (
+      <Button
+        title="Полный"
+        icon={<Icon type="full-trip" className="w-4 h-4" />}
+        className=" bg-[#898989] !rounded-[80px] w-[120px] h-[32px] mt-4"
+      />
+    );
+  } else if (trip?.status === "continue") {
+    button = (
+      <Button
+        title="Поездка продолжается"
+        icon={<Icon type="thunder" color="#fff" className="w-5 h-5" />}
+        className="bg-[#4585E5] rounded-3xl  h-[32px] min-w-[120px] !px-0 max-w-[220px]  !py-0 mt-4"
       />
     );
   }
+
   return (
     <div className="w-full flex relative flex-col ">
       {loading ? (
@@ -189,7 +217,12 @@ export const TripInfo = () => {
                   Информация о поездке
                 </h1>
                 <Button
-                  className="w-9 h-9"
+                  className={clsx("w-9 h-9", {
+                    hidden:
+                      trip?.status === "cancelled" ||
+                      trip?.status === "completed" ||
+                      isDriver !== "true",
+                  })}
                   icon={<Icon type="menu" className="w-8 h-8" color="#000" />}
                   onClick={() => setIsOpenMenu((current) => !current)}
                 />
@@ -287,7 +320,7 @@ export const TripInfo = () => {
               Нет запросов на поездку
             </p> */}
               </div>
-              {isDriver === "true" && (
+              {isDriver === "true" && trip?.status === "active" && (
                 <div className="flex w-full flex-col gap-3 mt-5 border-b pb-3">
                   <h3 className="text-[18px] lg:text-[22px] font-semibold">
                     Пассажиры

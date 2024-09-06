@@ -15,18 +15,18 @@ export const SeatsTrips = ({ setValue }: P) => {
   const [pasNum, setPasNum] = React.useState<number>(1);
   const t = useTranslations("IndexPage");
 
-  const [addColor, setAddColor] = React.useState<string>("#01aff5");
+  const [addColor, setAddColor] = React.useState<string>("#f6a643");
   const [minColor, setMinColor] = React.useState<string>("#6f8b90");
   const [isOpen, setIsOpen] = React.useState<boolean>(false);
 
   const handleAddPasNum = () => {
     if (pasNum < 8) {
       setPasNum(pasNum + 1);
-      setMinColor("#01aff5");
+      setMinColor("#f6a643");
       if (pasNum + 1 === 8) {
         setAddColor("#6f8b90");
       } else {
-        setAddColor("#01aff5");
+        setAddColor("#f6a643");
       }
     }
   };
@@ -39,8 +39,8 @@ export const SeatsTrips = ({ setValue }: P) => {
       } else if (pasNum < 1) {
         setMinColor("#6f8b90");
       } else {
-        setMinColor("#01aff5");
-        setAddColor("#01aff5");
+        setMinColor("#f6a643");
+        setAddColor("#f6a643");
       }
     }
   };

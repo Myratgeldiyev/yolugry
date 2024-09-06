@@ -74,17 +74,17 @@ export const Price = ({ setValue }: P) => {
               <Icon
                 type="min circle"
                 color={minColor}
-                className="cursor-pointer w-12 h-12"
+                className="cursor-pointer w-10 h-10"
               />
             </div>
-            <p className="text-[22px] w-[80px] flex items-center justify-center">
-              {pasNum}
+            <p className="text-[28px]  flex font-semibold items-center justify-center">
+              {pasNum} TMT
             </p>
             <div onClick={handleAddPasNum} className="">
               <Icon
                 type="add circle"
                 color={addColor}
-                className="cursor-pointer w-12 h-12"
+                className="cursor-pointer w-10 h-10"
               />
             </div>
           </div>
