@@ -2,6 +2,7 @@ import { Button } from "@/app/[locale]/components/button";
 import { Icon } from "@/app/[locale]/components/icon";
 import useUserStore from "@/shared/store/user/userStore";
 import clsx from "clsx";
+import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import React from "react";
@@ -10,12 +11,13 @@ interface P {
   setIsOpen: (val: boolean) => void;
 }
 export const AddPhoto = ({ img, setIsOpen }: P) => {
+  const t = useTranslations("IndexPage");
   const [currentImg, setCurrentImg] = React.useState<string | undefined>();
   const [selectedImage, setSelectedImage] = React.useState<string | null>(null);
   const [disabled, setDisabled] = React.useState<boolean>(true);
   const [loading, setLoading] = React.useState<boolean>(false);
   const [file, setFile] = React.useState<File | null>(null);
-  const [btnText, setBtnText] = React.useState<string>("Добавить");
+  const [btnText, setBtnText] = React.useState<string>(t("Add"));
   const updateUserPartially = useUserStore(
     (state) => state.updateUserPartially
   );
@@ -65,7 +67,7 @@ export const AddPhoto = ({ img, setIsOpen }: P) => {
   }, [selectedImage, setBtnText, setCurrentImg, img]);
   React.useEffect(() => {
     if (img) {
-      setBtnText("Изменить");
+      setBtnText(t("Edit"));
     }
   }, [img, setBtnText]);
   return (
@@ -75,7 +77,7 @@ export const AddPhoto = ({ img, setIsOpen }: P) => {
     >
       <div className="lg:w-[30%] py-4 px-9 !bg-white z-50 flex flex-col self-center h-full border-r border-l ">
         <div className="flex w-full justify-between items-center ">
-          <h1 className="text-[36px] font-semibold ">Добавить фотографию</h1>
+          <h1 className="text-[36px] font-semibold ">{t("AddPhoto")}</h1>
           <Button
             icon={<Icon type="close" className="w-7 h-7" />}
             onClick={() => setIsOpen(false)}
@@ -110,11 +112,11 @@ export const AddPhoto = ({ img, setIsOpen }: P) => {
         </div>
 
         <Button
-          title="Save"
+          title={t("Save")}
           onClick={saveNewValue}
           disabled={disabled}
           isLoading={loading}
-          className="w-full bg-[--purple-50] text-[16px]  !rounded-xl mt-10 font-semibold "
+          className="w-full bg-[--orange-50] text-[16px]  !rounded-xl mt-10 font-semibold "
         />
       </div>
     </form>

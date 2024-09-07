@@ -110,7 +110,18 @@
     "PopularRoutes": "Meşhur ugurlar",
     "Language": "Dil",
     "UserMustbeOlder": "Ulanyjy 16 ýaşdan uly bolmaly",
-    "FirstName": "Ady"
+    "FirstName": "Ady",
+    "Do not have any passenger yet!": "Entek ýolagçy ýok!",
+    "No travel requests": "Syýahat islegleri ýok",
+    "Passengers": "Ýollagçylar",
+    "total places": "umumy ýerler",
+    "for a place": "ýer üçin",
+    "Delete": "Öçür",
+    "Send comment": "Teswiri iber",
+    "Cancel trip": "Sapary ýatyr",
+    "SelectDate": "Gün saýla",
+    "Next": "Indiki",
+    "Save": "Tassykla"
   },
   "Header": {
     "Create": "Doretmek",
@@ -118,5 +129,42 @@
     "Profile": "Profil",
     "Login": "Gir",
     "Search": "Gözle"
+  },
+  "TripStatus": {
+    "Active trip": "Işjeň sapar",
+    "Completed trip": "Tamamlanan sapar",
+    "Cancelled trip": "Ýatyrylan sapar",
+    "Trip under review": "Gözden geçirilýän sapar",
+    "Full": "Doly",
+    "Trip in progress": "Dowam edýän sapar"
+  },
+  "Weeks": {
+    "Mo": "Du",
+    "Tu": "Si",
+    "We": "Ça",
+    "Th": "Pn",
+    "Fr": "An",
+    "Sa": "Şn",
+    "Su": "Ýe"
+  },
+  "Months": {
+    "January": "Ýanwar",
+    "February": "Fewral",
+    "March": "Mart",
+    "April": "Aprel",
+    "May": "Maý",
+    "June": "Iýun",
+    "July": "Iýul",
+    "August": "Awgust",
+    "September": "Sentýabr",
+    "October": "Oktýabr",
+    "November": "Noýabr",
+    "December": "Dekabr"
+  },
+  "LogOut": {
+    "Do you want to logout?": "Siz çykmak isleýärsiňizmi?",
+    "Are you sure that you want to log out?": "Siz çykmak isleýärsiňize hakykatdanam ynamyňyz barmy?",
+    "Log out": "Çykmak",
+    "Cancel": "Ýatyrmak"
   }
 }

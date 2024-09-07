@@ -35,7 +35,7 @@
     "Seats": "Seats",
     "Brand": "Brand",
     "EditCar": "Edit car",
-    "DeleteAccount": "Delete account",
+    "DeleteAccount": "Discard",
     "SaveChanges": "Save changes",
     "LeaveFeedback": "Leave feedback",
     "To": "To",
@@ -111,7 +111,17 @@
     "PopularRoutes": "Popular routes",
     "Discard": "Discard",
     "UserMustbeOlder": "User must be older than 16 years",
-    "FirstName": "Firstname"
+    "FirstName": "Firstname",
+    "Do not have any passenger yet!": "Do not have any passenger yet!",
+    "No travel requests": "No travel requests",
+    "Passengers": "Passengers",
+    "total places": "total places",
+    "for a place": "for a place",
+    "Delete": "Delete",
+    "Send comment": "Send comment",
+    "Cancel trip": "Cancel trip",
+    "SelectDate": "Select a date",
+    "Save": "Save"
   },
   "Header": {
     "Create": "Create",
@@ -119,5 +129,42 @@
     "Profile": "Profile",
     "Login": "Login",
     "Search": "Search"
+  },
+  "TripStatus": {
+    "Active trip": "Active trip",
+    "Completed trip": "Completed trip",
+    "Cancelled trip": "Cancelled trip",
+    "Trip under review": "Trip under review",
+    "Full": "Full",
+    "Trip in progress": "Trip in progress"
+  },
+  "Weeks": {
+    "Mo": "Mo",
+    "Tu": "Tu",
+    "We": "We",
+    "Th": "Th",
+    "Fr": "Fr",
+    "Sa": "Sa",
+    "Su": "Su"
+  },
+  "Months": {
+    "January": "January",
+    "February": "February",
+    "March": "March",
+    "April": "April",
+    "May": "May",
+    "June": "June",
+    "July": "July",
+    "August": "August",
+    "September": "September",
+    "October": "October",
+    "November": "November",
+    "December": "December"
+  },
+  "LogOut": {
+    "Do you want to logout?": "Do you want to logout?",
+    "Are you sure that you want to log out?": "Are you sure that you want to log out?",
+    "Log out": "Log out",
+    "Cancel": "Cancel"
   }
 }

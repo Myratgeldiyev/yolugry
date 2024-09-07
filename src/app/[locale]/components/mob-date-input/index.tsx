@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Button } from "../button";
 import { Icon } from "../icon";
 import clsx from "clsx";
+import { useTranslations } from "next-intl";
 
 interface DateInputProps {
   onDateSelect: (date: Date | null) => void;
@@ -14,30 +15,30 @@ type Month = {
   days: number;
 };
 
-const months: Month[] = [
-  { name: "January", days: 31 },
-  { name: "February", days: 28 },
-  { name: "March", days: 31 },
-  { name: "April", days: 30 },
-  { name: "May", days: 31 },
-  { name: "June", days: 30 },
-  { name: "July", days: 31 },
-  { name: "August", days: 31 },
-  { name: "September", days: 30 },
-  { name: "October", days: 31 },
-  { name: "November", days: 30 },
-  { name: "December", days: 31 },
-];
-
 export const MobDateInput: React.FC<DateInputProps> = ({
   onDateSelect,
   setIsOpen,
   className,
 }) => {
+  const m = useTranslations("Months");
+  const months: Month[] = [
+    { name: m("January"), days: 31 },
+    { name: m("February"), days: 28 },
+    { name: m("March"), days: 31 },
+    { name: m("April"), days: 30 },
+    { name: m("May"), days: 31 },
+    { name: m("June"), days: 30 },
+    { name: m("July"), days: 31 },
+    { name: m("August"), days: 31 },
+    { name: m("September"), days: 30 },
+    { name: m("October"), days: 31 },
+    { name: m("November"), days: 30 },
+    { name: m("December"), days: 31 },
+  ];
   const today = new Date();
   const maxSelectableDate = new Date(today);
   maxSelectableDate.setDate(today.getDate() + 14);
-
+  const t = useTranslations("Weeks");
   const [selectedDate, setSelectedDate] = useState<Date | null>(null);
   const [currentMonth, setCurrentMonth] = useState<number>(today.getMonth());
   const [currentYear, setCurrentYear] = useState<number>(today.getFullYear());
@@ -152,14 +153,16 @@ export const MobDateInput: React.FC<DateInputProps> = ({
           />
         </div>
         <div className="grid grid-cols-7 text-[18px] text-center text-gray-900 gap-1 px-6">
-          {["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"].map((day) => (
-            <span
-              key={day}
-              className="flex items-center justify-center w-10 h-10 rounded-full font-semibold"
-            >
-              {day}
-            </span>
-          ))}
+          {[t("Mo"), t("Tu"), t("We"), t("Th"), t("Fr"), t("Sa"), t("Su")].map(
+            (day) => (
+              <span
+                key={day}
+                className="flex items-center justify-center w-10 h-10 rounded-full font-semibold"
+              >
+                {day}
+              </span>
+            )
+          )}
           {renderDays(currentMonth, currentYear)}
         </div>
 
@@ -170,14 +173,16 @@ export const MobDateInput: React.FC<DateInputProps> = ({
           </div>
         </div>
         <div className="grid grid-cols-7 text-[18px] text-center text-gray-900 gap-1 px-6">
-          {["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"].map((day) => (
-            <span
-              key={day}
-              className="flex items-center justify-center w-10 h-10 rounded-full font-semibold"
-            >
-              {day}
-            </span>
-          ))}
+          {[t("Mo"), t("Tu"), t("We"), t("Th"), t("Fr"), t("Sa"), t("Su")].map(
+            (day) => (
+              <span
+                key={day}
+                className="flex items-center justify-center w-10 h-10 rounded-full font-semibold"
+              >
+                {day}
+              </span>
+            )
+          )}
           {renderDays(nextMonth, nextMonthYear)}
         </div>
       </div>

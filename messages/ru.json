@@ -110,7 +110,17 @@
     "PopularRoutes": "Популярные маршруты",
     "Language": "Язык",
     "UserMustbeOlder": "Пользователь должен быть старше 16 лет",
-    "FirstName": "Имя"
+    "FirstName": "Имя",
+    "Do not have any passenger yet!": "Пассажиров пока нет!",
+    "No travel requests": "Нет запросов на поездку",
+    "Passengers": "Пассажиры",
+    "total places": "мест всего",
+    "for a place": "за место",
+    "Delete": "Удалить",
+    "Send comment": "Отправить комментарий",
+    "Cancel trip": "Отменить поездку",
+    "SelectDate": "Выбрать день",
+    "Save": "Сохранить"
   },
   "Header": {
     "Create": "Создать",
@@ -118,5 +128,42 @@
     "Profile": "Профиль",
     "Login": "Войти",
     "Search": "Найти"
+  },
+  "TripStatus": {
+    "Active trip": "Поездка активные",
+    "Completed trip": "Поездка завершен",
+    "Cancelled trip": "Поездка отменена",
+    "Trip under review": "Поездка проверяется",
+    "Full": "Полный",
+    "Trip in progress": "Поездка продолжается"
+  },
+  "Weeks": {
+    "Mo": "Пн",
+    "Tu": "Вт",
+    "We": "Ср",
+    "Th": "Чт",
+    "Fr": "Пт",
+    "Sa": "Сб",
+    "Su": "Вс"
+  },
+  "Months": {
+    "January": "Январь",
+    "February": "Февраль",
+    "March": "Март",
+    "April": "Апрель",
+    "May": "Май",
+    "June": "Июнь",
+    "July": "Июль",
+    "August": "Август",
+    "September": "Сентябрь",
+    "October": "Октябрь",
+    "November": "Ноябрь",
+    "December": "Декабрь"
+  },
+  "LogOut": {
+    "Do you want to logout?": "Вы хотите выйти?",
+    "Are you sure that you want to log out?": "Вы уверены, что хотите выйти?",
+    "Log out": "Выйти",
+    "Cancel": "Отмена"
   }
 }

@@ -75,9 +75,11 @@ export const PremiumCard = () => {
               <div className="border-b pb-2 flex items-center w-full justify-between">
                 <div className="flex gap-2 items-center">
                   <Icon type="pre-star" className="" />
-                  <p className="text-[18px] font-semibold">Premium</p>
+                  <p className="xl:text-[16px] 2xl:text-[18px] font-semibold">
+                    Premium
+                  </p>
                 </div>
-                <div className="flex text-[12px] items-center gap-1">
+                <div className="flex text-[12px] xl:text-[10px] 2xl:text-[12px] items-center gap-1">
                   <span>{end ? formatDate(end) : "N/A"}</span> -{" "}
                   <span>{start ? formatDate(start) : "N/A"}</span>
                 </div>

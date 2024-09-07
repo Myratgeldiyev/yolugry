@@ -1,31 +1,34 @@
 "use client";
+
 import { Icon } from "@/app/[locale]/components/icon";
 import { IReceivedComments } from "@/services/comments/interfaces";
 import useCommentStore from "@/shared/store/comments/commentStore";
 import Image from "next/image";
 import Link from "next/link";
 import React from "react";
+import useSWR from "swr";
 
 interface P {
   setOpen: (val: boolean) => void;
 }
 
 export const Comments = ({ setOpen }: P) => {
-  const [comments, setComments] = React.useState<IReceivedComments>();
   const getComments = useCommentStore((state) => state.getReceivedComments);
+  const fetcher = (page: string, limit: string) => getComments(page, limit);
+  const { data: comments, error } = useSWR<IReceivedComments>(
+    ["1", "10"],
+    ([page, limit]) => fetcher(page, "10")
+  );
 
   React.useEffect(() => {
-    getComments("1", "10").then((comments) => {
-      setComments(comments);
-      if (comments.results.length === 0) {
-        setOpen(true);
-      }
-    });
-  }, [getComments, setOpen]);
+    if (comments?.results.length === 0) {
+      setOpen(true);
+    }
+  }, [comments, setOpen]);
 
   return (
     <div className="w-full flex flex-col mt-5 gap-6">
-      {comments?.results?.map((comment) => (
+      {comments?.results.map((comment) => (
         <div
           key={comment.id}
           className="w-full flex items-center justify-between gap-3"
@@ -34,7 +37,7 @@ export const Comments = ({ setOpen }: P) => {
             <Link href={`/show-driver/driver?id=${comment.from_user.id}`}>
               <Image
                 src={comment.from_user.avatar || "/user-avatar.svg"}
-                className="w-[70px] h-[70px] rounded-full "
+                className="w-[70px] h-[70px] rounded-full"
                 alt="user"
                 width={120}
                 height={120}
