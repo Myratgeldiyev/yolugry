@@ -21,11 +21,41 @@ export const Notification = () => {
         .catch((err) => {
           console.error("Service Worker registration failed:", err);
         });
+
       if (notificationPermissionStatus === "granted") {
         const messaging = getMessaging(app);
-        const unsubscribe = onMessage(messaging, (payload) =>
-          toast(payload.notification?.title || "Yeni Bildirim!")
-        );
+
+        const unsubscribe = onMessage(messaging, (payload) => {
+          const { title, body } = payload.notification || {};
+
+          if (title && body) {
+            toast(
+              (t) => (
+                <div>
+                  <strong>{title}</strong>
+                  <p>{body}</p>
+                  <button
+                    onClick={() => toast.dismiss(t.id)}
+                    className="mt-2 text-blue-500"
+                  >
+                    Kapat
+                  </button>
+                </div>
+              ),
+              {
+                duration: 5000,
+                style: {
+                  border: "1px solid #713200",
+                  padding: "16px",
+                  color: "#713200",
+                },
+              }
+            );
+          } else {
+            toast("You have a new notification");
+          }
+        });
+
         return () => {
           unsubscribe();
         };

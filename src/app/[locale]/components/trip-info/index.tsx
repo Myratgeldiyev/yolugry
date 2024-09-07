@@ -22,7 +22,7 @@ import { CancelTrip } from "../cancel-trip";
 import { stat } from "fs";
 import { cancelTrip } from "@/services/client-trip/api";
 import { cancelDriverTrip } from "@/services/driver-trip/api";
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import clsx from "clsx";
 import { Toaster } from "react-hot-toast";
 
@@ -50,7 +50,8 @@ export const TripInfo = () => {
   const locale = useLocale();
   const id = searchparams.get("id") || "";
   const isDriver = searchparams.get("isDriver") || "";
-
+  const t = useTranslations("IndexPage");
+  const b = useTranslations("TripStatus");
   // api requests
   const deleteTrip = useDriverStore((state) => state.deleteTrip);
   const getBookReq = useDriverStore((state) => state.getDriverBookReqs);
@@ -152,7 +153,7 @@ export const TripInfo = () => {
   if (trip?.status === "active") {
     button = (
       <Button
-        title="Поездка активные"
+        title={b("Active trip")}
         icon={<Icon type="thunder" color="#fff" className="w-5 h-5" />}
         className="bg-[#21BE79] rounded-3xl  h-[32px] min-w-[120px] !px-0 max-w-[220px]  !py-0 mt-4"
       />
@@ -160,7 +161,7 @@ export const TripInfo = () => {
   } else if (trip?.status === "completed") {
     button = (
       <Button
-        title="Поездка завершен"
+        title={b("Completed trip")}
         icon={<Icon type="completed-trip" color="#fff" className="w-5 h-5" />}
         className="border !border-green-400 !text-green-400 min-w-[160px] max-w-[220px] h-[35px] mt-4"
       />
@@ -168,7 +169,7 @@ export const TripInfo = () => {
   } else if (trip?.status === "cancelled") {
     button = (
       <Button
-        title="Поездка отменена"
+        title={b("Cancelled trip")}
         icon={<Icon type="cancel-trip" className="w-4 h-4" />}
         className=" bg-[#E54545] !rounded-[80px]  min-w-[160px] max-w-[220px] h-[32px] mt-4"
       />
@@ -176,7 +177,7 @@ export const TripInfo = () => {
   } else if (trip?.status === "verifying") {
     button = (
       <Button
-        title="Поездка проверяется"
+        title={b("Trip under review")}
         icon={<Icon type="verify-trip" className="w-4 h-4" />}
         className=" bg-[#FFB356] !rounded-[80px]  min-w-[160px] max-w-[220px] h-[32px] mt-4"
       />
@@ -184,7 +185,7 @@ export const TripInfo = () => {
   } else if (trip?.status === "full") {
     button = (
       <Button
-        title="Полный"
+        title={b("Full")}
         icon={<Icon type="full-trip" className="w-4 h-4" />}
         className=" bg-[#898989] !rounded-[80px] w-[120px] h-[32px] mt-4"
       />
@@ -192,7 +193,7 @@ export const TripInfo = () => {
   } else if (trip?.status === "continue") {
     button = (
       <Button
-        title="Поездка продолжается"
+        title={b("Trip in progress")}
         icon={<Icon type="thunder" color="#fff" className="w-5 h-5" />}
         className="bg-[#4585E5] rounded-3xl  h-[32px] min-w-[120px] !px-0 max-w-[220px]  !py-0 mt-4"
       />
@@ -215,7 +216,7 @@ export const TripInfo = () => {
             <>
               <div className="w-full flex items-center justify-between">
                 <h1 className="text-[20px] lg:text-[32px] font-semibold">
-                  Информация о поездке
+                  {t("TripInformation")}
                 </h1>
                 <Button
                   className={clsx("w-9 h-9", {
@@ -264,102 +265,116 @@ export const TripInfo = () => {
                   <p className="text-[18px] lg:text-[22px] font-semibold">
                     {trip?.max_passengers}
                   </p>
-                  <span className="text-[--gray-150]">мест всего</span>
+                  <span className="text-[--gray-150]">{t("total places")}</span>
                 </div>
                 <div className="flex flex-col w-[30%] items-center ">
                   <p className="text-[18px] lg:text-[22px] font-semibold">
-                    {trip?.price}
+                    {trip?.price} man
                   </p>
-                  <span className="text-[--gray-150]">за место</span>
+                  <span className="text-[--gray-150]">{t("for a place")}</span>
                 </div>
               </div>
               <div className="flex w-full flex-col gap-3 mt-5 border-b pb-3">
                 {trip?.is_driver && (
                   <>
                     <h3 className="text-[18px] lg:text-[22px] font-semibold mb-1">
-                      Запросы
+                      {t("Requests")}
                     </h3>
-                    {requests.map((req) => {
-                      return (
-                        <div
-                          key={req.id}
-                          className="flex cursor-pointer items-center gap-3 w-full justify-between"
-                          onClick={() => handleShowReq(req.user.id, req.id)}
-                        >
-                          <div className="flex items-center gap-3">
-                            <Image
-                              src={req.user.avatar || "/user-avatar.svg"}
-                              alt="user"
-                              width={80}
-                              height={80}
-                              className="w-[60px] h-[60px] rounded-full"
-                            />
-                            <div className="flex flex-col gap-2">
-                              <h4>{req.user.first_name}</h4>
-                              <p className="text-[--gray-150]">
-                                13 august 14:29
-                              </p>
-                            </div>
-                          </div>
-                          <Button
-                            icon={
-                              <Icon
-                                type="arrow-right"
-                                className="w-12 h-12"
-                                color="#161616"
+                    {requests.length < 0 ? (
+                      <>
+                        {requests.map((req) => {
+                          return (
+                            <div
+                              key={req.id}
+                              className="flex cursor-pointer items-center gap-3 w-full justify-between"
+                              onClick={() => handleShowReq(req.user.id, req.id)}
+                            >
+                              <div className="flex items-center gap-3">
+                                <Image
+                                  src={req.user.avatar || "/user-avatar.svg"}
+                                  alt="user"
+                                  width={80}
+                                  height={80}
+                                  className="w-[60px] h-[60px] rounded-full"
+                                />
+                                <div className="flex flex-col gap-2">
+                                  <h4>{req.user.first_name}</h4>
+                                  <p className="text-[--gray-150]">
+                                    13 august 14:29
+                                  </p>
+                                </div>
+                              </div>
+                              <Button
+                                icon={
+                                  <Icon
+                                    type="arrow-right"
+                                    className="w-12 h-12"
+                                    color="#161616"
+                                  />
+                                }
+                                className="w-9 h-9"
                               />
-                            }
-                            className="w-9 h-9"
-                          />
-                        </div>
-                      );
-                    })}
+                            </div>
+                          );
+                        })}
+                      </>
+                    ) : (
+                      <p className="text-[--gray-150] text-[18px]">
+                        {t("No travel requests")}
+                      </p>
+                    )}
                   </>
                 )}
-                {/* <p className="text-[--gray-150] text-[18px]">
-              Нет запросов на поездку
-            </p> */}
               </div>
               {isDriver === "true" && trip?.status === "active" && (
                 <div className="flex w-full flex-col gap-3 mt-5 border-b pb-3">
                   <h3 className="text-[18px] lg:text-[22px] font-semibold">
-                    Пассажиры
+                    {t("Passengers")}
                   </h3>
 
-                  {trip?.passengers.map((passenger) => {
-                    return (
-                      <Link
-                        key={passenger.id}
-                        href={`/show-driver/client?id=${passenger.user.id}`}
-                        className="flex items-center w-full justify-between cursor-pointer"
-                      >
-                        <div className="flex gap-5 items-center">
-                          <Image
-                            src={passenger.user.avatar || "/user-avatar.svg"}
-                            alt="user"
-                            className="w-[40px] lg:w-[60px] h-[40px] lg:h-[60px] rounded-full"
-                            width={80}
-                            height={80}
-                          />
-                          <h3 className="font-semibold">
-                            {" "}
-                            {passenger.user.first_name}
-                          </h3>
-                        </div>
-                        <Icon
-                          type="arrow-right"
-                          color="#000"
-                          className="w-9 lg:w-12 h-9 lg:h-12"
-                        />
-                      </Link>
-                    );
-                  })}
+                  {trip.passengers.length > 0 ? (
+                    <>
+                      {trip?.passengers.map((passenger) => {
+                        return (
+                          <Link
+                            key={passenger.id}
+                            href={`/show-driver/client?id=${passenger.user.id}`}
+                            className="flex items-center w-full justify-between cursor-pointer"
+                          >
+                            <div className="flex gap-5 items-center">
+                              <Image
+                                src={
+                                  passenger.user.avatar || "/user-avatar.svg"
+                                }
+                                alt="user"
+                                className="w-[40px] lg:w-[60px] h-[40px] lg:h-[60px] rounded-full"
+                                width={80}
+                                height={80}
+                              />
+                              <h3 className="font-semibold">
+                                {passenger.user.first_name}
+                              </h3>
+                            </div>
+                            <Icon
+                              type="arrow-right"
+                              color="#000"
+                              className="w-9 lg:w-12 h-9 lg:h-12"
+                            />
+                          </Link>
+                        );
+                      })}
+                    </>
+                  ) : (
+                    <div className="text-[--gray-150] text-[18px]">
+                      {t("Do not have any passenger yet!")}
+                    </div>
+                  )}
                 </div>
               )}
 
               <div className="flex w-full flex-col gap-3 mt-5 ">
                 <h3 className="text-[18px] lg:text-[22px] font-semibold">
-                  Водитель
+                  {t("Driver")}
                 </h3>
                 <Link
                   href={`/${locale}/show-driver/driver?id=${trip?.driver.id}`}
@@ -415,7 +430,7 @@ export const TripInfo = () => {
                   {client && (
                     <>
                       <Button
-                        title="Cancel trip"
+                        title={t("Cancel trip")}
                         className="w-full  !text-red-500 !self-start "
                         onClick={() => {
                           setIsOpenCancel((current) => !current),
@@ -427,7 +442,7 @@ export const TripInfo = () => {
                           href={`/${locale}/comment/send/driver?id=${trip?.driver.id}&tripId=${trip?.id}`}
                         >
                           <Button
-                            title="Send comment"
+                            title={t("Send comment")}
                             className="w-full !text-black"
                           />
                         </Link>
@@ -437,7 +452,7 @@ export const TripInfo = () => {
                   {isDriver === "true" && (
                     <div className="flex flex-col w-full">
                       <Button
-                        title="Delete"
+                        title={t("Delete")}
                         className="w-full !text-red-500"
                         onClick={() =>
                           handleDeleteDriverTrip(trip?.id.toString() || "")

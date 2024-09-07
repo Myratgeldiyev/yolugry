@@ -17,6 +17,7 @@ interface P {
 }
 export const MainSearch = ({ className }: P) => {
   const t = useTranslations("IndexPage");
+  const h = useTranslations("Header");
   const [fromVal, setFromVal] = useState<string>("");
   const [whereVal, setWhereVal] = useState<string>("");
   const [fromCityValue, setfromCityValue] = useState<string>("");
@@ -182,7 +183,7 @@ export const MainSearch = ({ className }: P) => {
                   value={fromVal}
                   ref={cityRef}
                   placeholder={t("From")}
-                  className="px-3 py-1 placeholder:text-[#000] placeholder:text-[16px] placeholder:font-semibold text-[#6f8b90] pr-5 outline-none xlg:border-r w-full bg-transparent focus:rounded-xl"
+                  className="px-3 py-1 placeholder:text-[#6f8b90] placeholder:text-[16px] font-semibold text-[--black-100] pr-5 outline-none xlg:border-r w-full bg-transparent focus:rounded-xl"
                   onChange={handleFromValue}
                 />
                 {cityModal && (
@@ -207,7 +208,7 @@ export const MainSearch = ({ className }: P) => {
                   ref={destinationRef}
                   value={whereVal}
                   placeholder={t("Where")}
-                  className="px-3 py-1 placeholder:text-[#000] placeholder:text-[16px] placeholder:font-semibold text-[#6f8b90] outline-none xlg:border-r w-full bg-transparent"
+                  className="px-3 py-1 placeholder:text-[#6f8b90] placeholder:text-[16px] font-semibold text-[--black-100] outline-none xlg:border-r w-full bg-transparent"
                   onChange={handleWhereValue}
                 />
                 {destinationModal && (
@@ -291,7 +292,7 @@ export const MainSearch = ({ className }: P) => {
               </div>
             </div>
             <Button
-              title="Search"
+              title={h("Search")}
               onClick={handleSearchTakenValue}
               className="bg-[#161616] ml-2 w-full xlg:w-[20%] py-[16px] text-[16px] font-medium rounded-none rounded-br-2xl rounded-bl-2xl  md:rounded-2xl border-none outline-none hover:brightness-50 transition-all duration-200 ease-in-out cursor-pointer h-full md:!h-[55px]"
             />
