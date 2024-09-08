@@ -1,3 +1,4 @@
+'use client'
 import { getLinks } from '@/services/settings/api'
 import { ILinks } from '@/services/settings/interfaces'
 import { useDeviceType } from '@/shared/hooks/useDeviceType'
