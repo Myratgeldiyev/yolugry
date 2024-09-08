@@ -6,7 +6,7 @@ export const QRCodes = () => {
 	const [src, setSrc] = React.useState<string>('')
 
 	React.useEffect(() => {
-		const link = 'https://yolugry.com/check-qrcode-query-params'
+		const link = 'https://dev.yolugry.com/check-qrcode-query-params'
 		if (link) {
 			QRCode.toDataURL(link)
 				.then(res => {
