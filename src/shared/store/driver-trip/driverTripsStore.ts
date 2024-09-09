@@ -9,6 +9,7 @@ import { create } from "zustand";
 import {
   allowTrip,
   createTrip,
+  declineTrip,
   deleteTrip,
   getDriverAllTrips,
   getDriverBookReqs,
@@ -151,7 +152,7 @@ const useDriverStore = create<TripsState>((set) => ({
   },
   declineTrip: async (req_id: string, trip_id: string): Promise<IMsg> => {
     try {
-      const response = await allowTrip(req_id, trip_id);
+      const response = await declineTrip(req_id, trip_id);
 
       return response;
     } catch (error) {

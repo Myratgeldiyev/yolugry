@@ -82,6 +82,7 @@ interface P {
     | "verify-trip"
     | "full-trip"
     | "completed-trip"
+    | "req-calendar"
     | string;
   color?: string;
   className?: string;
@@ -90,6 +91,21 @@ interface P {
 export const Icon: FC<P> = ({ type, color = "#054751", className }) => {
   return (
     <>
+      {type === "req-calendar" && (
+        <svg
+          width="12"
+          height="13"
+          className={className}
+          viewBox="0 0 12 13"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M9 1.60039H11.4C11.5591 1.60039 11.7117 1.6636 11.8243 1.77613C11.9368 1.88865 12 2.04126 12 2.20039V11.8004C12 11.9595 11.9368 12.1121 11.8243 12.2247C11.7117 12.3372 11.5591 12.4004 11.4 12.4004H0.6C0.44087 12.4004 0.288258 12.3372 0.175736 12.2247C0.0632141 12.1121 0 11.9595 0 11.8004V2.20039C0 2.04126 0.0632141 1.88865 0.175736 1.77613C0.288258 1.6636 0.44087 1.60039 0.6 1.60039H3V0.400391H4.2V1.60039H7.8V0.400391H9V1.60039ZM7.8 2.80039H4.2V4.00039H3V2.80039H1.2V5.20039H10.8V2.80039H9V4.00039H7.8V2.80039ZM10.8 6.40039H1.2V11.2004H10.8V6.40039Z"
+            fill={color}
+          />
+        </svg>
+      )}
       {type === "completed-trip" && (
         <svg
           width="12"
