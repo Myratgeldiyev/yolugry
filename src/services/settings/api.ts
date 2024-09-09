@@ -1,14 +1,19 @@
-import fetchRequest from "@/shared/api/fetchRequest";
-import { Ilogo, ITerms } from "./interfaces";
-const BASE_URL = process.env.NEXT_PUBLIC_BASE_IP;
+import fetchRequest from '@/shared/api/fetchRequest'
+import { ILinks, Ilogo, ITerms } from './interfaces'
+const BASE_URL = process.env.NEXT_PUBLIC_BASE_IP
 
 export const getLogo = async (theme: string): Promise<Ilogo> => {
-  const url = `${BASE_URL}api/v1/settings/logo?type=web&theme=${theme}`;
-  return fetchRequest<Ilogo>(url, {
-    method: "GET",
-  });
-};
+	const url = `${BASE_URL}api/v1/settings/logo?type=web&theme=${theme}`
+	return fetchRequest<Ilogo>(url, {
+		method: 'GET',
+	})
+}
 export const getTerms = async (): Promise<ITerms> => {
-  const url = `${BASE_URL}api/v1/settings/terms`;
-  return fetchRequest<ITerms>(url, {});
-};
+	const url = `${BASE_URL}api/v1/settings/terms`
+	return fetchRequest<ITerms>(url, {})
+}
+
+export const getLinks = async (): Promise<ILinks[]> => {
+	const url = `${BASE_URL}api/v1/settings/links`
+	return fetchRequest<ILinks[]>(url, {})
+}

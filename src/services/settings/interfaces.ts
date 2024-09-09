@@ -1,7 +1,13 @@
 export interface Ilogo {
-  logo: string;
+	logo: string
 }
 export interface ITerms {
-  id: string;
-  description: string;
+	id: string
+	description: string
+}
+export interface ILinks {
+	id: string
+	name: string
+	link: string
+	clicks: string
 }
