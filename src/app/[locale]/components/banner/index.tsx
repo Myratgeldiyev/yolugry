@@ -4,7 +4,7 @@ import Link from "next/link";
 import React from "react";
 import { Icon } from "../icon";
 import { MainSearch } from "../main-search";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import useUserStore from "@/shared/store/user/userStore";
 import useDriverStore from "@/shared/store/driver-trip/driverTripsStore";
 import { getDriverBookReqs } from "@/services/driver-trip/api";
@@ -12,7 +12,7 @@ import { getDriverBookReqs } from "@/services/driver-trip/api";
 export const Banner = () => {
   const t = useTranslations("IndexPage");
   const [notification, setNotification] = React.useState<string>("");
-
+  const locale = useLocale();
   return (
     <section className="w-full  flex flex-col bg-[#F6A643]  h-[250px]  md:h-[45%]  lg:px-0">
       <Container>
@@ -21,7 +21,10 @@ export const Banner = () => {
             {t("TripsWithCompanions")}
           </h1>
           <p className="text-[22px] hidden md:flex">{t("WhereAreYouGoing")}</p>
-          <Link className="flex self-end md:hidden relative" href="">
+          <Link
+            className="flex self-end md:hidden relative"
+            href={`/${locale}/user/notifications`}
+          >
             <span className="bg-red-500 flex items-center absolute right-3 bottom-3  text-center justify-center px-2 w-4 h-4  text-[10px] rounded-full">
               13
             </span>

@@ -6,6 +6,7 @@ import React from "react";
 
 export default function MessagesPage() {
   const token = getAccessToken();
+  const [message, setMessage] = React.useState<any>(null); // JSON olarak gelecek diye varsayıyoruz
 
   React.useEffect(() => {
     if (!token) {
@@ -22,7 +23,14 @@ export default function MessagesPage() {
     });
 
     socket.addEventListener("message", (event: MessageEvent) => {
-      console.log(`Message taken: ${event.data}`);
+      console.log(`Message received: ${event.data}`);
+
+      try {
+        const parsedData = JSON.parse(event.data);
+        setMessage(parsedData);
+      } catch (error) {
+        console.error("Message :", event.data);
+      }
     });
 
     socket.addEventListener("error", (error: Event) => {
@@ -32,6 +40,7 @@ export default function MessagesPage() {
     socket.addEventListener("close", () => {
       console.log("WebSocket connection closed");
     });
+
     return () => {
       socket.close();
       console.log("WebSocket connection cleared");
@@ -52,6 +61,14 @@ export default function MessagesPage() {
           <h1 className="text-[22px] lg:text-[36px] font-semibold text-center">
             Mesajlarınız burada görünecek
           </h1>
+          {message ? (
+            <div>
+              <p>Mesaj: {message.content}</p> {/* Mesaj içeriği */}
+              <p>Gönderen: {message.sender}</p> {/* Örnek bir field */}
+            </div>
+          ) : (
+            <p>Henüz mesaj yok</p>
+          )}
         </div>
       </div>
     </Container>

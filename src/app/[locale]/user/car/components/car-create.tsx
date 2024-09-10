@@ -43,6 +43,7 @@ export const CarCreate = () => {
   const [seats, setSeats] = React.useState<string>("");
   const [carNumber, setCarNumber] = React.useState<string>("");
   const fetcher = () => getUserCars();
+  const { back } = useRouter();
 
   const {
     data: car,
@@ -65,7 +66,7 @@ export const CarCreate = () => {
       formData.append("model_id", modelId);
       formData.append("brand_id", brand_id);
       formData.append("year", year);
-      formData.append("number", carNumber);
+      formData.append("number", carNumber.toUpperCase());
       formData.append("seats", seats);
 
       await createCar(formData);
@@ -94,11 +95,20 @@ export const CarCreate = () => {
 
   return (
     <>
+      {" "}
+      <button
+        className="flex items-center gap-2 lg:hidden mb-5"
+        onClick={() => back()}
+      >
+        <Icon type="back-arrow" />
+        <p className="text-[18px] font-medium"> {t("Car")}</p>
+      </button>
       {!car ? (
         <form
           onSubmit={handleSubmit(onSubmit)}
           className="flex flex-col w-full gap-8 bg-white shadow-md rounded-3xl py-4 lg:py-8 px-4 lg:px-7"
         >
+          {" "}
           {isOpen ? (
             <div className="w-full flex flex-col gap-3">
               <h1 className="text-[22px] flex self-start lg:text-[36px] font-semibold">
@@ -181,7 +191,7 @@ export const CarCreate = () => {
                 </div>
                 <div className="lg:text-[24px] font-semibold">
                   <h1>
-                    {car?.model.name}, {car?.year}
+                    {car.model.brand.name} {car?.model.name}, {car?.year}
                   </h1>
                   <p className="text-[--gray-150] text-[16px]">{car?.number}</p>
                 </div>

@@ -1,14 +1,10 @@
 "use client";
 import { Icon } from "@/app/[locale]/components/icon";
-import { getLogo } from "@/services/settings/api";
-import { Ilogo } from "@/services/settings/interfaces";
 import { getAccessToken } from "@/shared/lib/cookies/token";
 import { LangDropDown } from "@/shared/ui/lang-dropdown";
 import { BaseSkeleton } from "@/shared/ui/loading-skeleton";
-import clsx from "clsx";
 import { useLocale, useTranslations } from "next-intl";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import React from "react";
 
 export const NavItems = () => {
@@ -39,16 +35,6 @@ export const NavItems = () => {
   return (
     <div className="flex md:flex-row flex-col gap-y-6 xlg:gap-x-8 items-start xlg:items-center ml-5 w-full justify-between">
       <div className="flex items-center gap-x-8 lg:ml-10">
-        {/* <Link
-          href="/search"
-          className="flex flex-row transtion-all duration-200 easi-in-out hover:bg-black/25 hover:bg-opacity-50  gap-x-4 items-center hover:bg- py-2 px-3 rounded-xl"
-        >
-          <Icon type="search" color="white" className="!h-[16px]" />
-
-          <div className="text-[12px] lg:text-[16px] text-gray-600 md:text-white   xl:text-[14px]  transition-all duration-150  xl:pb-0   cursor-pointer font-semibold">
-            Найти
-          </div>
-        </Link> */}
         {isloading ? (
           <>
             <BaseSkeleton className="w-[80px] h-[25px]" />
@@ -58,7 +44,7 @@ export const NavItems = () => {
           <>
             <Link
               href={localpath(isRegistered ? "/add-trip" : "/register")}
-              className="flex flex-row transtion-all duration-200 easi-in-out  gap-x-4 py-2 px-3 rounded-xl  items-center hover:bg-black/25 hover:bg-opacity-50"
+              className="flex flex-row transtion-all duration-200 easi-in-out  gap-x-1 py-2 px-3 rounded-xl  items-center hover:bg-black/25 hover:bg-opacity-50"
             >
               <Icon type="add circle" color="white" className="!h-[22px]" />
 
@@ -68,7 +54,7 @@ export const NavItems = () => {
             </Link>
             <Link
               href={localpath(isRegistered ? "/user/trips" : "/register")}
-              className="flex transtion-all duration-200 easi-in-out  hover:bg-black/25 hover:bg-opacity-50 flex-row gap-x-4 py-2 px-3 rounded-xl items-center"
+              className="flex transtion-all duration-200 easi-in-out  hover:bg-black/25 hover:bg-opacity-50 flex-row gap-x-1 py-2 px-3 rounded-xl items-center"
             >
               <Icon type="wayto" color="white" className="!h-[22px]" />
 

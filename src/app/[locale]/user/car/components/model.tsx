@@ -87,7 +87,7 @@ export const Model = ({ setValue }: P) => {
         className="rounded-2xl outline-none focus:border-[--brand-100] placeholder:text-black w-full py-3 border-[#AAAAAA] px-5 text-[18px] font-semibold border"
       />
       {openBrand && (
-        <div className="dropdown absolute rounded-lg shadow-md border bg-white top-[85px] left-0 z-10 flex flex-col w-[200px]">
+        <div className="dropdown absolute rounded-lg max-h-[300px] overflow-y-scroll shadow-md border bg-white top-[85px] left-0 z-10 flex flex-col w-[200px]">
           {debouncedValue.length === 0
             ? carModels?.map((car) => (
                 <div

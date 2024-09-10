@@ -9,13 +9,15 @@ import { Loading } from "../../loading";
 import { useTranslations } from "next-intl";
 import useSWR from "swr";
 import { getUser } from "@/services/user/api";
+import { useRouter } from "next/navigation";
 
 const fetcher = () => getUser();
 
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_IP;
-
 export const User = () => {
   const t = useTranslations("IndexPage");
+  const { back } = useRouter();
+  const h = useTranslations("Header");
 
   const { data: user, error } = useSWR<IUserProfile>(
     `${BASE_URL}api/v1/user`,
@@ -49,13 +51,22 @@ export const User = () => {
       ) : (
         <>
           <div className="w-full border-b pb-5 border-[--gray-50]">
-            <div className="flex w-full items-center gap-x-6 lg:mt-0">
+            <div className="flex items-center w-full ">
+              <button
+                className="flex items-center gap-2 lg:hidden"
+                onClick={() => back()}
+              >
+                <Icon type="back-arrow" />
+                <p className="text-[18px] font-medium">{h("Profile")}</p>
+              </button>
+            </div>
+            <div className="flex w-full mt-5 items-center gap-x-6 lg:mt-0">
               <Image
                 src={user?.avatar || "/user-avatar.svg"}
                 alt={user?.first_name || ""}
                 width={80}
                 height={80}
-                className="w-[100px] h-[100px] rounded-full border"
+                className="w-[80px] h-[80px] md:w-[100px] md:h-[100px] rounded-full border"
               />
               <div className="flex flex-col">
                 <h3 className="text-[26px] flex items-center gap-2 font-semibold">

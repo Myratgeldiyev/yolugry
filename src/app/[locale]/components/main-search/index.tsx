@@ -46,7 +46,7 @@ export const MainSearch = ({ className }: P) => {
   const [isLoadingFrom, setIsLoadingFrom] = useState<boolean>(false);
   const [isLoadingWhere, setIsLoadingWhere] = useState<boolean>(false);
   const { replace, refresh } = useRouter();
-  console.log(dateVal);
+
   const handleAddPasNum = () => {
     if (pasNum < 8) {
       setPasNum(pasNum + 1);
@@ -90,13 +90,15 @@ export const MainSearch = ({ className }: P) => {
   };
 
   const handleSearchTakenValue = () => {
-    if (fromVal && whereVal && dateVal && pasNum) {
-      replace(
-        `/${locale}/search/trips?fn=${fromVal}&from_cityId=${fromCityValue}&tn=${whereVal}&to_cityId=${toCityValue}&db=${dateVal}&seats=${pasNum}`
-      );
-      refresh();
+    if (fromVal && whereVal && pasNum) {
+      const currentDate = dateVal || new Date().toISOString().split("T")[0];
+      console.log("from;", fromCityValue);
+      console.log("to", toCityValue);
+      const url = `/${locale}/search/trips?fn=${fromVal}&from_cityId=${fromCityValue}&tn=${whereVal}&to_cityId=${toCityValue}&db=${currentDate}&seats=${pasNum}`;
+      replace(url);
     }
   };
+
   const handleClickOutside = (e: MouseEvent) => {
     if (dateRef.current && !dateRef.current.contains(e.target as Node)) {
       setIsOpenDate(false);
@@ -114,20 +116,29 @@ export const MainSearch = ({ className }: P) => {
       setIsOpenPassenger(false);
     }
   };
+
   React.useEffect(() => {
+    const fromCityIdParams = searchParams?.get("from_cityId") || fromCityValue;
+    const toCityIdParams = searchParams?.get("to_cityId") || toCityValue;
+
     if (fromParams && toParams && dateParams && seatsParams) {
       setFromVal(fromParams);
       setWhereVal(toParams);
       setDateVal(dateParams);
       setPasNum(Number(seatsParams));
+      setfromCityValue(fromCityIdParams);
+      setToCityValue(toCityIdParams);
     } else {
       setFromVal("");
       setWhereVal("");
       setDateVal("");
       setPasNum(1);
+      setfromCityValue("");
+      setToCityValue("");
     }
-  }, [fromParams, toParams, dateParams, seatsParams]);
+  }, [fromParams, toParams, dateParams, seatsParams, searchParams]);
 
+  //  for passsenger
   React.useEffect(() => {
     if (isOpenPassenger || isOpenDate) {
       document.addEventListener("click", handleClickOutside);
@@ -139,6 +150,7 @@ export const MainSearch = ({ className }: P) => {
     };
   }, [isOpenPassenger, isOpenDate]);
 
+  // for date
   React.useEffect(() => {
     if (dateVal) {
       const date = new Date(dateVal);

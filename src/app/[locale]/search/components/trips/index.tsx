@@ -190,7 +190,7 @@ export const Trips = ({
     <div className="w-full lg:w-[45%] min-h-screen lg:h-[calc(100vh-50vh)] lg:min-h-auto lg:max-h-[calc(100vh-50vh)] mb-20 shadow-lg flex flex-col-reverse justify-between lg:justify-start lg:flex-col bg-white rounded-2xl pb-8 px-3 lg:px-7">
       <div className="relative w-full flex items-center justify-center mt-5">
         <button
-          className="absolute left-0 z-10 rounded-full"
+          className="absolute left-0  rounded-full"
           onClick={() => handleScroll("left")}
         >
           <Icon
@@ -232,7 +232,7 @@ export const Trips = ({
           })}
         </div>
         <button
-          className="absolute top-0 right-0 z-10 rounded-full"
+          className="absolute top-0 right-0  rounded-full"
           onClick={() => handleScroll("right")}
         >
           <Icon type="arrow-right" color="#000" className="w-8 h-8" />
