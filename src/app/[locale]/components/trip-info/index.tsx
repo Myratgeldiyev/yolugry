@@ -64,6 +64,10 @@ export const TripInfo = () => {
     (state) => state.getDriverTripHistoryById
   );
 
+  const driverPassenger = (phone: string) => {
+    localStorage.setItem("currentPassenger", phone);
+  };
+
   // Driver for requests
   const handleShowReq = (id: string, tripId: string) => {
     setUserId(id);
@@ -82,6 +86,15 @@ export const TripInfo = () => {
     data.append("status", "cancelled");
     cancelDriverTrip(id, data);
     replace("/trips");
+  };
+  // for client cancel request
+
+  const cancelBookReq = useClientTripStore((state) => state.cancelBookReq);
+  const handleCancelBookReq = (id: string) => {
+    const data = new FormData();
+    data.append("person_count", "1");
+    data.append("wait_hours", "1");
+    cancelBookReq(id, data);
   };
 
   const handleClickOutside = (e: MouseEvent) => {
@@ -326,7 +339,7 @@ export const TripInfo = () => {
                   </>
                 )}
               </div>
-              {isDriver === "true" && trip?.status === "active" && (
+              {isDriver === "true" && trip?.status === "full" && (
                 <div className="flex w-full flex-col gap-3 mt-5 border-b pb-3">
                   <h3 className="text-[18px] lg:text-[22px] font-semibold">
                     {t("Passengers")}
@@ -338,7 +351,10 @@ export const TripInfo = () => {
                         return (
                           <Link
                             key={passenger.id}
-                            href={`/show-driver/client?id=${passenger.user.id}`}
+                            onClick={() =>
+                              driverPassenger(passenger.user.phone.toString())
+                            }
+                            href={`/${locale}/show-driver/client?id=${passenger.user.id}`}
                             className="flex items-center w-full justify-between cursor-pointer"
                           >
                             <div className="flex gap-5 items-center">
@@ -426,7 +442,7 @@ export const TripInfo = () => {
                 <SendReqModal id={id} setIsOpen={setIsOpenModal} />
               )}
               {isOpenMenu && (
-                <div className="w-[150px]  border z-10 bg-white flex flex-col rounded-xl shadow-lg absolute top-[50px] right-0">
+                <div className="min-w-[150px]  border z-10 bg-white flex flex-col rounded-xl shadow-lg absolute top-[50px] right-0">
                   {client && (
                     <>
                       <Button
@@ -437,15 +453,26 @@ export const TripInfo = () => {
                             setIsOpenMenu(false);
                         }}
                       />
+                      {trip?.instant_booking === false && (
+                        <Button
+                          title="Cancel book request"
+                          className="w-full  !text-red-500 !self-start "
+                          onClick={() =>
+                            handleCancelBookReq(trip.id.toString())
+                          }
+                        />
+                      )}
                       {trip?.status === "completed" && (
-                        <Link
-                          href={`/${locale}/comment/send/driver?id=${trip?.driver.id}&tripId=${trip?.id}`}
-                        >
-                          <Button
-                            title={t("Send comment")}
-                            className="w-full !text-black"
-                          />
-                        </Link>
+                        <>
+                          <Link
+                            href={`/${locale}/comment/send/driver?id=${trip?.driver.id}&tripId=${trip?.id}`}
+                          >
+                            <Button
+                              title={t("Send comment")}
+                              className="w-full !text-black"
+                            />
+                          </Link>
+                        </>
                       )}
                     </>
                   )}

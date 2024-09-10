@@ -1,5 +1,5 @@
 import fetchRequest from "@/shared/api/fetchRequest";
-import { iNotifyDev } from "./interfaces";
+import { INotifications, iNotifyDev } from "./interfaces";
 
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_IP;
 export const notifyDevice = async (data: FormData): Promise<iNotifyDev> => {
@@ -8,4 +8,8 @@ export const notifyDevice = async (data: FormData): Promise<iNotifyDev> => {
     method: "POST",
     body: data,
   }).then((response) => response);
+};
+export const getNotifications = async (): Promise<INotifications[]> => {
+  const url = `${BASE_URL}api/v1/notifications`;
+  return await fetchRequest<INotifications[]>(url, {});
 };

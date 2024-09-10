@@ -11,7 +11,7 @@ import { DateInput } from "../date-input";
 import { MobDateInput } from "../mob-date-input";
 import { Container } from "@/shared/ui/container";
 import { SearchHistory } from "../../search/components/search-history";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 
 export const MobileSearch = ({ className }: { className: string }) => {
   const [isOpenFrom, setIsOpenFrom] = useState<boolean>(false);
@@ -36,7 +36,7 @@ export const MobileSearch = ({ className }: { className: string }) => {
   const [isOpenPassenger, setIsOpenPassenger] = useState<boolean>(false);
   const [formattedDateVal, setFormattedDateVal] = useState<string>("");
   const dateRef = useRef<HTMLDivElement>(null);
-
+  const locale = useLocale();
   const [pasNum, setPasNum] = useState<number>(1);
   const [addColor, setAddColor] = useState<string>("#f6a643");
   const [minColor, setMinColor] = useState<string>("#6f8b90");
@@ -88,7 +88,7 @@ export const MobileSearch = ({ className }: { className: string }) => {
   const handleSearchTakenValue = () => {
     if (fromVal && whereVal && dateVal && pasNum) {
       replace(
-        `/search/trips?fn=${fromVal}&from_cityId=${fromCityValue}&tn=${whereVal}&to_cityId=${toCityValue}&db=${dateVal}&seats=${pasNum}`
+        `/${locale}/search/trips?fn=${fromVal}&from_cityId=${fromCityValue}&tn=${whereVal}&to_cityId=${toCityValue}&db=${dateVal}&seats=${pasNum}`
       );
       refresh();
     }

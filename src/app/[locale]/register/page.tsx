@@ -1,7 +1,11 @@
 "use client";
 import { Button } from "@/app/[locale]/components/button";
 import { Loading } from "@/app/[locale]/components/loading";
-import { setAccessToken, setRefreshToken } from "@/shared/lib/cookies/token";
+import {
+  getAccessToken,
+  setAccessToken,
+  setRefreshToken,
+} from "@/shared/lib/cookies/token";
 import useAuthStore from "@/shared/store/auth/authStore";
 import clsx from "clsx";
 import { useRouter } from "next/navigation";
@@ -19,7 +23,7 @@ interface FormProps {
 
 export default function RegisterPage() {
   const t = useTranslations("IndexPage");
-
+  const accessToken = getAccessToken();
   const { register, handleSubmit, resetField } = useForm<FormProps>();
   const [isFocussable, setIsFoccusable] = React.useState<boolean>(false);
   const [uniqueId, setUniqueId] = React.useState<string | null>(null);
@@ -97,7 +101,11 @@ export default function RegisterPage() {
     document.addEventListener("click", handleClickOutside);
     return () => document.removeEventListener("click", handleClickOutside);
   }, []);
-
+  React.useEffect(() => {
+    if (accessToken) {
+      router.replace("/");
+    }
+  }, [accessToken]);
   return (
     <>
       {!isVerified ? (
@@ -111,7 +119,7 @@ export default function RegisterPage() {
                 <>
                   <div className="flex flex-col border-b pb-5 w-full  items-center">
                     <Image
-                      src="/Custom Icon.png"
+                      src="/login/register.svg"
                       alt="user"
                       className="w-[80px] rounded-full border"
                       width={80}
@@ -133,7 +141,7 @@ export default function RegisterPage() {
               ) : (
                 <div className="flex flex-col border-b pb-5 w-full  items-center">
                   <Image
-                    src="/messages.png"
+                    src="/login/messages.svg"
                     alt="user"
                     className="w-[80px] rounded-full border"
                     width={80}
@@ -141,14 +149,14 @@ export default function RegisterPage() {
                   />
                   <h1
                     className={clsx(
-                      " text-center text-[22px] mt-5 lg:text-[22px] font-semibold",
-                      { "w-[95%] text-[22px]": loading }
+                      " text-center  w-full mt-5 text-[18px] font-semibold",
+                      { "text-[18px]": loading }
                     )}
                   >
                     {t("SendSMS")}
                     <span className="text-[--brand-100]">{smsNumber}</span>
                   </h1>
-                  <p className=" lg:text-[16px] text-center text-gray-600">
+                  <p className="  text-center text-gray-600">
                     {t("WaitForVerification")}
                   </p>
                 </div>

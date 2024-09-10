@@ -2,7 +2,7 @@ import { Container } from "@/shared/ui/container";
 import { BaseSkeleton } from "@/shared/ui/loading-skeleton";
 
 export default function Loading() {
-  <div className="flex absolute bg-[#efeef3] z-20 items-center gap-3 w-screen pt-10 justify-between">
+  <div className="flex   z-20 items-center gap-3 w-screen pt-10 justify-between">
     <Container>
       <div className="flex flex-col min-h-screen justify-between w-full">
         <div className="flex flex-col w-full">

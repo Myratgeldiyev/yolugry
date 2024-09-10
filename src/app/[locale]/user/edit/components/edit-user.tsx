@@ -9,6 +9,7 @@ import { AddPhoto } from "./add-photo";
 import { Loading } from "./loading";
 import { useTranslations } from "next-intl";
 import useSWR from "swr";
+import { useRouter } from "next/navigation";
 
 export const EditUser = () => {
   const t = useTranslations("IndexPage");
@@ -20,6 +21,7 @@ export const EditUser = () => {
   const [name, setName] = React.useState<string>("");
   const [last, setLast] = React.useState<string>("");
   const [birth, setBirth] = React.useState<string>("");
+  const { back } = useRouter();
 
   const { data: user, error, mutate } = useSWR("/api/v1/user", fetcher);
   const updateUserPartially = useUserStore(
@@ -71,7 +73,14 @@ export const EditUser = () => {
 
   return (
     <div className="w-full lg:h-full h-[100vh] fixed lg:static left-0 top-0 flex flex-col gap-y-2 bg-white lg:rounded-3xl py-8 px-3 lg:shadow-md lg:px-7">
-      <h1 className="text-[24px] lg:text-[28px] text-center lg:text-start lg:text-[36px] font-semibold">
+      <button
+        className="flex items-center gap-2 lg:hidden"
+        onClick={() => back()}
+      >
+        <Icon type="back-arrow" />
+        <p className="text-[18px] font-medium"> {t("EditProfile")}</p>
+      </button>
+      <h1 className="text-[24px] lg:text-[28px] hidden lg:flex text-center lg:text-start lg:text-[36px] font-semibold">
         {t("EditProfile")}
       </h1>
       <div className="flex flex-col gap-2 items-center w-full">

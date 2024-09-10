@@ -6,12 +6,14 @@ import useSWR from "swr";
 import useSettingsStore from "@/shared/store/settings/settingsStore";
 import { fetcher } from "@/shared/api/fetcher";
 import { Ilogo } from "@/services/settings/interfaces";
-
-export const Logo = () => {
+import { BaseSkeleton } from "@/shared/ui/loading-skeleton";
+interface P {
+  theme: string;
+}
+export const Logo = ({ theme }: P) => {
   const [logos, setLogo] = React.useState<Ilogo>();
-
+  const [isLoading, setIsloading] = React.useState<boolean>(true);
   const getLogo = useSettingsStore((state) => state.getLogo);
-  const [theme, setTheme] = React.useState<string>("light");
 
   const { data: logo, error } = useSWR(
     `${process.env.NEXT_PUBLIC_BASE_IP}api/v1/settings/logo?type=web&theme=${theme}`,
@@ -21,16 +23,28 @@ export const Logo = () => {
   React.useEffect(() => {
     getLogo(theme).then((logo) => setLogo(logo));
   }, [getLogo, theme]);
-
+  React.useEffect(() => {
+    if (logos?.logo) {
+      setIsloading(false);
+    }
+  });
   return (
-    <Link className="text-white text-[26px] font-semibold !w-[200px]" href="/">
-      <Image
-        src={logos?.logo || "/yollogo.png"}
-        alt="logo"
-        width={100}
-        height={100}
-        className="w-full"
-      />
+    <Link
+      className="text-white text-[26px] font-semibold !w-[200px] max-h-[40px]"
+      href="/"
+    >
+      {isLoading ? (
+        <BaseSkeleton className="w-full h-[40px]" />
+      ) : (
+        <Image
+          src={logos?.logo || ""}
+          alt="logo"
+          width={100}
+          height={100}
+          className="w-full h-[40px]"
+          layout="intrinsic"
+        />
+      )}
     </Link>
   );
 };

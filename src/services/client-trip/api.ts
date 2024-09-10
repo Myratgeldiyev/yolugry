@@ -22,7 +22,6 @@ export const getClientTripHistoryById = async (
   const url = `${BASE_URL}api/v1/client-trips/history/${id}`;
   return fetchRequest<ITripResponse>(url, {});
 };
-
 const isResponseData = (data: unknown): data is IBookReq => {
   return typeof data === "object" && data !== null && "message" in data;
 };
@@ -61,6 +60,16 @@ export const bookTheTrip = async (
 };
 export const cancelTrip = async (id: string, data: FormData): Promise<void> => {
   const url = `${BASE_URL}api/v1/client-trips/cancel/${id}`;
+  return fetchRequest<void>(url, {
+    method: "POST",
+    body: data,
+  });
+};
+export const cancelBookReq = async (
+  id: string,
+  data: FormData
+): Promise<void> => {
+  const url = `${BASE_URL}api/v1/client-trips/cancel_book/${id}`;
   return fetchRequest<void>(url, {
     method: "POST",
     body: data,

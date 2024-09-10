@@ -5,7 +5,7 @@ interface P {
   setValue: (val: string) => void;
 }
 export const AddPhotos = ({ setValue }: P) => {
-  const t = useTranslations();
+  const t = useTranslations("IndexPage");
   return (
     <div className="flex flex-col w-full">
       {/* Content */}
@@ -27,7 +27,7 @@ export const AddPhotos = ({ setValue }: P) => {
           <p>{t("UploadYourPhoto")}</p>
         </div>
         <Button
-          title="Start"
+          title={t("Start")}
           className="bg-[--black-100] !rounded-lg w-full h-[55px]"
           onClick={() => setValue("upload")}
         />

@@ -3,6 +3,7 @@ import { ITripResponse } from "@/services/trips/interfaces";
 import { create } from "zustand";
 import {
   bookTheTrip,
+  cancelBookReq,
   cancelTrip,
   getClientTripById,
   getClientTripHistory,
@@ -22,6 +23,7 @@ interface ClientTripsState {
     accessToken: string
   ) => Promise<IBookReq>;
   cancelTrip: (id: string, data: FormData) => Promise<void>;
+  cancelBookReq: (id: string, data: FormData) => Promise<void>;
   error?: string;
 }
 
@@ -78,6 +80,15 @@ const useClientTripStore = create<ClientTripsState>((set) => ({
   cancelTrip: async (id: string, data: FormData): Promise<void> => {
     try {
       const result = await cancelTrip(id, data);
+      return result;
+    } catch (error) {
+      console.log(error);
+      throw error;
+    }
+  },
+  cancelBookReq: async (id: string, data: FormData): Promise<void> => {
+    try {
+      const result = await cancelBookReq(id, data);
       return result;
     } catch (error) {
       console.log(error);

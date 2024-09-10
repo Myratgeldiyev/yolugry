@@ -3,6 +3,7 @@
 import { Icon } from "@/app/[locale]/components/icon";
 import { IShowUser } from "@/services/user/interfaces";
 import useUserStore from "@/shared/store/user/userStore";
+import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import React from "react";
@@ -12,7 +13,12 @@ export const ShowDriver = () => {
   const getUserProfile = useUserStore((state) => state.getUserProfile);
   const searchParams = useSearchParams();
   const id = searchParams.get("id") || "";
-
+  const [phone, setPhone] = React.useState<string>("");
+  const t = useTranslations("IndexPage");
+  React.useEffect(() => {
+    const storedPhone = localStorage.getItem("currentPassenger") || "";
+    setPhone(storedPhone);
+  }, []);
   React.useEffect(() => {
     getUserProfile(id).then((driver) => setDriver(driver));
   }, [getUserProfile, id]);
@@ -30,7 +36,12 @@ export const ShowDriver = () => {
         </div>
         <div className="flex flex-col gap-1">
           <h3 className="text-[20px] font-semibold">{driver?.first_name}</h3>
-          <span className="text-[--gray-150] font-semibold">{driver?.age}</span>
+          <span className="text-[--gray-150] font-semibold">
+            {t("Age")}-{driver?.age}
+          </span>
+          <span className="text-[--black-100] font-semibold text-[16px]">
+            {phone}
+          </span>
         </div>
       </div>
       <div className="w-full flex items-center gap-x-3 border-b pb-5 justify-between mt-5">

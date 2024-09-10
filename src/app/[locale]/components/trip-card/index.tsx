@@ -26,7 +26,7 @@ export const TripCard: FC<P> = ({ data, status }) => {
                 : `/${locale}/trip/source?id=${result.id}&isDriver=false`
             }
             className={clsx(
-              "w-full min-h-[180px] justify-center flex flex-col px-4 xl:px-7 py-4 bg-white transtion-all duration-100 rounded-2xl shadow-lg border mt-5 cursor-pointer hover:border-[--black-100] ",
+              "w-full min-h-[180px] justify-center flex flex-col px-4 xl:px-7 py-4 bg-white transtion-all duration-100 rounded-2xl border mt-5 cursor-pointer hover:border-[--black-100] ",
               {
                 "bg-[#E5E7EB] hover:border-[#c0c0c0] border-[#c0c0c0]":
                   result.status === "full",
