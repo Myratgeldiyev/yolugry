@@ -73,7 +73,7 @@ export interface INotifications {
       id: string;
       first_name: string;
       last_name: string;
-      avatar: string | null; // avatar null olabilir
+      avatar: string | null;
       age: number;
       verified: boolean;
     };

@@ -4,12 +4,33 @@ import { Icon } from "@/app/[locale]/components/icon";
 import { IDriverRequest } from "@/services/driver-trip/interfaces";
 import { getNotifications } from "@/services/notifications/api";
 import { INotifications } from "@/services/notifications/interfaces";
+import { getAccessToken } from "@/shared/lib/cookies/token";
 import useDriverStore from "@/shared/store/driver-trip/driverTripsStore";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import React, { Suspense } from "react";
 import toast from "react-hot-toast";
+interface Notification {
+  id: string;
+  trip_id: string | null;
+  time: string;
+  message: string;
+  book_request: string | null;
+  subscription: string | null;
+  passenger: string | null;
+  message_type: string;
+  read: boolean;
+}
+
+interface IWebSocket {
+  action: string;
+  page: number;
+  page_size: number;
+  total_items: number;
+  total_pages: number;
+  notifications: Notification[];
+}
 
 export const Notifications = () => {
   const [isRegistered, setIsRegistered] = React.useState<boolean>(false);
@@ -20,7 +41,9 @@ export const Notifications = () => {
   const searchParams = useSearchParams();
   const id = searchParams.get("id") || "";
   const getBookReq = useDriverStore((state) => state.getDriverBookReqs);
+  const [message, setMessage] = React.useState<IWebSocket | null>(null);
 
+  const token = getAccessToken();
   const acceptReq = useDriverStore((state) => state.acceptTrip);
   const declineReq = useDriverStore((state) => state.declineTrip);
   const handleAccept = (req: string) => {
@@ -74,62 +97,11 @@ export const Notifications = () => {
           Уведомления
         </h1>
 
-        {/* <div className="flex flex-col w-full gap-3">
-          <div className="flex gap-2 items-center">
-            <Image
-              src="/user-avatar.svg"
-              alt="user"
-              width={80}
-              height={80}
-              className="w-[60px] h-[60px] rounded-full"
-            />
-          </div>
-        </div>
-        <table>
-          <tbody>
-            {requests.map((request) => {
-              return (
-                <tr
-                  key={request.id}
-                  className="border-b hover:border-none hover:rounded-2xl transition-all duration-200 hover:bg-[--gray-50] flex items-center"
-                >
-                  <th
-                    scope="row"
-                    className="px-6 py-4 font-medium whitespace-nowrap "
-                  >
-                    <Image
-                      src={request.user.avatar || "/user-avatar.svg"}
-                      width={50}
-                      height={50}
-                      alt={request.user.first_name}
-                      className="rounded-full w-11 h-11"
-                    />
-                  </th>
-                  <td className="px-6 py-4">{request.user.first_name}</td>
-                  <td className="px-6 py-4 flex items-center gap-x-3">
-                    <Button
-                      title="Reject"
-                      className="border !border-[--brand-100] !text-[--brand-100] !py-0 !text-[14px] !h-7"
-                      onClick={() => handleAccept(request.id)}
-                    />
-                    <Button
-                      title="Allow"
-                      className="bg-[--brand-100] !py-0 !text-[14px] !h-7"
-                      onClick={() => handleDecline(request.id)}
-                    />
-                  </td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table> */}
-
         <div className="flex flex-col w-full gap-3 ">
           {notification?.map((item) => {
             return (
               <>
                 {item?.book_request ? (
-                  // Eğer book_request varsa butonları göster
                   <div
                     className="flex w-full justify-between border-b pb-5"
                     key={item?.id}
@@ -176,7 +148,6 @@ export const Notifications = () => {
                     </div>
                   </div>
                 ) : (
-                  // Eğer book_request null ise butonsuz yapı göster
                   <div
                     className="flex w-full justify-between border-b pb-5"
                     key={item?.id}
@@ -191,7 +162,6 @@ export const Notifications = () => {
                       </div>
                       <p className="text-[#525866] ml-7 flex items-center gap-1">
                         <span className="font-bold">
-                          {item?.from_city.name}-{item?.to_city.name},{" "}
                           {new Date(item?.time).toLocaleDateString()}
                         </span>
                       </p>

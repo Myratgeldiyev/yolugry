@@ -5,6 +5,8 @@ import { GeneralLayout } from "@/widgets/general-layout";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages } from "next-intl/server";
 import { Notification } from "./components/notification";
+import { WebSocketProvider } from "@/shared/lib/websocket-context";
+import { Toaster } from "react-hot-toast";
 
 export const metadata: Metadata = {
   title: "Yolugry",
@@ -26,8 +28,11 @@ export default async function RootLayout({
       <link rel="icon" href="/favicon.svg" sizes="any" />
       <body className="scrollbar-hide">
         <NextIntlClientProvider messages={messages}>
-          <GeneralLayout />
-          <Notification />
+          <WebSocketProvider>
+            <GeneralLayout />
+            <Notification />
+            <Toaster position="bottom-right" />
+          </WebSocketProvider>
 
           {children}
         </NextIntlClientProvider>
