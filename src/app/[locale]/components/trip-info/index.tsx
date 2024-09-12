@@ -430,13 +430,13 @@ export const TripInfo = () => {
                   </div>
                   <Toaster position="bottom-center" />
                 </div>
-                {client && (
+                {client && trip?.status === "active" ? (
                   <Button
                     title="Add"
                     className="bg-[--orange-50] !rounded-xl w-full mt-3"
                     onClick={() => setIsOpenModal((current) => !current)}
                   />
-                )}
+                ) : null}{" "}
               </div>
               {isOpenModal && (
                 <SendReqModal id={id} setIsOpen={setIsOpenModal} />

@@ -1,4 +1,7 @@
 export interface ITrips {
+  count: number;
+  next: number;
+  previous: number;
   results: [
     {
       id: number;

@@ -40,7 +40,7 @@ export const LangDropDown = ({ isOpen, setIsOpen }: P) => {
             )}
           >
             <Icon type="en-flag" className="" />
-            ENG
+            EN
           </p>
           <p
             onClick={() => onSelectChange("ru")}
@@ -60,7 +60,7 @@ export const LangDropDown = ({ isOpen, setIsOpen }: P) => {
             )}
           >
             <Icon type="tm-flag" className="" />
-            TKM
+            TK
           </p>
         </div>
       )}

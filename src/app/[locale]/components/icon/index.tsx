@@ -88,6 +88,8 @@ interface P {
     | "ru-flag"
     | "en-flag"
     | "back-arrow"
+    | "pag-arrows"
+    | "pag-arrow-back"
     | string;
   color?: string;
   className?: string;
@@ -96,6 +98,36 @@ interface P {
 export const Icon: FC<P> = ({ type, color = "#054751", className }) => {
   return (
     <>
+      {type === "pag-arrow-back" && (
+        <svg
+          width="6"
+          height="10"
+          className={className}
+          viewBox="0 0 6 10"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M2.2045 4.99956L5.917 8.71206L4.8565 9.77256L0.0834961 4.99956L4.8565 0.226562L5.917 1.28706L2.2045 4.99956Z"
+            fill={color}
+          />
+        </svg>
+      )}
+      {type === "pag-arrows" && (
+        <svg
+          width="10"
+          height="10"
+          className={className}
+          viewBox="0 0 10 10"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M0.0249023 4.99996L4.33536 9.31045L5.31751 8.32836L1.98908 4.99996L5.31751 1.67154L4.33536 0.689453L0.0249023 4.99996ZM3.94842 4.99996L8.2589 9.31045L9.24106 8.32836L5.91265 4.99996L9.24106 1.67154L8.2589 0.689453L3.94842 4.99996Z"
+            fill={color}
+          />
+        </svg>
+      )}
       {type === "back-arrow" && (
         <svg
           width="18"
