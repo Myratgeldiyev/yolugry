@@ -27,8 +27,8 @@ export default function TripsPage() {
 
   return (
     <div className="w-full min-h-screen">
-      <div className="w-full bg-[--purple-50] mt-10 pb-5 hidden lg:flex flex-col">
-        <MainSearch className=" mt-12 pb-3" />
+      <div className="w-full  mt-7  pb-5 hidden lg:flex flex-col">
+        <MainSearch className=" mt-12 pb-3 pt-3 bg-[--orange-50]" />
       </div>
       <Container>
         <div className="flex  lg:mt-[120px] fixed lg:static left-0  h-screen z-30 w-full gap-x-8">

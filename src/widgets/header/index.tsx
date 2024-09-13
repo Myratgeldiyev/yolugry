@@ -23,7 +23,7 @@ export const Header = () => {
       <div className="w-full z-20 bg-[#f7f7f7] fixed hidden border-t lg:border-none md:top-0 md:bg-[--orange-50] h-[70px] md:h-[80px] py-2 lg:flex md:!flex-row flex-col items-center">
         <Container>
           <div className="hidden md:flex items-center w-full">
-            <Logo />
+            <Logo theme="light" />
             <NavItems />
           </div>
         </Container>

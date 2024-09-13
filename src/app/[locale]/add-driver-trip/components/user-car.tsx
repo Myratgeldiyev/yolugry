@@ -52,7 +52,7 @@ export const UserCar = ({ setValue }: P) => {
           </div>
         </div>
       ) : (
-        <Link href={`/${locale}/car`}>
+        <Link href={`/${locale}/user/car`}>
           <Button
             title={t("AddCar")}
             icon={<Icon type="add circle" color="#000" className="" />}

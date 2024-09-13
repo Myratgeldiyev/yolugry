@@ -22,7 +22,7 @@ export const searchCarBrand = async (brand: string): Promise<ICarBrand[]> => {
 
 export const getCarModel = async (brand_id: string): Promise<ICarModel[]> => {
   return await fetchRequest<ICarModel[]>(
-    `${process.env.NEXT_PUBLIC_BASE_IP}api/v1/${API_ENDPOINTS.CARS}/${API_ENDPOINTS.MODELS}/brand=${brand_id}`
+    `${process.env.NEXT_PUBLIC_BASE_IP}api/v1/${API_ENDPOINTS.CARS}/${API_ENDPOINTS.MODELS}?brand=${brand_id}`
   );
 };
 
@@ -31,7 +31,7 @@ export const searchCarModels = async (
   search: string
 ): Promise<ICarModel[]> => {
   return await fetchRequest<ICarModel[]>(
-    `${process.env.NEXT_PUBLIC_BASE_IP}api/v1/${API_ENDPOINTS.CARS}/models/brand=${brand_id}&search=${search}`
+    `${process.env.NEXT_PUBLIC_BASE_IP}api/v1/${API_ENDPOINTS.CARS}/models?brand=${brand_id}&search=${search}`
   );
 };
 

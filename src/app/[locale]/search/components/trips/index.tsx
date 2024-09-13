@@ -9,6 +9,8 @@ import Image from "next/image";
 import { useRouter, useSearchParams } from "next/navigation";
 import React from "react";
 import { LoadingTripCard } from "../loading/loading-trip-card";
+import { Pagination } from "../pagination";
+import clsx from "clsx";
 
 interface P {
   isOpen: boolean;
@@ -32,10 +34,11 @@ export const Trips = ({
   const [scrollPosition, setScrollPosition] = React.useState<number>(0);
   const [maxScrollWidth, setMaxScrollWidth] = React.useState<number>(0);
   const scrollRef = React.useRef<HTMLDivElement>(null);
-
   const getTrips = useTripsStore((state) => state.searchTrips);
   const router = useRouter();
   const searchParams = useSearchParams();
+  const [page, setPage] = React.useState<number>(1);
+  const [limit, setLimit] = React.useState<number>(10);
   const from_cityId = searchParams?.get("from_cityId") || "";
   const to_cityId = searchParams?.get("to_cityId") || "";
   const dateParams = searchParams?.get("db") || "";
@@ -45,13 +48,11 @@ export const Trips = ({
     typeof window !== "undefined" ? window.innerWidth : 0
   );
 
-  React.useEffect(() => {
-    setSelectedDate(dateParams);
-  }, [dateParams]);
-
+  // for date
   const handleDateClick = (date: string) => {
     setSelectedDate(date);
 
+    setNotFound(false);
     const updatedSearchParams = new URLSearchParams(searchParams.toString());
     updatedSearchParams.set("db", date);
 
@@ -61,7 +62,7 @@ export const Trips = ({
 
     router.push(newUrl);
   };
-
+  // for scroll
   const handleScroll = (direction: "left" | "right") => {
     if (scrollRef.current) {
       const scrollAmount = 100;
@@ -79,6 +80,7 @@ export const Trips = ({
     }
   };
 
+  // For date set
   const getDatesForNextWeek = () => {
     const dates = [];
     const today = new Date();
@@ -123,6 +125,7 @@ export const Trips = ({
     return datesWithResults;
   };
 
+  // for dropdown closing
   React.useEffect(() => {
     const handleResize = () => {
       setWindowWidth(window.innerWidth);
@@ -144,6 +147,12 @@ export const Trips = ({
   }, [windowWidth]);
 
   React.useEffect(() => {
+    setSelectedDate(dateParams);
+  }, [dateParams]);
+
+  // for get the trips
+  React.useEffect(() => {
+    setLoading(true);
     const dateToUse = selectedDate || dateParams;
 
     getTrips(
@@ -151,8 +160,8 @@ export const Trips = ({
       to_cityId,
       dateToUse,
       seatsParams,
-      "10",
-      "1",
+      limit.toString(),
+      page.toString(),
       filterValue,
       filterGoingTimeFrom,
       filterGoingTimeTo
@@ -173,11 +182,13 @@ export const Trips = ({
     from_cityId,
     to_cityId,
     seatsParams,
+    page,
     filterValue,
     filterGoingTimeFrom,
     filterGoingTimeTo,
   ]);
 
+  // for scrolling
   React.useEffect(() => {
     if (scrollRef.current) {
       setMaxScrollWidth(
@@ -185,60 +196,86 @@ export const Trips = ({
       );
     }
   }, [scrollRef]);
-
   return (
-    <div className="w-full lg:w-[45%] min-h-screen lg:h-[calc(100vh-50vh)] lg:min-h-auto lg:max-h-[calc(100vh-50vh)] mb-20 shadow-lg flex flex-col-reverse justify-between lg:justify-start lg:flex-col bg-white rounded-2xl pb-8 px-3 lg:px-7">
-      <div className="relative w-full flex items-center justify-center mt-5">
-        <button
-          className="absolute left-0 z-10 rounded-full"
-          onClick={() => handleScroll("left")}
-        >
-          <Icon
-            type="arrow-right"
-            color="#000"
-            className="w-8 h-8 rotate-180"
-          />
-        </button>
-        <div
-          ref={scrollRef}
-          className="flex overflow-scroll max-w-[83%] gap-x-1 scrollbar-hide"
-          onScroll={() => {
-            if (scrollRef.current) {
-              setScrollPosition(scrollRef.current.scrollLeft);
+    <div className="w-full lg:w-[45%] min-h-screen lg:h-[calc(100vh-50vh)] lg:min-h-auto lg:max-h-[calc(100vh-50vh)] mb-20 shadow-lg flex justify-between lg:justify-start flex-col bg-white rounded-2xl pb-8 px-3 lg:px-7">
+      <div
+        className={clsx("w-full flex-col  lg:justify-between", {
+          "lg:h-full": !notFound,
+        })}
+      >
+        <div className="flex w-full lg:hidden justify-between items-center">
+          <Button
+            icon={
+              <Icon
+                type="arrow-right"
+                color="#000"
+                className="w-8 h-8 rotate-180"
+              />
             }
-          }}
-        >
-          {getDatesForNextWeek().map((date) => {
-            const dateString = date.toISOString().split("T")[0];
-            const isActive = selectedDate === dateString;
-            const monthName = formatMonth(date.getMonth());
-            const datesWithResults = getDatesWithResults();
-            const showRedDot = datesWithResults.has(dateString);
-
-            return (
-              <span
-                key={dateString}
-                className={`relative font-semibold text-[#66667f] text-[14px] h-[40px] px-2 py-1 flex items-center justify-center rounded-3xl min-w-[85px] cursor-pointer ${
-                  isActive ? "bg-[#ECECEC] text-black" : "bg-transparent"
-                }`}
-                onClick={() => handleDateClick(dateString)}
-              >
-                {showRedDot && (
-                  <span className="absolute top-0 right-0 h-2 w-2 bg-red-500 rounded-full"></span>
-                )}
-                {date.getDate()} {monthName}
-              </span>
-            );
-          })}
+            className="!w-9 !h-9"
+            onClick={() => router.back()}
+          />
+          <h3 className="text-[20px] font-semibold">Результаты поиска</h3>
+          <Button
+            icon={<Icon type="filtering" color="#000" className="w-7 h-6" />}
+            className="!w-9 !h-9"
+            onClick={() => setIsOpen(!isOpen)}
+          />
         </div>
-        <button
-          className="absolute top-0 right-0 z-10 rounded-full"
-          onClick={() => handleScroll("right")}
-        >
-          <Icon type="arrow-right" color="#000" className="w-8 h-8" />
-        </button>
+        <div className="relative w-full flex items-center justify-center mt-5">
+          <button
+            className="absolute left-0  rounded-full"
+            onClick={() => handleScroll("left")}
+          >
+            <Icon
+              type="arrow-right"
+              color="#000"
+              className="w-8 h-8 rotate-180"
+            />
+          </button>
+          <div
+            ref={scrollRef}
+            className="flex overflow-scroll max-w-[83%] gap-x-1 scrollbar-hide"
+            onScroll={() => {
+              if (scrollRef.current) {
+                setScrollPosition(scrollRef.current.scrollLeft);
+              }
+            }}
+          >
+            {getDatesForNextWeek().map((date) => {
+              const dateString = date.toISOString().split("T")[0];
+              const isActive = selectedDate === dateString;
+              const monthName = formatMonth(date.getMonth());
+              const datesWithResults = getDatesWithResults();
+              const showRedDot = datesWithResults.has(dateString);
+
+              return (
+                <span
+                  key={dateString}
+                  className={`relative font-semibold text-[#66667f] text-[14px] h-[40px] px-2 py-1 flex items-center justify-center rounded-3xl min-w-[85px] cursor-pointer ${
+                    isActive ? "bg-[#ECECEC] text-black" : "bg-transparent"
+                  }`}
+                  onClick={() => handleDateClick(dateString)}
+                >
+                  {showRedDot && (
+                    <span className="absolute top-0 right-0 h-2 w-2 bg-red-500 rounded-full"></span>
+                  )}
+                  {date.getDate()} {monthName}
+                </span>
+              );
+            })}
+          </div>
+          <button
+            className="absolute top-0 right-0  rounded-full"
+            onClick={() => handleScroll("right")}
+          >
+            <Icon type="arrow-right" color="#000" className="w-8 h-8" />
+          </button>
+        </div>
+        {loading ? <LoadingTripCard /> : <PublicTripCard data={trips} />}
       </div>
-      {notFound ? (
+
+      {notFound && (
         <div className="w-full flex flex-col justify-center h-full items-center mt-10 gap-y-3">
           <Image
             src="/carsv.svg"
@@ -251,34 +288,16 @@ export const Trips = ({
             По такому маршруту пока нет поездок
           </p>
         </div>
-      ) : (
-        <>
-          <div className="w-full flex-col">
-            <div className="flex w-full lg:hidden justify-between items-center">
-              <Button
-                icon={
-                  <Icon
-                    type="arrow-right"
-                    color="#000"
-                    className="w-8 h-8 rotate-180"
-                  />
-                }
-                className="!w-9 !h-9"
-                onClick={() => router.back()}
-              />
-              <h3 className="text-[20px] font-semibold">Результаты поиска</h3>
-              <Button
-                icon={
-                  <Icon type="filtering" color="#000" className="w-7 h-6" />
-                }
-                className="!w-9 !h-9"
-                onClick={() => setIsOpen(!isOpen)}
-              />
-            </div>
-            {loading ? <LoadingTripCard /> : <PublicTripCard data={trips} />}
-          </div>
-        </>
       )}
+
+      <Pagination
+        previous={trips?.previous || 0}
+        next={trips?.next || 0}
+        totalItems={trips?.count || 10}
+        currentPage={page}
+        setLimit={setLimit}
+        setPage={setPage}
+      />
     </div>
   );
 };

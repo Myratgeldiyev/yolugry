@@ -82,7 +82,7 @@ export const ActiveTrips = ({ filter }: P) => {
             ))}
           {filter === "client" &&
             clientTrips.map((_, idx) => (
-              <TripCard key={idx} data={driverTrips} />
+              <TripCard key={idx} data={clientTrips} />
             ))}
         </>
       )}

@@ -4,15 +4,67 @@ import Link from "next/link";
 import React from "react";
 import { Icon } from "../icon";
 import { MainSearch } from "../main-search";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import useUserStore from "@/shared/store/user/userStore";
 import useDriverStore from "@/shared/store/driver-trip/driverTripsStore";
 import { getDriverBookReqs } from "@/services/driver-trip/api";
+import { getAccessToken } from "@/shared/lib/cookies/token";
+import { IWebSocket } from "@/shared/lib/websocket-context";
 
 export const Banner = () => {
   const t = useTranslations("IndexPage");
-  const [notification, setNotification] = React.useState<string>("");
+  const [notifications, setNotifications] = React.useState<IWebSocket>();
+  const [count, setCount] = React.useState<number>(0);
 
+  React.useEffect(() => {
+    if (notifications && notifications.notifications.length > 0) {
+      const unreadNotifications = notifications.notifications.filter(
+        (notification) => !notification.read
+      );
+
+      setCount(unreadNotifications.length);
+      console.log(unreadNotifications.length);
+    }
+  }, [notifications?.notifications.length]);
+
+  // websocket
+  React.useEffect(() => {
+    const token = getAccessToken();
+
+    const socket = new WebSocket(
+      `wss://api-dev.yolugry.com/ws/notifications?access_token=${token}`
+    );
+
+    socket.addEventListener("open", () => {
+      console.log("WebSocket connected");
+      socket.send(JSON.stringify({ action: "list_notifications" }));
+    });
+
+    socket.addEventListener("message", (event: MessageEvent) => {
+      try {
+        const parsedData: IWebSocket = JSON.parse(event.data);
+        if (parsedData.notifications) {
+          setNotifications(parsedData);
+        }
+      } catch (error) {
+        console.error("Message parsing error:", error);
+      }
+    });
+
+    socket.addEventListener("error", (error: Event) => {
+      console.error("WebSocket error:", error);
+    });
+
+    socket.addEventListener("close", () => {
+      console.log("WebSocket connection closed");
+    });
+
+    return () => {
+      socket.close();
+      console.log("WebSocket connection cleared");
+    };
+  }, []);
+  const locale = useLocale();
   return (
     <section className="w-full  flex flex-col bg-[#F6A643]  h-[250px]  md:h-[45%]  lg:px-0">
       <Container>
@@ -21,10 +73,16 @@ export const Banner = () => {
             {t("TripsWithCompanions")}
           </h1>
           <p className="text-[22px] hidden md:flex">{t("WhereAreYouGoing")}</p>
-          <Link className="flex self-end md:hidden relative" href="">
-            <span className="bg-red-500 flex items-center absolute right-3 bottom-3  text-center justify-center px-2 w-4 h-4  text-[10px] rounded-full">
-              13
-            </span>
+          <Link
+            className="flex self-end md:hidden relative"
+            href={`/${locale}/user/notifications`}
+          >
+            {}
+            {count > 0 && (
+              <span className="bg-red-500 flex items-center absolute right-3 bottom-3  text-center justify-center px-2 w-4 h-4  text-[10px] rounded-full">
+                {count}
+              </span>
+            )}
             <Icon type="bell" color="white" className="w-6 h-6" />
           </Link>
           <p className="text-[26px] md:hidden text-center ">
