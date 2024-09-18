@@ -1,83 +1,84 @@
-import { ICity } from "@/services/cities/interfaces";
-import useCitiesStore from "@/shared/store/cities/cititesStore";
-import clsx from "clsx";
-import React, { useState } from "react";
-import { Icon } from "@/app/[locale]/components/icon";
+import { Icon } from '@/app/[locale]/components/icon'
+import { ICity } from '@/services/cities/interfaces'
+import useCitiesStore from '@/shared/store/cities/cititesStore'
+import clsx from 'clsx'
+import { useLocale } from 'next-intl'
+import React, { useState } from 'react'
 
 interface P {
-  params: string;
-  setValue: (val: string) => void;
-  setCityValue: (val: string) => void;
-  setModalOpen: (val: boolean) => void;
-  isLoading: boolean;
-  setIsloading: (isloading: boolean) => void;
-  className?: string;
+	params: string
+	setValue: (val: string) => void
+	setCityValue: (val: string) => void
+	setModalOpen: (val: boolean) => void
+	isLoading: boolean
+	setIsloading: (isloading: boolean) => void
+	className?: string
 }
 
 export const FromSearchModal = ({
-  params,
-  setValue,
-  setModalOpen,
-  setCityValue,
-  isLoading,
-  setIsloading,
-  className,
+	params,
+	setValue,
+	setModalOpen,
+	setCityValue,
+	isLoading,
+	setIsloading,
+	className,
 }: P) => {
-  const [cities, setCities] = useState<ICity[]>([]);
-  const searchCities = useCitiesStore((state) => state.searchCities);
-  const [notFound, setNotFound] = useState<boolean>(false);
+	const [cities, setCities] = useState<ICity[]>([])
+	const searchCities = useCitiesStore(state => state.searchCities)
+	const [notFound, setNotFound] = useState<boolean>(false)
+	const locale = useLocale()
+	React.useEffect(() => {
+		searchCities(params, locale).then(city => setCities(city))
+		if (cities.length === 0) {
+			setNotFound(true)
+		} else {
+			setNotFound(false)
+			setIsloading(false)
+		}
+	}, [params, cities.length, searchCities, setIsloading])
 
-  React.useEffect(() => {
-    searchCities(params).then((city) => setCities(city));
-    if (cities.length === 0) {
-      setNotFound(true);
-    } else {
-      setNotFound(false);
-      setIsloading(false);
-    }
-  }, [params, cities.length, searchCities, setIsloading]);
-
-  const handleSaveChanges = (e: string, id: string) => {
-    setValue(e);
-    setCityValue(id);
-    setModalOpen(false);
-  };
-  return (
-    <div
-      className={clsx(
-        " w-[350px] top-[50px]  absolute max-h-[300px] overflow-y-scroll rounded-xl shadow-lg p-1 gap-y-1 bg-white border z-50 transition-all duration-300 ",
-        className
-      )}
-    >
-      {notFound ? (
-        <p className="px-4 py-3 text-[--green-200]">Your trip is not founded</p>
-      ) : (
-        <>
-          {cities.map((city, idx) => {
-            return (
-              <div
-                key={city.id}
-                className="flex items-center cursor-pointer hover:bg-[--gray-50] rounded-lg justify-between w-full px-4 py-3 "
-                onClick={() => handleSaveChanges(city.name, city.id.toString())}
-              >
-                <div className="flex flex-col gap-y-1 ">
-                  <h4 className="text-[--green-200] font-medium">
-                    {city.name}
-                  </h4>
-                  <span className="text-[--green-100] text-[12px]">
-                    {city.region.name}
-                  </span>
-                </div>
-                <Icon
-                  type="arrow-right"
-                  className="!w-9! h-9"
-                  color="#6f8b90"
-                />
-              </div>
-            );
-          })}
-        </>
-      )}
-    </div>
-  );
-};
+	const handleSaveChanges = (e: string, id: string) => {
+		setValue(e)
+		setCityValue(id)
+		setModalOpen(false)
+	}
+	return (
+		<div
+			className={clsx(
+				' w-[350px] top-[50px]  absolute max-h-[300px] overflow-y-scroll rounded-xl shadow-lg p-1 gap-y-1 bg-white border z-50 transition-all duration-300 ',
+				className
+			)}
+		>
+			{notFound ? (
+				<p className='px-4 py-3 text-[--green-200]'>Your trip is not founded</p>
+			) : (
+				<>
+					{cities.map((city, idx) => {
+						return (
+							<div
+								key={city.id}
+								className='flex items-center cursor-pointer hover:bg-[--gray-50] rounded-lg justify-between w-full px-4 py-3 '
+								onClick={() => handleSaveChanges(city.name, city.id.toString())}
+							>
+								<div className='flex flex-col gap-y-1 '>
+									<h4 className='text-[--green-200] font-medium'>
+										{city.name}
+									</h4>
+									<span className='text-[--green-100] text-[12px]'>
+										{city.region.name}
+									</span>
+								</div>
+								<Icon
+									type='arrow-right'
+									className='!w-9! h-9'
+									color='#6f8b90'
+								/>
+							</div>
+						)
+					})}
+				</>
+			)}
+		</div>
+	)
+}

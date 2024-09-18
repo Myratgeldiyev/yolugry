@@ -92,11 +92,10 @@ export default function RegisterPage() {
 			}
 		}, 3000)
 	}
-	const phoneNumber = '+905XXXXXXXXX'
 	const message = 'Message'
 
-	const handleSendSms = () => {
-		const smsLink = `sms:${phoneNumber}?body=${encodeURIComponent(message)}`
+	const handleSendSms = (number: string) => {
+		const smsLink = `sms:${number}?body=${encodeURIComponent(message)}`
 		window.location.href = smsLink
 	}
 
@@ -128,7 +127,7 @@ export default function RegisterPage() {
 								<>
 									<div className='flex flex-col pb-5 w-full mt-[130px] items-center'>
 										<Image
-											src='/yollogo.png'
+											src='/yollogo.svg'
 											alt='user'
 											className='w-[260px] mb-3'
 											width={80}
@@ -180,9 +179,9 @@ export default function RegisterPage() {
 									</div>
 								</>
 							) : (
-								<div className='flex flex-col pb-5 h-full w-full min-h-[calc(100vh-10vh)]  items-center max-w-[400px] self-center lg:justify-center justify-between'>
+								<div className='flex flex-col pb-5 h-full w-full min-h-[calc(100vh-5vh)]  items-center max-w-[400px] self-center lg:justify-center justify-between'>
 									<div
-										className='w-full lg:hidden  justify-between flex items-center gap-1'
+										className='w-full lg:hidden mt-8  justify-between flex items-center gap-1'
 										onClick={handleRefresh}
 									>
 										<Icon type='back-arrow' color='black' className='' />
@@ -220,8 +219,8 @@ export default function RegisterPage() {
 									<Button
 										type='submit'
 										title={t('Send')}
-										onClick={handleSendSms}
-										className='w-full lg:hidden text-[20px] !rounded-lg bg-[--black-100] border-none !rounded-[42px] py-4 xlg:py-2 self-center hover:brightness-50 transition-all duration-200 ease-in-out overflow-hidden mt-10'
+										onClick={() => handleSendSms(smsNumber)}
+										className='w-full lg:hidden text-[20px] !rounded-lg bg-[--black-100] border-none py-4 xlg:py-2 self-center hover:brightness-50 transition-all duration-200 ease-in-out overflow-hidden mt-10'
 									/>
 								</div>
 							)}
@@ -231,7 +230,7 @@ export default function RegisterPage() {
 									type='submit'
 									title={t('Send')}
 									onClick={handleSubmit(onSubmit)}
-									className='w-full text-[20px] !rounded-lg bg-[--black-100] border-none !rounded-[42px] py-4 xlg:py-2 self-center hover:brightness-50 transition-all duration-200 ease-in-out overflow-hidden mt-10'
+									className='w-full text-[20px] !rounded-lg bg-[--black-100] border-none py-4 xlg:py-2 self-center hover:brightness-50 transition-all duration-200 ease-in-out overflow-hidden mt-10'
 								/>
 							)}
 

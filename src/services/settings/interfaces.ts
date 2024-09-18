@@ -11,3 +11,7 @@ export interface ILinks {
 	link: string
 	clicks: string
 }
+export interface IAboutPassengers {
+	id: string
+	description: string
+}
