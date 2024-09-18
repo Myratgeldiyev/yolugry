@@ -6,6 +6,7 @@ import { LangDropDown } from '@/shared/ui/lang-dropdown'
 import { BaseSkeleton } from '@/shared/ui/loading-skeleton'
 import { useLocale, useTranslations } from 'next-intl'
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import React from 'react'
 
 export const NavItems = () => {
@@ -17,7 +18,7 @@ export const NavItems = () => {
 	const locale = useLocale()
 	const [notifications, setNotifications] = React.useState<IWebSocket>()
 	const [count, setCount] = React.useState<number>(0)
-
+	const router = useRouter()
 	const handleNotificationClick = () => {
 		if (notifications && notifications.notifications.length > 0) {
 			const unreadNotifications = notifications.notifications.filter(
@@ -104,6 +105,7 @@ export const NavItems = () => {
 			setIsRegistered(true)
 			setIsloading(false)
 		} else {
+			router.replace(`/${locale}/register`)
 			setIsRegistered(false)
 			setIsloading(false)
 		}
