@@ -2,13 +2,12 @@ import { create } from 'zustand'
 import { ICity } from '../../../services/cities/interfaces'
 
 interface CitiesState {
-	getCities: () => Promise<ICity[]>
-	searchCities: (params: string) => Promise<ICity[]>
+	getCities: (locale: string) => Promise<ICity[]>
+	searchCities: (params: string, locale: string) => Promise<ICity[]>
 	error?: string
 }
-
 const useCitiesStore = create<CitiesState>(set => ({
-	getCities: async (): Promise<ICity[]> => {
+	getCities: async (locale: string): Promise<ICity[]> => {
 		try {
 			const response = await fetch(
 				`${process.env.NEXT_PUBLIC_BASE_IP}api/v1/cities`,
@@ -16,6 +15,7 @@ const useCitiesStore = create<CitiesState>(set => ({
 					method: 'GET',
 					headers: {
 						'Content-Type': 'application/json',
+						'Accept-Language': locale,
 					},
 				}
 			)
@@ -29,7 +29,7 @@ const useCitiesStore = create<CitiesState>(set => ({
 			throw error
 		}
 	},
-	searchCities: async (params: string): Promise<ICity[]> => {
+	searchCities: async (params: string, locale: string): Promise<ICity[]> => {
 		try {
 			const response = await fetch(
 				`${process.env.NEXT_PUBLIC_BASE_IP}api/v1/cities?search=${params}`,
@@ -37,6 +37,7 @@ const useCitiesStore = create<CitiesState>(set => ({
 					method: 'GET',
 					headers: {
 						'Content-Type': 'application/json',
+						'Accept-Language': locale,
 					},
 				}
 			)
