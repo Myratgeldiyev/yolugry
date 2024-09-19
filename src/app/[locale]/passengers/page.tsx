@@ -1,3 +1,5 @@
+import { Passengers } from './components'
+
 export default function PassengersPage() {
-	return <div className=''></div>
+	return <Passengers />
 }

@@ -21,3 +21,8 @@ export const getAboutPassengers = async (): Promise<IAboutPassengers> => {
 	const url = `${BASE_URL}api/v1/settings/about-passengers`
 	return fetchRequest<IAboutPassengers>(url, {})
 }
+
+export const getAboutDrivers = async (): Promise<IAboutPassengers> => {
+	const url = `${BASE_URL}api/v1/settings/about-drivers`
+	return fetchRequest<IAboutPassengers>(url, {})
+}

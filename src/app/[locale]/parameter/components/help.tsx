@@ -10,7 +10,7 @@ export const Help = () => {
 		<div className='flex flex-col gap-2 bg-white rounded-xl p-2'>
 			<h1 className='text-[18px] font-semibold px-2'>Help</h1>
 			<Link
-				href={`/${locale}/user/edit`}
+				href={`/${locale}/passengers`}
 				className='w-full flex items-center justify-between bg-white rounded-xl px-2 py-2'
 			>
 				<div className='flex items-center gap-3'>
@@ -19,7 +19,7 @@ export const Help = () => {
 				<Icon type='arrow-right' className='w-8 h-8' color='#000' />
 			</Link>
 			<Link
-				href={`/${locale}/user/car`}
+				href={`/${locale}/about-drivers`}
 				className='w-full flex items-center justify-between bg-white rounded-xl px-2 py-2'
 			>
 				<div className='flex items-center gap-3'>

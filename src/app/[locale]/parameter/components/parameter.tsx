@@ -53,7 +53,7 @@ export const Parameter = () => {
 					</div>
 					<div
 						className={clsx(
-							'flex w-full w-full  justify-between bg-white lg:flex-row gap-x-4 cursor-pointer  py-3 px-3 rounded-xl'
+							'flex w-full   justify-between bg-white lg:flex-row gap-x-4 cursor-pointer  py-3 px-3 rounded-xl'
 						)}
 						onClick={() => setIsLogout(true)}
 					>
