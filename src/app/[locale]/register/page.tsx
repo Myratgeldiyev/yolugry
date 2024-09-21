@@ -122,7 +122,7 @@ export default function RegisterPage() {
 					onSubmit={handleSubmit(onSubmit)}
 				>
 					<div className="flex flex-col justify-center items-center md:bg-[url('/patternssetka.png')] bg-no-repeat bg-center  w-full h-[40%]">
-						<div className='flex   max-w-[400px] rounded-3xl flex-col w-full lg:w-[45%] xl:w-[27%] px-1 justify-between  lg:mt-0 min-h-[calc(100vh-10vh)] lg:justify-center lg:bg-transparent bg-white'>
+						<div className='flex   max-w-[400px] rounded-3xl flex-col w-full lg:w-[45%] xl:w-[27%] px-1 justify-between  lg:mt-0 min-h-[calc(100vh)] pb-3 lg:justify-center lg:bg-transparent bg-white'>
 							{!loading ? (
 								<>
 									<div className='flex flex-col pb-5 w-full mt-[130px] items-center'>
@@ -159,7 +159,7 @@ export default function RegisterPage() {
 														type='text'
 														maxLength={8}
 														placeholder='xx-xx-xx-xx'
-														className='bg-transparent text-[16px] lg:text-[20px] pl-1 outline-none w-full rounded-tr-2xl rounded-br-2xl'
+														className='bg-transparent text-[16px] h-[40px] lg:text-[20px] pl-1 outline-none w-full rounded-tr-2xl rounded-br-2xl'
 													/>
 												</div>
 												{error ? (
@@ -179,7 +179,7 @@ export default function RegisterPage() {
 									</div>
 								</>
 							) : (
-								<div className='flex flex-col pb-5 h-full w-full min-h-[calc(100vh-5vh)]  items-center max-w-[400px] self-center lg:justify-center justify-between'>
+								<div className='flex flex-col pb-2 h-full w-full min-h-[calc(100vh)]  items-center max-w-[400px] self-center lg:justify-center justify-between'>
 									<div
 										className='w-full lg:hidden mt-8  justify-between flex items-center gap-1'
 										onClick={handleRefresh}
@@ -220,7 +220,7 @@ export default function RegisterPage() {
 										type='submit'
 										title={t('Send')}
 										onClick={() => handleSendSms(smsNumber)}
-										className='w-full lg:hidden text-[20px] !rounded-lg bg-[--black-100] border-none py-4 xlg:py-2 self-center hover:brightness-50 transition-all duration-200 ease-in-out overflow-hidden mt-10'
+										className='w-full lg:hidden text-[20px] h-[48px] !rounded-lg bg-[--black-100] border-none py-4 xlg:py-2 self-center hover:brightness-50 transition-all duration-200 ease-in-out overflow-hidden mt-10'
 									/>
 								</div>
 							)}
@@ -230,7 +230,7 @@ export default function RegisterPage() {
 									type='submit'
 									title={t('Send')}
 									onClick={handleSubmit(onSubmit)}
-									className='w-full text-[20px] !rounded-lg bg-[--black-100] border-none py-4 xlg:py-2 self-center hover:brightness-50 transition-all duration-200 ease-in-out overflow-hidden mt-10'
+									className='w-full text-[20px] h-[48px] !rounded-lg bg-[--black-100] border-none py-4 xlg:py-2 self-center hover:brightness-50 transition-all duration-200 ease-in-out overflow-hidden mt-10'
 								/>
 							)}
 

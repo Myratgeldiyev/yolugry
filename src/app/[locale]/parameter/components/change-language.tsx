@@ -69,7 +69,7 @@ const LanguageModal = ({ setIsOpen }: L) => {
 				>
 					<p className='text-[18px] font-semibold'>Turkmen</p>
 					<Icon
-						type={tk === true ? 'select-circle' : 'circle'}
+						type={tk === true ? 'lang-circle' : 'circles'}
 						color='#f6a643'
 						className='w-5 h-5'
 					/>
@@ -80,7 +80,7 @@ const LanguageModal = ({ setIsOpen }: L) => {
 				>
 					<p className='text-[18px] font-semibold'>Russian</p>
 					<Icon
-						type={ru === true ? 'select-circle' : 'circle'}
+						type={ru === true ? 'lang-circle' : 'circles'}
 						color='#f6a643'
 						className='w-5 h-5'
 					/>
@@ -91,7 +91,7 @@ const LanguageModal = ({ setIsOpen }: L) => {
 				>
 					<p className='text-[18px] font-semibold'>English</p>
 					<Icon
-						type={en === true ? 'select-circle' : 'circle'}
+						type={en === true ? 'lang-circle' : 'circles'}
 						color='#f6a643'
 						className='w-5 h-5'
 					/>

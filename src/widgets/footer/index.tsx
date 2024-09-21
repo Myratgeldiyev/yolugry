@@ -37,8 +37,12 @@ export const Footer = () => {
 				<div className='flex items-start justify-between w-full h-[300px]'>
 					<div className='flex text-black flex-col w-[30%] gap-5 h-[100px]'>
 						<Logo theme='dark' />
-						<p className=''>{t('ForPassengers')}</p>
-						<p className=''>{t('ForDrivers')}</p>
+						<Link href={`/${locale}/about-drivers`} className=''>
+							{t('ForDrivers')}
+						</Link>
+						<Link href={`/${locale}/passengers`} className=''>
+							{t('ForPassengers')}
+						</Link>
 						<p className=''>{t('UserAgreement')}</p>
 						<Link href={`/${locale}/terms-of-use`} className=''>
 							{t('PrivacyPolicy')}
