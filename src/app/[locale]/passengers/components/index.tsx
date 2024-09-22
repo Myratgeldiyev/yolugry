@@ -16,7 +16,7 @@ export const Passengers = () => {
 	const t = useTranslations()
 	React.useEffect(() => {
 		getAboutPassengers(locale).then(res => setAboutPassengers(res))
-	}, [])
+	}, [locale])
 	if (!aboutPassengers) {
 		return <></>
 	}

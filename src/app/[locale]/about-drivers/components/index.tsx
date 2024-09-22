@@ -15,7 +15,7 @@ export const Drivers = () => {
 	const { back } = useRouter()
 	React.useEffect(() => {
 		getAboutDrivers(locale).then(res => setAboutDrivers(res))
-	}, [])
+	}, [locale])
 	if (!aboutDrivers) {
 		return <></>
 	}

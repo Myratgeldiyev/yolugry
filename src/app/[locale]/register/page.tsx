@@ -113,7 +113,7 @@ export default function RegisterPage() {
 		if (accessToken) {
 			router.replace('/')
 		}
-	}, [accessToken])
+	}, [accessToken, router])
 	return (
 		<>
 			{!isVerified ? (
@@ -159,7 +159,7 @@ export default function RegisterPage() {
 														type='text'
 														maxLength={8}
 														placeholder='xx-xx-xx-xx'
-														className='bg-transparent text-[16px] h-[40px] lg:text-[20px] pl-1 outline-none w-full rounded-tr-2xl rounded-br-2xl'
+														className='bg-transparent active:bg-transparent text-[16px] h-[40px] lg:text-[20px] pl-1 outline-none w-full rounded-tr-2xl rounded-br-2xl'
 													/>
 												</div>
 												{error ? (

@@ -43,7 +43,7 @@ const Slider = () => {
 
 	React.useEffect(() => {
 		getRoutes(locale).then(routes => setRoutes(routes))
-	}, [getRoutes])
+	}, [getRoutes, locale])
 	return (
 		<div className='hidden lg:flex flex-col relative top-[200px] left-0 w-full '>
 			<Container>

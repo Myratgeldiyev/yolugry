@@ -30,9 +30,27 @@ export const getSearchHistory = async (): Promise<ISearchHistory[]> => {
 	const url = `${BASE_URL}api/v1/trips/search-history`
 	return fetchRequest<ISearchHistory[]>(url, {})
 }
+
 export const getPopularRoutes = async (
 	locale: string
 ): Promise<IPopularRoutes[]> => {
-	const url = `${BASE_URL}api/v1/popular-routes`
-	return fetchRequest<IPopularRoutes[]>(url, {}, false, locale)
+	try {
+		const response = await fetch(
+			`${process.env.NEXT_PUBLIC_BASE_IP}api/v1/popular-routes`,
+			{
+				method: 'GET',
+				headers: {
+					'Content-Type': 'application/json',
+					'Accept-Language': locale,
+				},
+			}
+		)
+		if (!response.ok) {
+			throw new Error('Network response was not ok')
+		}
+		const data: IPopularRoutes[] = await response.json()
+		return data
+	} catch (error) {
+		throw error
+	}
 }
