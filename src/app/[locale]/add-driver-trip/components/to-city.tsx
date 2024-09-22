@@ -45,7 +45,7 @@ export const ToCity = ({ setValue }: P) => {
 		} catch (error) {
 			console.log(error)
 		}
-	}, [getCities])
+	}, [getCities, locale])
 
 	React.useEffect(() => {
 		const fetchSearchResults = async () => {
@@ -64,7 +64,7 @@ export const ToCity = ({ setValue }: P) => {
 		}
 
 		fetchSearchResults()
-	}, [debouncedValue, searchCities])
+	}, [debouncedValue, searchCities, locale])
 	return (
 		<div className='w-full flex flex-col gap-2 relative'>
 			<label className='text-[18px] font-medium ml-3'>{t('Where')}</label>

@@ -58,7 +58,7 @@ export const NavItems = () => {
 			setCount(unreadNotifications.length)
 			console.log(unreadNotifications.length)
 		}
-	}, [notifications?.notifications.length])
+	}, [notifications?.notifications.length, notifications])
 
 	// websocket
 	React.useEffect(() => {
@@ -109,7 +109,7 @@ export const NavItems = () => {
 			setIsRegistered(false)
 			setIsloading(false)
 		}
-	}, [accessToken, setIsRegistered])
+	}, [accessToken, setIsRegistered, locale, router])
 
 	React.useEffect(() => {
 		if (!accessToken) {

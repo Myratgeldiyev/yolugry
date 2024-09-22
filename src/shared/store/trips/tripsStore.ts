@@ -29,7 +29,6 @@ interface TripsState {
 	getPopularRoutes: (locale: string) => Promise<IPopularRoutes[]>
 	popularRoutes: IPopularRoutes[]
 }
-
 const useTripsStore = create<TripsState>(set => ({
 	popularRoutes: [],
 
@@ -99,6 +98,8 @@ const useTripsStore = create<TripsState>(set => ({
 			throw error
 		}
 	},
+
+	clearRoutesCache: () => set({ popularRoutes: [] }),
 }))
 
 export default useTripsStore

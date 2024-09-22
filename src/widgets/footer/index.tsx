@@ -24,8 +24,14 @@ export const Footer = () => {
 		return `${year}-${month}-${day}`
 	}
 	React.useEffect(() => {
-		getRoutes(locale).then(res => setRoutes(res))
-	}, [getRoutes])
+		setIsloadingRoutes(true)
+
+		getRoutes(locale).then(res => {
+			setRoutes(res)
+			setIsloadingRoutes(false)
+		})
+	}, [getRoutes, locale])
+
 	React.useEffect(() => {
 		if (routes.length > 0) {
 			setIsloadingRoutes(false)

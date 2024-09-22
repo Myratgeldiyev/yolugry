@@ -29,7 +29,7 @@ export const FromSearchModal = ({
 		} else {
 			setNotFound(false)
 		}
-	}, [params, cities.length, searchCities])
+	}, [params, cities.length, searchCities, locale])
 
 	const handleSaveChanges = (e: string, id: string) => {
 		setValue(e)

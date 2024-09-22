@@ -2,7 +2,7 @@ import {
 	removeAccessToken,
 	removeRefreshToken,
 } from '@/shared/lib/cookies/token'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import { useRouter } from 'next/navigation'
 import React from 'react'
 import { Button } from '../button'
@@ -13,6 +13,7 @@ interface P {
 }
 export const LogOutPopup = ({ isOpen, setIsOpen }: P) => {
 	const [isLoading, setIsLoading] = React.useState<boolean>(false)
+	const locale = useLocale()
 	const t = useTranslations('LogOut')
 	const router = useRouter()
 	const handleLogOut = () => {
@@ -24,7 +25,7 @@ export const LogOutPopup = ({ isOpen, setIsOpen }: P) => {
 		localStorage.removeItem('information')
 
 		router.refresh()
-		router.replace('/')
+		router.replace(`/${locale}/register`)
 	}
 
 	return (

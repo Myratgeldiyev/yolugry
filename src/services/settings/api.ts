@@ -17,16 +17,51 @@ export const getLinks = async (): Promise<ILinks[]> => {
 	const url = `${BASE_URL}api/v1/settings/links`
 	return fetchRequest<ILinks[]>(url, {})
 }
+
 export const getAboutPassengers = async (
 	locale: string
 ): Promise<IAboutPassengers> => {
-	const url = `${BASE_URL}api/v1/settings/about-passengers`
-	return fetchRequest<IAboutPassengers>(url, {}, false, locale)
+	try {
+		const response = await fetch(
+			`${process.env.NEXT_PUBLIC_BASE_IP}api/v1/settings/about-passengers`,
+			{
+				method: 'GET',
+				headers: {
+					'Content-Type': 'application/json',
+					'Accept-Language': locale,
+				},
+			}
+		)
+		if (!response.ok) {
+			throw new Error('Network response was not ok')
+		}
+		const data: IAboutPassengers = await response.json()
+		return data
+	} catch (error) {
+		throw error
+	}
 }
 
 export const getAboutDrivers = async (
 	locale: string
 ): Promise<IAboutPassengers> => {
-	const url = `${BASE_URL}api/v1/settings/about-drivers`
-	return fetchRequest<IAboutPassengers>(url, {}, false, locale)
+	try {
+		const response = await fetch(
+			`${process.env.NEXT_PUBLIC_BASE_IP}api/v1/settings/about-drivers`,
+			{
+				method: 'GET',
+				headers: {
+					'Content-Type': 'application/json',
+					'Accept-Language': locale,
+				},
+			}
+		)
+		if (!response.ok) {
+			throw new Error('Network response was not ok')
+		}
+		const data: IAboutPassengers = await response.json()
+		return data
+	} catch (error) {
+		throw error
+	}
 }
