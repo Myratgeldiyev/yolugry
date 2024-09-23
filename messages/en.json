@@ -167,5 +167,16 @@
 		"Are you sure that you want to log out?": "Are you sure that you want to log out?",
 		"Log out": "Log out",
 		"Cancel": "Cancel"
+	},
+	"Filter": {
+		"Filter": "Filter",
+		"Sorting": "Sorting",
+		"Going time": "Going time",
+		"Select": "Select",
+		"Earliest trips": "Earliest trips",
+		"Cheapest trips": "Cheapest trips",
+		"After": "After 18:00",
+		"No trips available for this route yet": "No trips available for this route yet",
+		"Search results": "Search results"
 	}
 }

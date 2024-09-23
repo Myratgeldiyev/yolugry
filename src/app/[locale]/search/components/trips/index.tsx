@@ -6,6 +6,7 @@ import { PublicTripCard } from '@/app/[locale]/components/public-trip-card'
 import { ITrips } from '@/services/trips/interfaces'
 import useTripsStore from '@/shared/store/trips/tripsStore'
 import clsx from 'clsx'
+import { useTranslations } from 'next-intl'
 import Image from 'next/image'
 import { useRouter, useSearchParams } from 'next/navigation'
 import React from 'react'
@@ -43,6 +44,7 @@ export const Trips = ({
 	const to_cityId = searchParams?.get('to_cityId') || ''
 	const dateParams = searchParams?.get('db') || ''
 	const seatsParams = searchParams?.get('seats') || ''
+	const t = useTranslations('Filter')
 	const [isOpenSort, setIsOpenSort] = React.useState<boolean>(true)
 	const [windowWidth, setWindowWidth] = React.useState<number>(
 		typeof window !== 'undefined' ? window.innerWidth : 0
@@ -216,7 +218,7 @@ export const Trips = ({
 						className='!w-9 !h-9'
 						onClick={() => router.back()}
 					/>
-					<h3 className='text-[20px] font-semibold'>Результаты поиска</h3>
+					<h3 className='text-[20px] font-semibold'>{t('Search results')}</h3>
 					<Button
 						icon={<Icon type='filtering' color='#000' className='w-7 h-6' />}
 						className='!w-9 !h-9'
@@ -286,7 +288,7 @@ export const Trips = ({
 						className='w-[60%]'
 					/>
 					<p className='font-semibold text-[18px] lg:text-[28px] w-[80%] lg:w-[50%] text-center'>
-						По такому маршруту пока нет поездок
+						{t('No trips available for this route yet')}
 					</p>
 				</div>
 			)}

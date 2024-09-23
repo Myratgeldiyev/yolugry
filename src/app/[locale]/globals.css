@@ -68,6 +68,27 @@ body {
 		opacity: 0;
 	}
 }
+@keyframes wave {
+	0% {
+		transform: translate(100%);
+	}
+	100% {
+		transform: translate(-100%);
+	}
+}
+
+.animate-wave {
+	animation: wave 1.8s ease-in-out infinite;
+	background: linear-gradient(
+		90deg,
+		transparent,
+		#e2e4e9,
+		#f1f1f1,
+		#e2e4e9,
+		transparent
+	);
+	background-size: 100% 100%;
+}
 
 .slide-up {
 	animation: slideUp 0.3s forwards;

@@ -5,6 +5,7 @@ interface Props {
 	secondary?: boolean
 	children?: React.ReactNode
 }
+
 export const BaseSkeleton: React.FC<Props> = ({
 	className,
 	secondary = false,
@@ -13,13 +14,14 @@ export const BaseSkeleton: React.FC<Props> = ({
 	return (
 		<div
 			className={clsx(
-				'animate-pulse duration-300 rounded-[16px]  h-[100px]',
+				'relative overflow-hidden rounded-[12px] h-[100px] duration-300',
 				className,
 				{
-					'bg-gray-100': secondary,
-					'bg-gray-200': !secondary,
+					'bg-[#E2E4E9]': true,
 				}
 			)}
-		></div>
+		>
+			<div className='absolute inset-0 min-h-full rounded-md bg-gradient-to-r from-transparent via-[#F1F1F1] to-transparent animate-wave'></div>
+		</div>
 	)
 }

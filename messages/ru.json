@@ -167,5 +167,16 @@
 		"Are you sure that you want to log out?": "Вы уверены, что хотите выйти?",
 		"Log out": "Выйти",
 		"Cancel": "Отмена"
+	},
+	"Filter": {
+		"Filter": "Фильтр",
+		"Sorting": "Сортировка",
+		"Going time": "Bремя",
+		"Select": "Выбирать",
+		"Earliest trips": "Самые ранние поездки",
+		"Cheapest trips": "Самые дешевые поездки",
+		"After": "После 18:00",
+		"No trips available for this route yet": "По такому маршруту пока нет поездок",
+		"Search results": "Результаты поиска"
 	}
 }
