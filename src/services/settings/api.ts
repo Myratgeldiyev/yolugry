@@ -1,5 +1,11 @@
 import fetchRequest from '@/shared/api/fetchRequest'
-import { IAboutPassengers, ILinks, Ilogo, ITerms } from './interfaces'
+import {
+	IAboutPassengers,
+	IContacts,
+	ILinks,
+	Ilogo,
+	ITerms,
+} from './interfaces'
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_IP
 export const getLogo = async (theme: string): Promise<Ilogo> => {
 	const url = `${BASE_URL}api/v1/settings/logo?type=web&theme=${theme}`
@@ -60,6 +66,27 @@ export const getAboutDrivers = async (
 			throw new Error('Network response was not ok')
 		}
 		const data: IAboutPassengers = await response.json()
+		return data
+	} catch (error) {
+		throw error
+	}
+}
+export const getContacts = async (locale: string): Promise<IContacts[]> => {
+	try {
+		const response = await fetch(
+			`${process.env.NEXT_PUBLIC_BASE_IP}api/v1/settings/contacts`,
+			{
+				method: 'GET',
+				headers: {
+					'Content-Type': 'application/json',
+					'Accept-Language': locale,
+				},
+			}
+		)
+		if (!response.ok) {
+			throw new Error('Network response was not ok')
+		}
+		const data: IContacts[] = await response.json()
 		return data
 	} catch (error) {
 		throw error

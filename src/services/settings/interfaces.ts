@@ -15,3 +15,9 @@ export interface IAboutPassengers {
 	id: string
 	description: string
 }
+export interface IContacts {
+	id: string
+	name: string
+	description: string
+	icon: string
+}

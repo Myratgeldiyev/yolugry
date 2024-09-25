@@ -6,7 +6,7 @@ import { useDebounce } from '@/shared/hooks/useDebounce'
 import { Container } from '@/shared/ui/container'
 import clsx from 'clsx'
 import { useLocale, useTranslations } from 'next-intl'
-import { useRouter, useSearchParams } from 'next/navigation'
+import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 import React, { Suspense, useRef, useState } from 'react'
 import { Button } from '../button'
 import { Icon } from '../icon'
@@ -14,8 +14,9 @@ import { FromSearchModal } from './from-search-modal'
 import { ToSearchModal } from './to-search-modal'
 interface P {
 	className?: string
+	isFinished?: boolean
 }
-export const MainSearch = ({ className }: P) => {
+export const MainSearch = ({ className, isFinished }: P) => {
 	const t = useTranslations('IndexPage')
 	const h = useTranslations('Header')
 	const [fromVal, setFromVal] = useState<string>('')
@@ -27,7 +28,7 @@ export const MainSearch = ({ className }: P) => {
 	const debounceFromVal = useDebounce(fromVal, 300)
 	const debounceWhereVal = useDebounce(whereVal, 300)
 	const [isOpenDate, setIsOpenDate] = useState<boolean>(false)
-
+	const [loading, setLoading] = React.useState<boolean>(false)
 	const searchParams = useSearchParams()
 	const fromParams = searchParams?.get('fn') || ''
 	const toParams = searchParams?.get('tn') || ''
@@ -46,7 +47,7 @@ export const MainSearch = ({ className }: P) => {
 	const [isLoadingFrom, setIsLoadingFrom] = useState<boolean>(false)
 	const [isLoadingWhere, setIsLoadingWhere] = useState<boolean>(false)
 	const { replace, refresh } = useRouter()
-
+	const pathname = usePathname()
 	const handleAddPasNum = () => {
 		if (pasNum < 8) {
 			setPasNum(pasNum + 1)
@@ -88,14 +89,32 @@ export const MainSearch = ({ className }: P) => {
 		setDestinationModal(e.target.value.length > 0)
 		setWhereVal(e.target.value)
 	}
-
 	const handleSearchTakenValue = () => {
 		if (fromVal && whereVal && pasNum) {
 			const currentDate = dateVal || new Date().toISOString().split('T')[0]
-			console.log('from;', fromCityValue)
-			console.log('to', toCityValue)
-			const url = `/${locale}/search/trips?fn=${fromVal}&from_cityId=${fromCityValue}&tn=${whereVal}&to_cityId=${toCityValue}&db=${currentDate}&seats=${pasNum}`
-			replace(url)
+
+			const generatedUrl = `/${locale}/search/trips?fn=${fromVal}&from_cityId=${fromCityValue}&tn=${whereVal}&to_cityId=${toCityValue}&db=${currentDate}&seats=${pasNum}`
+
+			const searchParams = new URLSearchParams(window.location.search)
+
+			const currentFn = searchParams.get('fn')
+			const currentFromCityId = searchParams.get('from_cityId')
+			const currentTn = searchParams.get('tn')
+			const currentToCityId = searchParams.get('to_cityId')
+			const currentDb = searchParams.get('db')
+			const currentSeats = searchParams.get('seats')
+
+			if (
+				currentFn !== fromVal ||
+				currentFromCityId !== fromCityValue ||
+				currentTn !== whereVal ||
+				currentToCityId !== toCityValue ||
+				currentDb !== currentDate ||
+				currentSeats !== String(pasNum)
+			) {
+				setLoading(true) // Yüklenme animasyonunu başlat
+				replace(generatedUrl) // Yeni URL'yi değiştir
+			}
 		}
 	}
 
@@ -305,6 +324,7 @@ export const MainSearch = ({ className }: P) => {
 						</div>
 						<Button
 							title={h('Search')}
+							isLoading={loading}
 							onClick={handleSearchTakenValue}
 							className='bg-[#161616] ml-2 w-full xlg:w-[20%] py-[16px] text-[16px] font-medium rounded-none rounded-br-2xl rounded-bl-2xl  md:rounded-2xl border-none outline-none hover:brightness-50 transition-all duration-200 ease-in-out cursor-pointer h-full md:!h-[55px]'
 						/>

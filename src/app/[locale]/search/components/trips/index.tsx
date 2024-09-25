@@ -19,6 +19,7 @@ interface P {
 	filterValue?: string
 	filterGoingTimeFrom?: string
 	filterGoingTimeTo?: string
+	setIsFinished: (val: boolean) => void
 }
 
 export const Trips = ({
@@ -27,6 +28,7 @@ export const Trips = ({
 	filterValue,
 	filterGoingTimeFrom,
 	filterGoingTimeTo,
+	setIsFinished,
 }: P) => {
 	const [trips, setTrips] = React.useState<ITrips>()
 	const [notFound, setNotFound] = React.useState<boolean>(false)
@@ -169,6 +171,7 @@ export const Trips = ({
 			filterGoingTimeTo
 		).then(data => {
 			setTrips(data)
+			setIsFinished(true)
 			if (data.results.length <= 0) {
 				setNotFound(true)
 				setLoading(false)
@@ -281,7 +284,7 @@ export const Trips = ({
 			{notFound && (
 				<div className='w-full flex flex-col justify-center h-full items-center mt-10 gap-y-3'>
 					<Image
-						src='/carsv.svg'
+						src='/trip/not-found-trip.svg'
 						alt='not-found'
 						width={80}
 						height={80}

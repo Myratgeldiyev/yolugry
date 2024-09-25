@@ -9,6 +9,7 @@ import useDriverStore from '@/shared/store/driver-trip/driverTripsStore'
 import { useRouter, useSearchParams } from 'next/navigation'
 import React, { Suspense } from 'react'
 import toast from 'react-hot-toast'
+import { BaseSkeleton } from '../../../../../shared/ui/loading-skeleton/index'
 interface Notification {
 	id: string
 	trip_id: string | null
@@ -40,7 +41,7 @@ export const Notifications = () => {
 	const id = searchParams.get('id') || ''
 	const getBookReq = useDriverStore(state => state.getDriverBookReqs)
 	const [message, setMessage] = React.useState<IWebSocket | null>(null)
-
+	const [loading, setLoading] = React.useState<boolean>(true)
 	const token = getAccessToken()
 	const acceptReq = useDriverStore(state => state.acceptTrip)
 	const declineReq = useDriverStore(state => state.declineTrip)
@@ -85,6 +86,7 @@ export const Notifications = () => {
 	React.useEffect(() => {
 		getNotifications().then(res => {
 			setNotification(res), console.log(res)
+			setLoading(false)
 		})
 	}, [])
 
@@ -96,85 +98,101 @@ export const Notifications = () => {
 				</h1>
 
 				<div className='flex flex-col w-full gap-3 '>
-					{notification?.map(item => {
-						return (
-							<>
-								{item?.book_request ? (
-									<div
-										className='flex w-full justify-between border-b pb-5'
-										key={item?.id}
-									>
-										<div className='flex flex-col gap-1'>
-											<div className='flex items-center justify-center gap-3'>
-												<span className='w-4 h-4 rounded-full bg-[#38C793]' />
-												<h3 className='text-[--black-100] font-semibold'>
-													{item.passenger?.user.first_name} спросить у вас
-													разрешение на поездку
-												</h3>
+					{loading ? (
+						<>
+							<BaseSkeleton className='w-full !h-[55px] mt-2' />
+							<BaseSkeleton className='w-full !h-[55px] mt-2' />
+							<BaseSkeleton className='w-full !h-[55px] mt-2' />
+							<BaseSkeleton className='w-full !h-[55px] mt-2' />
+							<BaseSkeleton className='w-full !h-[55px] mt-2' />
+							<BaseSkeleton className='w-full !h-[55px] mt-2' />
+							<BaseSkeleton className='w-full !h-[55px] mt-2' />
+						</>
+					) : (
+						<>
+							{notification?.map(item => {
+								return (
+									<>
+										{item?.book_request ? (
+											<div
+												className='flex w-full justify-between border-b pb-5'
+												key={item?.id}
+											>
+												<div className='flex flex-col gap-1'>
+													<div className='flex items-center justify-center gap-3'>
+														<span className='w-4 h-4 rounded-full bg-[#38C793]' />
+														<h3 className='text-[--black-100] font-semibold'>
+															{item.passenger?.user.first_name} спросить у вас
+															разрешение на поездку
+														</h3>
+													</div>
+													<p className='text-[#525866] ml-7 flex items-center gap-1'>
+														Поездка на
+														<span className='font-bold'>
+															{item?.from_city.name}-{item?.to_city.name},{' '}
+															{new Date(item?.time).toLocaleDateString()}
+														</span>
+													</p>
+													<div className='flex items-center gap-2 mt-2 ml-7'>
+														<Button
+															className='!border-[#E2E4E9] font-semibold !text-[14px] w-[100px] !h-[30px] !rounded-xl !text-[--black-100] border'
+															title='Reject'
+															onClick={() =>
+																handleDecline(
+																	item.book_request?.id.toString() || ''
+																)
+															}
+														/>
+														<Button
+															className='font-semibold !text-[14px] w-[100px] !h-[30px] !rounded-xl bg-[--orange-50]'
+															title='Accept'
+															onClick={() =>
+																handleAccept(
+																	item.book_request?.id.toString() || ''
+																)
+															}
+														/>
+													</div>
+												</div>
+												<div className='flex self-end items-center gap-1'>
+													<Icon type='req-calendar' color='#868C98' />
+													<p className='text-[#868C98] text-[12px]'>
+														{new Date(item?.time).toLocaleDateString()}
+													</p>
+												</div>
 											</div>
-											<p className='text-[#525866] ml-7 flex items-center gap-1'>
-												Поездка на
-												<span className='font-bold'>
-													{item?.from_city.name}-{item?.to_city.name},{' '}
-													{new Date(item?.time).toLocaleDateString()}
-												</span>
-											</p>
-											<div className='flex items-center gap-2 mt-2 ml-7'>
-												<Button
-													className='!border-[#E2E4E9] font-semibold !text-[14px] w-[100px] !h-[30px] !rounded-xl !text-[--black-100] border'
-													title='Reject'
-													onClick={() =>
-														handleDecline(
-															item.book_request?.id.toString() || ''
-														)
-													}
-												/>
-												<Button
-													className='font-semibold !text-[14px] w-[100px] !h-[30px] !rounded-xl bg-[--orange-50]'
-													title='Accept'
-													onClick={() =>
-														handleAccept(item.book_request?.id.toString() || '')
-													}
-												/>
+										) : (
+											<div
+												className='flex w-full justify-between border-b pb-5'
+												key={item?.id}
+											>
+												<div className='flex flex-col gap-1'>
+													<div className='flex items-center justify-center gap-3'>
+														<span className='w-4 h-4 rounded-full bg-[#38C793]' />
+														<h3 className='text-[--black-100] font-semibold'>
+															{item.passenger?.user.first_name}{' '}
+															<span className='lowercase'>{item.message}</span>
+														</h3>
+													</div>
+													<p className='text-[#525866] ml-7 flex items-center gap-1'>
+														<span className='font-bold'>
+															{new Date(item?.time).toLocaleDateString()}
+														</span>
+													</p>
+												</div>
+												<div className='flex self-end items-center gap-1'>
+													<Icon type='req-calendar' color='#868C98' />
+													<p className='text-[#868C98] text-[12px]'>
+														{new Date(item?.time).toLocaleDateString()}
+													</p>
+												</div>
 											</div>
-										</div>
-										<div className='flex self-end items-center gap-1'>
-											<Icon type='req-calendar' color='#868C98' />
-											<p className='text-[#868C98] text-[12px]'>
-												{new Date(item?.time).toLocaleDateString()}
-											</p>
-										</div>
-									</div>
-								) : (
-									<div
-										className='flex w-full justify-between border-b pb-5'
-										key={item?.id}
-									>
-										<div className='flex flex-col gap-1'>
-											<div className='flex items-center justify-center gap-3'>
-												<span className='w-4 h-4 rounded-full bg-[#38C793]' />
-												<h3 className='text-[--black-100] font-semibold'>
-													{item.passenger?.user.first_name}{' '}
-													<span className='lowercase'>{item.message}</span>
-												</h3>
-											</div>
-											<p className='text-[#525866] ml-7 flex items-center gap-1'>
-												<span className='font-bold'>
-													{new Date(item?.time).toLocaleDateString()}
-												</span>
-											</p>
-										</div>
-										<div className='flex self-end items-center gap-1'>
-											<Icon type='req-calendar' color='#868C98' />
-											<p className='text-[#868C98] text-[12px]'>
-												{new Date(item?.time).toLocaleDateString()}
-											</p>
-										</div>
-									</div>
-								)}
-							</>
-						)
-					})}
+										)}
+									</>
+								)
+							})}
+						</>
+					)}
 				</div>
 			</div>
 		</Suspense>

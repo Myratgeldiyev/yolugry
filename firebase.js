@@ -24,7 +24,7 @@ export const generateToken = async () => {
 		if (permission === 'granted') {
 			const token = await getToken(messaging, {
 				vapidKey:
-					'BCXSN0GyzwcXmtc6TDCyjC4xUCLHPu8DQAYg-M9hajksjbyL7tfjNW2cAWwCsT5cVSBS5yn4BHFj5rNvOOQ5lcE',
+					'BGBBOzBvr-gmNM5dPF6u4aBZmQzyd2MiftHk278Fn-acTF0XcJFdAh3HzzgJHEuN4dYEciwx8tfkvllea8XV-u8',
 			})
 			if (token) {
 				const data = new FormData()
