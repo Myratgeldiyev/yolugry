@@ -136,15 +136,7 @@ export const MainSearch = ({ className }: P) => {
 			setfromCityValue('')
 			setToCityValue('')
 		}
-	}, [
-		fromParams,
-		toParams,
-		dateParams,
-		seatsParams,
-		searchParams,
-		fromCityValue,
-		toCityValue,
-	])
+	}, [fromParams, toParams, dateParams, seatsParams, searchParams])
 
 	//  for passsenger
 	React.useEffect(() => {

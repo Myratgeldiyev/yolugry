@@ -2,13 +2,13 @@
 import { Button } from '@/app/[locale]/components/button'
 import { Icon } from '@/app/[locale]/components/icon'
 import useUserStore from '@/shared/store/user/userStore'
+import { BaseSkeleton } from '@/shared/ui/loading-skeleton'
 import { useTranslations } from 'next-intl'
 import Image from 'next/image'
 import { useRouter } from 'next/navigation'
 import React from 'react'
 import useSWR from 'swr'
 import { AddPhoto } from './add-photo'
-import { Loading } from './loading'
 
 export const EditUser = () => {
 	const t = useTranslations('IndexPage')
@@ -65,9 +65,6 @@ export const EditUser = () => {
 		setBirth('')
 	}
 
-	if (error) return <div>Error: {error.message}</div>
-	if (loading) return <Loading />
-
 	return (
 		<div className='w-full lg:h-full h-[100vh] fixed lg:static left-0 top-0 flex flex-col gap-y-2 bg-white lg:rounded-3xl py-8 px-3 lg:shadow-md lg:px-7'>
 			<button
@@ -77,28 +74,44 @@ export const EditUser = () => {
 				<Icon type='back-arrow' />
 				<p className='text-[18px] font-medium'> {t('EditProfile')}</p>
 			</button>
-			<h1 className='text-[24px] lg:text-[28px] hidden lg:flex text-center lg:text-start lg:text-[36px] font-semibold'>
-				{t('EditProfile')}
-			</h1>
+			{loading ? (
+				<BaseSkeleton className='w-[70%] !h-8' />
+			) : (
+				<h1 className='text-[24px] hidden lg:flex text-center lg:text-start lg:text-[36px] font-semibold'>
+					{t('EditProfile')}
+				</h1>
+			)}
 			<div className='flex flex-col gap-2 items-center w-full'>
-				<div className='relative flex flex-col justify-center mt-2 mb-5'>
-					<Image
-						src={user?.avatar || '/user-avatar.svg'}
-						alt='user'
-						width={120}
-						height={120}
-						className='w-[160px] h-[160px] lg:w-[210px] lg:h-[210px] rounded-full border'
-					/>
-					<Button
-						title={t('Upload')}
-						className='w-[130px]  !absolute bottom-[-5px] right-4 lg:right-10 bg-white font-semibold h-[50px] text-[16px] lg:text-[16px] !text-black !rounded-3xl'
-						icon={<Icon type='add-photo' className='' color='#000' />}
-						onClick={() => setIsOpen(true)}
-					/>
-				</div>
-				<p className='text-[22px] font-semibold mt-5 border-b pb-5 w-full text-center'>
-					{user?.phone}
-				</p>
+				{loading ? (
+					<>
+						<div className='relative flex flex-col justify-center mt-2 mb-5'>
+							<BaseSkeleton className='w-[160px] h-[160px] lg:w-[210px] lg:h-[210px] !rounded-full' />
+						</div>
+						<BaseSkeleton className='mt-5 !h-8 w-[300px] ' />
+						<span className='w-full h-1 bg-gray-100 mt-5' />
+					</>
+				) : (
+					<>
+						<div className='relative flex flex-col justify-center mt-2 mb-5'>
+							<Image
+								src={user?.avatar || '/user-avatar.svg'}
+								alt='user'
+								width={120}
+								height={120}
+								className='w-[160px] h-[160px] lg:w-[210px] lg:h-[210px] rounded-full border'
+							/>
+							<Button
+								title={t('Upload')}
+								className='w-[130px]  !absolute bottom-[-5px] right-4 lg:right-10 bg-white font-semibold h-[50px] text-[16px] lg:text-[16px] !text-black !rounded-3xl'
+								icon={<Icon type='add-photo' className='' color='#000' />}
+								onClick={() => setIsOpen(true)}
+							/>
+						</div>
+						<p className='text-[22px] font-semibold mt-5 border-b pb-5 w-full text-center'>
+							{user?.phone}
+						</p>
+					</>
+				)}
 
 				<div className='flex flex-col gap-3 w-full mt-5'>
 					<div className='w-full flex flex-col gap-2'>
@@ -106,41 +119,53 @@ export const EditUser = () => {
 							{t('Name')}
 							<span className='text-[#375DFB]'>*</span>
 						</label>
-						<input
-							required
-							value={name}
-							type='text'
-							onChange={e => {
-								setName(e.target.value)
-								setDisabled(false)
-							}}
-							className='rounded-2xl outline-none bg-transparent focus:border-[--brand-100] placeholder:text-black w-full py-3 border-[#E2E4E9] px-5 text-[18px] font-semibold border'
-						/>
+						{loading ? (
+							<BaseSkeleton className='w-full !h-[50px]' />
+						) : (
+							<input
+								required
+								value={name}
+								type='text'
+								onChange={e => {
+									setName(e.target.value)
+									setDisabled(false)
+								}}
+								className='rounded-2xl outline-none bg-transparent focus:border-[--brand-100] placeholder:text-black w-full py-3 border-[#E2E4E9] px-5 text-[18px] font-semibold border'
+							/>
+						)}
 					</div>
 					<div className='w-full flex flex-col gap-2'>
 						<label className='font-medium pl-3'> {t('LastName')}</label>
-						<input
-							required
-							value={last}
-							type='text'
-							onChange={e => {
-								setLast(e.target.value)
-								setDisabled(false)
-							}}
-							className='rounded-2xl outline-none bg-transparent focus:border-[--brand-100] placeholder:text-black w-full py-3 border-[#E2E4E9] px-5 text-[18px] font-semibold border'
-						/>
+						{loading ? (
+							<BaseSkeleton className='w-full !h-[50px]' />
+						) : (
+							<input
+								required
+								value={last}
+								type='text'
+								onChange={e => {
+									setLast(e.target.value)
+									setDisabled(false)
+								}}
+								className='rounded-2xl outline-none bg-transparent focus:border-[--brand-100] placeholder:text-black w-full py-3 border-[#E2E4E9] px-5 text-[18px] font-semibold border'
+							/>
+						)}
 					</div>
 					<div className='w-full flex flex-col gap-2'>
 						<label className='font-medium pl-3'>
 							{t('BirthDate')} <span className='text-[#375DFB]'>*</span>
 						</label>
-						<input
-							value={birth}
-							required
-							onChange={handleDateChange}
-							type='text'
-							className='rounded-2xl outline-none bg-transparent focus:border-[--brand-100] placeholder:text-black w-full py-3 border-[#E2E4E9] px-5 text-[18px] font-semibold border'
-						/>
+						{loading ? (
+							<BaseSkeleton className='w-full !h-[50px]' />
+						) : (
+							<input
+								value={birth}
+								required
+								onChange={handleDateChange}
+								type='text'
+								className='rounded-2xl outline-none bg-transparent focus:border-[--brand-100] placeholder:text-black w-full py-3 border-[#E2E4E9] px-5 text-[18px] font-semibold border'
+							/>
+						)}
 					</div>
 					<div className='flex items-center gap-3 mt-5'>
 						<Button

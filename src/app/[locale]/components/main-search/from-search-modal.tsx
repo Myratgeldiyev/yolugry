@@ -42,6 +42,7 @@ export const FromSearchModal = ({
 		setValue(e)
 		setCityValue(id)
 		setModalOpen(false)
+		console.log(e, id)
 	}
 	return (
 		<div

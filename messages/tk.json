@@ -168,5 +168,16 @@
 		"Are you sure that you want to log out?": "Siz çykmak isleýärsiňize hakykatdanam ynamyňyz barmy?",
 		"Log out": "Çykmak",
 		"Cancel": "Ýatyrmak"
+	},
+	"Filter": {
+		"Filter": "Süzgüç",
+		"Sorting": "Sortlamak",
+		"Going time": "Gidiş wagty",
+		"Select": "Saýlaň",
+		"Earliest trips": "Iň irki saparlar",
+		"Cheapest trips": "Iň arzan saparlar",
+		"After": "18:00 dan soň",
+		"No trips available for this route yet": "Bu ugur boýunça häzirlikçe sapar ýok",
+		"Search results": "Gözleg netijeleri"
 	}
 }
