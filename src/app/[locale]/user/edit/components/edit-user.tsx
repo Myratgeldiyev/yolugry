@@ -25,11 +25,23 @@ export const EditUser = () => {
 	const { data: user, error, mutate } = useSWR('/api/v1/user', fetcher)
 	const updateUserPartially = useUserStore(state => state.updateUserPartially)
 
+	const [avatar, setAvatar] = React.useState<string | null>(null)
+
 	React.useEffect(() => {
+		const cachedAvatar = localStorage.getItem('userAvatar')
+		if (cachedAvatar) {
+			setAvatar(cachedAvatar)
+		}
+
 		if (user) {
 			setName(user.first_name)
 			setLast(user.last_name)
 			setBirth(user.birth_date)
+
+			if (user.avatar) {
+				setAvatar(user.avatar)
+				localStorage.setItem('userAvatar', user.avatar)
+			}
 			setLoading(false)
 		}
 	}, [user])
@@ -94,7 +106,7 @@ export const EditUser = () => {
 					<>
 						<div className='relative flex flex-col justify-center mt-2 mb-5'>
 							<Image
-								src={user?.avatar || '/user-avatar.svg'}
+								src={avatar || '/user-avatar.svg'}
 								alt='user'
 								width={120}
 								height={120}

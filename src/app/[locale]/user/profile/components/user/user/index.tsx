@@ -13,16 +13,22 @@ import { Comments } from '../../comments'
 
 const fetcher = () => getUser()
 
+const CACHE_TIME = 3600 * 1000
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_IP
+
 export const User = () => {
 	const t = useTranslations('IndexPage')
 	const { back } = useRouter()
 	const h = useTranslations('Header')
 
-	const { data: user, error } = useSWR<IUserProfile>(
-		`${BASE_URL}api/v1/user`,
-		fetcher
-	)
+	const {
+		data: user,
+		error,
+		mutate,
+	} = useSWR<IUserProfile>(`${BASE_URL}api/v1/user`, fetcher, {
+		refreshInterval: CACHE_TIME,
+		revalidateOnFocus: true,
+	})
 
 	const [isOpen, setIsOpen] = React.useState<boolean>(false)
 
@@ -67,6 +73,7 @@ export const User = () => {
 							width={80}
 							height={80}
 							className='w-[80px] h-[80px] md:w-[100px] md:h-[100px] rounded-full border'
+							key={user?.avatar || '/user-avatar.svg'}
 						/>
 					)}
 					<div className='flex flex-col'>

@@ -81,7 +81,15 @@ export const MainSearch = ({ className, isFinished }: P) => {
 		setCityModal(e.target.value.length > 0)
 		setFromVal(e.target.value)
 	}
+	const handleChangeValues = () => {
+		if (fromVal && whereVal) {
+			setFromVal(whereVal)
+			setWhereVal(fromVal)
+			setfromCityValue(toCityValue)
 
+			setToCityValue(fromCityValue)
+		}
+	}
 	const handleWhereValue = (e: React.ChangeEvent<HTMLInputElement>) => {
 		if (e.target.value.length > 0) {
 			setIsLoadingWhere(true)
@@ -112,8 +120,8 @@ export const MainSearch = ({ className, isFinished }: P) => {
 				currentDb !== currentDate ||
 				currentSeats !== String(pasNum)
 			) {
-				setLoading(true) // Yüklenme animasyonunu başlat
-				replace(generatedUrl) // Yeni URL'yi değiştir
+				setLoading(true)
+				replace(generatedUrl)
 			}
 		}
 	}
@@ -214,7 +222,7 @@ export const MainSearch = ({ className, isFinished }: P) => {
 									value={fromVal}
 									ref={cityRef}
 									placeholder={t('From')}
-									className='px-3 py-1 placeholder:text-[#6f8b90] placeholder:text-[16px] font-semibold text-[--black-100] pr-5 outline-none xlg:border-r w-full bg-transparent focus:rounded-xl'
+									className='px-3 py-1 placeholder:text-[#6f8b90] placeholder:text-[16px] font-semibold text-[--black-100] pr-5 outline-none  w-full bg-transparent focus:rounded-xl'
 									onChange={handleFromValue}
 								/>
 								{cityModal && (
@@ -227,6 +235,11 @@ export const MainSearch = ({ className, isFinished }: P) => {
 										setModalOpen={setCityModal}
 									/>
 								)}
+								<Button
+									icon={<Icon type='change' className='rotate-90' />}
+									className=' xlg:border-r pr-2 rounded-none  !border-gray-200 !h-8'
+									onClick={handleChangeValues}
+								/>
 							</div>
 							<div className='flex gap-x-1 relative items-center xlg:px-2 w-full md:w-[25%] focus-within:bg-gray-200 border-b lg:border-none xlg:pb-0 transition-all duration-200 h-[56px] xlg:h-auto my-2 rounded-xl'>
 								{isLoadingWhere ? (

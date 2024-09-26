@@ -65,7 +65,7 @@ export const NavItems = () => {
 		const token = getAccessToken()
 
 		const socket = new WebSocket(
-			`wss://api-dev.yolugry.com/ws/notifications?access_token=${token}`
+			`wss://api.yolugry.com/ws/notifications?access_token=${token}`
 		)
 
 		socket.addEventListener('open', () => {
