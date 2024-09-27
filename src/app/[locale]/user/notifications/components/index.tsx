@@ -6,6 +6,7 @@ import { getNotifications } from '@/services/notifications/api'
 import { INotifications } from '@/services/notifications/interfaces'
 import { getAccessToken } from '@/shared/lib/cookies/token'
 import useDriverStore from '@/shared/store/driver-trip/driverTripsStore'
+import { useLocale } from 'next-intl'
 import { useRouter, useSearchParams } from 'next/navigation'
 import React, { Suspense } from 'react'
 import toast from 'react-hot-toast'
@@ -37,6 +38,7 @@ export const Notifications = () => {
 	const [requests, setRequests] = React.useState<IDriverRequest[]>([])
 	const [notfound, setNotFound] = React.useState<boolean>(false)
 	const router = useRouter()
+	const locale = useLocale()
 	const searchParams = useSearchParams()
 	const id = searchParams.get('id') || ''
 	const getBookReq = useDriverStore(state => state.getDriverBookReqs)
@@ -77,7 +79,7 @@ export const Notifications = () => {
 	}, [])
 
 	React.useEffect(() => {
-		getBookReq(id).then(requests => setRequests(requests))
+		getBookReq(id, locale).then(requests => setRequests(requests))
 		if (requests.length === 0) {
 			setNotFound(true)
 		}
