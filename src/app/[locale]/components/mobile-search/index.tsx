@@ -55,7 +55,15 @@ export const MobileSearch = ({ className }: { className: string }) => {
 			}
 		}
 	}
+	const handleChangeValues = () => {
+		if (fromVal && whereVal) {
+			setFromVal(whereVal)
+			setWhereVal(fromVal)
+			setfromCityValue(toCityValue)
 
+			setToCityValue(fromCityValue)
+		}
+	}
 	const handleRemovePasNum = () => {
 		if (pasNum > 1) {
 			setPasNum(pasNum - 1)
@@ -143,18 +151,25 @@ export const MobileSearch = ({ className }: { className: string }) => {
 					className={clsx('flex flex-col w-full  xlg:hidden my-5 ', className)}
 				>
 					<div className='flex flex-col xlg:flex-row bg-white rounded-2xl w-full xlg:shadow-lg shadow-xl xlg:p-0 '>
-						<Button
-							title={fromVal || t('From')}
-							className='w-full  !text-gray-400 border-[--gray-50] h-[56px] border-b-2 rounded-none text-start !justify-start px-4'
-							icon={
-								<Icon
-									type='circle-fill'
-									color='#000'
-									className='w-[17px] mr-2 h-[17px]'
-								/>
-							}
-							onClick={handleOpenFromModal}
-						/>
+						<div className='flex w-full items-center justify-between h-[56px] border-b-1 '>
+							<Button
+								title={fromVal || t('From')}
+								className='w-full  !text-gray-400 rounded-none text-start !justify-start px-4'
+								icon={
+									<Icon
+										type='circle-fill'
+										color='#000'
+										className='w-[17px] mr-2 h-[17px]'
+									/>
+								}
+								onClick={handleOpenFromModal}
+							/>
+							<Button
+								icon={<Icon type='change' className='' />}
+								className=' xlg:border-r pr-2 rounded-none   !h-8'
+								onClick={handleChangeValues}
+							/>
+						</div>
 						{isOpenFrom && (
 							<div
 								className={clsx(
