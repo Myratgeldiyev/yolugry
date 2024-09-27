@@ -16,6 +16,7 @@ export const EditUser = () => {
 	const fetcher = () => getUser()
 	const [isOpen, setIsOpen] = React.useState<boolean>(false)
 	const [loading, setLoading] = React.useState<boolean>(true)
+	const [btnLoading, setBtnLoading] = React.useState<boolean>(false)
 	const [disabled, setDisabled] = React.useState<boolean>(true)
 	const [name, setName] = React.useState<string>('')
 	const [last, setLast] = React.useState<string>('')
@@ -51,10 +52,12 @@ export const EditUser = () => {
 		formData.append('first_name', name)
 		formData.append('last_name', last)
 		formData.append('birthday', birth)
+		setBtnLoading(true)
 		setLoading(true)
 		try {
 			await updateUserPartially(formData)
 			await mutate()
+			setBtnLoading(false)
 			setLoading(false)
 		} catch (error) {
 			console.error('Error updating user:', error)
@@ -191,7 +194,7 @@ export const EditUser = () => {
 							className='w-full !rounded-xl h-[50px] bg-[--black-100] text-[16px]'
 							onClick={saveNewValue}
 							disabled={disabled}
-							isLoading={loading}
+							isLoading={btnLoading}
 						/>
 					</div>
 				</div>
