@@ -110,18 +110,18 @@ export const TripInfo = () => {
 
 	React.useEffect(() => {
 		if (trip?.is_driver) {
-			getBookReq(id).then(requests => setRequests(requests))
+			getBookReq(id, locale).then(requests => setRequests(requests))
 			if (requests.length === 0) {
 				setNotFound(true)
 			}
 		}
-	}, [getBookReq, id, requests.length, trip?.is_driver])
+	}, [getBookReq, id, requests.length, trip?.is_driver, locale])
 
 	React.useEffect(() => {
 		if (isDriver === 'true') {
-			getDriverTrip(id).then(trip => setTrip(trip))
+			getDriverTrip(id, locale).then(trip => setTrip(trip))
 			if (trip?.status === 'completed' || 'cancelled') {
-				getDriverTripHistoryById(id).then(trip => setTrip(trip))
+				getDriverTripHistoryById(id, locale).then(trip => setTrip(trip))
 			}
 		} else if (isDriver === 'false') {
 			getTripById(id).then(trip => setTrip(trip))
@@ -138,6 +138,7 @@ export const TripInfo = () => {
 		client,
 		trip?.status,
 		id,
+		locale,
 	])
 
 	React.useEffect(() => {

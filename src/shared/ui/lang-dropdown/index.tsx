@@ -4,38 +4,44 @@ import clsx from 'clsx'
 import { useLocale } from 'next-intl'
 import { usePathname, useRouter } from 'next/navigation'
 import { useTransition } from 'react'
+
 interface P {
 	isOpen: boolean
 	setIsOpen: (isOpen: boolean) => void
 }
+
 export const LangDropDown = ({ isOpen, setIsOpen }: P) => {
 	const [isPending, startTransition] = useTransition()
 	const pathname = usePathname()
 	const router = useRouter()
 	const localActive = useLocale()
 	const userUpdate = useUserStore(state => state.updateUserPartially)
+
 	const onSelectChange = (name: string) => {
 		const nextLocale = name
 		const lang = new FormData()
 		lang.append('language', name)
 		userUpdate(lang)
-		const pathWithoutLocale = pathname.split('/').slice(2).join('/')
+
+		const url = new URL(window.location.href)
+		url.pathname = `/${nextLocale}/${pathname.split('/').slice(2).join('/')}`
 
 		startTransition(() => {
-			router.replace(`/${nextLocale}/${pathWithoutLocale}`)
+			router.replace(url.toString())
 		})
 	}
+
 	return (
-		<div className='flex flex-col  relative '>
+		<div className='flex flex-col relative'>
 			<p
-				className='w-full px-2 py-1 text-white uppercase flex gap-2 items-center rounded-xl transtion-all duration-200 easi-in-out  hover:bg-black/25 hover:bg-opacity-50 cursor-pointer'
+				className='w-full px-2 py-1 text-white uppercase flex gap-2 items-center rounded-xl transition-all duration-200 ease-in-out hover:bg-black/25 hover:bg-opacity-50 cursor-pointer'
 				onClick={() => setIsOpen(!isOpen)}
 			>
 				<Icon type='language' color='white' className='w-5 h-5' /> {localActive}
 			</p>
 
 			{isOpen && (
-				<div className=' bg-white absolute top-[40px] px-1 rounded-lg py-2 shadow-md left-0 flex flex-col '>
+				<div className='bg-white absolute top-[40px] px-1 rounded-lg py-2 shadow-md left-0 flex flex-col'>
 					<p
 						onClick={() => onSelectChange('en')}
 						className={clsx(
@@ -43,7 +49,7 @@ export const LangDropDown = ({ isOpen, setIsOpen }: P) => {
 							{ 'bg-[#E4E4E4] rounded-md': localActive === 'en' }
 						)}
 					>
-						<Icon type='en-flag' className='' />
+						<Icon type='en-flag' />
 						EN
 					</p>
 					<p
@@ -53,7 +59,7 @@ export const LangDropDown = ({ isOpen, setIsOpen }: P) => {
 							{ 'bg-[#E4E4E4] rounded-md': localActive === 'ru' }
 						)}
 					>
-						<Icon type='ru-flag' className='' />
+						<Icon type='ru-flag' />
 						RU
 					</p>
 					<p
@@ -63,7 +69,7 @@ export const LangDropDown = ({ isOpen, setIsOpen }: P) => {
 							{ 'bg-[#E4E4E4] rounded-md': localActive === 'tk' }
 						)}
 					>
-						<Icon type='tm-flag' className='' />
+						<Icon type='tm-flag' />
 						TK
 					</p>
 				</div>

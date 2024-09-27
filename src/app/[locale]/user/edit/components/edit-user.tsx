@@ -16,6 +16,7 @@ export const EditUser = () => {
 	const fetcher = () => getUser()
 	const [isOpen, setIsOpen] = React.useState<boolean>(false)
 	const [loading, setLoading] = React.useState<boolean>(true)
+	const [btnLoading, setBtnLoading] = React.useState<boolean>(false)
 	const [disabled, setDisabled] = React.useState<boolean>(true)
 	const [name, setName] = React.useState<string>('')
 	const [last, setLast] = React.useState<string>('')
@@ -25,11 +26,23 @@ export const EditUser = () => {
 	const { data: user, error, mutate } = useSWR('/api/v1/user', fetcher)
 	const updateUserPartially = useUserStore(state => state.updateUserPartially)
 
+	const [avatar, setAvatar] = React.useState<string | null>(null)
+
 	React.useEffect(() => {
+		const cachedAvatar = localStorage.getItem('userAvatar')
+		if (cachedAvatar) {
+			setAvatar(cachedAvatar)
+		}
+
 		if (user) {
 			setName(user.first_name)
 			setLast(user.last_name)
 			setBirth(user.birth_date)
+
+			if (user.avatar) {
+				setAvatar(user.avatar)
+				localStorage.setItem('userAvatar', user.avatar)
+			}
 			setLoading(false)
 		}
 	}, [user])
@@ -39,10 +52,12 @@ export const EditUser = () => {
 		formData.append('first_name', name)
 		formData.append('last_name', last)
 		formData.append('birthday', birth)
+		setBtnLoading(true)
 		setLoading(true)
 		try {
 			await updateUserPartially(formData)
 			await mutate()
+			setBtnLoading(false)
 			setLoading(false)
 		} catch (error) {
 			console.error('Error updating user:', error)
@@ -94,7 +109,7 @@ export const EditUser = () => {
 					<>
 						<div className='relative flex flex-col justify-center mt-2 mb-5'>
 							<Image
-								src={user?.avatar || '/user-avatar.svg'}
+								src={avatar || '/user-avatar.svg'}
 								alt='user'
 								width={120}
 								height={120}
@@ -179,7 +194,7 @@ export const EditUser = () => {
 							className='w-full !rounded-xl h-[50px] bg-[--black-100] text-[16px]'
 							onClick={saveNewValue}
 							disabled={disabled}
-							isLoading={loading}
+							isLoading={btnLoading}
 						/>
 					</div>
 				</div>

@@ -12,7 +12,9 @@ interface P {
 }
 export const AddPhoto = ({ img, setIsOpen }: P) => {
 	const t = useTranslations('IndexPage')
-	const [currentImg, setCurrentImg] = React.useState<string | undefined>()
+	const [currentImg, setCurrentImg] = React.useState<string | undefined>(() => {
+		return localStorage.getItem('userImage') || img || '/user-avatar.svg'
+	})
 	const [selectedImage, setSelectedImage] = React.useState<string | null>(null)
 	const [disabled, setDisabled] = React.useState<boolean>(true)
 	const [loading, setLoading] = React.useState<boolean>(false)
@@ -28,7 +30,9 @@ export const AddPhoto = ({ img, setIsOpen }: P) => {
 			const file = files[0]
 			const reader = new FileReader()
 			reader.onload = () => {
-				setSelectedImage(reader.result as string)
+				const imageData = reader.result as string
+				setSelectedImage(imageData)
+				localStorage.setItem('userImage', imageData)
 			}
 			reader.readAsDataURL(file)
 			setFile(file)
@@ -48,26 +52,35 @@ export const AddPhoto = ({ img, setIsOpen }: P) => {
 				setIsOpen(false)
 			} catch (error) {
 				console.error('Error updating user:', error)
+				setLoading(false)
 			}
 		} else {
 			console.error('File is null or undefined')
 		}
 	}
+
 	React.useEffect(() => {
 		if (selectedImage) {
 			setDisabled(false)
 			setCurrentImg(selectedImage)
 		} else if (!selectedImage) {
 			setCurrentImg(img)
-		} else {
-			setCurrentImg('/user-avatar.svg')
 		}
-	}, [selectedImage, setBtnText, setCurrentImg, img])
+	}, [selectedImage, img])
+
 	React.useEffect(() => {
 		if (img) {
 			setBtnText(t('Edit'))
 		}
 	}, [img, setBtnText, t])
+
+	// Optionally clear localStorage on component unmount or photo update
+	React.useEffect(() => {
+		return () => {
+			// localStorage.removeItem('userImage') // Uncomment to clear cache on unmount
+		}
+	}, [])
+
 	return (
 		<form
 			onSubmit={saveNewValue}
