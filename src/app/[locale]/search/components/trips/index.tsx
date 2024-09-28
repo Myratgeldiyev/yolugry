@@ -192,6 +192,7 @@ export const Trips = ({
 		filterGoingTimeFrom,
 		filterGoingTimeTo,
 		limit,
+		setIsFinished,
 	])
 
 	// for scrolling

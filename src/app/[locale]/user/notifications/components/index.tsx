@@ -83,7 +83,7 @@ export const Notifications = () => {
 		if (requests.length === 0) {
 			setNotFound(true)
 		}
-	}, [getBookReq, id, requests.length])
+	}, [getBookReq, id, requests.length, locale])
 
 	React.useEffect(() => {
 		getNotifications().then(res => {

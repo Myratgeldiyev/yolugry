@@ -81,7 +81,7 @@ export const EditUser = () => {
 	}
 
 	return (
-		<div className='w-full lg:h-full h-[100vh] fixed lg:static left-0 top-0 flex flex-col gap-y-2 bg-white lg:rounded-3xl py-8 px-3 lg:shadow-md lg:px-7'>
+		<div className='w-full lg:h-full h-[100vh] fixed lg:static left-0 top-0 flex flex-col gap-y-2 bg-white lg:rounded-3xl py-5 px-3 lg:shadow-md lg:px-7'>
 			<button
 				className='flex items-center gap-2 lg:hidden'
 				onClick={() => back()}

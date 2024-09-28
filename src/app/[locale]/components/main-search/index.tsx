@@ -145,8 +145,8 @@ export const MainSearch = ({ className, isFinished }: P) => {
 	}
 
 	React.useEffect(() => {
-		const fromCityIdParams = searchParams?.get('from_cityId') || fromCityValue
-		const toCityIdParams = searchParams?.get('to_cityId') || toCityValue
+		const fromCityIdParams = searchParams?.get('from_cityId') || ''
+		const toCityIdParams = searchParams?.get('to_cityId') || ''
 
 		if (fromParams && toParams && dateParams && seatsParams) {
 			setFromVal(fromParams)

@@ -137,7 +137,8 @@
 		"Cancelled trip": "Поездка отменена",
 		"Trip under review": "Поездка проверяется",
 		"Full": "Полный",
-		"Trip in progress": "Поездка продолжается"
+		"Trip in progress": "Поездка продолжается",
+		"Soon": "Скоро"
 	},
 	"Weeks": {
 		"Mo": "Пн",
