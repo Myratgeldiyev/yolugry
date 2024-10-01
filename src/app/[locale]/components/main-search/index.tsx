@@ -15,8 +15,9 @@ import { ToSearchModal } from './to-search-modal'
 interface P {
 	className?: string
 	isFinished?: boolean
+	setIsFinished: (isFinished: boolean) => void
 }
-export const MainSearch = ({ className, isFinished }: P) => {
+export const MainSearch = ({ className, isFinished, setIsFinished }: P) => {
 	const t = useTranslations('IndexPage')
 	const h = useTranslations('Header')
 	const [fromVal, setFromVal] = useState<string>('')
@@ -111,7 +112,7 @@ export const MainSearch = ({ className, isFinished }: P) => {
 			const currentToCityId = searchParams.get('to_cityId')
 			const currentDb = searchParams.get('db')
 			const currentSeats = searchParams.get('seats')
-
+			localStorage.removeItem('selectedDate')
 			if (
 				currentFn !== fromVal ||
 				currentFromCityId !== fromCityValue ||
@@ -121,6 +122,7 @@ export const MainSearch = ({ className, isFinished }: P) => {
 				currentSeats !== String(pasNum)
 			) {
 				setLoading(true)
+				setIsFinished(true)
 				replace(generatedUrl)
 			}
 		}
@@ -197,6 +199,13 @@ export const MainSearch = ({ className, isFinished }: P) => {
 			setIsOpenDate(false)
 		}
 	}, [isOpenDate, setIsOpenPassenger])
+
+	React.useEffect(() => {
+		if (isFinished === true) {
+			setLoading(false)
+		}
+	}, [isFinished])
+	console.log(isFinished)
 	return (
 		<Suspense fallback={<div>Loading...</div>}>
 			<div
@@ -337,7 +346,7 @@ export const MainSearch = ({ className, isFinished }: P) => {
 						</div>
 						<Button
 							title={h('Search')}
-							isLoading={loading}
+							isLoading={isFinished}
 							onClick={handleSearchTakenValue}
 							className='bg-[#161616] ml-2 w-full xlg:w-[20%] py-[16px] text-[16px] font-medium rounded-none rounded-br-2xl rounded-bl-2xl  md:rounded-2xl border-none outline-none hover:brightness-50 transition-all duration-200 ease-in-out cursor-pointer h-full md:!h-[55px]'
 						/>

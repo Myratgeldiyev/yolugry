@@ -9,6 +9,7 @@ import { useRouter } from 'next/navigation'
 import React from 'react'
 import useSWR from 'swr'
 import { AddPhoto } from './add-photo'
+import { DateTime } from './date-time'
 
 export const EditUser = () => {
 	const t = useTranslations('IndexPage')
@@ -52,26 +53,18 @@ export const EditUser = () => {
 		formData.append('first_name', name)
 		formData.append('last_name', last)
 		formData.append('birthday', birth)
+
 		setBtnLoading(true)
 		setLoading(true)
 		try {
 			await updateUserPartially(formData)
+
 			await mutate()
 			setBtnLoading(false)
 			setLoading(false)
 		} catch (error) {
 			console.error('Error updating user:', error)
 		}
-	}
-
-	const handleDateChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-		let input = e.target.value.replace(/\D/g, '')
-		if (input.length > 2) input = input.replace(/^(\d{2})(\d)/, '$1/$2')
-		if (input.length > 5)
-			input = input.replace(/^(\d{2})\/(\d{2})(\d+)/, '$1/$2/$3')
-		if (input.length > 10) input = input.slice(0, 10)
-		setBirth(input)
-		setDisabled(false)
 	}
 
 	const handleDiscard = () => {
@@ -173,13 +166,7 @@ export const EditUser = () => {
 						{loading ? (
 							<BaseSkeleton className='w-full !h-[50px]' />
 						) : (
-							<input
-								value={birth}
-								required
-								onChange={handleDateChange}
-								type='text'
-								className='rounded-2xl outline-none bg-transparent focus:border-[--brand-100] placeholder:text-black w-full py-3 border-[#E2E4E9] px-5 text-[18px] font-semibold border'
-							/>
+							<DateTime setValue={setBirth} />
 						)}
 					</div>
 					<div className='flex items-center gap-3 mt-5'>
@@ -193,7 +180,6 @@ export const EditUser = () => {
 							title={t('SaveChanges')}
 							className='w-full !rounded-xl h-[50px] bg-[--black-100] text-[16px]'
 							onClick={saveNewValue}
-							disabled={disabled}
 							isLoading={btnLoading}
 						/>
 					</div>

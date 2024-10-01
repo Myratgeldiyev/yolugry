@@ -12,7 +12,7 @@ export const Banner = () => {
 	const t = useTranslations('IndexPage')
 	const [notifications, setNotifications] = React.useState<IWebSocket>()
 	const [count, setCount] = React.useState<number>(0)
-
+	const [isFinished, setIsFinished] = React.useState<boolean>(false)
 	React.useEffect(() => {
 		if (notifications && notifications.notifications.length > 0) {
 			const unreadNotifications = notifications.notifications.filter(
@@ -86,7 +86,11 @@ export const Banner = () => {
 						{t('ShareTripWithCompanions')}
 					</p>
 				</div>
-				<MainSearch className='' />
+				<MainSearch
+					className=''
+					setIsFinished={setIsFinished}
+					isFinished={isFinished}
+				/>
 			</Container>
 		</section>
 	)
