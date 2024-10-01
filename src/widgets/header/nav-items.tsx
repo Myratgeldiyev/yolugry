@@ -105,7 +105,6 @@ export const NavItems = () => {
 			setIsRegistered(true)
 			setIsloading(false)
 		} else {
-			router.replace(`/${locale}/register`)
 			setIsRegistered(false)
 			setIsloading(false)
 		}

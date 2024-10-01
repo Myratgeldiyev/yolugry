@@ -30,6 +30,7 @@ export const TripInfo = () => {
 	const [isOpenModal, setIsOpenModal] = React.useState<boolean>(false)
 	const [isOpenMenu, setIsOpenMenu] = React.useState<boolean>(false)
 	const [isOpenCancel, setIsOpenCancel] = React.useState<boolean>(false)
+	const [isOpenDelete, setIsOpenDelete] = React.useState<boolean>(false)
 
 	// for trip
 	const [trip, setTrip] = React.useState<ITripResponse>()
@@ -74,6 +75,7 @@ export const TripInfo = () => {
 		deleteTrip(id)
 		replace(`/${locale}/user/trips`)
 	}
+
 	// For driver cancel the trip
 	const handleCancelDriverTrip = (id: string) => {
 		const data = new FormData()
@@ -520,9 +522,7 @@ export const TripInfo = () => {
 									<Button
 										title={t('Delete')}
 										className='w-full !text-red-500'
-										onClick={() =>
-											handleDeleteDriverTrip(trip?.id.toString() || '')
-										}
+										onClick={() => setIsOpenDelete(current => !current)}
 									/>
 								</div>
 							)}
@@ -539,6 +539,27 @@ export const TripInfo = () => {
 							to_city={trip?.to_city.name}
 							date={trip?.date}
 						/>
+					)}
+					{isOpenDelete && (
+						<div className='flex flex-col absolute top-0 bottom-0 left-0 bg-black/25 right-0 px-4 py-3 items-center gap-3   justify-center z-20 rounded-xl'>
+							<div className='flex flex-col gap-3 min-w-[400px] items-center rounded-xl p-4 bg-white'>
+								<h1>Do you want to delete the trip</h1>
+								<div className='flex flex-col gap-2 w-full'>
+									<Button
+										className='!rounded-xl h-[45px] w-full border text-[--black-50] !border-[--black-50]'
+										title='Cancel'
+										onClick={() => setIsOpenDelete(false)}
+									/>
+									<Button
+										className='!rounded-xl h-[45px] w-full bg-red-500'
+										title='Delete'
+										onClick={() =>
+											handleDeleteDriverTrip(trip?.id.toString() || '')
+										}
+									/>
+								</div>
+							</div>
+						</div>
 					)}
 				</>
 			)}

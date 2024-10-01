@@ -49,7 +49,7 @@ export const Footer = () => {
 						<Link href={`/${locale}/passengers`} className=''>
 							{t('ForPassengers')}
 						</Link>
-						<p className=''>{t('UserAgreement')}</p>
+
 						<Link href={`/${locale}/terms-of-use`} className=''>
 							{t('PrivacyPolicy')}
 						</Link>

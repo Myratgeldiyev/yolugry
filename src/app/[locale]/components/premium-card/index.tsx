@@ -1,7 +1,7 @@
 'use client'
 import { IUserSub } from '@/services/subscriptions/interfaces'
 import useSubStore from '@/shared/store/subscriptions/useSubStore'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import Image from 'next/image'
 import Link from 'next/link'
 import React from 'react'
@@ -14,7 +14,7 @@ export const PremiumCard = () => {
 	const [sub, setSub] = React.useState<IUserSub>()
 	const getUserSub = useSubStore(state => state.getUserSub)
 	const t = useTranslations('IndexPage')
-
+	const locale = useLocale()
 	const calculateDaysLeft = (endDate: Date): number => {
 		const today = new Date()
 		const diffTime = endDate.getTime() - today.getTime()
@@ -126,7 +126,7 @@ export const PremiumCard = () => {
 						<div className='flex w-full min-h-[70px] lg:min-h-[70px] flex-col bg-gray-100 animate-pulse gap-3 p-5 rounded-2xl'></div>
 					) : (
 						<Link
-							href='/premium'
+							href={`/${locale}/premium`}
 							className='w-full flex items-center justify-between bg-white rounded-2xl'
 						>
 							<Image

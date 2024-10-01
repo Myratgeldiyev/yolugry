@@ -25,7 +25,8 @@ export const LogOutPopup = ({ isOpen, setIsOpen }: P) => {
 		localStorage.removeItem('information')
 
 		router.refresh()
-		router.replace(`/${locale}/register`)
+		const redirectPath = window.innerWidth < 1024 ? `/${locale}/register` : '/'
+		router.replace(redirectPath)
 	}
 
 	return (

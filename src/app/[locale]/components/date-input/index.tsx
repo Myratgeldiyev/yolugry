@@ -35,10 +35,12 @@ export const DateInput: React.FC<DateInputProps> = ({
 		{ name: m('November'), days: 30 },
 		{ name: m('December'), days: 31 },
 	]
+
 	const today = new Date()
+	today.setHours(0, 0, 0, 0)
 	const maxSelectableDate = new Date(today)
 	maxSelectableDate.setDate(today.getDate() + 14)
-	const t = useTranslations('Weeks')
+	const [whichIsActive, setIsWhichActive] = useState<boolean>(false)
 	const [selectedDate, setSelectedDate] = useState<Date | null>(null)
 	const [currentMonth, setCurrentMonth] = useState<number>(today.getMonth())
 	const [currentYear, setCurrentYear] = useState<number>(today.getFullYear())
@@ -50,92 +52,74 @@ export const DateInput: React.FC<DateInputProps> = ({
 		return new Date(year, month + 1, 0).getDate()
 	}
 
-	const handlePrevMonth = () => {
-		if (
-			currentMonth === today.getMonth() &&
-			currentYear === today.getFullYear()
-		) {
-			return
-		}
-		if (currentMonth === 0) {
-			setCurrentMonth(11)
-			setCurrentYear(currentYear - 1)
-		} else {
-			setCurrentMonth(currentMonth - 1)
-		}
-	}
-
-	const handleNextMonth = () => {
-		if (
-			currentMonth === today.getMonth() + 1 &&
-			currentYear === today.getFullYear()
-		) {
-			return
-		}
-		if (currentMonth === 11) {
-			setCurrentMonth(0)
-			setCurrentYear(currentYear + 1)
-		} else {
-			setCurrentMonth(currentMonth + 1)
-		}
-	}
-
 	const handleDateClick = (day: number) => {
-		const newDate = new Date(currentYear, currentMonth, day + 1)
-		setSelectedDate(newDate)
-		onDateSelect(newDate)
-		setIsOpen(false)
+		const newDate = new Date(currentYear, currentMonth, day)
+		newDate.setHours(0, 0, 0, 0)
+
+		if (newDate >= today && newDate <= maxSelectableDate) {
+			const selectedDateWithOffset = new Date(newDate)
+			selectedDateWithOffset.setDate(selectedDateWithOffset.getDate())
+
+			const dateString = new Date(newDate)
+			dateString.setDate(dateString.getDate() + 1)
+			localStorage.setItem('selectedDate', newDate.toString())
+
+			setSelectedDate(selectedDateWithOffset)
+			onDateSelect(dateString)
+			setIsOpen(false)
+		}
 	}
 
-	const renderDays = () => {
+	const isSameDate = (date1: Date, date2: Date) => {
+		return (
+			date1.getDate() === date2.getDate() &&
+			date1.getMonth() === date2.getMonth() &&
+			date1.getFullYear() === date2.getFullYear()
+		)
+	}
+	const renderDays = (month: number, year: number) => {
 		const days = []
-		const firstDayOfMonth = new Date(currentYear, currentMonth, 1).getDay()
+		const firstDayOfMonth = new Date(year, month, 1).getDay()
+		const daysInCurrentMonth = daysInMonth(month, year)
 
-		const daysInCurrentMonth = daysInMonth(currentMonth, currentYear)
-
-		const weekStart = 1
-
-		let blankDays = firstDayOfMonth - weekStart
+		let blankDays = firstDayOfMonth - 1
 		if (blankDays < 0) blankDays += 7
 
 		for (let i = 0; i < blankDays; i++) {
 			days.push(<span key={`blank-${i}`} className='w-10 h-10'></span>)
 		}
 
+		const storedDate = localStorage.getItem('selectedDate')
+		const storedDateObj = storedDate ? new Date(storedDate) : null
+
 		for (let day = 1; day <= daysInCurrentMonth; day++) {
-			const currentDay = new Date(currentYear, currentMonth, day)
+			const currentDay = new Date(year, month, day)
+			currentDay.setHours(0, 0, 0, 0)
+			const isSelected = selectedDate && isSameDate(currentDay, selectedDate)
 			const isToday =
 				day === today.getDate() &&
-				currentMonth === today.getMonth() &&
-				currentYear === today.getFullYear()
+				month === today.getMonth() &&
+				year === today.getFullYear()
 
-			const isSelected =
-				selectedDate &&
-				selectedDate.getDate() === day &&
-				selectedDate.getMonth() === currentMonth &&
-				selectedDate.getFullYear() === currentYear
-
-			const isBeforeToday = currentDay < today
-			const isAfterMaxSelectableDate = currentDay > maxSelectableDate
+			const isStoredDate =
+				storedDateObj && isSameDate(currentDay, storedDateObj)
 
 			days.push(
 				<span
 					key={day}
-					onClick={() =>
-						!isBeforeToday && !isAfterMaxSelectableDate && handleDateClick(day)
-					}
+					onClick={() => handleDateClick(day)}
 					className={clsx(
 						'flex items-center text-[16px] justify-center w-10 h-10 rounded-full font-semibold cursor-pointer',
 						{
-							'bg-[--brand-100] text-white': isSelected,
-							'bg-gray-200': isToday && !isSelected,
-							'hover:bg-gray-200':
-								!isToday &&
-								!isSelected &&
-								!isBeforeToday &&
-								!isAfterMaxSelectableDate,
+							'bg-[--orange-50] text-white': isStoredDate,
+							'bg-[--orange-50]': whichIsActive,
 							'text-gray-400 cursor-not-allowed':
-								isBeforeToday || isAfterMaxSelectableDate,
+								currentDay < today || currentDay > maxSelectableDate,
+							'hover:bg-gray-200':
+								currentDay >= today &&
+								currentDay <= maxSelectableDate &&
+								!isSelected,
+							'bg-gray-200': isToday && !isSelected,
 						}
 					)}
 				>
@@ -147,6 +131,10 @@ export const DateInput: React.FC<DateInputProps> = ({
 		return days
 	}
 
+	React.useEffect(() => {
+		const activedate = localStorage.getItem('selectedDate') || ''
+		setIsWhichActive(activedate === new Date().toString())
+	}, [])
 	return (
 		<div
 			className={clsx(
@@ -166,7 +154,8 @@ export const DateInput: React.FC<DateInputProps> = ({
 										className='w-9 h-9 rotate-180 hover:bg-gray-50'
 									/>
 								}
-								onClick={handlePrevMonth}
+								onClick={() => setCurrentMonth(currentMonth - 1)}
+								disabled={currentMonth === 0}
 							/>
 							<div className='text-[18px] font-semibold'>
 								{months[currentMonth].name} {currentYear}
@@ -179,19 +168,12 @@ export const DateInput: React.FC<DateInputProps> = ({
 										className='w-9 h-9 hover:bg-gray-50'
 									/>
 								}
-								onClick={handleNextMonth}
+								onClick={() => setCurrentMonth(currentMonth + 1)}
+								disabled={currentMonth === 11}
 							/>
 						</div>
 						<div className='grid grid-cols-7 text-[18px] text-center text-gray-900 gap-1'>
-							{[
-								t('Mo'),
-								t('Tu'),
-								t('We'),
-								t('Th'),
-								t('Fr'),
-								t('Sa'),
-								t('Su'),
-							].map(day => (
+							{['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'].map(day => (
 								<span
 									key={day}
 									className='flex items-center justify-center w-10 h-10 rounded-full font-semibold'
@@ -199,7 +181,7 @@ export const DateInput: React.FC<DateInputProps> = ({
 									{day}
 								</span>
 							))}
-							{renderDays()}
+							{renderDays(currentMonth, currentYear)}
 						</div>
 					</div>
 				</div>
