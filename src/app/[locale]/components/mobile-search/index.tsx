@@ -194,12 +194,12 @@ export const MobileSearch = ({ className }: { className: string }) => {
 										</div>
 
 										<div className='flex items-center w-full border rounded-xl mt-5 px-3 gap-x-3'>
-											<Icon type='circle-fill' />
+											<Icon type='circle-fill' color='#f6a643' />
 											<input
 												value={fromVal}
 												ref={cityRef}
 												placeholder={t('From')}
-												className='px-1 py-3 placeholder:text-[#6f8b90] text-[#6f8b90] outline-none xlg:border-r w-full bg-transparent focus:rounded-xl pr-2'
+												className='px-1 py-3 placeholder:text-[#6f8b90] text-[--black-100] outline-none xlg:border-r w-full bg-transparent focus:rounded-xl pr-2'
 												onChange={e => handleFromValue(e)}
 											/>
 										</div>
@@ -251,7 +251,7 @@ export const MobileSearch = ({ className }: { className: string }) => {
 											</button>
 										</div>
 										<div className='flex items-center w-full border rounded-xl mt-5 px-3 gap-x-3'>
-											<Icon type='circle-fill' color='#ffcd57' />
+											<Icon type='circle-fill' color=' #f6a643' />
 											<input
 												value={whereVal}
 												ref={destinationRef}

@@ -92,3 +92,21 @@ export const getContacts = async (locale: string): Promise<IContacts[]> => {
 		throw error
 	}
 }
+export const getClickedLinks = async (): Promise<void> => {
+	try {
+		const response = await fetch(
+			`${process.env.NEXT_PUBLIC_BASE_IP}api/v1/settings/link/link_id/click`,
+			{
+				method: 'GET',
+				headers: {
+					'Content-Type': 'application/json',
+				},
+			}
+		)
+		if (!response.ok) {
+			throw new Error('Network response was not ok')
+		}
+	} catch (error) {
+		throw error
+	}
+}

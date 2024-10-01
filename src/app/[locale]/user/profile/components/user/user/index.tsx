@@ -51,7 +51,7 @@ export const User = () => {
 	const age = user?.birth_date ? calculateAge(user.birth_date) : null
 
 	return (
-		<div className='w-full flex fixed left-0 lg:static top-0 h-[calc(100vh)] lg:h-full flex-col gap-3 bg-white lg:rounded-3xl py-8 px-3 lg:px-7'>
+		<div className='w-full flex fixed left-0 lg:static top-0 h-[calc(100vh)] lg:h-full flex-col gap-3 bg-white lg:rounded-3xl py-5 px-3 lg:px-7'>
 			<div className='w-full border-b pb-5 border-[--gray-50]'>
 				<div className='flex items-center w-full '>
 					<button
@@ -63,7 +63,7 @@ export const User = () => {
 						<span className='w-[18px]'></span>
 					</button>
 				</div>
-				<div className='flex w-full mt-5 items-center gap-x-6 lg:mt-0'>
+				<div className='flex w-full mt-3 items-center gap-x-6 lg:mt-0'>
 					{!user ? (
 						<BaseSkeleton className='w-[80px] h-[80px] md:w-[100px] md:h-[100px] !rounded-full border' />
 					) : (

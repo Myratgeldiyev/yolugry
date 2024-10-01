@@ -18,6 +18,7 @@ interface P {
 	setIsOpen: (isOpen: boolean) => void
 	filterValue?: string
 	filterGoingTimeFrom?: string
+	isFinished: boolean
 	filterGoingTimeTo?: string
 	setIsFinished: (val: boolean) => void
 }
@@ -28,6 +29,7 @@ export const Trips = ({
 	filterValue,
 	filterGoingTimeFrom,
 	filterGoingTimeTo,
+	isFinished,
 	setIsFinished,
 }: P) => {
 	const [trips, setTrips] = React.useState<ITrips>()
@@ -51,6 +53,9 @@ export const Trips = ({
 	const [windowWidth, setWindowWidth] = React.useState<number>(
 		typeof window !== 'undefined' ? window.innerWidth : 0
 	)
+
+	// for language
+	const l = useTranslations('SearchMonths')
 
 	// for date
 	const handleDateClick = (date: string) => {
@@ -104,18 +109,18 @@ export const Trips = ({
 
 	const formatMonth = (month: number) => {
 		const months = [
-			'Jan',
-			'Feb',
-			'Mar',
-			'Apr',
-			'May',
-			'Jun',
-			'Jul',
-			'Aug',
-			'Sep',
-			'Oct',
-			'Nov',
-			'Dec',
+			l('Jan'),
+			l('Feb'),
+			l('Mar'),
+			l('Apr'),
+			l('May'),
+			l('Jun'),
+			l('Jul'),
+			l('Aug'),
+			l('Sep'),
+			l('Oct'),
+			l('Nov'),
+			l('Dec'),
 		]
 		return months[month]
 	}
@@ -171,7 +176,8 @@ export const Trips = ({
 			filterGoingTimeTo
 		).then(data => {
 			setTrips(data)
-			setIsFinished(true)
+			setIsFinished(false)
+
 			if (data.results.length <= 0) {
 				setNotFound(true)
 				setLoading(false)
@@ -192,6 +198,7 @@ export const Trips = ({
 		filterGoingTimeFrom,
 		filterGoingTimeTo,
 		limit,
+		setIsFinished,
 	])
 
 	// for scrolling
@@ -282,7 +289,12 @@ export const Trips = ({
 			</div>
 
 			{notFound && (
-				<div className='w-full flex flex-col justify-center h-full items-center mt-10 gap-y-3'>
+				<div
+					className={clsx(
+						'w-full flex flex-col justify-center h-full items-center mt-10 gap-y-3',
+						{ hidden: isFinished }
+					)}
+				>
 					<Image
 						src='/trip/not-found-trip.svg'
 						alt='not-found'

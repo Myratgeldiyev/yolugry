@@ -123,14 +123,16 @@
 		"Next": "Indiki",
 		"Save": "Tassykla",
 		"Start": "Başla",
-		"Discard": "Öçür"
+		"Discard": "Öçür",
+		"Soon": "Yakynda"
 	},
 	"Header": {
 		"Create": "Doretmek",
 		"Trips": "Gezelençler",
 		"Profile": "Profil",
 		"Login": "Gir",
-		"Search": "Gözle"
+		"Search": "Gözle",
+		"Messages": "Messages"
 	},
 	"TripStatus": {
 		"Active trip": "Işjeň sapar",
@@ -179,5 +181,19 @@
 		"After": "18:00 dan soň",
 		"No trips available for this route yet": "Bu ugur boýunça häzirlikçe sapar ýok",
 		"Search results": "Gözleg netijeleri"
+	},
+	"SearchMonths": {
+		"Jan": "Yan",
+		"Feb": "Few",
+		"Mar": "Mar",
+		"Apr": "Apr",
+		"May": "May",
+		"Jun": "Iyun",
+		"Jul": "Iyul",
+		"Aug": "Awg",
+		"Sep": "Sen",
+		"Oct": "Okt",
+		"Nov": "Noy",
+		"Dec": "Dek"
 	}
 }

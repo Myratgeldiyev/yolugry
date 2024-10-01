@@ -30,12 +30,17 @@ export const FromCity = ({ setValue }: P) => {
 		setValue(id)
 		setIsOpen(false)
 	}
+
 	const handleFromValue = (e: React.ChangeEvent<HTMLInputElement>) => {
-		if (e.target.value.length > 0) {
+		const value = e.target.value
+		if (value.length > 0) {
 			setLoading(true)
-		} else setLoading(false)
-		setIsOpen(e.target.value.length > 0)
-		setCityVal(e.target.value)
+		} else {
+			setLoading(false)
+		}
+		setIsOpen(value.length > 0)
+		setCityVal(value)
+		setCityId(value)
 	}
 
 	React.useEffect(() => {
@@ -80,37 +85,33 @@ export const FromCity = ({ setValue }: P) => {
 			</div>
 			{isOpen && (
 				<div className='absolute py-2 z-10 overflow-y-scroll max-h-[200px] min-h-[60px] top-[105px] left-0 w-[350px] bg-white rounded-xl border shadow-lg'>
-					{debouncedValue.length === 0
-						? cities.map(city => {
-								return (
-									<div
-										className='w-full cursor-pointer hover:bg-[--gray-50] py-3 px-2 
-                     items-center border-b pb-3 flex justify-between'
-										key={city.name}
-										onClick={() =>
-											handleChooseCity(city.id.toString(), city.name)
-										}
-									>
-										<p className='text-[18px]'>{city.name}</p>
-										<Icon type='arrow-right' className='w-8 h-8' />
-									</div>
-								)
-						  })
-						: searchedModels.map(city => {
-								return (
-									<div
-										className='w-full cursor-pointer hover:bg-[--gray-50] py-3 px-2 
-                     items-center border-b pb-3 flex justify-between'
-										key={city.name}
-										onClick={() =>
-											handleChooseCity(city.id.toString(), city.name)
-										}
-									>
-										<p className='text-[18px]'>{city.name}</p>
-										<Icon type='arrow-right' className='w-8 h-8' />
-									</div>
-								)
-						  })}
+					{debouncedValue.length === 0 ? (
+						cities.map(city => (
+							<div
+								className='w-full cursor-pointer hover:bg-[--gray-50] py-3 px-2 items-center border-b pb-3 flex justify-between'
+								key={city.name}
+								onClick={() => handleChooseCity(city.id.toString(), city.name)}
+							>
+								<p className='text-[18px]'>{city.name}</p>
+								<Icon type='arrow-right' className='w-8 h-8' />
+							</div>
+						))
+					) : searchedModels.length > 0 ? (
+						searchedModels.map(city => (
+							<div
+								className='w-full cursor-pointer hover:bg-[--gray-50] py-3 px-2 items-center border-b pb-3 flex justify-between'
+								key={city.name}
+								onClick={() => handleChooseCity(city.id.toString(), city.name)}
+							>
+								<p className='text-[18px]'>{city.name}</p>
+								<Icon type='arrow-right' className='w-8 h-8' />
+							</div>
+						))
+					) : (
+						<div className='w-full py-3 px-2 items-start flex justify-start'>
+							<p className='text-[18px] text-gray-500'>City not found</p>
+						</div>
+					)}
 				</div>
 			)}
 		</div>

@@ -8,7 +8,7 @@ interface P {
 	setValue: (val: string) => void
 }
 export const Price = ({ setValue }: P) => {
-	const [pasNum, setPasNum] = React.useState<number>(50)
+	const [pasNum, setPasNum] = React.useState<number>(5)
 	const t = useTranslations('IndexPage')
 
 	const [addColor, setAddColor] = React.useState<string>('#f6a643')
