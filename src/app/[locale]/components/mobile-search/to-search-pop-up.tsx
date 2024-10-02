@@ -3,12 +3,14 @@ import { ICity } from '@/services/cities/interfaces'
 import useCitiesStore from '@/shared/store/cities/cititesStore'
 import { useLocale } from 'next-intl'
 import React, { useState } from 'react'
+import toast from 'react-hot-toast'
 
 interface P {
 	params: string
 	setValue: (val: string) => void
 	setCityValue: (val: string) => void
 	setModalOpen: (val: boolean) => void
+	fromCityValue?: string
 }
 
 export const ToSearchModal = ({
@@ -16,6 +18,7 @@ export const ToSearchModal = ({
 	setValue,
 	setModalOpen,
 	setCityValue,
+	fromCityValue,
 }: P) => {
 	const [cities, setCities] = useState<ICity[]>([])
 	const searchCities = useCitiesStore(state => state.searchCities)
@@ -32,9 +35,13 @@ export const ToSearchModal = ({
 	}, [params, cities.length, searchCities, locale])
 
 	const handleSaveChanges = (e: string, id: string) => {
-		setValue(e)
-		setCityValue(id)
-		setModalOpen(false)
+		if (fromCityValue !== id) {
+			setValue(e)
+			setCityValue(id)
+			setModalOpen(false)
+		} else {
+			toast.error('You can not select the same city')
+		}
 	}
 	return (
 		<div className='w-full h-full overflow-y-scroll  gap-y-1 bg-white transition-all duration-300 '>

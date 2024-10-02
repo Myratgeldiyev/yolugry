@@ -3,7 +3,8 @@ import { ICity } from '@/services/cities/interfaces'
 import useCitiesStore from '@/shared/store/cities/cititesStore'
 import clsx from 'clsx'
 import { useLocale } from 'next-intl'
-import React, { useState } from 'react'
+import { useEffect, useState } from 'react'
+import toast from 'react-hot-toast'
 
 interface P {
 	params: string
@@ -13,6 +14,7 @@ interface P {
 	isLoading: boolean
 	setIsloading: (isloading: boolean) => void
 	className?: string
+	toCityValue?: string
 }
 
 export const FromSearchModal = ({
@@ -23,12 +25,15 @@ export const FromSearchModal = ({
 	isLoading,
 	setIsloading,
 	className,
+	toCityValue,
 }: P) => {
 	const [cities, setCities] = useState<ICity[]>([])
 	const searchCities = useCitiesStore(state => state.searchCities)
 	const [notFound, setNotFound] = useState<boolean>(false)
+	const [show, setShow] = useState<boolean>(false)
 	const locale = useLocale()
-	React.useEffect(() => {
+
+	useEffect(() => {
 		searchCities(params, locale).then(city => setCities(city))
 		if (cities.length === 0) {
 			setNotFound(true)
@@ -38,21 +43,35 @@ export const FromSearchModal = ({
 		}
 	}, [params, cities.length, searchCities, setIsloading, locale])
 
+	useEffect(() => {
+		// Trigger the slide-in effect when the modal opens
+		setShow(true)
+	}, [])
+
 	const handleSaveChanges = (e: string, id: string) => {
-		setValue(e)
-		setCityValue(id)
-		setModalOpen(false)
-		console.log(e, id)
+		if (toCityValue !== id) {
+			setValue(e)
+			setCityValue(id)
+			setShow(false) // Start the slide-out animation
+			setTimeout(() => {
+				setModalOpen(false) // Close the modal after animation ends
+			}, 300) // Match the duration of the slide-out animation
+			console.log(e, id)
+		} else {
+			toast.error('You cannot select the same city')
+		}
 	}
+
 	return (
 		<div
 			className={clsx(
-				' w-[350px] top-[50px]  absolute max-h-[300px] overflow-y-scroll rounded-xl shadow-lg p-1 gap-y-1 bg-white border z-50 transition-all duration-300 ',
+				'w-[350px] top-[50px] absolute max-h-[300px] overflow-y-scroll rounded-xl shadow-lg p-1 gap-y-1 bg-white border z-50 transition-all duration-300',
+				show ? 'animate-slide-in' : 'animate-slide-out',
 				className
 			)}
 		>
 			{notFound ? (
-				<p className='px-4 py-3 text-[--green-200]'>Your trip is not founded</p>
+				<p className='px-4 py-3 text-[--green-200]'>Your trip is not found</p>
 			) : (
 				<>
 					{cities.map((city, idx) => {
@@ -72,7 +91,7 @@ export const FromSearchModal = ({
 								</div>
 								<Icon
 									type='arrow-right'
-									className='!w-9! h-9'
+									className='!w-9 !h-9'
 									color='#6f8b90'
 								/>
 							</div>

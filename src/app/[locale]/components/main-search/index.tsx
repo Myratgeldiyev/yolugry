@@ -77,6 +77,8 @@ export const MainSearch = ({ className, isFinished, setIsFinished }: P) => {
 
 	const handleFromValue = (e: React.ChangeEvent<HTMLInputElement>) => {
 		if (e.target.value.length > 0) {
+			setDestinationModal(false)
+
 			setIsLoadingFrom(true)
 		} else setIsLoadingFrom(false)
 		setCityModal(e.target.value.length > 0)
@@ -93,6 +95,7 @@ export const MainSearch = ({ className, isFinished, setIsFinished }: P) => {
 	}
 	const handleWhereValue = (e: React.ChangeEvent<HTMLInputElement>) => {
 		if (e.target.value.length > 0) {
+			setCityModal(false)
 			setIsLoadingWhere(true)
 		} else setIsLoadingWhere(false)
 		setDestinationModal(e.target.value.length > 0)
@@ -236,6 +239,7 @@ export const MainSearch = ({ className, isFinished, setIsFinished }: P) => {
 								/>
 								{cityModal && (
 									<FromSearchModal
+										toCityValue={toCityValue}
 										isLoading={isLoadingFrom}
 										setIsloading={setIsLoadingFrom}
 										setCityValue={setfromCityValue}
@@ -266,6 +270,7 @@ export const MainSearch = ({ className, isFinished, setIsFinished }: P) => {
 								/>
 								{destinationModal && (
 									<ToSearchModal
+										fromCityValue={fromVal}
 										isLoading={isLoadingWhere}
 										setIsloading={setIsLoadingWhere}
 										setCityValue={setToCityValue}

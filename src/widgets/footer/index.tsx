@@ -43,17 +43,29 @@ export const Footer = () => {
 				<div className='flex items-start justify-between w-full h-[300px]'>
 					<div className='flex text-black flex-col w-[30%] gap-5 h-[100px]'>
 						<Logo theme='dark' />
-						<Link href={`/${locale}/about-drivers`} className=''>
+						<Link
+							href={`/${locale}/about-drivers`}
+							className='hover:text-[--orange-50] transition-all duration-200'
+						>
 							{t('ForDrivers')}
 						</Link>
-						<Link href={`/${locale}/passengers`} className=''>
+						<Link
+							href={`/${locale}/passengers`}
+							className='hover:text-[--orange-50] transition-all duration-200'
+						>
 							{t('ForPassengers')}
 						</Link>
 
-						<Link href={`/${locale}/terms-of-use`} className=''>
+						<Link
+							href={`/${locale}/terms-of-use`}
+							className='hover:text-[--orange-50] transition-all duration-200'
+						>
 							{t('PrivacyPolicy')}
 						</Link>
-						<Link href={`/${locale}/feedback`} className=''>
+						<Link
+							href={`/${locale}/feedback`}
+							className='hover:text-[--orange-50] transition-all duration-200'
+						>
 							{t('Feedback')}
 						</Link>
 					</div>
@@ -81,7 +93,7 @@ export const Footer = () => {
 												route.to_city.id
 											}&db=${getCurrentDate()}&seats=1`}
 											key={route.trip_count}
-											className=''
+											className='hover:text-[--orange-50] transition-all duration-200'
 										>
 											{route.from_city.name} - {route.to_city.name}
 										</Link>
