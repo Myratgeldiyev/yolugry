@@ -206,6 +206,7 @@ export const MobileSearch = ({ className }: { className: string }) => {
 									</div>
 									{cityModal && (
 										<FromSearchModal
+											toCityValue={toCityValue}
 											setCityValue={setfromCityValue}
 											params={debounceFromVal}
 											setValue={setFromVal}
@@ -263,6 +264,7 @@ export const MobileSearch = ({ className }: { className: string }) => {
 									</div>
 									{destinationModal && (
 										<ToSearchModal
+											fromCityValue={fromCityValue}
 											setCityValue={setToCityValue}
 											params={debounceWhereVal}
 											setValue={setWhereVal}
