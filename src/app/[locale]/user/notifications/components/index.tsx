@@ -117,7 +117,7 @@ export const Notifications = () => {
 									<>
 										{item?.book_request ? (
 											<div
-												className='flex w-full justify-between border-b pb-5'
+												className='flex w-full justify-between  border-b pb-5'
 												key={item?.id}
 											>
 												<div className='flex flex-col gap-1'>
@@ -164,31 +164,35 @@ export const Notifications = () => {
 												</div>
 											</div>
 										) : (
-											<div
-												className='flex w-full justify-between border-b pb-5'
-												key={item?.id}
-											>
-												<div className='flex flex-col gap-1'>
-													<div className='flex items-center justify-center gap-3'>
-														<span className='w-4 h-4 rounded-full bg-[#38C793]' />
-														<h3 className='text-[--black-100] font-semibold'>
-															{item.passenger?.user.first_name}{' '}
-															<span className='lowercase'>{item.message}</span>
-														</h3>
+											<>
+												<div
+													className='flex w-full justify-between h-[85px] border-b pb-5'
+													key={item?.id}
+												>
+													<div className='flex flex-col gap-1'>
+														<div className='flex items-center justify-center gap-3'>
+															<span className='w-4 h-4 rounded-full bg-[#38C793]' />
+															<h3 className='text-[--black-100] font-semibold'>
+																{item.passenger?.user.first_name}{' '}
+																<span className='lowercase'>
+																	{item.message}
+																</span>
+															</h3>
+														</div>
+														<p className='text-[#525866] ml-7 flex items-center gap-1'>
+															<span className='font-bold'>
+																{new Date(item?.time).toLocaleDateString()}
+															</span>
+														</p>
 													</div>
-													<p className='text-[#525866] ml-7 flex items-center gap-1'>
-														<span className='font-bold'>
+													<div className='flex self-end items-center gap-1'>
+														<Icon type='req-calendar' color='#868C98' />
+														<p className='text-[#868C98] text-[12px]'>
 															{new Date(item?.time).toLocaleDateString()}
-														</span>
-													</p>
+														</p>
+													</div>
 												</div>
-												<div className='flex self-end items-center gap-1'>
-													<Icon type='req-calendar' color='#868C98' />
-													<p className='text-[#868C98] text-[12px]'>
-														{new Date(item?.time).toLocaleDateString()}
-													</p>
-												</div>
-											</div>
+											</>
 										)}
 									</>
 								)
