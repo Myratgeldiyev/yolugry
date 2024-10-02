@@ -46,7 +46,7 @@ export const LangDropDown = ({ isOpen, setIsOpen }: P) => {
 		return () => {
 			document.removeEventListener('mousedown', handleClickOutside)
 		}
-	}, [])
+	})
 
 	return (
 		<div className='flex flex-col relative' ref={dropdownRef}>
