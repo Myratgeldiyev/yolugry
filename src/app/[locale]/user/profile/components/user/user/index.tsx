@@ -97,9 +97,7 @@ export const User = () => {
 						{!user ? (
 							<BaseSkeleton className='w-[200px] !h-4 mt-2' />
 						) : (
-							<p className='text-[#A0A0A2] text-[18px]'>
-								{t('Registered')}:{user.created_at}
-							</p>
+							<p className='text-[#A0A0A2] text-[18px]'>{t('Registered')}:</p>
 						)}
 					</div>
 				</div>
