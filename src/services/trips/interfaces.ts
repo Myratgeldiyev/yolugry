@@ -187,5 +187,5 @@ export interface IPopularRoutes {
 }
 export interface IClosesTrip {
 	date: string
-	exists: boolean
+	exists: true
 }
