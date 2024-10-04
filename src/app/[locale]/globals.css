@@ -1,138 +1,154 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+body {
+  font-family: "Inter", sans-serif;
+  background-color: #efeef3;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+
+  &::placeholder {
+    font-family: inherit;
+  }
+}
+
 :root {
-	--white: #ffffff;
-	--brand-50: #01aff5;
-	--brand-100: #01aff5;
-	--yellow-50: #ffcd57;
-	--black-100: #161616;
-	--orange-50: #f6a643;
-	--green-100: #6f8b90;
-	--green-200: #054751;
-	--purple-50: #7445f6;
-	--gray-50: #ededed;
-	--gray-100: #f6f8f9;
-	--gray-150: #666666;
-	--error-500: #f04438;
-	--warning-50: #fffaeb;
-	--warning-700: #b54708;
-	--success-50: #ecfdf3;
-	--success-700: #027a48;
+  --white: #ffffff;
+  --brand-50: #01aff5;
+  --brand-100: #01aff5;
+  --yellow-50: #ffcd57;
+  --black-100: #161616;
+  --orange-50: #f6a643;
+  --green-100: #6f8b90;
+  --green-200: #054751;
+  --purple-50: #7445f6;
+  --gray-50: #ededed;
+  --gray-100: #f6f8f9;
+  --gray-150: #666666;
+  --error-500: #f04438;
+  --warning-50: #fffaeb;
+  --warning-700: #b54708;
+  --success-50: #ecfdf3;
+  --success-700: #027a48;
 }
+
 *input:-webkit-autofill {
-	background-color: none;
+  background-color: unset;
 }
+
 *::-webkit-scrollbar {
-	display: none;
+  display: none;
 }
 
 * {
-	scrollbar-width: none;
-	-ms-overflow-style: none;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 
 .scrollbar-hide {
-	-webkit-overflow-scrolling: touch;
-	scrollbar-width: none;
-	-ms-overflow-style: none;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 
 .no-scroll {
-	overflow: hidden;
-}
-
-body {
-	background-color: #efeef3;
+  overflow: hidden;
 }
 
 @keyframes slideUp {
-	from {
-		transform: translateY(100%);
-		opacity: 0;
-	}
-	to {
-		transform: translateY(0);
-		opacity: 1;
-	}
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
 }
 
 @keyframes slideDown {
-	from {
-		transform: translateY(0);
-		opacity: 1;
-	}
-	to {
-		transform: translateY(100%);
-		opacity: 0;
-	}
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(100%);
+    opacity: 0;
+  }
 }
 @keyframes wave {
-	0% {
-		transform: translate(100%);
-	}
-	100% {
-		transform: translate(-100%);
-	}
+  0% {
+    transform: translate(100%);
+  }
+  100% {
+    transform: translate(-100%);
+  }
 }
 @keyframes slide-in {
-	from {
-		transform: translateX(-100%);
-		opacity: 0;
-	}
-	to {
-		transform: translateX(0);
-		opacity: 1;
-	}
+  from {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
 }
 
 @keyframes slide-out {
-	from {
-		transform: translateX(0);
-		opacity: 1;
-	}
-	to {
-		transform: translateX(-100%);
-		opacity: 0;
-	}
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
 }
 
 .animate-slide-in {
-	animation: slide-in 0.3s forwards;
+  animation: slide-in 0.3s forwards;
 }
 
 .animate-slide-out {
-	animation: slide-out 0.3s forwards;
+  animation: slide-out 0.3s forwards;
 }
 
 .animate-wave {
-	animation: wave 1.8s ease-in-out infinite;
-	background: linear-gradient(
-		90deg,
-		transparent,
-		#e2e4e9,
-		#f1f1f1,
-		#e2e4e9,
-		transparent
-	);
-	background-size: 100% 100%;
+  animation: wave 1.8s ease-in-out infinite;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #e2e4e9,
+    #f1f1f1,
+    #e2e4e9,
+    transparent
+  );
+  background-size: 100% 100%;
 }
 
 .slide-up {
-	animation: slideUp 0.3s forwards;
+  animation: slideUp 0.3s forwards;
 }
 
 .slide-down {
-	animation: slideDown 0.3s forwards;
+  animation: slideDown 0.3s forwards;
 }
 .scrollbar-hide::-webkit-scrollbar {
-	display: none;
+  display: none;
 }
 .scrollbar-hide {
-	-ms-overflow-style: none; /* IE and Edge */
-	scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
 }
 .mix-blend-difference {
-	mix-blend-mode: difference;
+  mix-blend-mode: difference;
 }
