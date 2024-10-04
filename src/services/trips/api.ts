@@ -28,16 +28,12 @@ export const getTrip = async (id: string): Promise<ITripResponse> => {
 	return fetchRequest<ITripResponse>(url, {})
 }
 export const getClosesTrips = async (
-	from_city: string,
-	to_city: string,
-	person_count: string,
-	start_date?: string,
-	end_date?: string,
-	start_time_to?: string,
-	start_time_from?: string
+	data: FormData
 ): Promise<IClosesTrip[]> => {
-	const url = `${BASE_URL}api/v1/trips/availability?from_city=${from_city}&to_city=${to_city}&start_date=${start_date}&end_date=${end_date}&person_count=${person_count}&start_time_from=${start_time_from}&start_time_to=${start_time_to}' `
-	return fetchRequest<IClosesTrip[]>(url, {})
+	const url = `${BASE_URL}api/v1/trips/availability`
+	return fetchRequest<IClosesTrip[]>(url, {
+		body: data,
+	})
 }
 
 export const getSearchHistory = async (): Promise<ISearchHistory[]> => {
