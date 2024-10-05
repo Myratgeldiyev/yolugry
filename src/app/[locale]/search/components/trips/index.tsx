@@ -1,321 +1,368 @@
-'use client';
+'use client'
 
-import { Button } from '@/app/[locale]/components/button';
-import { Icon } from '@/app/[locale]/components/icon';
-import { PublicTripCard } from '@/app/[locale]/components/public-trip-card';
-import { ITrips } from '@/services/trips/interfaces';
-import useTripsStore from '@/shared/store/trips/tripsStore';
-import clsx from 'clsx';
-import { useTranslations } from 'next-intl';
-import Image from 'next/image';
-import { useRouter, useSearchParams } from 'next/navigation';
-import React from 'react';
-import { LoadingTripCard } from '../loading/loading-trip-card';
-import { Pagination } from '../pagination';
+import { Button } from '@/app/[locale]/components/button'
+import { Icon } from '@/app/[locale]/components/icon'
+import { PublicTripCard } from '@/app/[locale]/components/public-trip-card'
+import { IClosesTrip, ITrips } from '@/services/trips/interfaces'
+import useTripsStore from '@/shared/store/trips/tripsStore'
+import clsx from 'clsx'
+import { useTranslations } from 'next-intl'
+import Image from 'next/image'
+import { useRouter, useSearchParams } from 'next/navigation'
+import React from 'react'
+import { LoadingTripCard } from '../loading/loading-trip-card'
+import { Pagination } from '../pagination'
 
 interface P {
-  isOpen: boolean;
-  setIsOpen: (isOpen: boolean) => void;
-  filterValue?: string;
-  filterGoingTimeFrom?: string;
-  isFinished: boolean;
-  filterGoingTimeTo?: string;
-  setIsFinished: (val: boolean) => void;
+	isOpen: boolean
+	setIsOpen: (isOpen: boolean) => void
+	filterValue?: string
+	filterGoingTimeFrom?: string
+	isFinished: boolean
+	filterGoingTimeTo?: string
+	setIsFinished: (val: boolean) => void
 }
 
 export const Trips = ({
-  setIsOpen,
-  isOpen,
-  filterValue,
-  filterGoingTimeFrom,
-  filterGoingTimeTo,
-  isFinished,
-  setIsFinished,
+	setIsOpen,
+	isOpen,
+	filterValue,
+	filterGoingTimeFrom,
+	filterGoingTimeTo,
+	isFinished,
+	setIsFinished,
 }: P) => {
-  const [trips, setTrips] = React.useState<ITrips>();
-  const [notFound, setNotFound] = React.useState<boolean>(false);
-  const [loading, setLoading] = React.useState<boolean>(true);
-  const [selectedDate, setSelectedDate] = React.useState<string>('');
-  const [scrollPosition, setScrollPosition] = React.useState<number>(0);
-  const [maxScrollWidth, setMaxScrollWidth] = React.useState<number>(0);
-  const scrollRef = React.useRef<HTMLDivElement>(null);
-  const getTrips = useTripsStore((state) => state.searchTrips);
-  const router = useRouter();
-  const searchParams = useSearchParams();
-  const [page, setPage] = React.useState<number>(1);
-  const [limit, setLimit] = React.useState<number>(10);
-  const from_cityId = searchParams?.get('from_cityId') || '';
-  const to_cityId = searchParams?.get('to_cityId') || '';
-  const dateParams = searchParams?.get('db') || '';
-  const seatsParams = searchParams?.get('seats') || '';
-  const t = useTranslations('Filter');
-  const [isOpenSort, setIsOpenSort] = React.useState<boolean>(true);
-  const [windowWidth, setWindowWidth] = React.useState<number>(
-    typeof window !== 'undefined' ? window.innerWidth : 0,
-  );
+	const [trips, setTrips] = React.useState<ITrips>()
+	const [closestTrips, setClosestTrips] = React.useState<IClosesTrip[]>([])
+	const [notFound, setNotFound] = React.useState<boolean>(false)
+	const [loading, setLoading] = React.useState<boolean>(true)
+	const [selectedDate, setSelectedDate] = React.useState<string>('')
+	const [scrollPosition, setScrollPosition] = React.useState<number>(0)
+	const [maxScrollWidth, setMaxScrollWidth] = React.useState<number>(0)
+	const scrollRef = React.useRef<HTMLDivElement>(null)
+	const getTrips = useTripsStore(state => state.searchTrips)
+	const getClosestTrips = useTripsStore(state => state.getClosesTrips)
+	const router = useRouter()
+	const searchParams = useSearchParams()
+	const [page, setPage] = React.useState<number>(1)
+	const [limit, setLimit] = React.useState<number>(10)
+	const from_cityId = searchParams?.get('from_cityId') || ''
+	const to_cityId = searchParams?.get('to_cityId') || ''
+	const dateParams = searchParams?.get('db') || ''
+	const seatsParams = searchParams?.get('seats') || ''
+	const t = useTranslations('Filter')
+	const [isOpenSort, setIsOpenSort] = React.useState<boolean>(true)
+	const [windowWidth, setWindowWidth] = React.useState<number>(
+		typeof window !== 'undefined' ? window.innerWidth : 0
+	)
 
-  // for language
-  const l = useTranslations('SearchMonths');
+	// for language
+	const l = useTranslations('SearchMonths')
 
-  // for date
-  const handleDateClick = (date: string) => {
-    setSelectedDate(date);
+	// for date
+	const handleDateClick = (date: string) => {
+		setSelectedDate(date)
 
-    setNotFound(false);
-    const updatedSearchParams = new URLSearchParams(searchParams.toString());
-    updatedSearchParams.set('db', date);
+		setNotFound(false)
+		const updatedSearchParams = new URLSearchParams(searchParams.toString())
+		updatedSearchParams.set('db', date)
 
-    const newUrl = `${
-      window.location.pathname
-    }?${updatedSearchParams.toString()}`;
+		const newUrl = `${
+			window.location.pathname
+		}?${updatedSearchParams.toString()}`
 
-    router.push(newUrl);
-  };
-  // for scroll
-  const handleScroll = (direction: 'left' | 'right') => {
-    if (scrollRef.current) {
-      const scrollAmount = 100;
-      const newPosition =
-        direction === 'left'
-          ? Math.max(0, scrollPosition - scrollAmount)
-          : Math.min(maxScrollWidth, scrollPosition + scrollAmount);
+		router.push(newUrl)
+	}
+	// for scroll
+	const handleScroll = (direction: 'left' | 'right') => {
+		if (scrollRef.current) {
+			const scrollAmount = 100
+			const newPosition =
+				direction === 'left'
+					? Math.max(0, scrollPosition - scrollAmount)
+					: Math.min(maxScrollWidth, scrollPosition + scrollAmount)
 
-      scrollRef.current.scrollTo({
-        left: newPosition,
-        behavior: 'smooth',
-      });
+			scrollRef.current.scrollTo({
+				left: newPosition,
+				behavior: 'smooth',
+			})
 
-      setScrollPosition(newPosition);
-    }
-  };
+			setScrollPosition(newPosition)
+		}
+	}
 
-  // For date set
-  const getDatesForNextWeek = () => {
-    const dates = [];
-    const today = new Date();
-    const oneWeekLater = new Date(today);
-    oneWeekLater.setDate(today.getDate() + 14);
+	// For date set
+	const getDatesForNextWeek = () => {
+		const dates = []
+		const today = new Date()
+		const oneWeekLater = new Date(today)
+		oneWeekLater.setDate(today.getDate() + 14)
 
-    for (
-      let date = new Date(today);
-      date <= oneWeekLater;
-      date.setDate(date.getDate() + 1)
-    ) {
-      dates.push(new Date(date));
-    }
+		for (
+			let date = new Date(today);
+			date <= oneWeekLater;
+			date.setDate(date.getDate() + 1)
+		) {
+			dates.push(new Date(date))
+		}
 
-    return dates;
-  };
+		return dates
+	}
 
-  const formatMonth = (month: number) => {
-    const months = [
-      l('Jan'),
-      l('Feb'),
-      l('Mar'),
-      l('Apr'),
-      l('May'),
-      l('Jun'),
-      l('Jul'),
-      l('Aug'),
-      l('Sep'),
-      l('Oct'),
-      l('Nov'),
-      l('Dec'),
-    ];
-    return months[month];
-  };
+	const formatMonth = (month: number) => {
+		const months = [
+			l('Jan'),
+			l('Feb'),
+			l('Mar'),
+			l('Apr'),
+			l('May'),
+			l('Jun'),
+			l('Jul'),
+			l('Aug'),
+			l('Sep'),
+			l('Oct'),
+			l('Nov'),
+			l('Dec'),
+		]
+		return months[month]
+	}
 
-  const getDatesWithResults = () => {
-    const datesWithResults = new Set<string>();
-    trips?.results.forEach((trip) => {
-      const tripDate = new Date(trip.date).toISOString().split('T')[0];
-      datesWithResults.add(tripDate);
-    });
-    return datesWithResults;
-  };
+	const getDatesWithResults = () => {
+		const datesWithResults = new Set<string>()
+		trips?.results.forEach(trip => {
+			const tripDate = new Date(trip.date).toISOString().split('T')[0]
+			datesWithResults.add(tripDate)
+		})
+		return datesWithResults
+	}
 
-  // for dropdown closing
-  React.useEffect(() => {
-    const handleResize = () => {
-      setWindowWidth(window.innerWidth);
-    };
+	// for dropdown closing
+	React.useEffect(() => {
+		const handleResize = () => {
+			setWindowWidth(window.innerWidth)
+		}
 
-    window.addEventListener('resize', handleResize);
+		window.addEventListener('resize', handleResize)
 
-    return () => {
-      window.removeEventListener('resize', handleResize);
-    };
-  }, [windowWidth]);
+		return () => {
+			window.removeEventListener('resize', handleResize)
+		}
+	}, [windowWidth])
 
-  React.useEffect(() => {
-    if (typeof window !== 'undefined') {
-      if (windowWidth < 1056) {
-        setIsOpenSort(false);
-      }
-    }
-  }, [windowWidth]);
+	React.useEffect(() => {
+		if (typeof window !== 'undefined') {
+			if (windowWidth < 1056) {
+				setIsOpenSort(false)
+			}
+		}
+	}, [windowWidth])
 
-  React.useEffect(() => {
-    setSelectedDate(dateParams);
-  }, [dateParams]);
+	React.useEffect(() => {
+		setSelectedDate(dateParams)
+	}, [dateParams])
 
-  // for get the trips
-  React.useEffect(() => {
-    setLoading(true);
-    const dateToUse = selectedDate || dateParams;
+	// for get the trips
+	React.useEffect(() => {
+		setLoading(true)
+		const dateToUse = selectedDate || dateParams
 
-    getTrips(
-      from_cityId,
-      to_cityId,
-      dateToUse,
-      seatsParams,
-      limit.toString(),
-      page.toString(),
-      filterValue,
-      filterGoingTimeFrom,
-      filterGoingTimeTo,
-    ).then((data) => {
-      setTrips(data);
-      setIsFinished(false);
+		getTrips(
+			from_cityId,
+			to_cityId,
+			dateToUse,
+			seatsParams,
+			limit.toString(),
+			page.toString(),
+			filterValue,
+			filterGoingTimeFrom,
+			filterGoingTimeTo
+		).then(data => {
+			setTrips(data)
+			setIsFinished(false)
 
-      if (data.results.length <= 0) {
-        setNotFound(true);
-        setLoading(false);
-      } else {
-        setNotFound(false);
-        setLoading(false);
-      }
-    });
-  }, [
-    getTrips,
-    dateParams,
-    selectedDate,
-    from_cityId,
-    to_cityId,
-    seatsParams,
-    page,
-    filterValue,
-    filterGoingTimeFrom,
-    filterGoingTimeTo,
-    limit,
-    setIsFinished,
-  ]);
+			if (data.results.length <= 0) {
+				setNotFound(true)
+				setLoading(false)
+			} else {
+				setNotFound(false)
+				setLoading(false)
+			}
+		})
+	}, [
+		getTrips,
+		dateParams,
+		selectedDate,
+		from_cityId,
+		to_cityId,
+		seatsParams,
+		page,
+		filterValue,
+		filterGoingTimeFrom,
+		filterGoingTimeTo,
+		limit,
+		setIsFinished,
+	])
 
-  // for scrolling
-  React.useEffect(() => {
-    if (scrollRef.current) {
-      setMaxScrollWidth(
-        scrollRef.current.scrollWidth - scrollRef.current.clientWidth,
-      );
-    }
-  }, [scrollRef]);
-  return (
-    <div className="w-full lg:w-[45%] min-h-screen lg:h-[calc(100vh-50vh)] lg:min-h-auto lg:max-h-[calc(100vh-50vh)] mb-20 shadow-lg flex justify-between lg:justify-start flex-col bg-white rounded-2xl pb-8 px-3 lg:px-7">
-      <div
-        className={clsx('w-full flex-col  lg:justify-between', {
-          'lg:h-full': !notFound,
-        })}
-      >
-        <div className="flex w-full lg:hidden justify-between items-center">
-          <Button
-            icon={
-              <Icon
-                type="arrow-right"
-                color="#000"
-                className="w-8 h-8 rotate-180"
-              />
-            }
-            className="!w-9 !h-9"
-            onClick={() => router.back()}
-          />
-          <h3 className="text-[20px] font-semibold">{t('Search results')}</h3>
-          <Button
-            icon={<Icon type="filtering" color="#000" className="w-7 h-6" />}
-            className="!w-9 !h-9"
-            onClick={() => setIsOpen(!isOpen)}
-          />
-        </div>
-        <div className="relative w-full flex items-center justify-center mt-5">
-          <button
-            className="absolute left-0  rounded-full"
-            onClick={() => handleScroll('left')}
-          >
-            <Icon
-              type="arrow-right"
-              color="#000"
-              className="w-8 h-8 rotate-180"
-            />
-          </button>
-          <div
-            ref={scrollRef}
-            className="flex overflow-scroll max-w-[83%] gap-x-1 scrollbar-hide"
-            onScroll={() => {
-              if (scrollRef.current) {
-                setScrollPosition(scrollRef.current.scrollLeft);
-              }
-            }}
-          >
-            {getDatesForNextWeek().map((date) => {
-              const dateString = date.toISOString().split('T')[0];
-              const isActive = selectedDate === dateString;
-              const monthName = formatMonth(date.getMonth());
-              const datesWithResults = getDatesWithResults();
-              const showRedDot = datesWithResults.has(dateString);
+	// for scrolling
+	React.useEffect(() => {
+		if (scrollRef.current) {
+			setMaxScrollWidth(
+				scrollRef.current.scrollWidth - scrollRef.current.clientWidth
+			)
+		}
+	}, [scrollRef])
 
-              return (
-                <span
-                  key={dateString}
-                  className={`relative font-semibold text-[#66667f] text-[14px] h-[40px] px-2 py-1 flex items-center justify-center rounded-3xl min-w-[85px] cursor-pointer ${
-                    isActive ? 'bg-[#ECECEC] text-black' : 'bg-transparent'
-                  }`}
-                  onClick={() => handleDateClick(dateString)}
-                >
-                  {showRedDot && (
-                    <span className="absolute top-0 right-0 h-2 w-2 bg-red-500 rounded-full"></span>
-                  )}
-                  {date.getDate()} {monthName}
-                </span>
-              );
-            })}
-          </div>
-          <button
-            className="absolute top-0 right-0  rounded-full"
-            onClick={() => handleScroll('right')}
-          >
-            <Icon type="arrow-right" color="#000" className="w-8 h-8" />
-          </button>
-        </div>
-        {loading ? <LoadingTripCard /> : <PublicTripCard data={trips} />}
-      </div>
+	// for closest trips check if is yes or no
 
-      {notFound && (
-        <div
-          className={clsx(
-            'w-full flex flex-col justify-center h-full items-center mt-10 gap-y-3',
-            { hidden: isFinished },
-          )}
-        >
-          <Image
-            src="/trip/not-found-trip.svg"
-            alt="not-found"
-            width={80}
-            height={80}
-            className="w-[60%]"
-          />
-          <p className="font-semibold text-[18px] lg:text-[28px] w-[80%] lg:w-[50%] text-center">
-            {t('No trips available for this route yet')}
-          </p>
-        </div>
-      )}
+	React.useEffect(() => {
+		if (dateParams) {
+			const startDate = new Date(dateParams)
+			const endDate = new Date(startDate)
+			const data = new FormData()
+			endDate.setDate(startDate.getDate() + 13)
+			const startTime = startDate.toISOString().split('T')[0]
+			const endTime = endDate.toISOString().split('T')[0]
 
-      <Pagination
-        previous={trips?.previous || 0}
-        next={trips?.next || 0}
-        totalItems={trips?.count || 10}
-        currentPage={page}
-        setLimit={setLimit}
-        setPage={setPage}
-      />
-    </div>
-  );
-};
+			getClosestTrips(
+				from_cityId,
+				to_cityId,
+				'1',
+				startTime,
+				endTime,
+				'02:00',
+				filterGoingTimeTo
+			).then(data => {
+				setClosestTrips(data)
+				setIsFinished(false)
+
+				if (data.length <= 0) {
+					setNotFound(true)
+					setLoading(false)
+				} else {
+					setNotFound(false)
+					setLoading(false)
+				}
+			})
+		}
+	}, [
+		dateParams,
+		from_cityId,
+		to_cityId,
+		getClosestTrips,
+		filterGoingTimeFrom,
+		filterGoingTimeTo,
+		setIsFinished,
+	])
+
+	return (
+		<div className='w-full lg:w-[45%] min-h-screen lg:h-[calc(100vh-50vh)] lg:min-h-auto lg:max-h-[calc(100vh-50vh)] mb-20 shadow-lg flex justify-between lg:justify-start flex-col bg-white rounded-2xl pb-8 px-3 lg:px-7'>
+			<div
+				className={clsx('w-full flex-col  lg:justify-between', {
+					'lg:h-full': !notFound,
+				})}
+			>
+				<div className='flex w-full lg:hidden justify-between items-center'>
+					<Button
+						icon={
+							<Icon
+								type='arrow-right'
+								color='#000'
+								className='w-8 h-8 rotate-180'
+							/>
+						}
+						className='!w-9 !h-9'
+						onClick={() => router.back()}
+					/>
+					<h3 className='text-[20px] font-semibold'>{t('Search results')}</h3>
+					<Button
+						icon={<Icon type='filtering' color='#000' className='w-7 h-6' />}
+						className='!w-9 !h-9'
+						onClick={() => setIsOpen(!isOpen)}
+					/>
+				</div>
+				<div className='relative w-full flex items-center justify-center mt-5'>
+					<button
+						className='absolute left-0  rounded-full'
+						onClick={() => handleScroll('left')}
+					>
+						<Icon
+							type='arrow-right'
+							color='#000'
+							className='w-8 h-8 rotate-180'
+						/>
+					</button>
+					<div
+						ref={scrollRef}
+						className='flex overflow-scroll max-w-[83%] gap-x-1 scrollbar-hide'
+						onScroll={() => {
+							if (scrollRef.current) {
+								setScrollPosition(scrollRef.current.scrollLeft)
+							}
+						}}
+					>
+						{getDatesForNextWeek().map(date => {
+							const dateString = date.toISOString().split('T')[0]
+							const isActive = selectedDate === dateString
+							const monthName = formatMonth(date.getMonth())
+
+							const closestTripExists = closestTrips.some(
+								trip => trip.date === dateString && trip.exists
+							)
+
+							return (
+								<span
+									key={dateString}
+									className={`relative font-semibold text-[#66667f] text-[14px] h-[40px] px-2 py-1 flex items-center justify-center rounded-3xl min-w-[85px] cursor-pointer ${
+										isActive ? 'bg-[#ECECEC] text-black' : 'bg-transparent'
+									}`}
+									onClick={() => handleDateClick(dateString)}
+								>
+									{closestTripExists && (
+										<span className='absolute top-0 right-0 h-2 w-2 bg-red-500 rounded-full'></span>
+									)}
+									{date.getDate()} {monthName}
+								</span>
+							)
+						})}
+					</div>
+					<button
+						className='absolute top-0 right-0  rounded-full'
+						onClick={() => handleScroll('right')}
+					>
+						<Icon type='arrow-right' color='#000' className='w-8 h-8' />
+					</button>
+				</div>
+				{loading ? <LoadingTripCard /> : <PublicTripCard data={trips} />}
+			</div>
+
+			{notFound && (
+				<div
+					className={clsx(
+						'w-full flex flex-col justify-center h-full items-center mt-10 gap-y-3',
+						{ hidden: isFinished }
+					)}
+				>
+					<Image
+						src='/trip/not-found-trip.svg'
+						alt='not-found'
+						width={80}
+						height={80}
+						className='w-[60%]'
+					/>
+					<p className='font-semibold text-[18px] lg:text-[28px] w-[80%] lg:w-[50%] text-center'>
+						{t('No trips available for this route yet')}
+					</p>
+				</div>
+			)}
+
+			<Pagination
+				previous={trips?.previous || 0}
+				next={trips?.next || 0}
+				totalItems={trips?.count || 10}
+				currentPage={page}
+				setLimit={setLimit}
+				setPage={setPage}
+			/>
+		</div>
+	)
+}
