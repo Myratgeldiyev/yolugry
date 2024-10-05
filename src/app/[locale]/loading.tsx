@@ -1,5 +1,5 @@
-import { Container } from "@/shared/ui/container";
-import { BaseSkeleton } from "@/shared/ui/loading-skeleton";
+import { Container } from '@/shared/ui/container';
+import { BaseSkeleton } from '@/shared/ui/loading-skeleton';
 
 export default function Loading() {
   <div className="flex   z-20 items-center gap-3 w-screen pt-10 justify-between">
@@ -23,7 +23,7 @@ export default function Loading() {
             <BaseSkeleton className="w-[50%] h-[30px]" />
             <BaseSkeleton className="w-[200px] h-[30px]" />
             <BaseSkeleton className="w-full h-[56px]" />
-          </div>{" "}
+          </div>{' '}
         </div>
         <div className="flex items-start justify-between w-full h-full">
           <div className="flex text-black flex-col w-[30%] gap-5">

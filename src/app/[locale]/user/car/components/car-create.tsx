@@ -1,26 +1,26 @@
-"use client";
+'use client';
 
-import { Button } from "@/app/[locale]/components/button";
-import { Icon } from "@/app/[locale]/components/icon";
-import { useDebounce } from "@/shared/hooks/useDebounce";
-import useCarStore from "@/shared/store/car/carStore";
-import clsx from "clsx";
-import Link from "next/link";
-import React from "react";
-import { Brand } from "./brand";
-import { Model } from "./model";
-import { CarYear } from "./car-year";
-import { CarSeats } from "./seats";
-import { SubmitHandler, useForm } from "react-hook-form";
-import useUserStore from "@/shared/store/user/userStore";
-import { IUserCarResponse } from "@/services/user/interfaces";
-import Image from "next/image";
-import { EditCar } from "./edit-car-components/edit-car";
-import { useRouter } from "next/navigation";
-import { useTranslations } from "next-intl";
-import useSWR from "swr";
-import { createCar, deleteCar } from "@/services/car/api";
-import { getUserCars } from "@/services/user/api";
+import { Button } from '@/app/[locale]/components/button';
+import { Icon } from '@/app/[locale]/components/icon';
+import { useDebounce } from '@/shared/hooks/useDebounce';
+import useCarStore from '@/shared/store/car/carStore';
+import clsx from 'clsx';
+import Link from 'next/link';
+import React from 'react';
+import { Brand } from './brand';
+import { Model } from './model';
+import { CarYear } from './car-year';
+import { CarSeats } from './seats';
+import { SubmitHandler, useForm } from 'react-hook-form';
+import useUserStore from '@/shared/store/user/userStore';
+import { IUserCarResponse } from '@/services/user/interfaces';
+import Image from 'next/image';
+import { EditCar } from './edit-car-components/edit-car';
+import { useRouter } from 'next/navigation';
+import { useTranslations } from 'next-intl';
+import useSWR from 'swr';
+import { createCar, deleteCar } from '@/services/car/api';
+import { getUserCars } from '@/services/user/api';
 
 interface FormProps {
   model_id: string;
@@ -31,17 +31,17 @@ interface FormProps {
 }
 
 export const CarCreate = () => {
-  const t = useTranslations("IndexPage");
+  const t = useTranslations('IndexPage');
 
   const [disabled, setDisabled] = React.useState<boolean>(false);
   const [loading, setLoading] = React.useState<boolean>(false);
   const [isOpen, setIsOpen] = React.useState<boolean>(false);
   const [isOpenEdit, setIsOpenEdit] = React.useState<boolean>(false);
-  const [brand_id, setBrandId] = React.useState<string>("");
-  const [modelId, setModelId] = React.useState<string>("");
-  const [year, setYear] = React.useState<string>("");
-  const [seats, setSeats] = React.useState<string>("");
-  const [carNumber, setCarNumber] = React.useState<string>("");
+  const [brand_id, setBrandId] = React.useState<string>('');
+  const [modelId, setModelId] = React.useState<string>('');
+  const [year, setYear] = React.useState<string>('');
+  const [seats, setSeats] = React.useState<string>('');
+  const [carNumber, setCarNumber] = React.useState<string>('');
   const fetcher = () => getUserCars();
   const { back } = useRouter();
 
@@ -49,7 +49,7 @@ export const CarCreate = () => {
     data: car,
     error: carError,
     mutate: mutateCar,
-  } = useSWR<IUserCarResponse>("/api/v1/user/car", fetcher);
+  } = useSWR<IUserCarResponse>('/api/v1/user/car', fetcher);
 
   const {
     register,
@@ -63,11 +63,11 @@ export const CarCreate = () => {
       setDisabled(true);
 
       const formData = new FormData();
-      formData.append("model_id", modelId);
-      formData.append("brand_id", brand_id);
-      formData.append("year", year);
-      formData.append("number", carNumber.toUpperCase());
-      formData.append("seats", seats);
+      formData.append('model_id', modelId);
+      formData.append('brand_id', brand_id);
+      formData.append('year', year);
+      formData.append('number', carNumber.toUpperCase());
+      formData.append('seats', seats);
 
       await createCar(formData);
       mutateCar();
@@ -95,24 +95,24 @@ export const CarCreate = () => {
 
   return (
     <>
-      {" "}
+      {' '}
       <button
         className="flex items-center gap-2 lg:hidden mb-5"
         onClick={() => back()}
       >
         <Icon type="back-arrow" />
-        <p className="text-[18px] font-medium"> {t("Car")}</p>
+        <p className="text-[18px] font-medium"> {t('Car')}</p>
       </button>
       {!car ? (
         <form
           onSubmit={handleSubmit(onSubmit)}
           className="flex flex-col w-full gap-8 bg-white shadow-md rounded-3xl py-4 lg:py-8 px-4 lg:px-7"
         >
-          {" "}
+          {' '}
           {isOpen ? (
             <div className="w-full flex flex-col gap-3">
               <h1 className="text-[22px] flex self-start lg:text-[36px] font-semibold">
-                {t("Car")}
+                {t('Car')}
               </h1>
               <Brand setValue={setBrandId} />
               <Model setValue={setModelId} />
@@ -123,12 +123,12 @@ export const CarCreate = () => {
 
               <div className="w-full flex flex-col gap-2">
                 <label className="font-semibold text-[16px] pl-3">
-                  {t("LicensePlate")}
+                  {t('LicensePlate')}
                   <span className="text-red-500">*</span>
                 </label>
                 <input
-                  {...register("carNumber", {
-                    required: "Car number is required",
+                  {...register('carNumber', {
+                    required: 'Car number is required',
                   })}
                   type="text"
                   maxLength={8}
@@ -149,7 +149,7 @@ export const CarCreate = () => {
           ) : (
             <div className="flex flex-col items-center gap-3">
               <h1 className="text-[22px] flex self-start lg:text-[36px] font-semibold">
-                {t("Car")}
+                {t('Car')}
               </h1>
               <Image
                 src="/not-foundcar.svg"
@@ -159,13 +159,13 @@ export const CarCreate = () => {
                 className="w-full sm:w-[40%] lg:w-[60%]"
               />
               <h3 className="text-[22px] font-semibold text-center">
-                {t("NoCarFound")}
+                {t('NoCarFound')}
               </h3>
               <p className="text-[--gray-150] text-center">
-                {t("CarNotAdded")}
+                {t('CarNotAdded')}
               </p>
               <Button
-                title={t("AddCar")}
+                title={t('AddCar')}
                 className="bg-[--black-100] !rounded-lg w-full h-[55px]"
                 onClick={() => setIsOpen(true)}
               />
@@ -182,7 +182,7 @@ export const CarCreate = () => {
               <div className="flex w-full gap-5 mt-5 items-center">
                 <div>
                   <Image
-                    src={"/user-avatar.svg"}
+                    src={'/user-avatar.svg'}
                     width={100}
                     height={100}
                     alt=""

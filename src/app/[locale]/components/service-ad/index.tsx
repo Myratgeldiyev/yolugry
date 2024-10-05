@@ -1,6 +1,6 @@
-import { Container } from "@/shared/ui/container";
-import Image from "next/image";
-import { Button } from "../button";
+import { Container } from '@/shared/ui/container';
+import Image from 'next/image';
+import { Button } from '../button';
 
 export const ServiceAd = () => {
   return (

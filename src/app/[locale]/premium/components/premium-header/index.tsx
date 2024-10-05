@@ -1,5 +1,5 @@
-import { IPlans } from "@/services/subscriptions/interfaces";
-import React, { useState } from "react";
+import { IPlans } from '@/services/subscriptions/interfaces';
+import React, { useState } from 'react';
 
 interface P {
   setIsOpen: (componentName: string) => void;
@@ -7,12 +7,12 @@ interface P {
 }
 
 export const PremiumHeader: React.FC<P> = ({ setIsOpen, plans }) => {
-  const [activeButton, setActiveButton] = useState<string>("4");
+  const [activeButton, setActiveButton] = useState<string>('4');
   const id = plans.find((plan) => plan.duration);
   const handleButtonClick = (button: string) => {
     setActiveButton(button);
     setIsOpen(button);
-    localStorage.setItem("activeComponent", button);
+    localStorage.setItem('activeComponent', button);
   };
 
   return (
@@ -24,8 +24,8 @@ export const PremiumHeader: React.FC<P> = ({ setIsOpen, plans }) => {
               onClick={() => handleButtonClick(plan.id.toString())}
               className={`py-2 px-4 w-[33%] rounded-lg  ${
                 activeButton === plan.id.toString()
-                  ? "bg-[--black-100] text-white"
-                  : "bg-white text-black"
+                  ? 'bg-[--black-100] text-white'
+                  : 'bg-white text-black'
               }`}
             >
               {plan.name}

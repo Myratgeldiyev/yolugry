@@ -1,27 +1,27 @@
-"use client";
-import { useDebounce } from "@/shared/hooks/useDebounce";
-import clsx from "clsx";
-import { useRouter } from "next/navigation";
-import React, { Suspense, useEffect, useRef, useState } from "react";
-import { Button } from "../button";
-import { Icon } from "../icon";
-import { MobileSearch } from "../mobile-search";
-import { DateInput } from "../date-input";
-import { Spinner } from "../spinner-loading";
-import { FromSearchModal } from "../main-search/from-search-modal";
-import { ToSearchModal } from "../main-search/to-search-modal";
+'use client';
+import { useDebounce } from '@/shared/hooks/useDebounce';
+import clsx from 'clsx';
+import { useRouter } from 'next/navigation';
+import React, { Suspense, useEffect, useRef, useState } from 'react';
+import { Button } from '../button';
+import { Icon } from '../icon';
+import { MobileSearch } from '../mobile-search';
+import { DateInput } from '../date-input';
+import { Spinner } from '../spinner-loading';
+import { FromSearchModal } from '../main-search/from-search-modal';
+import { ToSearchModal } from '../main-search/to-search-modal';
 
 interface P {
   className?: string;
 }
 
 export const SearchInput = ({ className }: P) => {
-  const [fromVal, setFromVal] = useState<string>("");
-  const [whereVal, setWhereVal] = useState<string>("");
-  const [fromCityValue, setfromCityValue] = useState<string>("");
-  const [toCityValue, setToCityValue] = useState<string>("");
-  const [dateVal, setDateVal] = useState<string>("");
-  const [formattedDateVal, setFormattedDateVal] = useState<string>("");
+  const [fromVal, setFromVal] = useState<string>('');
+  const [whereVal, setWhereVal] = useState<string>('');
+  const [fromCityValue, setfromCityValue] = useState<string>('');
+  const [toCityValue, setToCityValue] = useState<string>('');
+  const [dateVal, setDateVal] = useState<string>('');
+  const [formattedDateVal, setFormattedDateVal] = useState<string>('');
   const debounceFromVal = useDebounce(fromVal, 500);
   const debounceWhereVal = useDebounce(whereVal, 500);
   const [isOpenDate, setIsOpenDate] = useState<boolean>(false);
@@ -29,8 +29,8 @@ export const SearchInput = ({ className }: P) => {
   const [destinationModal, setDestinationModal] = useState<boolean>(false);
   const [isOpenPassenger, setIsOpenPassenger] = useState<boolean>(false);
   const [pasNum, setPasNum] = useState<number>(1);
-  const [addColor, setAddColor] = useState<string>("#01aff5");
-  const [minColor, setMinColor] = useState<string>("#6f8b90");
+  const [addColor, setAddColor] = useState<string>('#01aff5');
+  const [minColor, setMinColor] = useState<string>('#6f8b90');
 
   const cityRef = useRef<HTMLInputElement>(null);
   const destinationRef = useRef<HTMLInputElement>(null);
@@ -43,28 +43,28 @@ export const SearchInput = ({ className }: P) => {
     if (dateRef.current && !dateRef.current.contains(e.target as Node)) {
       setIsOpenDate(false);
     }
-    if (!(e.target as HTMLElement).closest(".city") && cityRef.current) {
+    if (!(e.target as HTMLElement).closest('.city') && cityRef.current) {
       setCityModal(false);
     }
     if (
-      !(e.target as HTMLElement).closest(".destination") &&
+      !(e.target as HTMLElement).closest('.destination') &&
       destinationRef.current
     ) {
       setDestinationModal(false);
     }
-    if (!(e.target as HTMLElement).closest(".passenger") && cityRef.current) {
+    if (!(e.target as HTMLElement).closest('.passenger') && cityRef.current) {
       setIsOpenPassenger(false);
     }
   };
 
   useEffect(() => {
     if (isOpenPassenger || isOpenDate) {
-      document.addEventListener("click", handleClickOutside);
+      document.addEventListener('click', handleClickOutside);
     } else {
-      document.removeEventListener("click", handleClickOutside);
+      document.removeEventListener('click', handleClickOutside);
     }
     return () => {
-      document.removeEventListener("click", handleClickOutside);
+      document.removeEventListener('click', handleClickOutside);
     };
   }, [isOpenPassenger, isOpenDate]);
 
@@ -87,11 +87,11 @@ export const SearchInput = ({ className }: P) => {
   const handleAddPasNum = () => {
     if (pasNum < 8) {
       setPasNum(pasNum + 1);
-      setMinColor("#01aff5");
+      setMinColor('#01aff5');
       if (pasNum + 1 === 8) {
-        setAddColor("#6f8b90");
+        setAddColor('#6f8b90');
       } else {
-        setAddColor("#01aff5");
+        setAddColor('#01aff5');
       }
     }
   };
@@ -100,12 +100,12 @@ export const SearchInput = ({ className }: P) => {
     if (pasNum > 1) {
       setPasNum(pasNum - 1);
       if (pasNum - 1 === 1) {
-        setMinColor("#6f8b90");
+        setMinColor('#6f8b90');
       } else if (pasNum < 1) {
-        setMinColor("#6f8b90");
+        setMinColor('#6f8b90');
       } else {
-        setMinColor("#01aff5");
-        setAddColor("#01aff5");
+        setMinColor('#01aff5');
+        setAddColor('#01aff5');
       }
     }
   };
@@ -113,7 +113,7 @@ export const SearchInput = ({ className }: P) => {
   const handleSearchTakenValue = () => {
     if (fromVal && whereVal && dateVal && pasNum) {
       replace(
-        `/search/trips?fn=${fromVal}&from_cityId=${fromCityValue}&tn=${whereVal}&to_cityId=${toCityValue}&db=${dateVal}&seats=${pasNum}`
+        `/search/trips?fn=${fromVal}&from_cityId=${fromCityValue}&tn=${whereVal}&to_cityId=${toCityValue}&db=${dateVal}&seats=${pasNum}`,
       );
       refresh();
     }
@@ -122,13 +122,13 @@ export const SearchInput = ({ className }: P) => {
   useEffect(() => {
     if (dateVal) {
       const date = new Date(dateVal);
-      const formattedDate = new Intl.DateTimeFormat("en-US", {
-        month: "long",
-        weekday: "long",
+      const formattedDate = new Intl.DateTimeFormat('en-US', {
+        month: 'long',
+        weekday: 'long',
       }).format(date);
       setFormattedDateVal(formattedDate);
     } else {
-      setFormattedDateVal("Today");
+      setFormattedDateVal('Today');
     }
   }, [dateVal]);
   return (
@@ -136,14 +136,14 @@ export const SearchInput = ({ className }: P) => {
       <Suspense fallback={<div>Loading...</div>}>
         <div
           className={clsx(
-            "hidden xlg:flex flex-col justify-center  xlg:flex-row items-center w-full xl:px-[160px] xlg:px-[20px] ll:px-[190px] left-0 right-0 absolute  z-10 bottom-[-85px] xlg:bottom-[-25px] px-8 justify-between",
-            className
+            'hidden xlg:flex flex-col justify-center  xlg:flex-row items-center w-full xl:px-[160px] xlg:px-[20px] ll:px-[190px] left-0 right-0 absolute  z-10 bottom-[-85px] xlg:bottom-[-25px] px-8 justify-between',
+            className,
           )}
         >
           <div className="flex flex-col max-h-[60px] self-center xlg:flex-row bg-white mx-auto rounded-2xl w-[80%] xlg:shadow-lg shadow-xl xlg:p-0 pt-3">
             <div
               className={clsx(
-                "flex gap-x-1 relative items-center px-4 xlg:px-2 w-full xlg:w-[30%] focus-within:bg-gray-200 border-b rounded-xl xl:!border-none xlg:pb-0 transition-all duration-200 xlg:ml-2 h-[56px] m-2 xlg:h-auto xl:rounded-tl-xl xl:rounded-bl-xl"
+                'flex gap-x-1 relative items-center px-4 xlg:px-2 w-full xlg:w-[30%] focus-within:bg-gray-200 border-b rounded-xl xl:!border-none xlg:pb-0 transition-all duration-200 xlg:ml-2 h-[56px] m-2 xlg:h-auto xl:rounded-tl-xl xl:rounded-bl-xl',
               )}
             >
               {isLoadingFrom ? (
@@ -204,7 +204,7 @@ export const SearchInput = ({ className }: P) => {
                 className="w-5 h-5"
               />
               <div className="text-[--green-100] font-semibold text-[16px]">
-                {formattedDateVal || "Today"}
+                {formattedDateVal || 'Today'}
               </div>
             </div>
             {isOpenDate && (
@@ -212,7 +212,7 @@ export const SearchInput = ({ className }: P) => {
                 <DateInput
                   setIsOpen={setIsOpenDate}
                   onDateSelect={(date) =>
-                    setDateVal(date ? date.toISOString().split("T")[0] : "")
+                    setDateVal(date ? date.toISOString().split('T')[0] : '')
                   }
                 />
               </div>

@@ -7,7 +7,7 @@ import {
   updateUserPartially,
   verifyDriverLicense,
   verifyPassword,
-} from "@/services/user/api";
+} from '@/services/user/api';
 import {
   IShowUser,
   IUserCarResponse,
@@ -15,8 +15,8 @@ import {
   IUserProfile,
   IVerifyLicence,
   IVerifyPassport,
-} from "@/services/user/interfaces";
-import { create } from "zustand";
+} from '@/services/user/interfaces';
+import { create } from 'zustand';
 
 interface UserState {
   getUser: () => Promise<IUserProfile>;
@@ -36,7 +36,7 @@ const useUserStore = create<UserState>((set) => ({
       const data = await getUser();
       return data;
     } catch (error) {
-      set({ error: "Error fetching user" });
+      set({ error: 'Error fetching user' });
       throw error;
     }
   },
@@ -45,7 +45,7 @@ const useUserStore = create<UserState>((set) => ({
       const data = await getUserProfile(id);
       return data;
     } catch (error) {
-      set({ error: "Error fetching" });
+      set({ error: 'Error fetching' });
       throw error;
     }
   },
@@ -54,7 +54,7 @@ const useUserStore = create<UserState>((set) => ({
       await updateUser(userData);
       set({ error: undefined });
     } catch (error) {
-      set({ error: "Error during update" });
+      set({ error: 'Error during update' });
       throw error;
     }
   },
@@ -63,7 +63,7 @@ const useUserStore = create<UserState>((set) => ({
       await updateUserPartially(userData);
       set({ error: undefined });
     } catch (error) {
-      set({ error: "Error during update" });
+      set({ error: 'Error during update' });
       throw error;
     }
   },
@@ -72,7 +72,7 @@ const useUserStore = create<UserState>((set) => ({
       const data = await getUserCars();
       return data;
     } catch (error) {
-      set({ error: "Error during fetch" });
+      set({ error: 'Error during fetch' });
       throw error;
     }
   },
@@ -81,7 +81,7 @@ const useUserStore = create<UserState>((set) => ({
       const data = await getUserCarById();
       return data;
     } catch (error) {
-      set({ error: "Error during fetch" });
+      set({ error: 'Error during fetch' });
       throw error;
     }
   },
@@ -90,7 +90,7 @@ const useUserStore = create<UserState>((set) => ({
       const response = await verifyPassword(data);
       return response;
     } catch (error) {
-      set({ error: "Error during vrify passport" });
+      set({ error: 'Error during vrify passport' });
       throw error;
     }
   },
@@ -99,7 +99,7 @@ const useUserStore = create<UserState>((set) => ({
       const response = await verifyDriverLicense(data);
       return response;
     } catch (error) {
-      set({ error: "Error during vrify passport" });
+      set({ error: 'Error during vrify passport' });
       throw error;
     }
   },

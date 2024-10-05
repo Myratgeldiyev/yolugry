@@ -1,8 +1,8 @@
-import { Container } from "@/shared/ui/container";
-import { Sidebar } from "@/widgets/sidebar";
-import Link from "next/link";
-import { Icon } from "../components/icon";
-import { GiftCard } from "./components/gift-card";
+import { Container } from '@/shared/ui/container';
+import { Sidebar } from '@/widgets/sidebar';
+import Link from 'next/link';
+import { Icon } from '../components/icon';
+import { GiftCard } from './components/gift-card';
 
 export default function GiftCardPage() {
   return (

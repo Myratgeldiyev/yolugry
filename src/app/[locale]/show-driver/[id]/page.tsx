@@ -1,8 +1,8 @@
-import { Icon } from "@/app/[locale]/components/icon";
-import { Container } from "@/shared/ui/container";
-import { Sidebar } from "@/widgets/sidebar";
-import Link from "next/link";
-import { ShowDriver } from "../components/show-driver";
+import { Icon } from '@/app/[locale]/components/icon';
+import { Container } from '@/shared/ui/container';
+import { Sidebar } from '@/widgets/sidebar';
+import Link from 'next/link';
+import { ShowDriver } from '../components/show-driver';
 
 export default function ShowDriverPage() {
   return (

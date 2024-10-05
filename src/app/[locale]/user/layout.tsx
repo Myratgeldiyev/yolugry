@@ -1,9 +1,9 @@
-"use client";
-import { Container } from "@/shared/ui/container";
-import { Sidebar } from "@/widgets/sidebar";
-import { useRouter } from "next/navigation";
-import { ReactNode } from "react";
-import { Icon } from "../components/icon";
+'use client';
+import { Container } from '@/shared/ui/container';
+import { Sidebar } from '@/widgets/sidebar';
+import { useRouter } from 'next/navigation';
+import { ReactNode } from 'react';
+import { Icon } from '../components/icon';
 
 interface P {
   children: ReactNode;

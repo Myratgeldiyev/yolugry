@@ -1,108 +1,108 @@
-import { FC } from "react";
+import { FC } from 'react';
 
 interface P {
   type:
-    | "assistant"
-    | "safe"
-    | "play"
-    | "pause"
-    | "moon"
-    | "sun"
-    | "insta"
-    | "tiktok"
-    | "add link"
-    | "mail"
-    | "alemTv"
-    | "info"
-    | "burger"
-    | "search"
-    | "add circle"
-    | "min circle"
-    | "arrow-down"
-    | "arrow-right"
-    | "circle-fill"
-    | "calendar"
-    | "database"
-    | "passport"
-    | "narrow-right"
-    | "insta"
-    | "time"
-    | "sms"
-    | "car"
-    | "safety"
-    | "user"
-    | "message"
-    | "logout"
-    | "bank"
-    | "close"
-    | "circle"
-    | "select-circle"
-    | "walk"
-    | "timer-sand"
-    | "check-fill"
-    | "square"
-    | "car-side"
-    | "star"
-    | "star-fill"
-    | "notification"
-    | "thunder"
-    | "checked"
-    | "closed-circle"
-    | "search-calendar"
-    | "location"
-    | "edit"
-    | "bell"
-    | "users"
-    | "camera"
-    | "logo"
-    | "wayto"
-    | "send"
-    | "menu"
-    | "filtering"
-    | "halkbank"
-    | "senagat"
-    | "rysgal"
-    | "pre-star"
-    | "desk-way"
-    | "p-way"
-    | "bin"
-    | "gift-card"
-    | "driver-license"
-    | "new-arrow"
-    | "check-upload"
-    | "download"
-    | "pending-driver"
-    | "verified-driver"
-    | "rejected-driver"
-    | "history"
-    | "premium-user"
-    | "warning-logut"
-    | "error-warning"
-    | "cancel-trip"
-    | "verify-trip"
-    | "full-trip"
-    | "completed-trip"
-    | "req-calendar"
-    | "language"
-    | "tm-flag"
-    | "ru-flag"
-    | "en-flag"
-    | "back-arrow"
-    | "pag-arrows"
-    | "pag-arrow-back"
-    | "add-photo"
-    | "lang-circle"
-    | "circles"
-    | "change"
+    | 'assistant'
+    | 'safe'
+    | 'play'
+    | 'pause'
+    | 'moon'
+    | 'sun'
+    | 'insta'
+    | 'tiktok'
+    | 'add link'
+    | 'mail'
+    | 'alemTv'
+    | 'info'
+    | 'burger'
+    | 'search'
+    | 'add circle'
+    | 'min circle'
+    | 'arrow-down'
+    | 'arrow-right'
+    | 'circle-fill'
+    | 'calendar'
+    | 'database'
+    | 'passport'
+    | 'narrow-right'
+    | 'insta'
+    | 'time'
+    | 'sms'
+    | 'car'
+    | 'safety'
+    | 'user'
+    | 'message'
+    | 'logout'
+    | 'bank'
+    | 'close'
+    | 'circle'
+    | 'select-circle'
+    | 'walk'
+    | 'timer-sand'
+    | 'check-fill'
+    | 'square'
+    | 'car-side'
+    | 'star'
+    | 'star-fill'
+    | 'notification'
+    | 'thunder'
+    | 'checked'
+    | 'closed-circle'
+    | 'search-calendar'
+    | 'location'
+    | 'edit'
+    | 'bell'
+    | 'users'
+    | 'camera'
+    | 'logo'
+    | 'wayto'
+    | 'send'
+    | 'menu'
+    | 'filtering'
+    | 'halkbank'
+    | 'senagat'
+    | 'rysgal'
+    | 'pre-star'
+    | 'desk-way'
+    | 'p-way'
+    | 'bin'
+    | 'gift-card'
+    | 'driver-license'
+    | 'new-arrow'
+    | 'check-upload'
+    | 'download'
+    | 'pending-driver'
+    | 'verified-driver'
+    | 'rejected-driver'
+    | 'history'
+    | 'premium-user'
+    | 'warning-logut'
+    | 'error-warning'
+    | 'cancel-trip'
+    | 'verify-trip'
+    | 'full-trip'
+    | 'completed-trip'
+    | 'req-calendar'
+    | 'language'
+    | 'tm-flag'
+    | 'ru-flag'
+    | 'en-flag'
+    | 'back-arrow'
+    | 'pag-arrows'
+    | 'pag-arrow-back'
+    | 'add-photo'
+    | 'lang-circle'
+    | 'circles'
+    | 'change'
     | string;
   color?: string;
   className?: string;
 }
 
-export const Icon: FC<P> = ({ type, color = "#054751", className }) => {
+export const Icon: FC<P> = ({ type, color = '#054751', className }) => {
   return (
     <>
-      {type === "change" && (
+      {type === 'change' && (
         <svg
           width="14"
           height="18"
@@ -117,7 +117,7 @@ export const Icon: FC<P> = ({ type, color = "#054751", className }) => {
           />
         </svg>
       )}
-      {type === "circles" && (
+      {type === 'circles' && (
         <svg
           width="20"
           height="20"
@@ -181,7 +181,7 @@ export const Icon: FC<P> = ({ type, color = "#054751", className }) => {
           </defs>
         </svg>
       )}
-      {type === "lang-circle" && (
+      {type === 'lang-circle' && (
         <svg
           width="20"
           height="20"
@@ -317,7 +317,7 @@ export const Icon: FC<P> = ({ type, color = "#054751", className }) => {
           </defs>
         </svg>
       )}
-      {type === "add-photo" && (
+      {type === 'add-photo' && (
         <svg
           width="16"
           height="14"
@@ -333,7 +333,7 @@ export const Icon: FC<P> = ({ type, color = "#054751", className }) => {
           />
         </svg>
       )}
-      {type === "pag-arrow-back" && (
+      {type === 'pag-arrow-back' && (
         <svg
           width="6"
           height="10"
@@ -348,7 +348,7 @@ export const Icon: FC<P> = ({ type, color = "#054751", className }) => {
           />
         </svg>
       )}
-      {type === "pag-arrows" && (
+      {type === 'pag-arrows' && (
         <svg
           width="10"
           height="10"
@@ -363,7 +363,7 @@ export const Icon: FC<P> = ({ type, color = "#054751", className }) => {
           />
         </svg>
       )}
-      {type === "back-arrow" && (
+      {type === 'back-arrow' && (
         <svg
           width="18"
           height="18"
@@ -378,7 +378,7 @@ export const Icon: FC<P> = ({ type, color = "#054751", className }) => {
           />
         </svg>
       )}
-      {type === "en-flag" && (
+      {type === 'en-flag' && (
         <svg
           width="22"
           height="16"
@@ -434,7 +434,7 @@ export const Icon: FC<P> = ({ type, color = "#054751", className }) => {
           </defs>
         </svg>
       )}
-      {type === "ru-flag" && (
+      {type === 'ru-flag' && (
         <svg
           width="22"
           height="16"
@@ -455,7 +455,7 @@ export const Icon: FC<P> = ({ type, color = "#054751", className }) => {
           </defs>
         </svg>
       )}
-      {type === "tm-flag" && (
+      {type === 'tm-flag' && (
         <svg
           width="22"
           height="16"
@@ -656,7 +656,7 @@ export const Icon: FC<P> = ({ type, color = "#054751", className }) => {
           />
         </svg>
       )}
-      {type === "language" && (
+      {type === 'language' && (
         <svg
           width="20"
           height="20"
@@ -672,7 +672,7 @@ export const Icon: FC<P> = ({ type, color = "#054751", className }) => {
           />
         </svg>
       )}
-      {type === "req-calendar" && (
+      {type === 'req-calendar' && (
         <svg
           width="12"
           height="13"
@@ -687,7 +687,7 @@ export const Icon: FC<P> = ({ type, color = "#054751", className }) => {
           />
         </svg>
       )}
-      {type === "completed-trip" && (
+      {type === 'completed-trip' && (
         <svg
           width="12"
           height="12"
@@ -706,7 +706,7 @@ export const Icon: FC<P> = ({ type, color = "#054751", className }) => {
           />
         </svg>
       )}
-      {type === "full-trip" && (
+      {type === 'full-trip' && (
         <svg
           width="10"
           height="10"
@@ -721,7 +721,7 @@ export const Icon: FC<P> = ({ type, color = "#054751", className }) => {
           />
         </svg>
       )}
-      {type === "verify-trip" && (
+      {type === 'verify-trip' && (
         <svg
           width="10"
           height="10"
@@ -736,7 +736,7 @@ export const Icon: FC<P> = ({ type, color = "#054751", className }) => {
           />
         </svg>
       )}
-      {type === "cancel-trip" && (
+      {type === 'cancel-trip' && (
         <svg
           width="10"
           height="10"
@@ -751,7 +751,7 @@ export const Icon: FC<P> = ({ type, color = "#054751", className }) => {
           />
         </svg>
       )}
-      {type === "error-warning" && (
+      {type === 'error-warning' && (
         <svg
           viewBox="0 0 24 24"
           fill={color}
@@ -763,7 +763,7 @@ export const Icon: FC<P> = ({ type, color = "#054751", className }) => {
           <path d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10zm0-2a8 8 0 100-16 8 8 0 000 16zm-1-5h2v2h-2v-2zm0-8h2v6h-2V7z" />
         </svg>
       )}
-      {type === "warning-logout" && (
+      {type === 'warning-logout' && (
         <svg
           width="66"
           height="61"
@@ -791,7 +791,7 @@ export const Icon: FC<P> = ({ type, color = "#054751", className }) => {
           </defs>
         </svg>
       )}
-      {type === "premium-user" && (
+      {type === 'premium-user' && (
         <svg
           width="24"
           height="22"
@@ -806,7 +806,7 @@ export const Icon: FC<P> = ({ type, color = "#054751", className }) => {
           />
         </svg>
       )}
-      {type === "history" && (
+      {type === 'history' && (
         <svg
           width="21"
           height="18"
@@ -821,7 +821,7 @@ export const Icon: FC<P> = ({ type, color = "#054751", className }) => {
           />
         </svg>
       )}
-      {type === "filter" && (
+      {type === 'filter' && (
         <svg
           width="14"
           height="10"
@@ -836,7 +836,7 @@ export const Icon: FC<P> = ({ type, color = "#054751", className }) => {
           />
         </svg>
       )}
-      {type === "rejected-driver" && (
+      {type === 'rejected-driver' && (
         <svg
           width="116"
           height="116"
@@ -946,7 +946,7 @@ export const Icon: FC<P> = ({ type, color = "#054751", className }) => {
           </defs>
         </svg>
       )}
-      {type === "verified-driver" && (
+      {type === 'verified-driver' && (
         <svg
           width="116"
           height="116"
@@ -1056,7 +1056,7 @@ export const Icon: FC<P> = ({ type, color = "#054751", className }) => {
           </defs>
         </svg>
       )}
-      {type === "pending-driver" && (
+      {type === 'pending-driver' && (
         <svg
           width="116"
           height="116"
@@ -1166,7 +1166,7 @@ export const Icon: FC<P> = ({ type, color = "#054751", className }) => {
           </defs>
         </svg>
       )}
-      {type === "download" && (
+      {type === 'download' && (
         <svg
           width="20"
           height="18"
@@ -1182,7 +1182,7 @@ export const Icon: FC<P> = ({ type, color = "#054751", className }) => {
           />
         </svg>
       )}
-      {type === "check-upload" && (
+      {type === 'check-upload' && (
         <svg
           width="24"
           height="24"
@@ -1201,7 +1201,7 @@ export const Icon: FC<P> = ({ type, color = "#054751", className }) => {
           />
         </svg>
       )}
-      {type === "new-arrow" && (
+      {type === 'new-arrow' && (
         <svg
           width="27"
           height="27"
@@ -1217,7 +1217,7 @@ export const Icon: FC<P> = ({ type, color = "#054751", className }) => {
           />
         </svg>
       )}
-      {type === "driver-license" && (
+      {type === 'driver-license' && (
         <svg
           width="18"
           height="18"
@@ -1232,7 +1232,7 @@ export const Icon: FC<P> = ({ type, color = "#054751", className }) => {
           />
         </svg>
       )}
-      {type === "bin" && (
+      {type === 'bin' && (
         <svg
           fill={color}
           viewBox="0 0 16 16"
@@ -1243,7 +1243,7 @@ export const Icon: FC<P> = ({ type, color = "#054751", className }) => {
           <path d="M6.5 1h3a.5.5 0 01.5.5v1H6v-1a.5.5 0 01.5-.5zM11 2.5v-1A1.5 1.5 0 009.5 0h-3A1.5 1.5 0 005 1.5v1H2.506a.58.58 0 00-.01 0H1.5a.5.5 0 000 1h.538l.853 10.66A2 2 0 004.885 16h6.23a2 2 0 001.994-1.84l.853-10.66h.538a.5.5 0 000-1h-.995a.59.59 0 00-.01 0H11zm1.958 1l-.846 10.58a1 1 0 01-.997.92h-6.23a1 1 0 01-.997-.92L3.042 3.5h9.916zm-7.487 1a.5.5 0 01.528.47l.5 8.5a.5.5 0 01-.998.06L5 5.03a.5.5 0 01.47-.53zm5.058 0a.5.5 0 01.47.53l-.5 8.5a.5.5 0 11-.998-.06l.5-8.5a.5.5 0 01.528-.47zM8 4.5a.5.5 0 01.5.5v8.5a.5.5 0 01-1 0V5a.5.5 0 01.5-.5z" />
         </svg>
       )}
-      {type === "gift-card" && (
+      {type === 'gift-card' && (
         <svg
           className={className}
           fill={color}
@@ -1255,7 +1255,7 @@ export const Icon: FC<P> = ({ type, color = "#054751", className }) => {
           <path d="M2 10a1 1 0 011-1h1a1 1 0 011 1v1a1 1 0 01-1 1H3a1 1 0 01-1-1v-1z" />
         </svg>
       )}
-      {type === "star" && (
+      {type === 'star' && (
         <svg
           viewBox="0 0 512 512"
           fill="currentColor"
@@ -1272,7 +1272,7 @@ export const Icon: FC<P> = ({ type, color = "#054751", className }) => {
           />
         </svg>
       )}
-      {type === "p-way" && (
+      {type === 'p-way' && (
         <svg
           width="10"
           height="40"
@@ -1302,7 +1302,7 @@ export const Icon: FC<P> = ({ type, color = "#054751", className }) => {
           />
         </svg>
       )}
-      {type === "desk-way" && (
+      {type === 'desk-way' && (
         <svg
           width="12"
           height="48"
@@ -1326,7 +1326,7 @@ export const Icon: FC<P> = ({ type, color = "#054751", className }) => {
           />
         </svg>
       )}
-      {type === "pre-star" && (
+      {type === 'pre-star' && (
         <svg
           width="29"
           height="28"
@@ -1341,7 +1341,7 @@ export const Icon: FC<P> = ({ type, color = "#054751", className }) => {
           />
         </svg>
       )}
-      {type === "senagat" && (
+      {type === 'senagat' && (
         <svg
           width="30"
           height="30"
@@ -1353,7 +1353,7 @@ export const Icon: FC<P> = ({ type, color = "#054751", className }) => {
           <rect width="30" height="30" fill="url(#pattern0_203_1443)" />
         </svg>
       )}
-      {type === "halkbank" && (
+      {type === 'halkbank' && (
         <svg
           width="28"
           height="13"
@@ -1404,7 +1404,7 @@ export const Icon: FC<P> = ({ type, color = "#054751", className }) => {
           />
         </svg>
       )}
-      {type === "filtering" && (
+      {type === 'filtering' && (
         <svg
           viewBox="0 0 21 21"
           fill="none"
@@ -1423,7 +1423,7 @@ export const Icon: FC<P> = ({ type, color = "#054751", className }) => {
           </g>
         </svg>
       )}
-      {type === "send" && (
+      {type === 'send' && (
         <svg
           viewBox="0 0 512 512"
           fill={color}
@@ -1434,7 +1434,7 @@ export const Icon: FC<P> = ({ type, color = "#054751", className }) => {
           <path d="M476.59 227.05l-.16-.07L49.35 49.84A23.56 23.56 0 0027.14 52 24.65 24.65 0 0016 72.59v113.29a24 24 0 0019.52 23.57l232.93 43.07a4 4 0 010 7.86L35.53 303.45A24 24 0 0016 327v113.31A23.57 23.57 0 0026.59 460a23.94 23.94 0 0013.22 4 24.55 24.55 0 009.52-1.93L476.4 285.94l.19-.09a32 32 0 000-58.8z" />
         </svg>
       )}
-      {type === "menu" && (
+      {type === 'menu' && (
         <svg
           viewBox="0 0 21 21"
           fill={color}
@@ -1449,7 +1449,7 @@ export const Icon: FC<P> = ({ type, color = "#054751", className }) => {
           </g>
         </svg>
       )}
-      {type === "wayto" && (
+      {type === 'wayto' && (
         <svg
           width="24"
           height="24"
@@ -1474,7 +1474,7 @@ export const Icon: FC<P> = ({ type, color = "#054751", className }) => {
           />
         </svg>
       )}
-      {type === "logo" && (
+      {type === 'logo' && (
         <svg
           className={className}
           width="186"
@@ -1497,7 +1497,7 @@ export const Icon: FC<P> = ({ type, color = "#054751", className }) => {
           />
         </svg>
       )}
-      {type === "camera" && (
+      {type === 'camera' && (
         <svg
           fill={color}
           viewBox="0 0 16 16"
@@ -1509,7 +1509,7 @@ export const Icon: FC<P> = ({ type, color = "#054751", className }) => {
           <path d="M8 11a2.5 2.5 0 110-5 2.5 2.5 0 010 5zm0 1a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM3 6.5a.5.5 0 11-1 0 .5.5 0 011 0z" />
         </svg>
       )}
-      {type === "users" && (
+      {type === 'users' && (
         <svg
           viewBox="0 0 640 512"
           fill={color}
@@ -1520,7 +1520,7 @@ export const Icon: FC<P> = ({ type, color = "#054751", className }) => {
           <path d="M211.2 96c0-35.3-28.7-64-64-64s-64 28.7-64 64 28.7 64 64 64 64-28.7 64-64zM32 256c0 17.7 14.3 32 32 32h85.6c10.1-39.4 38.6-71.5 75.8-86.6-9.7-6-21.2-9.4-33.4-9.4H96c-35.3 0-64 28.7-64 64zm461.6 32H576c17.7 0 32-14.3 32-32 0-35.3-28.7-64-64-64h-96c-11.7 0-22.7 3.1-32.1 8.6 38.1 14.8 67.4 47.3 77.7 87.4zm-102.4-61.6c-6.9-1.6-14.2-2.4-21.6-2.4h-96c-8.5 0-16.7 1.1-24.5 3.1-30.8 8.1-55.6 31.1-66.1 60.9-3.5 10-5.5 20.8-5.5 32 0 17.7 14.3 32 32 32h224c17.7 0 32-14.3 32-32 0-11.2-1.9-22-5.5-32-10.8-30.7-36.8-54.2-68.9-61.6zM563.2 96c0-35.3-28.7-64-64-64s-64 28.7-64 64 28.7 64 64 64 64-28.7 64-64zm-241.6 96c44.2 0 80-35.8 80-80s-35.8-80-80-80-80 35.8-80 80 35.8 80 80 80zM32 416c-17.7 0-32 14.3-32 32s14.3 32 32 32h576c17.7 0 32-14.3 32-32s-14.3-32-32-32H32z" />
         </svg>
       )}
-      {type === "bell" && (
+      {type === 'bell' && (
         <svg
           viewBox="0 0 512 512"
           fill={color}
@@ -1531,7 +1531,7 @@ export const Icon: FC<P> = ({ type, color = "#054751", className }) => {
           <path d="M440.08 341.31c-1.66-2-3.29-4-4.89-5.93-22-26.61-35.31-42.67-35.31-118 0-39-9.33-71-27.72-95-13.56-17.73-31.89-31.18-56.05-41.12a3 3 0 01-.82-.67C306.6 51.49 282.82 32 256 32s-50.59 19.49-59.28 48.56a3.13 3.13 0 01-.81.65c-56.38 23.21-83.78 67.74-83.78 136.14 0 75.36-13.29 91.42-35.31 118-1.6 1.93-3.23 3.89-4.89 5.93a35.16 35.16 0 00-4.65 37.62c6.17 13 19.32 21.07 34.33 21.07H410.5c14.94 0 28-8.06 34.19-21a35.17 35.17 0 00-4.61-37.66zM256 480a80.06 80.06 0 0070.44-42.13 4 4 0 00-3.54-5.87H189.12a4 4 0 00-3.55 5.87A80.06 80.06 0 00256 480z" />
         </svg>
       )}
-      {type === "edit" && (
+      {type === 'edit' && (
         <svg
           viewBox="0 0 512 512"
           fill={color}
@@ -1549,7 +1549,7 @@ export const Icon: FC<P> = ({ type, color = "#054751", className }) => {
           />
         </svg>
       )}
-      {type === "search-calendar" && (
+      {type === 'search-calendar' && (
         <svg
           width="24"
           height="24"
@@ -1568,7 +1568,7 @@ export const Icon: FC<P> = ({ type, color = "#054751", className }) => {
           />
         </svg>
       )}
-      {type === "location" && (
+      {type === 'location' && (
         <svg
           viewBox="0 0 384 512"
           fill={color}
@@ -1579,7 +1579,7 @@ export const Icon: FC<P> = ({ type, color = "#054751", className }) => {
           <path d="M215.7 499.2C267 435 384 279.4 384 192 384 86 298 0 192 0S0 86 0 192c0 87.4 117 243 168.3 307.2 12.3 15.3 35.1 15.3 47.4 0zM192 256c-35.3 0-64-28.7-64-64s28.7-64 64-64 64 28.7 64 64-28.7 64-64 64z" />
         </svg>
       )}
-      {type === "closed-circle" && (
+      {type === 'closed-circle' && (
         <svg
           viewBox="0 0 1024 1024"
           fill={color}
@@ -1591,7 +1591,7 @@ export const Icon: FC<P> = ({ type, color = "#054751", className }) => {
           <path d="M512 65C264.6 65 64 265.6 64 513s200.6 448 448 448 448-200.6 448-448S759.4 65 512 65zm0 820c-205.4 0-372-166.6-372-372s166.6-372 372-372 372 166.6 372 372-166.6 372-372 372z" />
         </svg>
       )}
-      {type === "checked" && (
+      {type === 'checked' && (
         <svg
           fill={color}
           viewBox="0 0 16 16"
@@ -1603,7 +1603,7 @@ export const Icon: FC<P> = ({ type, color = "#054751", className }) => {
           <path d="M10.97 4.97a.235.235 0 00-.02.022L7.477 9.417 5.384 7.323a.75.75 0 00-1.06 1.06L6.97 11.03a.75.75 0 001.079-.02l3.992-4.99a.75.75 0 00-1.071-1.05z" />
         </svg>
       )}
-      {type === "thunder" && (
+      {type === 'thunder' && (
         <svg
           width="8"
           height="10"
@@ -1618,7 +1618,7 @@ export const Icon: FC<P> = ({ type, color = "#054751", className }) => {
           />
         </svg>
       )}
-      {type === "notification" && (
+      {type === 'notification' && (
         <svg
           viewBox="0 0 512 512"
           fill={color}
@@ -1644,7 +1644,7 @@ export const Icon: FC<P> = ({ type, color = "#054751", className }) => {
           />
         </svg>
       )}
-      {type === "star-fill" && (
+      {type === 'star-fill' && (
         <svg
           fill={color}
           viewBox="0 0 16 16"
@@ -1655,7 +1655,7 @@ export const Icon: FC<P> = ({ type, color = "#054751", className }) => {
           <path d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z" />
         </svg>
       )}
-      {type === "car-side" && (
+      {type === 'car-side' && (
         <svg
           viewBox="0 0 640 512"
           fill={color}
@@ -1666,7 +1666,7 @@ export const Icon: FC<P> = ({ type, color = "#054751", className }) => {
           <path d="M171.3 96H224v96H111.3l30.4-75.9C146.5 104 158.2 96 171.3 96zM272 192V96h81.2c9.7 0 18.9 4.4 25 12l67.2 84H272zm256.2 1l-100-125c-18.2-22.8-45.8-36-75-36H171.3C132 32 96.7 55.9 82.2 92.3L40.6 196.4C16.8 205.8 0 228.9 0 256v112c0 17.7 14.3 32 32 32h33.3c7.6 45.4 47.1 80 94.7 80s87.1-34.6 94.7-80h130.6c7.6 45.4 47.1 80 94.7 80s87.1-34.6 94.7-80H608c17.7 0 32-14.3 32-32v-48c0-65.2-48.8-119-111.8-127zm-2.9 207c-6.6 18.6-24.4 32-45.3 32s-38.7-13.4-45.3-32c-1.8-5-2.7-10.4-2.7-16 0-26.5 21.5-48 48-48s48 21.5 48 48c0 5.6-1 11-2.7 16zM160 432c-20.9 0-38.7-13.4-45.3-32-1.8-5-2.7-10.4-2.7-16 0-26.5 21.5-48 48-48s48 21.5 48 48c0 5.6-1 11-2.7 16-6.6 18.6-24.4 32-45.3 32z" />
         </svg>
       )}
-      {type === "square" && (
+      {type === 'square' && (
         <svg
           fill={color}
           viewBox="0 0 16 16"
@@ -1677,7 +1677,7 @@ export const Icon: FC<P> = ({ type, color = "#054751", className }) => {
           <path d="M14 1a1 1 0 011 1v12a1 1 0 01-1 1H2a1 1 0 01-1-1V2a1 1 0 011-1h12zM2 0a2 2 0 00-2 2v12a2 2 0 002 2h12a2 2 0 002-2V2a2 2 0 00-2-2H2z" />
         </svg>
       )}
-      {type === "check-fill" && (
+      {type === 'check-fill' && (
         <svg
           fill={color}
           viewBox="0 0 16 16"
@@ -1688,12 +1688,12 @@ export const Icon: FC<P> = ({ type, color = "#054751", className }) => {
           <path d="M2 0a2 2 0 00-2 2v12a2 2 0 002 2h12a2 2 0 002-2V2a2 2 0 00-2-2H2zm10.03 4.97a.75.75 0 01.011 1.05l-3.992 4.99a.75.75 0 01-1.08.02L4.324 8.384a.75.75 0 111.06-1.06l2.094 2.093 3.473-4.425a.75.75 0 011.08-.022z" />
         </svg>
       )}
-      {type === "timer-sand" && (
+      {type === 'timer-sand' && (
         <svg viewBox="0 0 24 24" fill={color} height="28" width="28">
           <path d="M18 22H6v-6l4-4-4-4V2h12v6l-4 4 4 4M8 7.5l4 4 4-4V4H8m4 8.5l-4 4V20h8v-3.5M14 18h-4v-.8l2-2 2 2z" />
         </svg>
       )}
-      {type === "walk" && (
+      {type === 'walk' && (
         <svg
           viewBox="0 0 24 24"
           fill={color}
@@ -1705,7 +1705,7 @@ export const Icon: FC<P> = ({ type, color = "#054751", className }) => {
           <path d="M13.978 12.27c.245.368.611.647 1.031.787l2.675.892.633-1.896-2.675-.892-1.663-2.495a2.016 2.016 0 00-.769-.679l-1.434-.717a1.989 1.989 0 00-1.378-.149l-3.193.797a2.002 2.002 0 00-1.306 1.046l-1.794 3.589 1.789.895 1.794-3.589 2.223-.556-1.804 8.346-3.674 2.527 1.133 1.648 3.675-2.528c.421-.29.713-.725.82-1.225l.517-2.388 2.517 1.888.925 4.625 1.961-.393-.925-4.627a2 2 0 00-.762-1.206l-2.171-1.628.647-3.885 1.208 1.813z" />
         </svg>
       )}
-      {type === "circle" && (
+      {type === 'circle' && (
         <svg
           fill={color}
           viewBox="0 0 16 16"
@@ -1716,7 +1716,7 @@ export const Icon: FC<P> = ({ type, color = "#054751", className }) => {
           <path d="M8 15A7 7 0 118 1a7 7 0 010 14zm0 1A8 8 0 108 0a8 8 0 000 16z" />
         </svg>
       )}
-      {type === "select-circle" && (
+      {type === 'select-circle' && (
         <svg
           fill={color}
           viewBox="0 0 16 16"
@@ -1728,7 +1728,7 @@ export const Icon: FC<P> = ({ type, color = "#054751", className }) => {
           <path d="M11 8a3 3 0 11-6 0 3 3 0 016 0z" />
         </svg>
       )}
-      {type === "close" && (
+      {type === 'close' && (
         <svg
           viewBox="0 0 512 512"
           fill={color}
@@ -1739,7 +1739,7 @@ export const Icon: FC<P> = ({ type, color = "#054751", className }) => {
           <path d="M289.94 256l95-95A24 24 0 00351 127l-95 95-95-95a24 24 0 00-34 34l95 95-95 95a24 24 0 1034 34l95-95 95 95a24 24 0 0034-34z" />
         </svg>
       )}
-      {type === "logout" && (
+      {type === 'logout' && (
         <svg
           viewBox="0 0 900 1000"
           fill={color}
@@ -1750,7 +1750,7 @@ export const Icon: FC<P> = ({ type, color = "#054751", className }) => {
           <path d="M502 850V750h98v100c0 26.667-9.667 50-29 70s-43 30-71 30H100c-26.667 0-50-10-70-30S0 876.667 0 850V150c0-28 10-51.667 30-71s43.333-29 70-29h400c28 0 51.667 9.667 71 29s29 43 29 71v150h-98V150H100v700h402m398-326L702 720V600H252V450h450V330l198 194" />
         </svg>
       )}
-      {type === "bank" && (
+      {type === 'bank' && (
         <svg
           viewBox="0 0 24 24"
           fill={color}
@@ -1761,7 +1761,7 @@ export const Icon: FC<P> = ({ type, color = "#054751", className }) => {
           <path d="M16 12c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5m5.45 5.6c-.39-.4-.88-.6-1.45-.6h-7l-2.08-.73.33-.94L13 16h2.8c.35 0 .63-.14.86-.37s.34-.51.34-.82c0-.54-.26-.91-.78-1.12L8.95 11H7v9l7 2 8.03-3c.01-.53-.19-1-.58-1.4M5 11H.984v11H5V11z" />
         </svg>
       )}
-      {type === "message" && (
+      {type === 'message' && (
         <svg
           viewBox="0 0 24 24"
           fill={color}
@@ -1773,13 +1773,13 @@ export const Icon: FC<P> = ({ type, color = "#054751", className }) => {
         </svg>
       )}
 
-      {type === "safety" && (
+      {type === 'safety' && (
         <svg viewBox="0 0 1024 1024" fill={color} height="46" width="46">
           <path d="M512 64L128 192v384c0 212.1 171.9 384 384 384s384-171.9 384-384V192L512 64zm312 512c0 172.3-139.7 312-312 312S200 748.3 200 576V246l312-110 312 110v330z" />
           <path d="M378.4 475.1a35.91 35.91 0 00-50.9 0 35.91 35.91 0 000 50.9l129.4 129.4 2.1 2.1a33.98 33.98 0 0048.1 0L730.6 434a33.98 33.98 0 000-48.1l-2.8-2.8a33.98 33.98 0 00-48.1 0L483 579.7 378.4 475.1z" />
         </svg>
       )}
-      {type === "car" && (
+      {type === 'car' && (
         <svg
           viewBox="0 0 1024 1024"
           fill={color}
@@ -1790,12 +1790,12 @@ export const Icon: FC<P> = ({ type, color = "#054751", className }) => {
           <path d="M380 704h264c4.4 0 8-3.6 8-8v-84c0-4.4-3.6-8-8-8h-40c-4.4 0-8 3.6-8 8v36H428v-36c0-4.4-3.6-8-8-8h-40c-4.4 0-8 3.6-8 8v84c0 4.4 3.6 8 8 8zm340-123a40 40 0 1080 0 40 40 0 10-80 0zm239-167.6L935.3 372a8 8 0 00-10.9-2.9l-50.7 29.6-78.3-216.2a63.9 63.9 0 00-60.9-44.4H301.2c-34.7 0-65.5 22.4-76.2 55.5l-74.6 205.2-50.8-29.6a8 8 0 00-10.9 2.9L65 413.4c-2.2 3.8-.9 8.6 2.9 10.8l60.4 35.2-14.5 40c-1.2 3.2-1.8 6.6-1.8 10v348.2c0 15.7 11.8 28.4 26.3 28.4h67.6c12.3 0 23-9.3 25.6-22.3l7.7-37.7h545.6l7.7 37.7c2.7 13 13.3 22.3 25.6 22.3h67.6c14.5 0 26.3-12.7 26.3-28.4V509.4c0-3.4-.6-6.8-1.8-10l-14.5-40 60.3-35.2a8 8 0 003-10.8zM840 517v237H184V517l15.6-43h624.8l15.6 43zM292.7 218.1l.5-1.3.4-1.3c1.1-3.3 4.1-5.5 7.6-5.5h427.6l75.4 208H220l72.7-199.9zM224 581a40 40 0 1080 0 40 40 0 10-80 0z" />
         </svg>
       )}
-      {type === "sms" && (
+      {type === 'sms' && (
         <svg viewBox="0 0 24 24" fill={color} height="46" width="46">
           <path d="M12 2C6.486 2 2 5.589 2 10c0 2.908 1.898 5.516 5 6.934V22l5.34-4.005C17.697 17.852 22 14.32 22 10c0-4.411-4.486-8-10-8zm0 14h-.333L9 18v-2.417l-.641-.247C5.67 14.301 4 12.256 4 10c0-3.309 3.589-6 8-6s8 2.691 8 6-3.589 6-8 6z" />
         </svg>
       )}
-      {type == "time" && (
+      {type == 'time' && (
         <svg
           viewBox="0 0 24 24"
           fill={color}
@@ -1807,7 +1807,7 @@ export const Icon: FC<P> = ({ type, color = "#054751", className }) => {
           <path d="M13 7h-2v5.414l3.293 3.293 1.414-1.414L13 11.586z" />
         </svg>
       )}
-      {type === "insta" && (
+      {type === 'insta' && (
         <svg
           viewBox="0 0 24 24"
           fill={color}
@@ -1820,7 +1820,7 @@ export const Icon: FC<P> = ({ type, color = "#054751", className }) => {
           <path d="M20.533 6.111A4.605 4.605 0 0017.9 3.479a6.606 6.606 0 00-2.186-.42c-.963-.042-1.268-.054-3.71-.054s-2.755 0-3.71.054a6.554 6.554 0 00-2.184.42 4.6 4.6 0 00-2.633 2.632 6.585 6.585 0 00-.419 2.186c-.043.962-.056 1.267-.056 3.71 0 2.442 0 2.753.056 3.71.015.748.156 1.486.419 2.187a4.61 4.61 0 002.634 2.632 6.584 6.584 0 002.185.45c.963.042 1.268.055 3.71.055s2.755 0 3.71-.055a6.615 6.615 0 002.186-.419 4.613 4.613 0 002.633-2.633c.263-.7.404-1.438.419-2.186.043-.962.056-1.267.056-3.71s0-2.753-.056-3.71a6.581 6.581 0 00-.421-2.217zm-1.218 9.532a5.043 5.043 0 01-.311 1.688 2.987 2.987 0 01-1.712 1.711 4.985 4.985 0 01-1.67.311c-.95.044-1.218.055-3.654.055-2.438 0-2.687 0-3.655-.055a4.96 4.96 0 01-1.669-.311 2.985 2.985 0 01-1.719-1.711 5.08 5.08 0 01-.311-1.669c-.043-.95-.053-1.218-.053-3.654 0-2.437 0-2.686.053-3.655a5.038 5.038 0 01.311-1.687c.305-.789.93-1.41 1.719-1.712a5.01 5.01 0 011.669-.311c.951-.043 1.218-.055 3.655-.055s2.687 0 3.654.055a4.96 4.96 0 011.67.311 2.991 2.991 0 011.712 1.712 5.08 5.08 0 01.311 1.669c.043.951.054 1.218.054 3.655 0 2.436 0 2.698-.043 3.654h-.011z" />
         </svg>
       )}
-      {type === "narrow-right" && (
+      {type === 'narrow-right' && (
         <svg
           width="207"
           height="80"
@@ -1834,12 +1834,12 @@ export const Icon: FC<P> = ({ type, color = "#054751", className }) => {
           />
         </svg>
       )}
-      {type === "passport" && (
+      {type === 'passport' && (
         <svg viewBox="0 0 24 24" fill={color} height="1.7em" width="1.7em">
           <path d="M4 4a2 2 0 00-2 2v5h6.13c.46-1.76 2.05-3 3.87-3a4.01 4.01 0 013.87 3H22V6a2 2 0 00-2-2H4m8 6a2 2 0 00-2 2 2 2 0 002 2 2 2 0 002-2 2 2 0 00-2-2M2 13v5a2 2 0 002 2h16a2 2 0 002-2v-5h-6.13A4.01 4.01 0 0112 16a4.01 4.01 0 01-3.87-3H2z" />
         </svg>
       )}
-      {type === "database" && (
+      {type === 'database' && (
         <svg
           viewBox="0 0 24 24"
           className={className}
@@ -1853,7 +1853,7 @@ export const Icon: FC<P> = ({ type, color = "#054751", className }) => {
           />
         </svg>
       )}
-      {type === "min circle" && (
+      {type === 'min circle' && (
         <svg
           viewBox="0 0 1024 1024"
           fill={color}
@@ -1865,7 +1865,7 @@ export const Icon: FC<P> = ({ type, color = "#054751", className }) => {
           <path d="M512 64C264.6 64 64 264.6 64 512s200.6 448 448 448 448-200.6 448-448S759.4 64 512 64zm0 820c-205.4 0-372-166.6-372-372s166.6-372 372-372 372 166.6 372 372-166.6 372-372 372z" />
         </svg>
       )}
-      {type === "user" && (
+      {type === 'user' && (
         <svg
           width="24"
           height="24"
@@ -1884,7 +1884,7 @@ export const Icon: FC<P> = ({ type, color = "#054751", className }) => {
           />
         </svg>
       )}
-      {type === "calendar" && (
+      {type === 'calendar' && (
         <svg
           width="24"
           height="24"
@@ -1903,7 +1903,7 @@ export const Icon: FC<P> = ({ type, color = "#054751", className }) => {
           />
         </svg>
       )}
-      {type === "circle-fill" && (
+      {type === 'circle-fill' && (
         <svg
           fill={color}
           viewBox="0 0 16 16"
@@ -1914,19 +1914,19 @@ export const Icon: FC<P> = ({ type, color = "#054751", className }) => {
           <path d="M16 8A8 8 0 110 8a8 8 0 0116 0zm-8 3a3 3 0 100-6 3 3 0 000 6z" />
         </svg>
       )}
-      {type === "arrow-right" && (
+      {type === 'arrow-right' && (
         <svg viewBox="0 0 24 24" fill={color} className={className}>
           <path fill="none" d="M0 0h24v24H0z" />
           <path d="M12.172 12L9.343 9.172l1.414-1.415L15 12l-4.243 4.243-1.414-1.415z" />
         </svg>
       )}
-      {type === "arrow-down" && (
+      {type === 'arrow-down' && (
         <svg viewBox="0 0 24 24" fill={color} className={className}>
           <path fill="none" d="M0 0h24v24H0z" />
           <path d="M12 15l-4.243-4.243 1.415-1.414L12 12.172l2.828-2.829 1.415 1.414z" />
         </svg>
       )}
-      {type === "add circle" && (
+      {type === 'add circle' && (
         <svg
           viewBox="0 0 512 512"
           className={className}
@@ -1951,7 +1951,7 @@ export const Icon: FC<P> = ({ type, color = "#054751", className }) => {
           />
         </svg>
       )}
-      {type === "add link" && (
+      {type === 'add link' && (
         <svg
           viewBox="0 0 512 512"
           className={className}
@@ -1976,7 +1976,7 @@ export const Icon: FC<P> = ({ type, color = "#054751", className }) => {
           />
         </svg>
       )}
-      {type === "search" && (
+      {type === 'search' && (
         <svg
           width="20"
           height="20"
@@ -1992,7 +1992,7 @@ export const Icon: FC<P> = ({ type, color = "#054751", className }) => {
           </g>
         </svg>
       )}
-      {type === "burger" && (
+      {type === 'burger' && (
         <svg
           width="24"
           height="16"
@@ -2007,7 +2007,7 @@ export const Icon: FC<P> = ({ type, color = "#054751", className }) => {
           />
         </svg>
       )}
-      {type === "info" && (
+      {type === 'info' && (
         <svg
           width="24"
           height="24"
@@ -2022,7 +2022,7 @@ export const Icon: FC<P> = ({ type, color = "#054751", className }) => {
           />
         </svg>
       )}
-      {type === "alemTv" && (
+      {type === 'alemTv' && (
         <svg
           width="207"
           height="80"
@@ -2078,7 +2078,7 @@ export const Icon: FC<P> = ({ type, color = "#054751", className }) => {
           />
         </svg>
       )}
-      {type === "mail" && (
+      {type === 'mail' && (
         <svg
           width="42"
           height="30"
@@ -2109,7 +2109,7 @@ export const Icon: FC<P> = ({ type, color = "#054751", className }) => {
           />
         </svg>
       )}
-      {type === "tiktok" && (
+      {type === 'tiktok' && (
         <svg
           width="25"
           height="28"
@@ -2125,7 +2125,7 @@ export const Icon: FC<P> = ({ type, color = "#054751", className }) => {
         </svg>
       )}
 
-      {type === "assistant" && (
+      {type === 'assistant' && (
         <svg
           width="95"
           height="94"
@@ -2140,7 +2140,7 @@ export const Icon: FC<P> = ({ type, color = "#054751", className }) => {
           />
         </svg>
       )}
-      {type === "safe" && (
+      {type === 'safe' && (
         <svg
           width="90"
           height="94"
@@ -2155,7 +2155,7 @@ export const Icon: FC<P> = ({ type, color = "#054751", className }) => {
           />
         </svg>
       )}
-      {type === "play" && (
+      {type === 'play' && (
         <svg
           width="60"
           height="40"
@@ -2175,7 +2175,7 @@ export const Icon: FC<P> = ({ type, color = "#054751", className }) => {
           <path d="M27 25.1922V14.8077L35.1538 20L27 25.1922Z" fill={color} />
         </svg>
       )}
-      {type === "pause" && (
+      {type === 'pause' && (
         <svg
           width="60"
           height="40"
@@ -2198,7 +2198,7 @@ export const Icon: FC<P> = ({ type, color = "#054751", className }) => {
           />
         </svg>
       )}
-      {type === "moon" && (
+      {type === 'moon' && (
         <svg
           width="18"
           height="18"
@@ -2213,7 +2213,7 @@ export const Icon: FC<P> = ({ type, color = "#054751", className }) => {
           />
         </svg>
       )}
-      {type === "sun" && (
+      {type === 'sun' && (
         <svg
           width="22"
           height="22"

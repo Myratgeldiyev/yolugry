@@ -1,27 +1,27 @@
-"use client";
-import { Button } from "@/app/[locale]/components/button";
+'use client';
+import { Button } from '@/app/[locale]/components/button';
 import {
   getAccessToken,
   setAccessToken,
   setRefreshToken,
-} from "@/shared/lib/cookies/token";
-import useAuthStore from "@/shared/store/auth/authStore";
-import clsx from "clsx";
-import { useLocale, useTranslations } from "next-intl";
-import Image from "next/image";
-import { useRouter } from "next/navigation";
-import React, { useRef } from "react";
-import { SubmitHandler, useForm } from "react-hook-form";
-import { Icon } from "../components/icon";
-import { Loading } from "../components/loading";
-import { FillInformation } from "./components/filInformation";
+} from '@/shared/lib/cookies/token';
+import useAuthStore from '@/shared/store/auth/authStore';
+import clsx from 'clsx';
+import { useLocale, useTranslations } from 'next-intl';
+import Image from 'next/image';
+import { useRouter } from 'next/navigation';
+import React, { useRef } from 'react';
+import { SubmitHandler, useForm } from 'react-hook-form';
+import { Icon } from '../components/icon';
+import { Loading } from '../components/loading';
+import { FillInformation } from './components/filInformation';
 
 interface FormProps {
   phone: string;
 }
 
 export default function RegisterPage() {
-  const t = useTranslations("IndexPage");
+  const t = useTranslations('IndexPage');
   const accessToken = getAccessToken();
   const { register, handleSubmit, resetField } = useForm<FormProps>();
   const [isFocussable, setIsFoccusable] = React.useState<boolean>(false);
@@ -29,16 +29,16 @@ export default function RegisterPage() {
   const [isVerified, setIsVerified] = React.useState<boolean>(false);
   const [error, setError] = React.useState<string | null>(null);
   const [openSubmit, setOpenSubmit] = React.useState<boolean>(false);
-  const [phoneNo, setPhoneNo] = React.useState<string>("");
+  const [phoneNo, setPhoneNo] = React.useState<string>('');
   const router = useRouter();
-  const [smsNumber, setSmsNumber] = React.useState<string>("");
+  const [smsNumber, setSmsNumber] = React.useState<string>('');
   const inputRef = useRef<HTMLInputElement | null>(null);
   const [loading, setLoading] = React.useState<boolean>(false);
   const locale = useLocale();
   const sendPhoneNumber = useAuthStore((state) => state.sendPhoneNumber);
   const checkVerification = useAuthStore((state) => state.checkVerification);
   const handleClickOutside = (e: MouseEvent) => {
-    if (!(e.target as HTMLElement).closest(".input")) {
+    if (!(e.target as HTMLElement).closest('.input')) {
       setIsFoccusable(false);
     }
   };
@@ -55,11 +55,11 @@ export default function RegisterPage() {
       setSmsNumber(res?.verification_number);
       setLoading(true);
       console.log(res?.unique_id);
-      resetField("phone");
+      resetField('phone');
     } catch (error) {
       console.error(error);
 
-      setError("Please write correctly");
+      setError('Please write correctly');
     }
   };
   const startChecking = (unique_id: string) => {
@@ -73,26 +73,26 @@ export default function RegisterPage() {
           setAccessToken(res.access);
           setRefreshToken(res.refresh);
           setIsVerified(true);
-          localStorage.setItem("accessToken", JSON.stringify(res.access));
-          localStorage.setItem("refreshToken", JSON.stringify(res.refresh));
+          localStorage.setItem('accessToken', JSON.stringify(res.access));
+          localStorage.setItem('refreshToken', JSON.stringify(res.refresh));
           setError(null);
           setLoading(false);
 
           if (res.is_new_user === false) {
-            window.location.href = "/";
+            window.location.href = '/';
           }
         }
       } catch (error) {
-        console.error("Error during verification check:", error);
+        console.error('Error during verification check:', error);
         if (error instanceof Error) {
-          setError(error.message || "Введите корректный номер телефона.");
+          setError(error.message || 'Введите корректный номер телефона.');
         } else {
-          setError("Введите корректный номер телефона.");
+          setError('Введите корректный номер телефона.');
         }
       }
     }, 3000);
   };
-  const message = "Message";
+  const message = 'Message';
 
   const handleSendSms = (number: string) => {
     const smsLink = `sms:${number}?body=${encodeURIComponent(message)}`;
@@ -106,12 +106,12 @@ export default function RegisterPage() {
   };
 
   React.useEffect(() => {
-    document.addEventListener("click", handleClickOutside);
-    return () => document.removeEventListener("click", handleClickOutside);
+    document.addEventListener('click', handleClickOutside);
+    return () => document.removeEventListener('click', handleClickOutside);
   }, []);
   React.useEffect(() => {
     if (accessToken) {
-      router.replace("/");
+      router.replace('/');
     }
   }, [accessToken, router]);
   return (
@@ -142,9 +142,9 @@ export default function RegisterPage() {
                       <div className="flex flex-col w-full mt-5">
                         <div
                           className={clsx(
-                            "flex border items-center py-2  w-full mt-2 bg-[#EFEEF3] rounded-2xl transition-all duration-100 input",
+                            'flex border items-center py-2  w-full mt-2 bg-[#EFEEF3] rounded-2xl transition-all duration-100 input',
                             {
-                              "border-2 ": isFocussable,
+                              'border-2 ': isFocussable,
                             },
                           )}
                           onClick={() => setIsFoccusable(true)}
@@ -153,7 +153,7 @@ export default function RegisterPage() {
                             +993
                           </span>
                           <input
-                            {...register("phone")}
+                            {...register('phone')}
                             ref={inputRef}
                             onChange={(e) => setPhoneNo(e.target.value)}
                             type="text"
@@ -172,7 +172,7 @@ export default function RegisterPage() {
                             {error}
                           </div>
                         ) : (
-                          ""
+                          ''
                         )}
                       </div>
                     )}
@@ -200,14 +200,14 @@ export default function RegisterPage() {
                     />
                     <h1
                       className={clsx(
-                        " text-center lg:border-b lg:pb-5 w-full mt-5 text-[16px]",
+                        ' text-center lg:border-b lg:pb-5 w-full mt-5 text-[16px]',
                         {
-                          "text-[16px]": loading,
+                          'text-[16px]': loading,
                         },
                       )}
                     >
                       Чтобы подтвердить номер телефона +993{phoneNo} отправьте
-                      пустое смс наномер{" "}
+                      пустое смс наномер{' '}
                       <span className="lg:text-[#406CD2]">{smsNumber}</span>. И
                       подпждите пару минут
                     </h1>
@@ -218,7 +218,7 @@ export default function RegisterPage() {
 
                   <Button
                     type="submit"
-                    title={t("Send")}
+                    title={t('Send')}
                     onClick={() => handleSendSms(smsNumber)}
                     className="w-full lg:hidden text-[20px] h-[48px] !rounded-lg bg-[--black-100] border-none py-4 xlg:py-2 self-center hover:brightness-50 transition-all duration-200 ease-in-out overflow-hidden mt-10"
                   />
@@ -228,13 +228,13 @@ export default function RegisterPage() {
               {!loading && (
                 <Button
                   type="submit"
-                  title={t("Send")}
+                  title={t('Send')}
                   onClick={handleSubmit(onSubmit)}
                   className="w-full text-[20px] h-[48px] !rounded-lg bg-[--black-100] border-none py-4 xlg:py-2 self-center hover:brightness-50 transition-all duration-200 ease-in-out overflow-hidden mt-10"
                 />
               )}
 
-              {isVerified && <p>{t("VerificationAllowed")}</p>}
+              {isVerified && <p>{t('VerificationAllowed')}</p>}
             </div>
           </div>
         </form>

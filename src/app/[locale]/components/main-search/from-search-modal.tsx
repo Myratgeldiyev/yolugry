@@ -1,11 +1,11 @@
-import { Icon } from "@/app/[locale]/components/icon";
-import { ICity } from "@/services/cities/interfaces";
-import useCitiesStore from "@/shared/store/cities/cititesStore";
-import clsx from "clsx";
-import { useLocale } from "next-intl";
-import { useEffect, useRef, useState } from "react";
-import toast from "react-hot-toast";
-import useClickOutside from "@/shared/hooks/useClickOutside";
+import { Icon } from '@/app/[locale]/components/icon';
+import { ICity } from '@/services/cities/interfaces';
+import useCitiesStore from '@/shared/store/cities/cititesStore';
+import clsx from 'clsx';
+import { useLocale } from 'next-intl';
+import { useEffect, useRef, useState } from 'react';
+import toast from 'react-hot-toast';
+import useClickOutside from '@/shared/hooks/useClickOutside';
 
 interface P {
   params: string;
@@ -59,7 +59,7 @@ export const FromSearchModal = ({
       }, 300); // Match the duration of the slide-out animation
       console.log(e, id);
     } else {
-      toast.error("You cannot select the same city");
+      toast.error('You cannot select the same city');
     }
   };
 
@@ -73,8 +73,8 @@ export const FromSearchModal = ({
     <div
       ref={root}
       className={clsx(
-        "w-[350px] top-[50px] absolute max-h-[300px] overflow-y-scroll rounded-xl shadow-lg p-1 gap-y-1 bg-white border z-50 transition-all duration-300",
-        show ? "animate-slide-in" : "animate-slide-out",
+        'w-[350px] top-[50px] absolute max-h-[300px] overflow-y-scroll rounded-xl shadow-lg p-1 gap-y-1 bg-white border z-50 transition-all duration-300',
+        show ? 'animate-slide-in' : 'animate-slide-out',
         className,
       )}
     >

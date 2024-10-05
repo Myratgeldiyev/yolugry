@@ -1,10 +1,10 @@
-"use client";
-import React, { createContext, useContext, useEffect, useState } from "react";
-import { getAccessToken } from "../cookies/token";
-import toast from "react-hot-toast";
-import { INotifications } from "@/services/notifications/interfaces";
-import Link from "next/link";
-import { useLocale } from "next-intl";
+'use client';
+import React, { createContext, useContext, useEffect, useState } from 'react';
+import { getAccessToken } from '../cookies/token';
+import toast from 'react-hot-toast';
+import { INotifications } from '@/services/notifications/interfaces';
+import Link from 'next/link';
+import { useLocale } from 'next-intl';
 
 interface Notification {
   id: string;
@@ -32,7 +32,7 @@ interface WebSocketContextType {
 }
 
 const WebSocketContext = createContext<WebSocketContextType | undefined>(
-  undefined
+  undefined,
 );
 
 interface WebSocketProviderProps {
@@ -47,20 +47,20 @@ export const WebSocketProvider: React.FC<WebSocketProviderProps> = ({
 
   useEffect(() => {
     if (!token) {
-      console.error("Access token expired");
+      console.error('Access token expired');
       return;
     }
 
     const socket = new WebSocket(
-      `wss://api-dev.yolugry.com/ws/notifications?access_token=${token}`
+      `wss://api-dev.yolugry.com/ws/notifications?access_token=${token}`,
     );
 
-    socket.addEventListener("open", () => {
-      console.log("WebSocket connected");
-      socket.send(JSON.stringify({ action: "new_notification" }));
+    socket.addEventListener('open', () => {
+      console.log('WebSocket connected');
+      socket.send(JSON.stringify({ action: 'new_notification' }));
     });
 
-    socket.addEventListener("message", (event: MessageEvent) => {
+    socket.addEventListener('message', (event: MessageEvent) => {
       try {
         const parsedData: INotifications = JSON.parse(event.data);
         if (parsedData.message) {
@@ -69,21 +69,21 @@ export const WebSocketProvider: React.FC<WebSocketProviderProps> = ({
           setMessage(parsedData);
         }
       } catch (error) {
-        console.error("Message parsing error:", error);
+        console.error('Message parsing error:', error);
       }
     });
 
-    socket.addEventListener("error", (error: Event) => {
-      console.error("WebSocket error:", error);
+    socket.addEventListener('error', (error: Event) => {
+      console.error('WebSocket error:', error);
     });
 
-    socket.addEventListener("close", () => {
-      console.log("WebSocket connection closed");
+    socket.addEventListener('close', () => {
+      console.log('WebSocket connection closed');
     });
 
     return () => {
       socket.close();
-      console.log("WebSocket connection cleared");
+      console.log('WebSocket connection cleared');
     };
   }, [token]);
 
@@ -97,7 +97,7 @@ export const WebSocketProvider: React.FC<WebSocketProviderProps> = ({
 export const useWebSocket = () => {
   const context = useContext(WebSocketContext);
   if (!context) {
-    throw new Error("useWebSocket must be used within a WebSocketProvider");
+    throw new Error('useWebSocket must be used within a WebSocketProvider');
   }
   return context;
 };

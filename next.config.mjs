@@ -1,33 +1,33 @@
-import createNextIntlPlugin from 'next-intl/plugin'
+import createNextIntlPlugin from 'next-intl/plugin';
 
-const withNextIntl = createNextIntlPlugin()
+const withNextIntl = createNextIntlPlugin();
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-	images: {
-		remotePatterns: [
-			{
-				protocol: 'http',
-				hostname: '192.168.31.35',
-				port: '8000',
-				pathname: '/**',
-			},
-			{
-				protocol: 'https',
-				hostname: 'api.yolugry.com',
-				pathname: '/**',
-			},
-			{
-				protocol: 'http',
-				hostname: 'api.yolugry.com',
-				pathname: '/**',
-			},
-			{
-				protocol: 'https',
-				hostname: 'images.yolugry.com',
-				pathname: '/**',
-			},
-		],
-	},
-}
+  images: {
+    remotePatterns: [
+      {
+        protocol: 'http',
+        hostname: '192.168.31.35',
+        port: '8000',
+        pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'api.yolugry.com',
+        pathname: '/**',
+      },
+      {
+        protocol: 'http',
+        hostname: 'api.yolugry.com',
+        pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'images.yolugry.com',
+        pathname: '/**',
+      },
+    ],
+  },
+};
 
-export default withNextIntl(nextConfig)
+export default withNextIntl(nextConfig);

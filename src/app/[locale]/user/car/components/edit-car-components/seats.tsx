@@ -1,4 +1,4 @@
-import React from "react";
+import React from 'react';
 interface P {
   setVal: (val: string) => void;
 }
@@ -22,22 +22,22 @@ export const CarSeats = ({ setVal, title }: P) => {
   const [isOpen, setIsOpen] = React.useState<boolean>(false);
   const [value, setValue] = React.useState<number>();
   const handleClickOutside = (e: MouseEvent) => {
-    if (!(e.target as HTMLElement).closest(".dropdown")) {
+    if (!(e.target as HTMLElement).closest('.dropdown')) {
       setIsOpen(false);
     }
   };
 
   React.useEffect(() => {
     if (isOpen) {
-      document.addEventListener("click", handleClickOutside);
-      document.body.classList.add("no-scroll");
+      document.addEventListener('click', handleClickOutside);
+      document.body.classList.add('no-scroll');
     } else {
-      document.removeEventListener("click", handleClickOutside);
-      document.body.classList.remove("no-scroll");
+      document.removeEventListener('click', handleClickOutside);
+      document.body.classList.remove('no-scroll');
     }
     return () => {
-      document.removeEventListener("click", handleClickOutside);
-      document.body.classList.remove("no-scroll");
+      document.removeEventListener('click', handleClickOutside);
+      document.body.classList.remove('no-scroll');
     };
   }, [isOpen]);
   return (

@@ -1,10 +1,10 @@
-import { Icon } from "@/app/[locale]/components/icon";
-import { ICity } from "@/services/cities/interfaces";
-import useCitiesStore from "@/shared/store/cities/cititesStore";
-import { useLocale } from "next-intl";
-import React, { useRef, useState } from "react";
-import toast from "react-hot-toast";
-import useClickOutside from "@/shared/hooks/useClickOutside";
+import { Icon } from '@/app/[locale]/components/icon';
+import { ICity } from '@/services/cities/interfaces';
+import useCitiesStore from '@/shared/store/cities/cititesStore';
+import { useLocale } from 'next-intl';
+import React, { useRef, useState } from 'react';
+import toast from 'react-hot-toast';
+import useClickOutside from '@/shared/hooks/useClickOutside';
 
 interface P {
   params: string;
@@ -46,7 +46,7 @@ export const ToSearchModal = ({
       setCityValue(id);
       setModalOpen(false);
     } else {
-      toast.error("You can not select the same city");
+      toast.error('You can not select the same city');
     }
   };
 

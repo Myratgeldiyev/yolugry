@@ -1,12 +1,12 @@
-import { Container } from '@/shared/ui/container'
-import { TermsOfUse } from './components/terms'
+import { Container } from '@/shared/ui/container';
+import { TermsOfUse } from './components/terms';
 
 export default function termsOfUsePage() {
-	return (
-		<Container>
-			<section className='bg-white h-[calc(100vh-10vh)] overflow-y-scroll lg:h-screen mt-3 lg:mt-[120px] p-5 rounded-lg flex flex-col gap-5'>
-				<TermsOfUse />
-			</section>
-		</Container>
-	)
+  return (
+    <Container>
+      <section className="bg-white h-[calc(100vh-10vh)] overflow-y-scroll lg:h-screen mt-3 lg:mt-[120px] p-5 rounded-lg flex flex-col gap-5">
+        <TermsOfUse />
+      </section>
+    </Container>
+  );
 }

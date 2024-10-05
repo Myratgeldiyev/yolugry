@@ -1,6 +1,6 @@
-import { Container } from "@/shared/ui/container";
-import { Feedback } from "./components/feedback";
-import { ContactUs } from "./components/contact-us";
+import { Container } from '@/shared/ui/container';
+import { Feedback } from './components/feedback';
+import { ContactUs } from './components/contact-us';
 
 export default function FeedbackPage() {
   return (

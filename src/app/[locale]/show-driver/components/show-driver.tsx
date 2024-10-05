@@ -1,22 +1,22 @@
-"use client";
+'use client';
 
-import { Icon } from "@/app/[locale]/components/icon";
-import { IShowUser } from "@/services/user/interfaces";
-import useUserStore from "@/shared/store/user/userStore";
-import { useTranslations } from "next-intl";
-import Image from "next/image";
-import { useSearchParams } from "next/navigation";
-import React from "react";
+import { Icon } from '@/app/[locale]/components/icon';
+import { IShowUser } from '@/services/user/interfaces';
+import useUserStore from '@/shared/store/user/userStore';
+import { useTranslations } from 'next-intl';
+import Image from 'next/image';
+import { useSearchParams } from 'next/navigation';
+import React from 'react';
 
 export const ShowDriver = () => {
   const [driver, setDriver] = React.useState<IShowUser>();
   const getUserProfile = useUserStore((state) => state.getUserProfile);
   const searchParams = useSearchParams();
-  const id = searchParams.get("id") || "";
-  const [phone, setPhone] = React.useState<string>("");
-  const t = useTranslations("IndexPage");
+  const id = searchParams.get('id') || '';
+  const [phone, setPhone] = React.useState<string>('');
+  const t = useTranslations('IndexPage');
   React.useEffect(() => {
-    const storedPhone = localStorage.getItem("currentPassenger") || "";
+    const storedPhone = localStorage.getItem('currentPassenger') || '';
     setPhone(storedPhone);
   }, []);
   React.useEffect(() => {
@@ -27,7 +27,7 @@ export const ShowDriver = () => {
       <div className="flex items-center w-full gap-5">
         <div>
           <Image
-            src={driver?.avatar || "/user-avatar.svg"}
+            src={driver?.avatar || '/user-avatar.svg'}
             alt="user"
             width={120}
             height={120}
@@ -37,7 +37,7 @@ export const ShowDriver = () => {
         <div className="flex flex-col gap-1">
           <h3 className="text-[20px] font-semibold">{driver?.first_name}</h3>
           <span className="text-[--gray-150] font-semibold">
-            {t("Age")}-{driver?.age}
+            {t('Age')}-{driver?.age}
           </span>
           <span className="text-[--black-100] font-semibold text-[16px]">
             {phone}
