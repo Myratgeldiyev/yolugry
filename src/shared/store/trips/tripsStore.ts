@@ -5,12 +5,14 @@ import {
 	searchTrips,
 } from '@/services/trips/api'
 import {
+	IClosesTrip,
 	IPopularRoutes,
 	ISearchHistory,
 	ITripResponse,
 	ITrips,
 } from '@/services/trips/interfaces'
 import { create } from 'zustand'
+import { getClosesTrips } from '../../../services/trips/api'
 
 interface TripsState {
 	searchTrips: (
@@ -27,12 +29,45 @@ interface TripsState {
 	getTripById: (id: string) => Promise<ITripResponse>
 	getSearchHistory: () => Promise<ISearchHistory[]>
 	getPopularRoutes: (locale: string) => Promise<IPopularRoutes[]>
+	getClosesTrips: (
+		from_city: string,
+		to_city: string,
+		person_count: string,
+		start_date?: string,
+		end_date?: string,
+		start_time_to?: string,
+		start_time_from?: string
+	) => Promise<IClosesTrip[]>
 	popularRoutes: IPopularRoutes[]
 	clearRoutesCache: () => void
 }
 const useTripsStore = create<TripsState>(set => ({
 	popularRoutes: [],
-
+	getClosesTrips: async (
+		from_city: string,
+		to_city: string,
+		person_count: string,
+		start_date?: string,
+		end_date?: string,
+		start_time_to?: string,
+		start_time_from?: string
+	): Promise<IClosesTrip[]> => {
+		try {
+			const response = await getClosesTrips(
+				from_city,
+				to_city,
+				person_count,
+				start_date,
+				end_date,
+				start_time_to,
+				start_time_from
+			)
+			return response
+		} catch (error) {
+			console.log(error)
+			throw error
+		}
+	},
 	searchTrips: async (
 		from_city: string,
 		to_city: string,
