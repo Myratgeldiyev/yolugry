@@ -1,0 +1,43 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches:
+      - dev  # Trigger deployment on push to main branch
+
+env:
+  PROJECT_NAME: yolugry
+  BRANCH_NAME: ${{ github.ref_name }}
+  SSH_USER: ${{ secrets.SSH_USER }}
+  SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+  SSH_HOST: ${{ secrets.SSH_HOST }}
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Step 1: Check out the repository code
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      # Step 4: Set up SSH for deployment
+      - name: Setup SSH
+        run: |
+          mkdir -p ~/.ssh
+          echo "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/id_rsa
+          chmod 600 ~/.ssh/id_rsa
+          ssh-keyscan -H "$SSH_HOST" >> ~/.ssh/known_hosts
+
+      # Step 5: Deploy to the server
+      - name: Deploy to Server
+        run: |
+          rsync -av --mkpath --exclude 'node_modules' ./ ${{ env.SSH_USER }}@${{ env.SSH_HOST }}:${{ env.DEPLOYMENT_FOLDER }}
+          ssh ${{ env.SSH_USER }}@${{ env.SSH_HOST }} "
+          cd ${{ env.DEPLOYMENT_FOLDER }} && 
+          source /root/.nvm/nvm.sh &&
+          npm i && 
+          npm run build && 
+          pm2 start pm2.config.js"
+        env:
+          DEPLOYMENT_FOLDER: /data/${{ env.PROJECT_NAME }}
