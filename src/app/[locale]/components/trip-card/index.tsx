@@ -1,12 +1,12 @@
-"use client";
-import Image from "next/image";
-import Link from "next/link";
-import React, { FC } from "react";
-import { Icon } from "../icon";
-import { IDriverTrips } from "@/services/driver-trip/interfaces";
-import { ITrips } from "@/services/trips/interfaces";
-import clsx from "clsx";
-import { useLocale } from "next-intl";
+'use client';
+import Image from 'next/image';
+import Link from 'next/link';
+import React, { FC } from 'react';
+import { Icon } from '../icon';
+import { IDriverTrips } from '@/services/driver-trip/interfaces';
+import { ITrips } from '@/services/trips/interfaces';
+import clsx from 'clsx';
+import { useLocale } from 'next-intl';
 
 interface P {
   data: IDriverTrips[] | undefined;
@@ -26,11 +26,11 @@ export const TripCard: FC<P> = ({ data, status }) => {
                 : `/${locale}/trip/source?id=${result.id}&isDriver=false`
             }
             className={clsx(
-              "w-full min-h-[180px] justify-center flex flex-col px-4 xl:px-7 py-4 bg-white transtion-all duration-100 rounded-2xl border mt-5 cursor-pointer hover:border-[--black-100] ",
+              'w-full min-h-[180px] justify-center flex flex-col px-4 xl:px-7 py-4 bg-white transtion-all duration-100 rounded-2xl border mt-5 cursor-pointer hover:border-[--black-100] ',
               {
-                "bg-[#E5E7EB] hover:border-[#c0c0c0] border-[#c0c0c0]":
-                  result.status === "full",
-              }
+                'bg-[#E5E7EB] hover:border-[#c0c0c0] border-[#c0c0c0]':
+                  result.status === 'full',
+              },
             )}
             key={result.id}
           >
@@ -39,17 +39,17 @@ export const TripCard: FC<P> = ({ data, status }) => {
                 <div>
                   <div className="flex flex-col items-center ">
                     <Icon
-                      type={"desk-way"}
+                      type={'desk-way'}
                       className=""
-                      color={result.status === "full" ? "#C0C0C0" : "#f6a643"}
+                      color={result.status === 'full' ? '#C0C0C0' : '#f6a643'}
                     />
                   </div>
                 </div>
                 <div className="flex flex-col gap-y-2 ">
                   <div>
                     <p
-                      className={clsx("text-black font-semibold", {
-                        "text-[#C0C0C0]": result.status === "full",
+                      className={clsx('text-black font-semibold', {
+                        'text-[#C0C0C0]': result.status === 'full',
                       })}
                     >
                       {result.from_city.name}
@@ -57,8 +57,8 @@ export const TripCard: FC<P> = ({ data, status }) => {
                   </div>
                   <div>
                     <p
-                      className={clsx("text-black font-semibold", {
-                        "text-[#C0C0C0]": result.status === "full",
+                      className={clsx('text-black font-semibold', {
+                        'text-[#C0C0C0]': result.status === 'full',
                       })}
                     >
                       {result.to_city.name}
@@ -67,7 +67,7 @@ export const TripCard: FC<P> = ({ data, status }) => {
                 </div>
               </div>
 
-              {result.status !== "full" && (
+              {result.status !== 'full' && (
                 <>
                   <div className="flex flex-col gap-y-1">
                     <p className="text-black font-semibold">Time</p>
@@ -87,15 +87,15 @@ export const TripCard: FC<P> = ({ data, status }) => {
             <div className="flex  pt-3 items-center w-full justify-between">
               <div className="flex items-center gap-x-2">
                 <Image
-                  src={result.driver.avatar || "/user-avatar.svg"}
+                  src={result.driver.avatar || '/user-avatar.svg'}
                   alt="user"
                   className="w-[40px] h-[40px] rounded-full object-cover"
                   width={80}
                   height={80}
                 />
                 <p
-                  className={clsx("text-black font-semibold", {
-                    "text-[#C0C0C0]": result.status === "full",
+                  className={clsx('text-black font-semibold', {
+                    'text-[#C0C0C0]': result.status === 'full',
                   })}
                 >
                   <span className="text-[--gray-150]">Driver: </span>
@@ -107,11 +107,11 @@ export const TripCard: FC<P> = ({ data, status }) => {
                   Free seats:
                 </span>
                 <p
-                  className={clsx("text-black font-semibold", {
-                    "text-[#C0C0C0]": result.status === "full",
+                  className={clsx('text-black font-semibold', {
+                    'text-[#C0C0C0]': result.status === 'full',
                   })}
                 >
-                  {result.status === "full" ? (
+                  {result.status === 'full' ? (
                     <span>Full</span>
                   ) : (
                     <span> {result.free_seats}</span>

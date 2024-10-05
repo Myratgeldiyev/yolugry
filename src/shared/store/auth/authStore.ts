@@ -2,13 +2,13 @@ import {
   checkVerification,
   sendPhoneNumber,
   sendRefreshToken,
-} from "@/services/auth/api";
+} from '@/services/auth/api';
 import {
   CheckingProps,
   IRefreshToken,
   VerifyResponse,
-} from "@/services/auth/interfaces";
-import { create } from "zustand";
+} from '@/services/auth/interfaces';
+import { create } from 'zustand';
 
 interface StoreState {
   sendPhoneNumber: (phone: string) => Promise<VerifyResponse>;
@@ -25,19 +25,19 @@ const useAuthStore = create<StoreState>((set) => ({
       set({ error: undefined });
       return data;
     } catch (error) {
-      set({ error: "Error sending sms" });
+      set({ error: 'Error sending sms' });
       throw error;
     }
   },
 
   checkVerification: async (
-    unique_id: string | null
+    unique_id: string | null,
   ): Promise<CheckingProps> => {
     try {
       const data = await checkVerification(unique_id);
       return data;
     } catch (error) {
-      set({ error: "Error checking verification" });
+      set({ error: 'Error checking verification' });
       throw error;
     }
   },
@@ -47,7 +47,7 @@ const useAuthStore = create<StoreState>((set) => ({
       const response = await sendRefreshToken(data);
       return response;
     } catch (error) {
-      set({ error: "Error sending refresh token" });
+      set({ error: 'Error sending refresh token' });
       throw error;
     }
   },

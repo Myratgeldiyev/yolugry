@@ -1,23 +1,23 @@
 export interface Ilogo {
-	logo: string
+  logo: string;
 }
 export interface ITerms {
-	id: string
-	description: string
+  id: string;
+  description: string;
 }
 export interface ILinks {
-	id: string
-	name: string
-	link: string
-	clicks: string
+  id: string;
+  name: string;
+  link: string;
+  clicks: string;
 }
 export interface IAboutPassengers {
-	id: string
-	description: string
+  id: string;
+  description: string;
 }
 export interface IContacts {
-	id: string
-	name: string
-	description: string
-	icon: string
+  id: string;
+  name: string;
+  description: string;
+  icon: string;
 }

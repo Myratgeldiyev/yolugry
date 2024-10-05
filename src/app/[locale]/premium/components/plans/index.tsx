@@ -1,10 +1,10 @@
-"use client";
-import { Button } from "@/app/[locale]/components/button";
-import { SelectBank } from "../select-bank";
-import { ICreatePay, IPlans } from "@/services/subscriptions/interfaces";
-import React from "react";
-import useSubStore from "@/shared/store/subscriptions/useSubStore";
-import { useRouter } from "next/navigation";
+'use client';
+import { Button } from '@/app/[locale]/components/button';
+import { SelectBank } from '../select-bank';
+import { ICreatePay, IPlans } from '@/services/subscriptions/interfaces';
+import React from 'react';
+import useSubStore from '@/shared/store/subscriptions/useSubStore';
+import { useRouter } from 'next/navigation';
 
 interface P {
   plans: IPlans[];
@@ -13,7 +13,7 @@ interface P {
 
 export const PremiumPlans = ({ plans, duration }: P) => {
   const [result, setResult] = React.useState<ICreatePay>();
-  const [bankId, setBankId] = React.useState<string>("");
+  const [bankId, setBankId] = React.useState<string>('');
   const [disabled, setDisabled] = React.useState<boolean>(true);
   const router = useRouter();
   const convertMillisecondsToDays = (milliseconds: any) => {
@@ -23,15 +23,15 @@ export const PremiumPlans = ({ plans, duration }: P) => {
   const createPayment = useSubStore((state) => state.createPayment);
   const handleCreatePayment = (plan_id: string) => {
     const data = new FormData();
-    data.append("bank_id", bankId);
-    data.append("plan_id", plan_id);
-    data.append("return_url", "https//yolugry.com/premium/return");
-    data.append("fail_url", "https");
-    data.append("language", "ru");
+    data.append('bank_id', bankId);
+    data.append('plan_id', plan_id);
+    data.append('return_url', 'https//yolugry.com/premium/return');
+    data.append('fail_url', 'https');
+    data.append('language', 'ru');
     createPayment(data).then((payment) => {
       setResult(payment);
     });
-    router.replace(result?.formUrl.toString() || "");
+    router.replace(result?.formUrl.toString() || '');
   };
   React.useEffect(() => {
     if (bankId) {
@@ -41,7 +41,7 @@ export const PremiumPlans = ({ plans, duration }: P) => {
   React.useEffect(() => {
     if (result?.formUrl) {
       router.replace(result.formUrl.toString());
-      localStorage.setItem("orderId", result?.orderId || "");
+      localStorage.setItem('orderId', result?.orderId || '');
     }
   }, [result, router]);
   return (
@@ -82,7 +82,7 @@ export const PremiumPlans = ({ plans, duration }: P) => {
           </div>
         ) : (
           <></>
-        )
+        ),
       )}
     </div>
   );

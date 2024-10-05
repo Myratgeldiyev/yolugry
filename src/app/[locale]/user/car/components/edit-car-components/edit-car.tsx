@@ -1,13 +1,13 @@
-import React from "react";
-import { Brand } from "./brand";
-import { Model } from "./model";
-import { CarYear } from "./car-year";
-import { CarSeats } from "./seats";
-import { SubmitHandler, useForm } from "react-hook-form";
-import { updateCar } from "@/services/car/api";
-import useUserStore from "@/shared/store/user/userStore";
-import { IUserCarResponse } from "@/services/user/interfaces";
-import { Button } from "@/app/[locale]/components/button";
+import React from 'react';
+import { Brand } from './brand';
+import { Model } from './model';
+import { CarYear } from './car-year';
+import { CarSeats } from './seats';
+import { SubmitHandler, useForm } from 'react-hook-form';
+import { updateCar } from '@/services/car/api';
+import useUserStore from '@/shared/store/user/userStore';
+import { IUserCarResponse } from '@/services/user/interfaces';
+import { Button } from '@/app/[locale]/components/button';
 interface FormProps {
   model_id: string;
   brand_id: string;
@@ -18,11 +18,11 @@ interface FormProps {
 export const EditCar = () => {
   const [car, setCar] = React.useState<IUserCarResponse>();
 
-  const [brand_id, setBrandId] = React.useState<string>("");
-  const [modelId, setModelId] = React.useState<string>("");
-  const [year, setYear] = React.useState<string>("");
-  const [seats, setSeats] = React.useState<string>("");
-  const [carNumber, setCarNumber] = React.useState<string>("");
+  const [brand_id, setBrandId] = React.useState<string>('');
+  const [modelId, setModelId] = React.useState<string>('');
+  const [year, setYear] = React.useState<string>('');
+  const [seats, setSeats] = React.useState<string>('');
+  const [carNumber, setCarNumber] = React.useState<string>('');
   const { register, handleSubmit } = useForm<FormProps>();
   const getUserCar = useUserStore((state) => state.getUserCars);
 
@@ -32,11 +32,11 @@ export const EditCar = () => {
   const onSubmit: SubmitHandler<FormProps> = async ({ carNumber }) => {
     try {
       const formData = new FormData();
-      formData.append("model_id", modelId);
-      formData.append("user", "3fa85f64-5717-4562-b3fc-2c963f66afa6");
-      formData.append("year", year);
-      formData.append("number", carNumber);
-      formData.append("seats", seats);
+      formData.append('model_id', modelId);
+      formData.append('user', '3fa85f64-5717-4562-b3fc-2c963f66afa6');
+      formData.append('year', year);
+      formData.append('number', carNumber);
+      formData.append('seats', seats);
 
       console.log(formData);
       const carData = await updateCar(formData);
@@ -63,8 +63,8 @@ export const EditCar = () => {
             Гос номер<span className="text-red-500">*</span>
           </label>
           <input
-            {...register("carNumber", {
-              required: "Car number is required",
+            {...register('carNumber', {
+              required: 'Car number is required',
             })}
             type="text"
             maxLength={8}

@@ -1,8 +1,8 @@
-import { Button } from "@/app/[locale]/components/button";
-import { Icon } from "@/app/[locale]/components/icon";
-import useUserStore from "@/shared/store/user/userStore";
-import Image from "next/image";
-import React, { useEffect, useRef, useState } from "react";
+import { Button } from '@/app/[locale]/components/button';
+import { Icon } from '@/app/[locale]/components/icon';
+import useUserStore from '@/shared/store/user/userStore';
+import Image from 'next/image';
+import React, { useEffect, useRef, useState } from 'react';
 
 interface P {
   setValue: (val: string) => void;
@@ -18,7 +18,7 @@ export const UploadSelfie: React.FC<P> = ({
   back,
 }) => {
   const [selfieFile, setSelfieFile] = useState<File | null>(null);
-  const [uploadStatus, setUploadStatus] = useState("idle");
+  const [uploadStatus, setUploadStatus] = useState('idle');
   const [progress, setProgress] = useState(0);
   const [disabled, setDisabled] = useState(true);
   const [loading, setLoading] = useState(false);
@@ -43,7 +43,7 @@ export const UploadSelfie: React.FC<P> = ({
   };
 
   const uploadFile = (file: File) => {
-    setUploadStatus("uploading");
+    setUploadStatus('uploading');
     const uploadInterval = setInterval(() => {
       setProgress((prevProgress) => {
         const newProgress = prevProgress + 10;
@@ -53,9 +53,9 @@ export const UploadSelfie: React.FC<P> = ({
           // Simulate an error in upload
           const isError = Math.random() < 0.3; // 30% chance of failure
           if (isError) {
-            setUploadStatus("failed");
+            setUploadStatus('failed');
           } else {
-            setUploadStatus("completed");
+            setUploadStatus('completed');
             setSelfieFile(file);
           }
         }
@@ -71,7 +71,7 @@ export const UploadSelfie: React.FC<P> = ({
   const handleRemoveFile = () => {
     setSelfieFile(null);
     setProgress(0);
-    setUploadStatus("idle");
+    setUploadStatus('idle');
   };
 
   const handleRetryUpload = () => {
@@ -89,9 +89,9 @@ export const UploadSelfie: React.FC<P> = ({
 
     try {
       const data = new FormData();
-      data.append("selfie", selfieFile || "");
-      data.append("front", front || "");
-      data.append("back", back || "");
+      data.append('selfie', selfieFile || '');
+      data.append('front', front || '');
+      data.append('back', back || '');
 
       sendDriverLicense(data);
     } catch (e) {
@@ -99,14 +99,14 @@ export const UploadSelfie: React.FC<P> = ({
     } finally {
       setLoading(false);
       if (selfieFile) {
-        setValue("approve");
-        localStorage.setItem("approve", "approve");
+        setValue('approve');
+        localStorage.setItem('approve', 'approve');
       }
     }
   };
 
   useEffect(() => {
-    if (uploadStatus === "completed") {
+    if (uploadStatus === 'completed') {
       setDisabled(false);
     } else {
       setDisabled(true);
@@ -147,7 +147,7 @@ export const UploadSelfie: React.FC<P> = ({
           onDrop={handleDrop}
           onDragOver={handleDragOver}
           className={`border border-dashed flex flex-col items-center justify-center gap-4 border-gray-300 rounded-lg p-4 text-center cursor-pointer ${
-            uploadStatus === "idle" ? "" : "hidden"
+            uploadStatus === 'idle' ? '' : 'hidden'
           }`}
         >
           <input
@@ -171,7 +171,7 @@ export const UploadSelfie: React.FC<P> = ({
           />
         </div>
 
-        <div className={`${uploadStatus !== "idle" ? "mt-2" : "hidden"}`}>
+        <div className={`${uploadStatus !== 'idle' ? 'mt-2' : 'hidden'}`}>
           <div className="mt-2 flex justify-between items-center">
             {selfieFile && (
               <div className="flex border rounded-xl px-5 py-3 items-center gap-2 w-full flex-col justify-between">
@@ -186,15 +186,15 @@ export const UploadSelfie: React.FC<P> = ({
                     />
                     <div className="flex flex-col">
                       <h1>Selfie.jpg</h1>
-                      {uploadStatus === "completed" && (
+                      {uploadStatus === 'completed' && (
                         <p className="text-[12px] text-green-500">Completed</p>
                       )}
-                      {uploadStatus === "failed" && (
+                      {uploadStatus === 'failed' && (
                         <p className="text-[12px] text-red-500">Failed</p>
                       )}
                     </div>
                   </div>
-                  {uploadStatus === "failed" ? (
+                  {uploadStatus === 'failed' ? (
                     <Button
                       onClick={handleRetryUpload}
                       className="bg-red-500 text-white"
@@ -211,7 +211,7 @@ export const UploadSelfie: React.FC<P> = ({
                   )}
                 </div>
                 <div className="w-full">
-                  {uploadStatus === "uploading" && (
+                  {uploadStatus === 'uploading' && (
                     <>
                       <div className="w-full bg-gray-200 rounded-full">
                         <div

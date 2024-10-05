@@ -1,4 +1,4 @@
-import { BaseSkeleton } from "@/shared/ui/loading-skeleton";
+import { BaseSkeleton } from '@/shared/ui/loading-skeleton';
 
 export const Loading = () => {
   return (

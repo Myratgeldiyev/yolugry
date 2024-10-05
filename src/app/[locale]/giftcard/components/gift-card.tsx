@@ -1,5 +1,5 @@
-import { Button } from "@/app/[locale]/components/button";
-import { Icon } from "@/app/[locale]/components/icon";
+import { Button } from '@/app/[locale]/components/button';
+import { Icon } from '@/app/[locale]/components/icon';
 
 export const GiftCard = () => {
   return (

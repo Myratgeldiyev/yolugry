@@ -1,8 +1,8 @@
-import { Container } from "@/shared/ui/container";
-import { Sidebar } from "@/widgets/sidebar";
-import Link from "next/link";
-import { Premium } from "./components/premium";
-import { Icon } from "@/app/[locale]/components/icon";
+import { Container } from '@/shared/ui/container';
+import { Sidebar } from '@/widgets/sidebar';
+import Link from 'next/link';
+import { Premium } from './components/premium';
+import { Icon } from '@/app/[locale]/components/icon';
 
 export default function PremiumPage() {
   return (

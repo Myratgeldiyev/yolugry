@@ -1,46 +1,46 @@
-import React from "react";
+import React from 'react';
 
 interface P {
   setVal: (val: string) => void;
 }
 const years = [
-  { id: 1, year: "2023" },
-  { id: 2, year: "2022" },
-  { id: 3, year: "2021" },
-  { id: 4, year: "2020" },
-  { id: 5, year: "2019" },
-  { id: 6, year: "2018" },
-  { id: 7, year: "2017" },
-  { id: 8, year: "2016" },
-  { id: 9, year: "2015" },
-  { id: 10, year: "2014" },
-  { id: 11, year: "2013" },
-  { id: 12, year: "2012" },
-  { id: 13, year: "2011" },
-  { id: 14, year: "2010" },
-  { id: 15, year: "2009" },
+  { id: 1, year: '2023' },
+  { id: 2, year: '2022' },
+  { id: 3, year: '2021' },
+  { id: 4, year: '2020' },
+  { id: 5, year: '2019' },
+  { id: 6, year: '2018' },
+  { id: 7, year: '2017' },
+  { id: 8, year: '2016' },
+  { id: 9, year: '2015' },
+  { id: 10, year: '2014' },
+  { id: 11, year: '2013' },
+  { id: 12, year: '2012' },
+  { id: 13, year: '2011' },
+  { id: 14, year: '2010' },
+  { id: 15, year: '2009' },
 ];
 
 export const CarYear = ({ setVal }: P) => {
   const [isOpen, setIsOpen] = React.useState<boolean>(false);
-  const [value, setValue] = React.useState<string>("");
+  const [value, setValue] = React.useState<string>('');
   const handleClickOutside = (e: MouseEvent) => {
-    if (!(e.target as HTMLElement).closest(".dropdown")) {
+    if (!(e.target as HTMLElement).closest('.dropdown')) {
       setIsOpen(false);
     }
   };
 
   React.useEffect(() => {
     if (isOpen) {
-      document.addEventListener("click", handleClickOutside);
-      document.body.classList.add("no-scroll");
+      document.addEventListener('click', handleClickOutside);
+      document.body.classList.add('no-scroll');
     } else {
-      document.removeEventListener("click", handleClickOutside);
-      document.body.classList.remove("no-scroll");
+      document.removeEventListener('click', handleClickOutside);
+      document.body.classList.remove('no-scroll');
     }
     return () => {
-      document.removeEventListener("click", handleClickOutside);
-      document.body.classList.remove("no-scroll");
+      document.removeEventListener('click', handleClickOutside);
+      document.body.classList.remove('no-scroll');
     };
   }, [isOpen]);
   return (

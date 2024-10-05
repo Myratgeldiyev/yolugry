@@ -1,9 +1,9 @@
 export interface ICity {
-	id: number
+  id: number;
 
-	name: string
-	region: {
-		id: number
-		name: string
-	}
+  name: string;
+  region: {
+    id: number;
+    name: string;
+  };
 }

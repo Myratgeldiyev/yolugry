@@ -1,5 +1,5 @@
-import { Container } from "@/shared/ui/container";
-import { SendComment } from "../../components/send-comment";
+import { Container } from '@/shared/ui/container';
+import { SendComment } from '../../components/send-comment';
 
 export default function SendCommentPage() {
   return (

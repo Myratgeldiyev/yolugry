@@ -5,16 +5,16 @@ import {
   getCancelReasons,
   getPlans,
   getUserSubscription,
-} from "@/services/subscriptions/api";
+} from '@/services/subscriptions/api';
 import {
   IBank,
   ICancelReasons,
   ICreatePay,
   IPlans,
   IUserSub,
-} from "@/services/subscriptions/interfaces";
-import { create } from "zustand";
-import { activateGiftCard } from "../../../services/subscriptions/api";
+} from '@/services/subscriptions/interfaces';
+import { create } from 'zustand';
+import { activateGiftCard } from '../../../services/subscriptions/api';
 
 interface P {
   getBanks: () => Promise<IBank[]>;

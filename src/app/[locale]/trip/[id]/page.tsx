@@ -1,6 +1,6 @@
-import { TripInfo } from "@/app/[locale]/components/trip-info";
-import { Container } from "@/shared/ui/container";
-import { Sidebar } from "@/widgets/sidebar";
+import { TripInfo } from '@/app/[locale]/components/trip-info';
+import { Container } from '@/shared/ui/container';
+import { Sidebar } from '@/widgets/sidebar';
 
 export default function TripInfoPage() {
   return (

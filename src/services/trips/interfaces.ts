@@ -52,7 +52,7 @@ export interface ITrips {
       price: number;
       max_passengers: number;
       free_seats: number;
-    }
+    },
   ];
 }
 export interface ITripResponse {
@@ -127,7 +127,7 @@ export interface ITripResponse {
         last_seen: string;
         person_count: string;
       };
-    }
+    },
   ];
 
   status: string;

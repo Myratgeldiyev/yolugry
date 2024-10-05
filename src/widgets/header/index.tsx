@@ -1,17 +1,17 @@
-"use client";
-import { Logo } from "@/app/[locale]/components/logo";
-import { Container } from "@/shared/ui/container";
-import { useTranslations } from "next-intl";
-import { usePathname } from "next/navigation";
-import React from "react";
-import { NavItems } from "./nav-items";
+'use client';
+import { Logo } from '@/app/[locale]/components/logo';
+import { Container } from '@/shared/ui/container';
+import { useTranslations } from 'next-intl';
+import { usePathname } from 'next/navigation';
+import React from 'react';
+import { NavItems } from './nav-items';
 
 export const Header = () => {
-  const t = useTranslations("IndexPage");
+  const t = useTranslations('IndexPage');
   const [hide, setHide] = React.useState<boolean>(false);
   const pathname = usePathname();
   React.useEffect(() => {
-    if (pathname.includes("/register")) {
+    if (pathname.includes('/register')) {
       setHide(true);
     } else setHide(false);
   }, [pathname, setHide]);

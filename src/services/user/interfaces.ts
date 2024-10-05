@@ -59,7 +59,7 @@ export interface IUserCarResponse {
       id: string;
       url: string;
       verified: boolean;
-    }
+    },
   ];
 
   seats: string;

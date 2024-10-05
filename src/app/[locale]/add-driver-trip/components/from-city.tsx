@@ -1,24 +1,24 @@
-"use client";
+'use client';
 
-import { Icon } from "@/app/[locale]/components/icon";
-import { ICity } from "@/services/cities/interfaces";
-import { useDebounce } from "@/shared/hooks/useDebounce";
-import useCitiesStore from "@/shared/store/cities/cititesStore";
-import { useLocale, useTranslations } from "next-intl";
-import { useRouter } from "next/navigation";
-import React from "react";
+import { Icon } from '@/app/[locale]/components/icon';
+import { ICity } from '@/services/cities/interfaces';
+import { useDebounce } from '@/shared/hooks/useDebounce';
+import useCitiesStore from '@/shared/store/cities/cititesStore';
+import { useLocale, useTranslations } from 'next-intl';
+import { useRouter } from 'next/navigation';
+import React from 'react';
 
 interface P {
   setValue: (val: string) => void;
 }
 
 export const FromCity = ({ setValue }: P) => {
-  const t = useTranslations("IndexPage");
+  const t = useTranslations('IndexPage');
   const [isOpen, setIsOpen] = React.useState<boolean>(false);
   const [cities, setCities] = React.useState<ICity[]>([]);
-  const [cityVal, setCityVal] = React.useState<string>("");
+  const [cityVal, setCityVal] = React.useState<string>('');
   const [loading, setLoading] = React.useState<boolean>(true);
-  const [cityId, setCityId] = React.useState<string>("");
+  const [cityId, setCityId] = React.useState<string>('');
   const [searchedModels, setSearchedModels] = React.useState<ICity[]>([]);
   const debouncedValue = useDebounce(cityId, 500);
   const getCities = useCitiesStore((state) => state.getCities);
@@ -56,7 +56,7 @@ export const FromCity = ({ setValue }: P) => {
   React.useEffect(() => {
     const fetchSearchResults = async () => {
       try {
-        console.log("some");
+        console.log('some');
         if (debouncedValue.length > 0) {
           setLoading(true);
           const data = await searchCities(debouncedValue, locale);
@@ -74,7 +74,7 @@ export const FromCity = ({ setValue }: P) => {
   }, [debouncedValue, searchCities, locale]);
   return (
     <div className="w-full flex flex-col gap-2 relative">
-      <label className="text-[18px] font-medium ml-3">{t("From")}</label>
+      <label className="text-[18px] font-medium ml-3">{t('From')}</label>
       <div className="flex w-full border-[#AAAAAA] cursor-pointer gap-3 border rounded-2xl px-3 py-4 items-center">
         <Icon type="circle-fill" color="#000" className="w-5 h-5" />
         <input

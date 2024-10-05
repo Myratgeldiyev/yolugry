@@ -1,12 +1,12 @@
-"use client";
-import { Container } from "@/shared/ui/container";
-import Link from "next/link";
+'use client';
+import { Container } from '@/shared/ui/container';
+import Link from 'next/link';
 
-import { Icon } from "@/app/[locale]/components/icon";
-import { Logo } from "@/app/[locale]/components/logo";
-import React, { ReactNode } from "react";
-import { MobItems } from "../header/mob-nav";
-import { usePathname } from "next/navigation";
+import { Icon } from '@/app/[locale]/components/icon';
+import { Logo } from '@/app/[locale]/components/logo';
+import React, { ReactNode } from 'react';
+import { MobItems } from '../header/mob-nav';
+import { usePathname } from 'next/navigation';
 
 export const MobLayout = ({ children }: { children: ReactNode }) => {
   const [isOpen, setIsOpen] = React.useState<boolean>(true);

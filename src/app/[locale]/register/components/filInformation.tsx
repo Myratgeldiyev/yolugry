@@ -1,20 +1,20 @@
-import { Button } from "@/app/[locale]/components/button";
+import { Button } from '@/app/[locale]/components/button';
 import {
   getAccessToken,
   getRefreshToken,
   setAccessToken,
   removeAccessToken,
   removeRefreshToken,
-} from "@/shared/lib/cookies/token";
-import { setInformation } from "@/shared/lib/localStorage/information";
-import useAuthStore from "@/shared/store/auth/authStore";
-import useUserStore from "@/shared/store/user/userStore";
-import { useTranslations } from "next-intl";
-import Image from "next/image";
-import { useRouter } from "next/navigation";
-import React, { useRef } from "react";
-import { SubmitHandler, useForm } from "react-hook-form";
-import { Icon } from "../../components/icon";
+} from '@/shared/lib/cookies/token';
+import { setInformation } from '@/shared/lib/localStorage/information';
+import useAuthStore from '@/shared/store/auth/authStore';
+import useUserStore from '@/shared/store/user/userStore';
+import { useTranslations } from 'next-intl';
+import Image from 'next/image';
+import { useRouter } from 'next/navigation';
+import React, { useRef } from 'react';
+import { SubmitHandler, useForm } from 'react-hook-form';
+import { Icon } from '../../components/icon';
 
 interface FormProps {
   firstName: string;
@@ -24,7 +24,7 @@ interface FormProps {
 }
 
 export const FillInformation = () => {
-  const t = useTranslations("IndexPage");
+  const t = useTranslations('IndexPage');
 
   const [loading, setLoading] = React.useState<boolean>(false);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -48,19 +48,19 @@ export const FillInformation = () => {
       reader.onload = () => {
         setSelectedImage(reader.result as string);
       };
-      setValue("avatar", files);
+      setValue('avatar', files);
     }
   };
   const handleDateChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    let input = e.target.value.replace(/\D/g, "");
-    if (input.length > 2) input = input.replace(/^(\d{2})(\d)/, "$1/$2");
+    let input = e.target.value.replace(/\D/g, '');
+    if (input.length > 2) input = input.replace(/^(\d{2})(\d)/, '$1/$2');
     if (input.length > 5)
-      input = input.replace(/^(\d{2})\/(\d{2})(\d+)/, "$1/$2/$3");
+      input = input.replace(/^(\d{2})\/(\d{2})(\d+)/, '$1/$2/$3');
     if (input.length > 10) input = input.slice(0, 10);
-    setValue("date", input);
+    setValue('date', input);
   };
   const convertToYYYYMMDD = (date: string): string => {
-    const [day, month, year] = date.split("/");
+    const [day, month, year] = date.split('/');
     return `${year}-${month}-${day}`;
   };
   const onSubmit: SubmitHandler<FormProps> = async ({
@@ -73,11 +73,11 @@ export const FillInformation = () => {
     try {
       const formattedDate = convertToYYYYMMDD(date);
       const formData = new FormData();
-      formData.append("first_name", firstName);
-      formData.append("last_name", lastName);
-      formData.append("birth_date", formattedDate);
+      formData.append('first_name', firstName);
+      formData.append('last_name', lastName);
+      formData.append('birth_date', formattedDate);
       if (avatar && avatar.length > 0) {
-        formData.append("avatar", avatar[0]);
+        formData.append('avatar', avatar[0]);
       }
 
       await updateUser(formData);
@@ -88,17 +88,17 @@ export const FillInformation = () => {
         birth_date: date,
       };
       setInformation(JSON.stringify(formDataObject));
-      window.location.href = "/";
+      window.location.href = '/';
     } catch (error) {
       console.error(error);
       if (error instanceof Error) {
-        if (error.message.includes("birth_date")) {
-          setDateError(t("UserMustbeOlder"));
+        if (error.message.includes('birth_date')) {
+          setDateError(t('UserMustbeOlder'));
         } else {
-          setDateError(t("UserMustbeOlder"));
+          setDateError(t('UserMustbeOlder'));
         }
       } else {
-        setDateError("An unknown error occurred");
+        setDateError('An unknown error occurred');
       }
     } finally {
       setLoading(false);
@@ -110,7 +110,7 @@ export const FillInformation = () => {
       <div className="flex flex-col w-full h-full items-center justify-center ">
         <div className="flex flex-col lg:w-[35%] w-full bg-white p-4 lg:p-8 rounded-3xl">
           <h1 className="text-black border-b pb-5 text-center text-[24px] xl:text-[36px] font-semibold">
-            {t("FillYourInformation")}
+            {t('FillYourInformation')}
           </h1>
           <form
             className="flex flex-col w-full "
@@ -127,11 +127,11 @@ export const FillInformation = () => {
                 />
               ) : (
                 <div className="rounded-full border bg-gray-200 flex items-center justify-center w-[80px] h-[80px] xl:w-[100px] xl:h-[100px] text-center text-[10px]">
-                  {t("NoImage")}
+                  {t('NoImage')}
                 </div>
               )}
               <input
-                {...register("avatar")}
+                {...register('avatar')}
                 ref={inputRef}
                 type="file"
                 className="hidden"
@@ -147,10 +147,10 @@ export const FillInformation = () => {
             <div className="flex flex-col gap-y-6 w-full mt-3 xl:mt-0">
               <div className="flex flex-col gap-y-2 w-full">
                 <label className=" font-semibold" htmlFor="firstName">
-                  {t("FirstName")}
+                  {t('FirstName')}
                 </label>
                 <input
-                  {...register("firstName")}
+                  {...register('firstName')}
                   type="text"
                   placeholder="Your name"
                   className="w-full rounded-lg outline-none bg-transparent pl-2 focus:border-[--orange-50] focus:border border py-3"
@@ -158,11 +158,11 @@ export const FillInformation = () => {
               </div>
               <div className="flex flex-col gap-y-2 w-full">
                 <label className=" font-semibold" htmlFor="lastName">
-                  {t("LastName")}
+                  {t('LastName')}
                 </label>
                 <input
                   placeholder="Your surname"
-                  {...register("lastName")}
+                  {...register('lastName')}
                   type="text"
                   className="w-full rounded-lg outline-none bg-transparent pl-2 focus:border-[--orange-50] focus:border border py-3"
                 />
@@ -172,7 +172,7 @@ export const FillInformation = () => {
                   Birth date
                 </label>
                 <input
-                  {...register("date")}
+                  {...register('date')}
                   type="text"
                   placeholder="DD/MM/YYYY"
                   maxLength={10}
@@ -189,7 +189,7 @@ export const FillInformation = () => {
                     {dateError}
                   </div>
                 ) : (
-                  ""
+                  ''
                 )}
               </div>
               <Button

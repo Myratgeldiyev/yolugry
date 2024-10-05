@@ -1,9 +1,9 @@
-import { Icon } from "@/app/[locale]/components/icon";
-import { ICarBrand, ICarModel } from "@/services/car/interfaces";
-import { useDebounce } from "@/shared/hooks/useDebounce";
-import useCarStore from "@/shared/store/car/carStore";
-import clsx from "clsx";
-import React from "react";
+import { Icon } from '@/app/[locale]/components/icon';
+import { ICarBrand, ICarModel } from '@/services/car/interfaces';
+import { useDebounce } from '@/shared/hooks/useDebounce';
+import useCarStore from '@/shared/store/car/carStore';
+import clsx from 'clsx';
+import React from 'react';
 interface P {
   setValue: (val: string) => void;
   name: string | undefined;
@@ -11,12 +11,12 @@ interface P {
 export const Model = ({ setValue, name }: P) => {
   const [openBrand, setOpenBrand] = React.useState<boolean>(false);
   const [carModels, setCarModels] = React.useState<ICarModel[]>([]);
-  const [models, setModels] = React.useState<string>("");
+  const [models, setModels] = React.useState<string>('');
   const [searchedModels, setSearchedModels] = React.useState<ICarModel[]>([]);
   const debouncedValue = useDebounce(models, 500);
   const getCarModel = useCarStore((state) => state.getCarModels);
   const searchCarModel = useCarStore((state) => state.searchModels);
-  const id = sessionStorage.getItem("brand_id") || "";
+  const id = sessionStorage.getItem('brand_id') || '';
   const onChangeModel = (e: string) => {
     setOpenBrand(true);
     setModels(e);
@@ -27,22 +27,22 @@ export const Model = ({ setValue, name }: P) => {
     setValue(id);
   };
   const handleClickOutside = (e: MouseEvent) => {
-    if (!(e.target as HTMLElement).closest(".dropdown")) {
+    if (!(e.target as HTMLElement).closest('.dropdown')) {
       setOpenBrand(false);
     }
   };
 
   React.useEffect(() => {
     if (openBrand) {
-      document.addEventListener("click", handleClickOutside);
-      document.body.classList.add("no-scroll");
+      document.addEventListener('click', handleClickOutside);
+      document.body.classList.add('no-scroll');
     } else {
-      document.removeEventListener("click", handleClickOutside);
-      document.body.classList.remove("no-scroll");
+      document.removeEventListener('click', handleClickOutside);
+      document.body.classList.remove('no-scroll');
     }
     return () => {
-      document.removeEventListener("click", handleClickOutside);
-      document.body.classList.remove("no-scroll");
+      document.removeEventListener('click', handleClickOutside);
+      document.body.classList.remove('no-scroll');
     };
   }, [openBrand]);
 
@@ -93,7 +93,7 @@ export const Model = ({ setValue, name }: P) => {
           {debouncedValue.length === 0
             ? carModels?.map((car) => (
                 <div
-                  className={clsx("border-b pb-2 mt-3")}
+                  className={clsx('border-b pb-2 mt-3')}
                   key={car.id}
                   onClick={() => handleSelectModel(car.name, car.id.toString())}
                 >

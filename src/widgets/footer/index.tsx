@@ -1,25 +1,25 @@
-"use client";
-import { Logo } from "@/app/[locale]/components/logo";
-import { IPopularRoutes } from "@/services/trips/interfaces";
-import useTripsStore from "@/shared/store/trips/tripsStore";
-import { Container } from "@/shared/ui/container";
-import { BaseSkeleton } from "@/shared/ui/loading-skeleton";
-import { QRCodes } from "@/shared/ui/qr-code";
-import { useLocale, useTranslations } from "next-intl";
-import Link from "next/link";
-import React from "react";
+'use client';
+import { Logo } from '@/app/[locale]/components/logo';
+import { IPopularRoutes } from '@/services/trips/interfaces';
+import useTripsStore from '@/shared/store/trips/tripsStore';
+import { Container } from '@/shared/ui/container';
+import { BaseSkeleton } from '@/shared/ui/loading-skeleton';
+import { QRCodes } from '@/shared/ui/qr-code';
+import { useLocale, useTranslations } from 'next-intl';
+import Link from 'next/link';
+import React from 'react';
 
 export const Footer = () => {
   const locale = useLocale();
-  const t = useTranslations("IndexPage");
+  const t = useTranslations('IndexPage');
   const [routes, setRoutes] = React.useState<IPopularRoutes[]>([]);
   const getRoutes = useTripsStore((state) => state.getPopularRoutes);
   const [isLoadingRoutes, setIsloadingRoutes] = React.useState<boolean>(true);
   const getCurrentDate = () => {
     const today = new Date();
     const year = today.getFullYear();
-    const month = String(today.getMonth() + 1).padStart(2, "0");
-    const day = String(today.getDate()).padStart(2, "0");
+    const month = String(today.getMonth() + 1).padStart(2, '0');
+    const day = String(today.getDate()).padStart(2, '0');
 
     return `${year}-${month}-${day}`;
   };
@@ -48,31 +48,31 @@ export const Footer = () => {
               href={`/${locale}/about-drivers`}
               className="hover:text-[--orange-50] transition-all duration-200"
             >
-              {t("ForDrivers")}
+              {t('ForDrivers')}
             </Link>
             <Link
               href={`/${locale}/passengers`}
               className="hover:text-[--orange-50] transition-all duration-200"
             >
-              {t("ForPassengers")}
+              {t('ForPassengers')}
             </Link>
 
             <Link
               href={`/${locale}/terms-of-use`}
               className="hover:text-[--orange-50] transition-all duration-200"
             >
-              {t("PrivacyPolicy")}
+              {t('PrivacyPolicy')}
             </Link>
             <Link
               href={`/${locale}/feedback`}
               className="hover:text-[--orange-50] transition-all duration-200"
             >
-              {t("Feedback")}
+              {t('Feedback')}
             </Link>
           </div>
           <div className="flex text-black flex-col  w-[30%] gap-5">
             <h1 className="xl:text-[18px] 2xl:text-[26px] font-semibold mb-2">
-              {t("PopularRoutes")}
+              {t('PopularRoutes')}
             </h1>
             {isLoadingRoutes ? (
               <div className="flex flex-col gap-5 w-[60%]">
@@ -105,7 +105,7 @@ export const Footer = () => {
           </div>
           <div className="flex items-start text-black flex-col w-[30%] gap-5">
             <h1 className="xl:text-[18px] 2xl:text-[26px] font-semibold">
-              {t("DownloadApp")}
+              {t('DownloadApp')}
             </h1>
 
             <QRCodes />

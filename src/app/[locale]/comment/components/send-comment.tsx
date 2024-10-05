@@ -1,32 +1,32 @@
-"use client";
-import { Button } from "@/app/[locale]/components/button";
-import { Icon } from "@/app/[locale]/components/icon";
-import { ITripResponse } from "@/services/trips/interfaces";
-import useCommentStore from "@/shared/store/comments/commentStore";
-import useTripsStore from "@/shared/store/trips/tripsStore";
-import Image from "next/image";
-import { useRouter, useSearchParams } from "next/navigation";
-import React from "react";
+'use client';
+import { Button } from '@/app/[locale]/components/button';
+import { Icon } from '@/app/[locale]/components/icon';
+import { ITripResponse } from '@/services/trips/interfaces';
+import useCommentStore from '@/shared/store/comments/commentStore';
+import useTripsStore from '@/shared/store/trips/tripsStore';
+import Image from 'next/image';
+import { useRouter, useSearchParams } from 'next/navigation';
+import React from 'react';
 
 interface P {}
 
 export const SendComment = ({}) => {
   const [trip, setTrip] = React.useState<ITripResponse>();
-  const [comment, setComment] = React.useState<string>("");
+  const [comment, setComment] = React.useState<string>('');
   const [rating, setRating] = React.useState<number>(0);
   const searchParams = useSearchParams();
   const router = useRouter();
   const getTripById = useTripsStore((state) => state.getTripById);
   const createComment = useCommentStore((state) => state.createComment);
-  const tripId = searchParams.get("tripId") || "";
-  const id = searchParams.get("id") || "";
+  const tripId = searchParams.get('tripId') || '';
+  const id = searchParams.get('id') || '';
 
   const handleSubmit = () => {
     try {
       const data = new FormData();
-      data.append("rating", rating.toString());
-      data.append("text", comment);
-      data.append("trip_id", tripId);
+      data.append('rating', rating.toString());
+      data.append('text', comment);
+      data.append('trip_id', tripId);
       createComment(data);
       router.back();
     } catch (error) {
@@ -63,7 +63,7 @@ export const SendComment = ({}) => {
         <div className="flex items-center border-b pb-3 gap-3 w-full">
           <p className="text-[22px] w-[22%] font-semibold">To:</p>
           <Image
-            src={trip?.driver.avatar || "/user-avatar.svg"}
+            src={trip?.driver.avatar || '/user-avatar.svg'}
             alt="user"
             width={80}
             height={80}
@@ -90,12 +90,12 @@ export const SendComment = ({}) => {
               <Button
                 key={star}
                 className={`!p-0 flex items-center justify-center ${
-                  index !== 4 ? "border-r" : ""
+                  index !== 4 ? 'border-r' : ''
                 }`}
                 icon={
                   <Icon
                     className="w-6 h-6"
-                    type={rating >= star ? "star-fill" : "star"}
+                    type={rating >= star ? 'star-fill' : 'star'}
                     color="#FFBF3C"
                   />
                 }
