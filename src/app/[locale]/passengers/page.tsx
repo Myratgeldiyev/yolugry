@@ -1,5 +1,5 @@
-import { Passengers } from './components'
+import { Passengers } from './components';
 
 export default function PassengersPage() {
-	return <Passengers />
+  return <Passengers />;
 }

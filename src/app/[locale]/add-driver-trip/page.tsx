@@ -1,7 +1,7 @@
-import { Container } from "@/shared/ui/container";
-import Image from "next/image";
-import { FillTripInfo } from "./components/fill-trip-info";
-import { MobLayout } from "@/widgets/mobile-header";
+import { Container } from '@/shared/ui/container';
+import Image from 'next/image';
+import { FillTripInfo } from './components/fill-trip-info';
+import { MobLayout } from '@/widgets/mobile-header';
 
 export default function AddTripPage() {
   return (

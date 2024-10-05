@@ -10,15 +10,15 @@ import {
   searchCarModels,
   updateCar,
   updateCarPartially,
-} from "@/services/car/api";
+} from '@/services/car/api';
 import {
   ICarBrand,
   ICarModel,
   ICarPhoto,
   ICarPhotos,
   ICarResponse,
-} from "@/services/car/interfaces";
-import { create } from "zustand";
+} from '@/services/car/interfaces';
+import { create } from 'zustand';
 
 interface CarState {
   brands: ICarBrand[];
@@ -57,7 +57,7 @@ const useCarStore = create<CarState>((set) => ({
       set({ brands, error: null });
       return brands;
     } catch (error) {
-      set({ error: "Error fetching car brands" });
+      set({ error: 'Error fetching car brands' });
       throw error;
     }
   },
@@ -68,7 +68,7 @@ const useCarStore = create<CarState>((set) => ({
       set({ brands, error: null });
       return brands;
     } catch (error) {
-      set({ error: "Error searching car brands" });
+      set({ error: 'Error searching car brands' });
       throw error;
     }
   },
@@ -79,21 +79,21 @@ const useCarStore = create<CarState>((set) => ({
       set({ models, error: null });
       return models;
     } catch (error) {
-      set({ error: "Error fetching car models" });
+      set({ error: 'Error fetching car models' });
       throw error;
     }
   },
 
   searchModels: async (
     brandId: string,
-    search: string
+    search: string,
   ): Promise<ICarModel[]> => {
     try {
       const models = await searchCarModels(brandId, search);
       set({ models, error: null });
       return models;
     } catch (error) {
-      set({ error: "Error searching car models" });
+      set({ error: 'Error searching car models' });
       throw error;
     }
   },
@@ -103,7 +103,7 @@ const useCarStore = create<CarState>((set) => ({
       set({ error: undefined });
       return response;
     } catch (error) {
-      set({ error: "Error creating car" });
+      set({ error: 'Error creating car' });
       throw error;
     }
   },
@@ -113,7 +113,7 @@ const useCarStore = create<CarState>((set) => ({
       set({ error: undefined });
       return response;
     } catch (error) {
-      set({ error: "Error creating car" });
+      set({ error: 'Error creating car' });
       throw error;
     }
   },
@@ -123,7 +123,7 @@ const useCarStore = create<CarState>((set) => ({
       set({ error: undefined });
       return response;
     } catch (error) {
-      set({ error: "Error creating car" });
+      set({ error: 'Error creating car' });
       throw error;
     }
   },
@@ -133,7 +133,7 @@ const useCarStore = create<CarState>((set) => ({
       set({ error: null });
       return photo;
     } catch (error) {
-      set({ error: "Error creating car photo" });
+      set({ error: 'Error creating car photo' });
       throw error;
     }
   },
@@ -143,7 +143,7 @@ const useCarStore = create<CarState>((set) => ({
       await deleteCar();
       set({ error: null });
     } catch (error) {
-      set({ error: "Error deleting car" });
+      set({ error: 'Error deleting car' });
       throw error;
     }
   },
@@ -153,7 +153,7 @@ const useCarStore = create<CarState>((set) => ({
       const photos = await getCarPhotos();
       set({ photos, error: null });
     } catch (error) {
-      set({ error: "Error fetching car photos" });
+      set({ error: 'Error fetching car photos' });
     }
   },
 }));

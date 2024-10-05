@@ -1,6 +1,6 @@
-import { Button } from "@/app/[locale]/components/button";
-import Image from "next/image";
-import Link from "next/link";
+import { Button } from '@/app/[locale]/components/button';
+import Image from 'next/image';
+import Link from 'next/link';
 
 export const Success = () => {
   return (
@@ -16,7 +16,7 @@ export const Success = () => {
       </div>
       <h2 className="text-[--orange-50] text-[26px] text-center">Thank you!</h2>
       <p className="font-semibold text-[18px] text-center">
-        Payment done Succesfully{" "}
+        Payment done Succesfully{' '}
       </p>
       <p className="text-[--black-100] text-center">
         You will be redirected to home page shortly or click here to return to

@@ -1,8 +1,8 @@
-"use client";
-import { Field, Radio, RadioGroup } from "@headlessui/react";
-import clsx from "clsx";
-import React, { Fragment } from "react";
-import { Icon } from "../icon";
+'use client';
+import { Field, Radio, RadioGroup } from '@headlessui/react';
+import clsx from 'clsx';
+import React, { Fragment } from 'react';
+import { Icon } from '../icon';
 interface P {
   plans: { number: string; name: string; valueFrom: string; valueTo: string }[];
   setGoingTimeFrom: (val: string) => void;
@@ -24,7 +24,7 @@ export const SelectCheck = ({ plans, setGoingTimeFrom, setGoingTimeTo }: P) => {
             {({ checked }) => (
               <div
                 className={clsx(
-                  "flex items-center w-full justify-between py-4 hover:bg-[--gray-50] rounded-2xl px-3 cursor-pointer"
+                  'flex items-center w-full justify-between py-4 hover:bg-[--gray-50] rounded-2xl px-3 cursor-pointer',
                 )}
                 onClick={() => {
                   setGoingTimeFrom(plan.valueFrom),

@@ -1,15 +1,15 @@
-"use client";
-import { Icon } from "@/app/[locale]/components/icon";
-import { IBank } from "@/services/subscriptions/interfaces";
-import useSubStore from "@/shared/store/subscriptions/useSubStore";
-import clsx from "clsx";
-import Image from "next/image";
-import React from "react";
+'use client';
+import { Icon } from '@/app/[locale]/components/icon';
+import { IBank } from '@/services/subscriptions/interfaces';
+import useSubStore from '@/shared/store/subscriptions/useSubStore';
+import clsx from 'clsx';
+import Image from 'next/image';
+import React from 'react';
 interface P {
   setVal: (val: string) => void;
 }
 export const SelectBank = ({ setVal }: P) => {
-  const [value, setValue] = React.useState<string>("");
+  const [value, setValue] = React.useState<string>('');
   const [banks, setBanks] = React.useState<IBank[]>([]);
   const [isOpenModal, setIsOpenModal] = React.useState<boolean>(false);
   const getBanks = useSubStore((state) => state.getBanks);
@@ -23,8 +23,8 @@ export const SelectBank = ({ setVal }: P) => {
       </h3>
       <div
         className={clsx(
-          "flex w-full cursor-pointer items-center border rounded-xl  border-[#e3e3e3] p-2 justify-between transition-all duration-200",
-          { "border-[#000]": isOpenModal }
+          'flex w-full cursor-pointer items-center border rounded-xl  border-[#e3e3e3] p-2 justify-between transition-all duration-200',
+          { 'border-[#000]': isOpenModal },
         )}
         onClick={() => setIsOpenModal((current) => !current)}
       >
@@ -32,15 +32,15 @@ export const SelectBank = ({ setVal }: P) => {
           {value.length > 0 ? (
             <span className="text-[#000] text-[14px]">{value}</span>
           ) : (
-            "Select a bank"
+            'Select a bank'
           )}
         </p>
         <Icon
           type="arrow-down"
-          className={clsx("w-7 h-7 transition-all duration-200", {
-            "translate-x rotate-180": isOpenModal,
+          className={clsx('w-7 h-7 transition-all duration-200', {
+            'translate-x rotate-180': isOpenModal,
           })}
-          color={isOpenModal ? "#000" : "#BBBBBB"}
+          color={isOpenModal ? '#000' : '#BBBBBB'}
         />
       </div>
       {isOpenModal && (

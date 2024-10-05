@@ -1,4 +1,4 @@
-import clsx from "clsx";
+import clsx from 'clsx';
 
 interface P {
   className?: string;
@@ -8,8 +8,8 @@ export const Spinner = ({ className }: P) => {
     <svg
       aria-hidden="true"
       className={clsx(
-        "w-[24px] h-[24px] text-gray-200 animate-spin dark:text-gray-300 fill-[--orange-50]",
-        className
+        'w-[24px] h-[24px] text-gray-200 animate-spin dark:text-gray-300 fill-[--orange-50]',
+        className,
       )}
       viewBox="0 0 100 101"
       fill="none"

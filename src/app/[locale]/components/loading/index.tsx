@@ -1,4 +1,4 @@
-import clsx from "clsx";
+import clsx from 'clsx';
 
 interface P {
   className?: string;
@@ -8,8 +8,8 @@ export const Loading = ({ className }: P) => {
     <div
       role="status"
       className={clsx(
-        "flex min-h-[800px] justify-center items-center w-full",
-        className
+        'flex min-h-[800px] justify-center items-center w-full',
+        className,
       )}
     >
       <svg

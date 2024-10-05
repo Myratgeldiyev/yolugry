@@ -1,10 +1,10 @@
-import { Icon } from "@/app/[locale]/components/icon";
-import { useLocale, useTranslations } from "next-intl";
-import Image from "next/image";
-import Link from "next/link";
+import { Icon } from '@/app/[locale]/components/icon';
+import { useLocale, useTranslations } from 'next-intl';
+import Image from 'next/image';
+import Link from 'next/link';
 
 export const ChooseRole = () => {
-  const t = useTranslations("IndexPage");
+  const t = useTranslations('IndexPage');
   const locale = useLocale();
   return (
     <div className="w-full max-w-[400px]  lg:max-w-[90%] 2xl:max-w-[80%] self-center items-center h-[calc(100vh-15vh)] lg:h-full flex lg:pt-20 gap-2 flex-col justify-between">
@@ -19,9 +19,9 @@ export const ChooseRole = () => {
           height={200}
           className="md:w-[90%] sm:w-[80%] w-full"
         />
-        <h1 className="text-[20px] font-semibold">{t("IAmADriver")}</h1>
+        <h1 className="text-[20px] font-semibold">{t('IAmADriver')}</h1>
         <p className="text-[16px] text-[--gray-150]">
-          {t("IHaveAvailableSeats")}
+          {t('IHaveAvailableSeats')}
         </p>
         <Icon
           type="arrow-right"
@@ -38,8 +38,8 @@ export const ChooseRole = () => {
           height={200}
           className="md:w-[90%] sm:w-[80%] w-full"
         />
-        <h1 className="text-[20px] font-semibold">{t("IAmAPassenger")}</h1>
-        <p className="text-[16px] text-[--gray-150]">{t("ComingSoon")}</p>
+        <h1 className="text-[20px] font-semibold">{t('IAmAPassenger')}</h1>
+        <p className="text-[16px] text-[--gray-150]">{t('ComingSoon')}</p>
       </div>
     </div>
   );

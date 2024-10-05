@@ -1,6 +1,6 @@
-import { IBookReq } from "@/services/client-trip/interfaces";
-import { ITripResponse } from "@/services/trips/interfaces";
-import { create } from "zustand";
+import { IBookReq } from '@/services/client-trip/interfaces';
+import { ITripResponse } from '@/services/trips/interfaces';
+import { create } from 'zustand';
 import {
   bookTheTrip,
   cancelBookReq,
@@ -9,8 +9,8 @@ import {
   getClientTripHistory,
   getClientTripHistoryById,
   getClientTrips,
-} from "../../../services/client-trip/api";
-import { IDriverTrips } from "@/services/driver-trip/interfaces";
+} from '../../../services/client-trip/api';
+import { IDriverTrips } from '@/services/driver-trip/interfaces';
 
 interface ClientTripsState {
   getClientsTrips: () => Promise<IDriverTrips[]>;
@@ -20,7 +20,7 @@ interface ClientTripsState {
   bookTheTrip: (
     id: string,
     data: FormData,
-    accessToken: string
+    accessToken: string,
   ) => Promise<IBookReq>;
   cancelTrip: (id: string, data: FormData) => Promise<void>;
   cancelBookReq: (id: string, data: FormData) => Promise<void>;
@@ -67,7 +67,7 @@ const useClientTripStore = create<ClientTripsState>((set) => ({
   bookTheTrip: async (
     id: string,
     data: FormData,
-    accessToken: string
+    accessToken: string,
   ): Promise<IBookReq> => {
     try {
       const result = await bookTheTrip(id, data, accessToken);

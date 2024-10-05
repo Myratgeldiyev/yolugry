@@ -1,11 +1,11 @@
-import Image from "next/image";
-import { Button } from "../button";
-import { Icon } from "../icon";
-import useUserStore from "@/shared/store/user/userStore";
-import React from "react";
-import { IShowUser, IUserProfile } from "@/services/user/interfaces";
-import useDriverStore from "@/shared/store/driver-trip/driverTripsStore";
-import { useSearchParams } from "next/navigation";
+import Image from 'next/image';
+import { Button } from '../button';
+import { Icon } from '../icon';
+import useUserStore from '@/shared/store/user/userStore';
+import React from 'react';
+import { IShowUser, IUserProfile } from '@/services/user/interfaces';
+import useDriverStore from '@/shared/store/driver-trip/driverTripsStore';
+import { useSearchParams } from 'next/navigation';
 
 interface P {
   setIsOpen: (val: boolean) => void;
@@ -17,7 +17,7 @@ export const DriverBookRequest = ({ setIsOpen, id, tripId }: P) => {
   const [user, setUser] = React.useState<IShowUser>();
   const getUserProfile = useUserStore((state) => state.getUserProfile);
   const searchParams = useSearchParams();
-  const reqid = searchParams.get("id") || "";
+  const reqid = searchParams.get('id') || '';
   const acceptReq = useDriverStore((state) => state.acceptTrip);
   const declineReq = useDriverStore((state) => state.declineTrip);
   const handleAccept = () => {
@@ -47,7 +47,7 @@ export const DriverBookRequest = ({ setIsOpen, id, tripId }: P) => {
       <div className="flex items-center gap-5 justify-between">
         <div className="flex items-center gap-5">
           <Image
-            src={user?.avatar || "/user-avatar.svg"}
+            src={user?.avatar || '/user-avatar.svg'}
             alt="user"
             className="w-[100px] h-[100px] rounded-full"
             width={100}

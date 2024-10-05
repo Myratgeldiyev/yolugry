@@ -1,11 +1,11 @@
-import { Button } from "@/app/[locale]/components/button";
-import { useTranslations } from "next-intl";
-import Image from "next/image";
+import { Button } from '@/app/[locale]/components/button';
+import { useTranslations } from 'next-intl';
+import Image from 'next/image';
 interface P {
   setValue: (val: string) => void;
 }
 export const AddPhotos = ({ setValue }: P) => {
-  const t = useTranslations("IndexPage");
+  const t = useTranslations('IndexPage');
   return (
     <div className="flex flex-col w-full">
       {/* Content */}
@@ -21,15 +21,15 @@ export const AddPhotos = ({ setValue }: P) => {
         </div>
         <div className="flex flex-col gap-1 mt-2">
           <h3 className="font-semibold text-[16px]">
-            {t("VerificationIsSimple")}{" "}
+            {t('VerificationIsSimple')}{' '}
           </h3>
-          <p>{t("UploadDrivingLicensePhoto")}</p>
-          <p>{t("UploadYourPhoto")}</p>
+          <p>{t('UploadDrivingLicensePhoto')}</p>
+          <p>{t('UploadYourPhoto')}</p>
         </div>
         <Button
-          title={t("Start")}
+          title={t('Start')}
           className="bg-[--black-100] !rounded-lg w-full h-[55px]"
-          onClick={() => setValue("upload")}
+          onClick={() => setValue('upload')}
         />
       </div>
     </div>

@@ -1,6 +1,6 @@
-import { Icon } from "@/app/[locale]/components/icon";
-import { Container } from "@/shared/ui/container";
-import Link from "next/link";
+import { Icon } from '@/app/[locale]/components/icon';
+import { Container } from '@/shared/ui/container';
+import Link from 'next/link';
 
 export default function CancelTripPage() {
   return (

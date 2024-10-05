@@ -1,11 +1,11 @@
-import { Icon } from "@/app/[locale]/components/icon";
-import { IUserProfile } from "@/services/user/interfaces";
-import useUserStore from "@/shared/store/user/userStore";
-import { BaseSkeleton } from "@/shared/ui/loading-skeleton";
-import { useLocale } from "next-intl";
-import Image from "next/image";
-import Link from "next/link";
-import React from "react";
+import { Icon } from '@/app/[locale]/components/icon';
+import { IUserProfile } from '@/services/user/interfaces';
+import useUserStore from '@/shared/store/user/userStore';
+import { BaseSkeleton } from '@/shared/ui/loading-skeleton';
+import { useLocale } from 'next-intl';
+import Image from 'next/image';
+import Link from 'next/link';
+import React from 'react';
 
 export const ProfileHeader = () => {
   const [isLoading, setIsLoading] = React.useState<boolean>(true);
@@ -32,7 +32,7 @@ export const ProfileHeader = () => {
         >
           <div className="flex items-center gap-3">
             <Image
-              src={user?.avatar || "/user-avatar.svg"}
+              src={user?.avatar || '/user-avatar.svg'}
               alt="user"
               width={80}
               height={80}
