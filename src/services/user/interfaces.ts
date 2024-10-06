@@ -1,78 +1,79 @@
 export interface IUserProfile {
-  id: string;
-  level: string;
-  phone: string;
-  first_name: string;
-  last_name: string;
-  birth_date: string;
-  avatar: string;
-  avatar_verified: boolean;
-  about: string;
-  about_verified: boolean;
-  passport_verified: boolean;
-  driver_license_status: string;
-  driver_license_front: string;
-  driver_license_back: string;
-  driver_license_selfie: string;
-  verified: boolean;
-  completed_trips_as_driver: string;
-  completed_trips_as_passenger: string;
-  received_comments: [];
+	id: string
+	level: string
+	phone: string
+	first_name: string
+	last_name: string
+	birth_date: string
+	avatar: string
+	avatar_verified: boolean
+	about: string
+	about_verified: boolean
+	passport_verified: boolean
+	driver_license_status: string
+	driver_license_front: string
+	driver_license_back: string
+	driver_license_selfie: string
+	verified: boolean
+	completed_trips_as_driver: string
+	completed_trips_as_passenger: string
+	received_comments: []
+	created_at: string
 }
 
 export interface IShowUser {
-  id: string;
-  first_name: string;
-  level: string;
-  avatar: string;
-  about: string;
-  created_at: string;
-  age: string;
-  received_comments: [];
-  completed_trips: number;
-  passport_verified: false;
-  driver_license_verified: true;
-  verified: false;
+	id: string
+	first_name: string
+	level: string
+	avatar: string
+	about: string
+	created_at: string
+	age: string
+	received_comments: []
+	completed_trips: number
+	passport_verified: false
+	driver_license_verified: true
+	verified: false
 }
 
 export interface IUserCars {
-  brand: string;
-  id: number;
-  model: string;
-  number: string;
-  seats: number;
-  year: string;
+	brand: string
+	id: number
+	model: string
+	number: string
+	seats: number
+	year: string
 }
 export interface IUserCarResponse {
-  id: string;
-  model: {
-    id: string;
-    brand: {
-      id: string;
-      name: string;
-      icon: string;
-    };
-    name: string;
-  };
-  photos: [
-    {
-      id: string;
-      url: string;
-      verified: boolean;
-    },
-  ];
+	id: string
+	model: {
+		id: string
+		brand: {
+			id: string
+			name: string
+			icon: string
+		}
+		name: string
+	}
+	photos: [
+		{
+			id: string
+			url: string
+			verified: boolean
+		}
+	]
 
-  seats: string;
-  year: string;
-  number: string;
-  is_active: boolean;
+	seats: string
+	year: string
+	number: string
+	is_active: boolean
 }
 export interface IVerifyPassport {
-  photo: string;
-  selfie: string;
+	photo: string
+	selfie: string
 }
 export interface IVerifyLicence {
-  front: string;
-  back: string;
-  selfie: string;
+	front: string
+	back: string
+	selfie: string
 }
