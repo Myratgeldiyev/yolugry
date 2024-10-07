@@ -38,6 +38,7 @@ export const MainSearch = ({ className, isFinished, setIsFinished }: P) => {
 	const [cityModal, setCityModal] = React.useState<boolean>(false)
 	const [destinationModal, setDestinationModal] = React.useState<boolean>(false)
 	const [isOpenPassenger, setIsOpenPassenger] = React.useState<boolean>(false)
+	const [closeEverything, setCloseEverything] = React.useState<boolean>(false)
 	const [rotate, setRotate] = React.useState<boolean>(false)
 	const [pasNum, setPasNum] = React.useState<number>(1)
 	const [addColor, setAddColor] = React.useState<string>('#f6a643')
@@ -211,7 +212,6 @@ export const MainSearch = ({ className, isFinished, setIsFinished }: P) => {
 			setLoading(false)
 		}
 	}, [isFinished])
-	console.log(isFinished)
 	return (
 		<Suspense fallback={<div>Loading...</div>}>
 			<div
@@ -288,7 +288,11 @@ export const MainSearch = ({ className, isFinished, setIsFinished }: P) => {
 							</div>
 							<div
 								className='flex gap-x-3 my-2 ml-2 items-center hover:bg-gray-200 cursor-pointer px-4 xlg:px-2 w-full xlg:w-[25%] focus-within:bg-gray-200 border-b lg:border-none xlg:pb-0 transition-all duration-200 h-[56px] xlg:h-auto xl:rounded-xl'
-								onClick={() => setIsOpenDate(current => !current)}
+								onClick={() => {
+									setIsOpenDate(current => !current),
+										setCityModal(false),
+										setDestinationModal(false)
+								}}
 							>
 								<Icon
 									type='search-calendar'
