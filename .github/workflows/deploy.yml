@@ -17,11 +17,9 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      # Step 1: Check out the repository code
       - name: Checkout code
         uses: actions/checkout@v3
 
-      # Step 4: Set up SSH for deployment
       - name: Setup SSH
         run: |
           mkdir -p ~/.ssh
@@ -29,7 +27,6 @@ jobs:
           chmod 600 ~/.ssh/id_rsa
           ssh-keyscan -H "$SSH_HOST" >> ~/.ssh/known_hosts
 
-      # Step 5: Deploy to the server
       - name: Deploy to Server
         run: |
           rsync -av --mkpath --exclude 'node_modules' ./ ${{ env.SSH_USER }}@${{ env.SSH_HOST }}:${{ env.DEPLOYMENT_FOLDER }}
@@ -38,6 +35,6 @@ jobs:
           source /root/.nvm/nvm.sh &&
           npm i && 
           npm run build && 
-          pm2 start pm2.config.js"
+          pm2 start pm2.config.js --env development"
         env:
           DEPLOYMENT_FOLDER: /data/${{ env.PROJECT_NAME }}
