@@ -3,7 +3,7 @@ name: CI/CD Pipeline
 on:
   push:
     branches:
-      - dev  # Trigger deployment on push to main branch
+      - dev # Trigger deployment on push to main branch
 
 env:
   PROJECT_NAME: yolugry

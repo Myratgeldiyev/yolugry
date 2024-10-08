@@ -16,12 +16,12 @@ export interface IAboutPassengers {
   description: string;
 }
 export interface IAboutDrivers {
-	id: string
-	description: string
+  id: string;
+  description: string;
 }
 export interface IAboutDrivers {
-	id: string
-	description: string
+  id: string;
+  description: string;
 }
 export interface IContacts {
   id: string;
