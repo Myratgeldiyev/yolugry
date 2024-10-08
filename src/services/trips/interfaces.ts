@@ -189,3 +189,7 @@ export interface IClosesTrip {
 	date: string
 	exists: boolean
 }
+
+export interface IAverage {
+	average_value: string
+}

@@ -65,31 +65,13 @@ export const SeatsTrips = ({ setValue }: P) => {
 			<label className='text-[18px] font-medium ml-3'>
 				{t('AvailableSeats')}
 			</label>
-			<div className='flex  w-full justify-between border-[#AAAAAA] relative cursor-pointer gap-3 border rounded-2xl px-3  items-center'>
-				<div className='flex gap-3 items-center w-full'>
-					<button className='py-4'>
-						<Icon type='users' color='#000' className='w-6 h-6' />
-					</button>
-					<button className='w-full py-4 text-start h-full'>
-						{pasNum} {t('AvailableSeat')}
-					</button>
+			<div className='flex  w-full justify-between border-[#AAAAAA] relative gap-3 border rounded-xl px-3 h-[55px]  items-center'>
+				<div onClick={handleRemovePasNum} className=''>
+					<Icon type='min-minus' color={minColor} className='cursor-pointer' />
 				</div>
-
-				<div className='flex gap-x-5'>
-					<div onClick={handleRemovePasNum}>
-						<Icon
-							type='min circle'
-							color={minColor}
-							className='cursor-pointer'
-						/>
-					</div>
-					<div onClick={handleAddPasNum}>
-						<Icon
-							type='add circle'
-							color={addColor}
-							className='cursor-pointer'
-						/>
-					</div>
+				<span>{pasNum}</span>
+				<div onClick={handleAddPasNum} className=''>
+					<Icon type='max-plus' color={addColor} className='cursor-pointer' />
 				</div>
 			</div>
 		</div>

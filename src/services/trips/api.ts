@@ -1,5 +1,6 @@
 import fetchRequest from '@/shared/api/fetchRequest'
 import {
+	IAverage,
 	IClosesTrip,
 	IPopularRoutes,
 	ISearchHistory,
@@ -43,6 +44,13 @@ export const getClosesTrips = async (
 export const getSearchHistory = async (): Promise<ISearchHistory[]> => {
 	const url = `${BASE_URL}api/v1/trips/search-history`
 	return fetchRequest<ISearchHistory[]>(url, {})
+}
+export const getAvaregePrice = async (
+	from_city: string,
+	to_city: string
+): Promise<IAverage> => {
+	const url = `${BASE_URL}api/v1/trips/saving/${from_city}/${to_city}/`
+	return fetchRequest<IAverage>(url, {})
 }
 
 export const getPopularRoutes = async (
