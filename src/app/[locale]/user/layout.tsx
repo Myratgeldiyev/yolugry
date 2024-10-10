@@ -3,7 +3,6 @@ import { Container } from '@/shared/ui/container';
 import { Sidebar } from '@/widgets/sidebar';
 import { useRouter } from 'next/navigation';
 import { ReactNode } from 'react';
-import { Icon } from '../components/icon';
 
 interface P {
   children: ReactNode;
@@ -26,7 +25,7 @@ const SidebarLayout = ({ children }: P) => {
           <h3 className="font-semibold ml-8">Профиль</h3>
           <h3 className="text-white">Профиль</h3>
         </div> */}
-        <div className="w-full  lg:mt-0 lg:w-[45%] flex flex-col ">
+        <div className="w-full  lg:mt-0 lg:w-[50%] flex flex-col ">
           {children}
         </div>
       </div>

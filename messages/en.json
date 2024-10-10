@@ -210,5 +210,11 @@
     "Trip to": "Trip to",
     "Reject": "Reject",
     "Accept": "Accept"
+  },
+  "CarCreate": {
+    "Brand": "Brand",
+    "Model": "Model",
+    "Year of issue": "Year of issue",
+    "Seats": "Seats"
   }
 }

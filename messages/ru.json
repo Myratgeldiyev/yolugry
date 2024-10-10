@@ -184,5 +184,11 @@
   "Pagination": {
     "Next": "Далее",
     "Previous": "Назад"
+  },
+  "CarCreate": {
+    "Brand": "Бренд",
+    "Model": "Модель",
+    "Year of issue": "Год выпуска",
+    "Seats": "Сиденья"
   }
 }

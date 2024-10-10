@@ -1,3 +1,4 @@
+import { useTranslations } from 'next-intl';
 import React from 'react';
 
 interface P {
@@ -29,6 +30,7 @@ export const CarYear = ({ setVal }: P) => {
       setIsOpen(false);
     }
   };
+  const t = useTranslations('CarCreate');
 
   React.useEffect(() => {
     if (isOpen) {
@@ -46,31 +48,17 @@ export const CarYear = ({ setVal }: P) => {
   return (
     <div className="w-full flex flex-col gap-2">
       <label className="font-semibold text-[16px] pl-3">
-        Год выпуска<span className="text-red-500">*</span>
+        {t('Year of issue')}
       </label>
-      <button
-        className="rounded-2xl text-start outline-none py-3 h-[55px] focus:border-[--brand-100] placeholder:text-black w-full py-3 border-[#AAAAAA] px-5 text-[18px] font-semibold border"
-        onClick={() => setIsOpen(true)}
-      >
-        {value}
-      </button>
-      {isOpen && (
-        <div className="dropdown w-[250px] gap-2 absolute bottom-[280px] max-h-[250px] overflow-y-scroll border bg-white rounded-xl shadow-lg  min-h-[100px]  py-3 flex flex-col">
-          {years.map((year) => {
-            return (
-              <p
-                key={year.id}
-                className="cursor-pointer hover:bg-[--gray-50] px-2 text-[22px]"
-                onClick={() => {
-                  setValue(year.year), setIsOpen(false), setVal(year.year);
-                }}
-              >
-                {year.year}
-              </p>
-            );
-          })}
-        </div>
-      )}
+      <input
+        value={value}
+        maxLength={4}
+        className="rounded-xl text-start outline-none  h-[55px] focus:border-[--black-100]  w-full py-3 border-[#E2E4E9] px-5 text-[18px] font-semibold border"
+        placeholder=""
+        onChange={(e) => {
+          setValue(e.target.value), setVal(e.target.value);
+        }}
+      />
     </div>
   );
 };

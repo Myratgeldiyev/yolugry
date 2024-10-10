@@ -15,7 +15,6 @@ import { Brand } from './brand';
 import { CarYear } from './car-year';
 import { EditCar } from './edit-car-components/edit-car';
 import { Model } from './model';
-import { CarSeats } from './seats';
 
 interface FormProps {
   model_id: string;
@@ -28,7 +27,7 @@ interface FormProps {
 export const CarCreate = () => {
   const t = useTranslations('IndexPage');
 
-  const [disabled, setDisabled] = React.useState<boolean>(false);
+  const [disabled, setDisabled] = React.useState<boolean>(true);
   const [loading, setLoading] = React.useState<boolean>(false);
   const [isOpen, setIsOpen] = React.useState<boolean>(false);
   const [isOpenEdit, setIsOpenEdit] = React.useState<boolean>(false);
@@ -62,7 +61,7 @@ export const CarCreate = () => {
       formData.append('brand_id', brand_id);
       formData.append('year', year);
       formData.append('number', carNumber.toUpperCase());
-      formData.append('seats', seats);
+      formData.append('seats', '4');
 
       await createCar(formData);
       mutateCar();
@@ -87,6 +86,13 @@ export const CarCreate = () => {
       setLoading(false);
     }
   };
+  React.useEffect(() => {
+    if (modelId && brand_id && year && carNumber) {
+      setDisabled(false);
+    } else {
+      setDisabled(true);
+    }
+  }, [modelId, brand_id, year, carNumber]);
 
   return (
     <>
@@ -106,36 +112,36 @@ export const CarCreate = () => {
           {' '}
           {isOpen ? (
             <div className="w-full flex flex-col gap-3">
-              <h1 className="text-[22px] flex self-start lg:text-[36px] font-semibold">
+              <h1 className="text-[18px] flex self-start font-medium">
                 {t('Car')}
               </h1>
-              <Brand setValue={setBrandId} />
-              <Model setValue={setModelId} />
-              <div className="flex items-center gap-1 justify-between">
+              <div className="flex lg:flex-row flex-col items-center w-full gap-3 ">
+                <Brand setValue={setBrandId} />
+                <Model setValue={setModelId} />
+              </div>
+              <div className="flex items-center lg:flex-row flex-col gap-3 justify-between">
                 <CarYear setVal={setYear} />
-                <CarSeats setVal={setSeats} />
+                <div className="w-full flex flex-col gap-2">
+                  <label className="font-semibold text-[16px] pl-3">
+                    {t('LicensePlate')}
+                  </label>
+                  <input
+                    {...register('carNumber', {
+                      required: 'Car number is required',
+                    })}
+                    type="text"
+                    maxLength={8}
+                    minLength={8}
+                    placeholder="BI 0000 AG "
+                    onChange={(e) => setCarNumber(e.target.value)}
+                    className="rounded-xl uppercase outline-none focus:border-[--black-100] w-full py-3 border-[#E2E4E9] px-3 text-[18px] font-semibold border"
+                  />
+                </div>
               </div>
 
-              <div className="w-full flex flex-col gap-2">
-                <label className="font-semibold text-[16px] pl-3">
-                  {t('LicensePlate')}
-                  <span className="text-red-500">*</span>
-                </label>
-                <input
-                  {...register('carNumber', {
-                    required: 'Car number is required',
-                  })}
-                  type="text"
-                  maxLength={8}
-                  minLength={8}
-                  placeholder="AH0000AG"
-                  onChange={(e) => setCarNumber(e.target.value)}
-                  className="rounded-2xl uppercase outline-none focus:border-[--brand-100] w-full py-3 border-[#AAAAAA] px-5 text-[18px] font-semibold border"
-                />
-              </div>
               <Button
-                title="Save changes"
-                className="w-full !rounded-xl bg-[--black-100] h-[55px] mt-3 text-[20px]"
+                title={t('SaveChanges')}
+                className="w-full !rounded-xl bg-[--black-100] h-[55px] mt-3 "
                 onClick={handleSubmit(onSubmit)}
                 disabled={disabled}
                 isLoading={loading}
