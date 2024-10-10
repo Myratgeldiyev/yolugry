@@ -1,15 +1,9 @@
 'use client';
-import { Button } from '@/app/[locale]/components/button';
 import { Icon } from '@/app/[locale]/components/icon';
 import { LogOutPopup } from '@/app/[locale]/components/logout-popup';
 import { PremiumCard } from '@/app/[locale]/components/premium-card';
-import {
-  removeAccessToken,
-  removeRefreshToken,
-} from '@/shared/lib/cookies/token';
 import clsx from 'clsx';
 import { useLocale, useTranslations } from 'next-intl';
-import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import React from 'react';
@@ -52,7 +46,11 @@ export const Sidebar = () => {
         >
           <div className="w-6 h-6">
             <Icon
-              type="user"
+              type={
+                isActive(localepath('/user/profile'))
+                  ? 'sidebar-profile-act'
+                  : 'sidebar-profile'
+              }
               color={isActive(localepath('/user/profile')) ? '#f6a643' : '#000'}
               className="w-6 h-6"
             />
@@ -77,7 +75,11 @@ export const Sidebar = () => {
         >
           <div className="w-6 h-6">
             <Icon
-              type="burger"
+              type={
+                isActive(localepath('/user/edit'))
+                  ? 'sidebar-edit-act'
+                  : 'sidebar-edit'
+              }
               color={isActive(localepath('/user/edit')) ? '#f6a643' : '#000'}
               className="w-6 h-6"
             />
@@ -149,7 +151,9 @@ export const Sidebar = () => {
         >
           <div className="w-6 h-6">
             <Icon
-              type="car"
+              type={
+                isActive(localepath('/user/car')) ? 'sidebar-car-act' : 'car'
+              }
               color={isActive(localepath('/user/car')) ? '#f6a643' : '#000'}
               className="w-6 h-6"
             />
@@ -174,7 +178,11 @@ export const Sidebar = () => {
         >
           <div className="w-6 h-6">
             <Icon
-              type="location"
+              type={
+                isActive(localepath('/user/trips'))
+                  ? 'sidebar-loc-act'
+                  : 'sidebar-loc'
+              }
               color={isActive(localepath('/user/trips')) ? '#f6a643' : '#000'}
               className="w-6 h-6"
             />
@@ -202,7 +210,11 @@ export const Sidebar = () => {
         >
           <div className="w-6 h-6">
             <Icon
-              type="bell"
+              type={
+                isActive(localepath('/user/notifications'))
+                  ? 'sidebar-not-act'
+                  : 'sidebar-not'
+              }
               color={
                 isActive(localepath('/user/notifications')) ? '#f6a643' : '#000'
               }
