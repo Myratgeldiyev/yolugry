@@ -20,6 +20,8 @@ interface P {
 export const MainSearch = ({ className, isFinished, setIsFinished }: P) => {
   const t = useTranslations('IndexPage');
   const h = useTranslations('Header');
+  const m = useTranslations('Months');
+  const w = useTranslations('WeekDays');
   const [fromVal, setFromVal] = React.useState<string>('');
   const [whereVal, setWhereVal] = React.useState<string>('');
   const [fromCityValue, setfromCityValue] = React.useState<string>('');
@@ -190,15 +192,23 @@ export const MainSearch = ({ className, isFinished, setIsFinished }: P) => {
   React.useEffect(() => {
     if (dateVal) {
       const date = new Date(dateVal);
-      const formattedDate = new Intl.DateTimeFormat('en-US', {
-        month: 'long',
-        weekday: 'long',
-      }).format(date);
+
+      const day = date.getDate();
+      const month = new Intl.DateTimeFormat('en', { month: 'long' }).format(
+        date,
+      );
+      const weekday = new Intl.DateTimeFormat('en', { weekday: 'long' }).format(
+        date,
+      );
+      const translatedMonth = m(`${month}`);
+      const translatedWeekday = w(`${weekday}`);
+
+      const formattedDate = `${translatedMonth} ${day}, ${translatedWeekday}`;
       setFormattedDateVal(formattedDate);
     } else {
       setFormattedDateVal(t('Today'));
     }
-  }, [dateVal, t]);
+  }, [dateVal, t, m, w]);
 
   React.useEffect(() => {
     if (isOpenDate) {

@@ -195,5 +195,14 @@
     "Oct": "Okt",
     "Nov": "Noy",
     "Dec": "Dek"
+  },
+  "WeekDays": {
+    "Monday": "Duşenbe",
+    "Tuesday": "Sişenbe",
+    "Wensday": "Çarşenbe",
+    "Thursday": "Penşenbe",
+    "Friday": "Anna",
+    "Saturday": "Şenbe",
+    "Sunday": "Ýekşenbe"
   }
 }
