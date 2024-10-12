@@ -1,8 +1,9 @@
 import { Icon } from '@/app/[locale]/components/icon';
-import { ICarBrand, ICarModel } from '@/services/car/interfaces';
+import { ICarModel } from '@/services/car/interfaces';
 import { useDebounce } from '@/shared/hooks/useDebounce';
 import useCarStore from '@/shared/store/car/carStore';
 import clsx from 'clsx';
+import { useTranslations } from 'next-intl';
 import React from 'react';
 interface P {
   setValue: (val: string) => void;
@@ -16,6 +17,8 @@ export const Model = ({ setValue }: P) => {
   const getCarModel = useCarStore((state) => state.getCarModels);
   const searchCarModel = useCarStore((state) => state.searchModels);
   const id = sessionStorage.getItem('brand_id') || '';
+  const t = useTranslations('CarCreate');
+
   const onChangeModel = (e: string) => {
     setOpenBrand(true);
     setModels(e);
@@ -76,50 +79,58 @@ export const Model = ({ setValue }: P) => {
   }, [debouncedValue, searchCarModel, id]);
   return (
     <div className="w-full flex flex-col gap-2 relative">
-      <label className="font-semibold text-[16px] pl-3">
-        Модель<span className="text-red-500">*</span>
-      </label>
-      <input
-        value={models}
-        onChange={(e) => onChangeModel(e.target.value)}
-        required
-        type="text"
-        className="rounded-2xl outline-none focus:border-[--brand-100] placeholder:text-black w-full py-3 border-[#AAAAAA] px-5 text-[18px] font-semibold border"
-      />
+      <label className="font-semibold text-[16px] pl-3">{t('Model')}</label>
+      <div
+        className={clsx(
+          'rounded-xl flex items-center justify-between  w-full py-3 border-[#E2E4E9] px-3  font-semibold border',
+          { 'border-[--black-100]  outline outline-[#E2E4E9]': openBrand },
+        )}
+      >
+        <input
+          value={models}
+          onChange={(e) => onChangeModel(e.target.value)}
+          required
+          type="text"
+          placeholder={t('Model')}
+          className="outline-none  placeholder:text-[#E2E4E9] w-full  text-[18px] font-semibold"
+        />
+        <Icon
+          type="arrow-right"
+          color="#E2E4E9"
+          className={clsx('w-7 h-7 transition-all duration-200 ', {
+            'rotate-90': openBrand,
+          })}
+        />
+      </div>
       {openBrand && (
-        <div className="dropdown absolute rounded-lg max-h-[300px] overflow-y-scroll shadow-md border bg-white top-[85px] left-0 z-10 flex flex-col w-[200px]">
+        <div className="dropdown absolute rounded-xl border border-[#E2E4E9] bg-white top-[95px] left-0 z-10 flex flex-col w-[200px] px-3 py-2">
+          <h1 className="ml-3 text-[#868C98]">{t('Model')}</h1>
           {debouncedValue.length === 0
             ? carModels?.map((car) => (
                 <div
-                  className={clsx('border-b pb-2 mt-3')}
+                  className={clsx('mt-3')}
                   key={car.id}
                   onClick={() => handleSelectModel(car.name, car.id.toString())}
                 >
                   <div
-                    className="flex justify-between items-center  
-          hover:bg-[--gray-50]  px-4 cursor-pointer"
+                    className="flex gap-3 items-center  
+          hover:bg-[#EFEEF3] transition-all ease-in-out duration-150 cursor-pointer p-2 rounded-lg"
                   >
-                    <p className="text-[--green-200] font-semibold">
-                      {car.name}
-                    </p>
-                    <Icon type="arrow-right" className="w-9 h-9" />
+                    <p className="text-[#525866] font-semibold">{car.name}</p>
                   </div>
                 </div>
               ))
             : searchedModels?.map((car) => (
                 <div
-                  className="border-b pb-2 mt-3"
+                  className="mt-3"
                   key={car.id}
                   onClick={() => handleSelectModel(car.name, car.id.toString())}
                 >
                   <div
-                    className="flex justify-between items-center  
-        hover:bg-[--gray-50] py- px-4 cursor-pointer"
+                    className="flex gap-3 items-center  
+          hover:bg-[#EFEEF3] transition-all ease-in-out duration-150 cursor-pointer p-2 rounded-lg"
                   >
-                    <p className="text-[--green-200] font-semibold">
-                      {car.name}
-                    </p>
-                    <Icon type="arrow-right" className="w-9 h-9" />
+                    <p className="text-[#525866] font-semibold">{car.name}</p>
                   </div>
                 </div>
               ))}

@@ -61,29 +61,17 @@ export const Price = ({ setValue }: P) => {
   }, [pasNum, setValue]);
 
   return (
-    <div className="w-full flex flex-col gap-2 mt-3">
-      <h1 className="text-[22px] font-semibold">{t('Expenses')}</h1>
-      <div className="w-full left-0 bg-transparent rounded-xl">
-        <div className="p-4 xlg:rounded-lg bg-transparent  justify-between flex flex-col items-center w-full xlg:h-auto">
-          <div className="flex gap-x-5 items-center">
-            <div onClick={handleRemovePasNum} className="">
-              <Icon
-                type="min circle"
-                color={minColor}
-                className="cursor-pointer w-10 h-10"
-              />
-            </div>
-            <p className="text-[28px] flex font-semibold items-center justify-center">
-              {pasNum} TMT
-            </p>
-            <div onClick={handleAddPasNum} className="">
-              <Icon
-                type="add circle"
-                color={addColor}
-                className="cursor-pointer w-10 h-10"
-              />
-            </div>
-          </div>
+    <div className="w-full flex flex-col gap-2  relative">
+      <label className="text-[18px] font-medium ml-3">{t('Expenses')}</label>
+      <div className="flex  w-full justify-between border-[#AAAAAA] relative cursor-pointer gap-3 border rounded-xl px-3 h-[55px]  items-center">
+        <div onClick={handleRemovePasNum}>
+          <Icon type="min-minus" color={minColor} className="cursor-pointer" />
+        </div>
+        <p className="text-[20px] text-[--orange-50] flex font-semibold items-center justify-center">
+          {pasNum} TMT
+        </p>
+        <div onClick={handleAddPasNum}>
+          <Icon type="max-plus" color={addColor} className="cursor-pointer" />
         </div>
       </div>
     </div>

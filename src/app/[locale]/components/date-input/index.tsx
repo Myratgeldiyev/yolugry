@@ -144,8 +144,8 @@ export const DateInput: React.FC<DateInputProps> = ({
     >
       <div className="flex flex-col w-full">
         <div className="flex divide-x w-full">
-          <div className="flex flex-col px-6 pt-5 pb-6 border-b border-gray-100">
-            <div className="flex items-center justify-between">
+          <div className="flex flex-col lg:px-2 px-6 pt-5 pb-6 border-b border-gray-100">
+            <div className="flex items-center w-full justify-between">
               <Button
                 icon={
                   <Icon

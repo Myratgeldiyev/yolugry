@@ -1,3 +1,4 @@
+import { useTranslations } from 'next-intl';
 import React from 'react';
 interface P {
   setVal: (val: string) => void;
@@ -25,6 +26,7 @@ export const CarSeats = ({ setVal }: P) => {
       setIsOpen(false);
     }
   };
+  const t = useTranslations('CarCreate');
 
   React.useEffect(() => {
     if (isOpen) {
@@ -41,11 +43,9 @@ export const CarSeats = ({ setVal }: P) => {
   }, [isOpen]);
   return (
     <div className="w-full flex flex-col gap-2">
-      <label className="font-semibold text-[16px] pl-3">
-        Seats<span className="text-red-500">*</span>
-      </label>
+      <label className="font-semibold text-[16px] pl-3">Seats</label>
       <button
-        className="rounded-2xl text-start outline-none py-3 h-[55px] focus:border-[--brand-100] placeholder:text-black w-full py-3 border-[#AAAAAA] px-5 text-[18px] font-semibold border"
+        className="rounded-xl text-start outline-none h-[55px] focus:border-[--brand-100]  w-full py-3 border-[#AAAAAA] px-5 text-[18px] font-semibold border"
         onClick={() => setIsOpen(true)}
       >
         {value}

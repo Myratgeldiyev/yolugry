@@ -30,7 +30,7 @@
     "TripInformation": "Gezelenç baradaky maglumatlar",
     "EnableInstantBooking": "Bronlamagy işjeňleşdiriň",
     "LoginRequiredToAddTrip": "Gezelenç goşmak üçin hasabynyza girin",
-    "LicensePlate": "Gosdama belgisi",
+    "LicensePlate": "Ulag nomeri",
     "NoCarFound": "Awtomobil tapylmady",
     "CarNotAdded": "Siziň awtomobilňiz heniz goşulmandyr",
     "YearOfManufacture": "Ýyl",
@@ -39,7 +39,7 @@
     "Brand": "Marka",
     "EditCar": "Awtomobil üýtgetmek",
     "DeleteAccount": "Hesap ýok etmek",
-    "SaveChanges": "Üýtgetmeleri goý",
+    "SaveChanges": "Üýtgetmeleri yatda sakla",
     "LeaveFeedback": "Teswir goýmak",
     "To": "Nire",
     "Trip": "Gezelenç",
@@ -193,7 +193,31 @@
     "Aug": "Awg",
     "Sep": "Sen",
     "Oct": "Okt",
+
     "Nov": "Noy",
     "Dec": "Dek"
+  },
+  "CreateTrip": {
+    "In the direction of your choice": "Islän ugruňyza",
+    "average fare per passenger between:": "arasynda bir ýolagçynyň ortaça nyrhy:",
+    "There is no average road price": "Ortaça ýol bahasy ýok.",
+    "Accepting booking without the passenger sending you a request": "Yolagçy size haýyş ibermezden bron etmegi kabul edýär",
+    "You can't select the same cities": "Şol bir şäheri saýlap bilmersiňiz",
+    "Select a place": "Şäheri saýlaň"
+  },
+  "CarCreate": {
+    "Brand": "Ulagyn markasi",
+    "Model": "Ulagyn modeli",
+    "Year of issue": "Cykan ýyly",
+    "Seats": "Oturgyçlar"
+  },
+  "WeekDays": {
+    "Monday": "Duşenbe",
+    "Tuesday": "Sişenbe",
+    "Wensday": "Çarşenbe",
+    "Thursday": "Penşenbe",
+    "Friday": "Anna",
+    "Saturday": "Şenbe",
+    "Sunday": "Ýekşenbe"
   }
 }

@@ -3,14 +3,16 @@
 import { getTerms } from '@/services/settings/api';
 import { ITerms } from '@/services/settings/interfaces';
 import { BaseSkeleton } from '@/shared/ui/loading-skeleton';
+import { useLocale } from 'next-intl';
 import React from 'react';
 
 export const TermsOfUse = () => {
   const [terms, setTerms] = React.useState<ITerms | null>(null);
   const [loading, setLoading] = React.useState<boolean>(true);
+  const locale = useLocale();
   React.useEffect(() => {
-    getTerms().then((res) => setTerms(res));
-  }, []);
+    getTerms(locale).then((res) => setTerms(res));
+  }, [locale]);
   React.useEffect(() => {
     if (terms) {
       setLoading(false);
