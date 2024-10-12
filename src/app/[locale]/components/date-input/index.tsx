@@ -21,6 +21,7 @@ export const DateInput: React.FC<DateInputProps> = ({
   className,
 }) => {
   const m = useTranslations('Months');
+  const w = useTranslations('Weeks');
   const months: Month[] = [
     { name: m('January'), days: 31 },
     { name: m('February'), days: 28 },
@@ -144,8 +145,8 @@ export const DateInput: React.FC<DateInputProps> = ({
     >
       <div className="flex flex-col w-full">
         <div className="flex divide-x w-full">
-          <div className="flex flex-col lg:px-2 px-6 pt-5 pb-6 border-b border-gray-100">
-            <div className="flex items-center w-full justify-between">
+          <div className="flex flex-col px-6 pt-5 pb-6 border-b border-gray-100">
+            <div className="flex items-center justify-between">
               <Button
                 icon={
                   <Icon
@@ -173,7 +174,15 @@ export const DateInput: React.FC<DateInputProps> = ({
               />
             </div>
             <div className="grid grid-cols-7 text-[18px] text-center text-gray-900 gap-1">
-              {['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'].map((day) => (
+              {[
+                w('Mo'),
+                w('Tu'),
+                w('We'),
+                w('Th'),
+                w('Fr'),
+                w('Sa'),
+                w('Su'),
+              ].map((day) => (
                 <span
                   key={day}
                   className="flex items-center justify-center w-10 h-10 rounded-full font-semibold"
