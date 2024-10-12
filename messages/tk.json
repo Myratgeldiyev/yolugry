@@ -195,5 +195,13 @@
     "Oct": "Okt",
     "Nov": "Noy",
     "Dec": "Dek"
+  },
+  "CreateTrip": {
+    "In the direction of your choice": "Islän ugruňyza",
+    "average fare per passenger between:": "arasynda bir ýolagçynyň ortaça nyrhy:",
+    "There is no average road price": "Ortaça ýol bahasy ýok.",
+    "Accepting booking without the passenger sending you a request": "Yolagçy size haýyş ibermezden bron etmegi kabul edýär",
+    "You can't select the same cities": "Şol bir şäheri saýlap bilmersiňiz",
+    "Select a place": "Şäheri saýlaň"
   }
 }

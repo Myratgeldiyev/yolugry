@@ -184,5 +184,12 @@
   "Pagination": {
     "Next": "Далее",
     "Previous": "Назад"
+  },
+  "CreateTrip": {
+    "In the direction of your choice": "В выбранном вами направлении",
+    "average fare per passenger between:": "средний тариф на одного пассажира между:",
+    "There is no average road price": "Средней цены на дорогу не существует.",
+    "Accepting booking without the passenger sending you a request": "Принятие бронирования без отправки пассажиром запроса",
+    "Select a place": "Выберите город"
   }
 }
