@@ -218,5 +218,11 @@
     "Accepting booking without the passenger sending you a request": "Accepting booking without the passenger sending you a request",
     "You can't select the same cities": "You can't select the same cities",
     "Select a place": "Select the city"
+  },
+  "CarCreate": {
+    "Brand": "Brand",
+    "Model": "Model",
+    "Year of issue": "Year of issue",
+    "Seats": "Seats"
   }
 }

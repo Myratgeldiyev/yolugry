@@ -15,7 +15,7 @@ const SidebarLayout = ({ children }: P) => {
       <div className=" w-full flex gap-x-5 mb-5  lg:mt-20  pt-5 ">
         <Sidebar />
 
-        <div className="w-full  lg:mt-0 lg:w-[45%] flex flex-col ">
+        <div className="w-full  lg:mt-0 lg:w-[50%] flex flex-col ">
           {children}
         </div>
       </div>

@@ -191,5 +191,11 @@
     "There is no average road price": "Средней цены на дорогу не существует.",
     "Accepting booking without the passenger sending you a request": "Принятие бронирования без отправки пассажиром запроса",
     "Select a place": "Выберите город"
+  },
+  "CarCreate": {
+    "Brand": "Бренд",
+    "Model": "Модель",
+    "Year of issue": "Год выпуска",
+    "Seats": "Сиденья"
   }
 }
