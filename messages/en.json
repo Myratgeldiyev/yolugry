@@ -156,6 +156,15 @@
     "Sa": "Sa",
     "Su": "Su"
   },
+  "WeekDays": {
+    "Monday": "Monday",
+    "Tuesday": "Tuesday",
+    "Wensday": "Wensday",
+    "Thursday": "Thursday",
+    "Friday": "Friday",
+    "Saturday": "Saturday",
+    "Sunday": "Sunday"
+  },
   "Months": {
     "January": "January",
     "February": "February",

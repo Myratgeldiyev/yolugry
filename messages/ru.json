@@ -151,6 +151,16 @@
     "Sa": "Сб",
     "Su": "Вс"
   },
+
+  "WeekDays": {
+    "Monday": "Понедельник",
+    "Tuesday": "Вторник",
+    "Wensday": "Среда",
+    "Thursday": "Четверг",
+    "Friday": "Пятница",
+    "Saturday": "Суббота",
+    "Sunday": "Воскресенье"
+  },
   "Months": {
     "January": "Январь",
     "February": "Февраль",

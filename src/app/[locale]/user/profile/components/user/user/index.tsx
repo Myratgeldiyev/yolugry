@@ -49,7 +49,16 @@ export const User = () => {
   };
 
   const age = user?.birth_date ? calculateAge(user.birth_date) : null;
+  const formatDate = (dateString: string) => {
+    const date = new Date(dateString);
+    const formattedDate = new Intl.DateTimeFormat('en-GB', {
+      day: '2-digit',
+      month: '2-digit',
+      year: 'numeric',
+    }).format(date);
 
+    return formattedDate.replace(/\//g, '.');
+  };
   return (
     <div className="w-full flex fixed left-0 lg:static top-0 h-[calc(100vh)] lg:h-full flex-col gap-3 bg-white lg:rounded-3xl py-5 px-3 lg:px-7">
       <div className="w-full border-b pb-5 border-[--gray-50]">
@@ -98,7 +107,7 @@ export const User = () => {
               <BaseSkeleton className="w-[200px] !h-4 mt-2" />
             ) : (
               <p className="text-[#A0A0A2] text-[18px]">
-                {t('Registered')}:{user.created_at}
+                {t('Registered')}:{formatDate(user.created_at)}
               </p>
             )}
           </div>

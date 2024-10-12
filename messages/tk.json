@@ -210,5 +210,14 @@
     "Model": "Ulagyn modeli",
     "Year of issue": "Cykan ýyly",
     "Seats": "Oturgyçlar"
+  },
+  "WeekDays": {
+    "Monday": "Duşenbe",
+    "Tuesday": "Sişenbe",
+    "Wensday": "Çarşenbe",
+    "Thursday": "Penşenbe",
+    "Friday": "Anna",
+    "Saturday": "Şenbe",
+    "Sunday": "Ýekşenbe"
   }
 }
