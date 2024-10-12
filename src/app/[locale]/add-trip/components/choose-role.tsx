@@ -1,13 +1,13 @@
-'use client'
-import { Icon } from '@/app/[locale]/components/icon'
-import clsx from 'clsx'
-import { useLocale, useTranslations } from 'next-intl'
-import Image from 'next/image'
-import Link from 'next/link'
-import React from 'react'
+'use client';
+import { Icon } from '@/app/[locale]/components/icon';
+import clsx from 'clsx';
+import { useLocale, useTranslations } from 'next-intl';
+import Image from 'next/image';
+import Link from 'next/link';
+import React from 'react';
 
 export const ChooseRole = () => {
-  const [isFocusDriver,setIsFocusDriver] = React.useState<boolean>(false)
+  const [isFocusDriver, setIsFocusDriver] = React.useState<boolean>(false);
   const t = useTranslations('IndexPage');
   const locale = useLocale();
   return (
@@ -15,8 +15,8 @@ export const ChooseRole = () => {
       <Link
         href={`/${locale}/add-driver-trip`}
         className="w-full h-[45%] relative rounded-3xl lg:bg-white cursor-pointer  md:p-12 flex flex-col gap-1 items-center justify-center"
-        onMouseEnter={()=>setIsFocusDriver(true)}
-        onMouseLeave={()=>setIsFocusDriver(false)}
+        onMouseEnter={() => setIsFocusDriver(true)}
+        onMouseLeave={() => setIsFocusDriver(false)}
       >
         <Image
           src="/trip-driver.svg"
@@ -25,8 +25,14 @@ export const ChooseRole = () => {
           height={200}
           className="md:w-[90%] sm:w-[80%] w-full"
         />
-        <h1 className={clsx("text-[20px] font-semibold",{'text-[--orange-50]':isFocusDriver})}>{t('IAmADriver')}</h1>
-        <p className={clsx("text-[16px] text-[--gray-150]")}>
+        <h1
+          className={clsx('text-[20px] font-semibold', {
+            'text-[--orange-50]': isFocusDriver,
+          })}
+        >
+          {t('IAmADriver')}
+        </h1>
+        <p className={clsx('text-[16px] text-[--gray-150]')}>
           {t('IHaveAvailableSeats')}
         </p>
         <Icon

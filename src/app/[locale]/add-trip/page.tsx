@@ -1,5 +1,5 @@
-import { Container } from '@/shared/ui/container'
-import { ChooseRole } from './components/choose-role'
+import { Container } from '@/shared/ui/container';
+import { ChooseRole } from './components/choose-role';
 
 export default function AddTripPage() {
   return (
