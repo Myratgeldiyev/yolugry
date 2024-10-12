@@ -211,6 +211,14 @@
     "Reject": "Reject",
     "Accept": "Accept"
   },
+  "CreateTrip": {
+    "In the direction of your choice": "In the direction of your choice",
+    "average fare per passenger between:": "average fare per passenger between:",
+    "There is no average road price": "There is no average road price.",
+    "Accepting booking without the passenger sending you a request": "Accepting booking without the passenger sending you a request",
+    "You can't select the same cities": "You can't select the same cities",
+    "Select a place": "Select the city"
+  },
   "CarCreate": {
     "Brand": "Brand",
     "Model": "Model",

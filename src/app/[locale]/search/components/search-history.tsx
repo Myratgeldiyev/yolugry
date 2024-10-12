@@ -35,7 +35,7 @@ export const SearchHistory = ({ className }: P) => {
             <h3 className="lg:text-[30px] text-[20px] font-semibold">
               Search history
             </h3>
-            <div className="flex flex-col gap-3 w-full max-h-[150px] overflow-y-scroll">
+            <div className="flex flex-col gap-3 w-full max-h-[180px] overflow-y-scroll">
               {history.map((his) => {
                 return (
                   <Link
