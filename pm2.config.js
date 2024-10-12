@@ -10,11 +10,13 @@ module.exports = {
         NODE_ENV: 'development',
         PORT: 3000,
         NEXT_PUBLIC_BASE_IP: 'https://api-dev.yolugry.com/',
+        SITE_URL: 'https://yolugry.com/',
       },
       env_prod: {
         NODE_ENV: 'production',
         PORT: 3000,
         NEXT_PUBLIC_BASE_IP: 'https://api.yolugry.com/',
+        SITE_URL: 'https://yolugry.com/',
       },
     },
   ],
