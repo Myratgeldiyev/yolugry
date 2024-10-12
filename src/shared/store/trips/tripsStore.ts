@@ -5,6 +5,7 @@ import {
   searchTrips,
 } from '@/services/trips/api';
 import {
+  IAverage,
   IClosesTrip,
   IPopularRoutes,
   ISearchHistory,
@@ -12,7 +13,7 @@ import {
   ITrips,
 } from '@/services/trips/interfaces';
 import { create } from 'zustand';
-import { getClosesTrips } from '../../../services/trips/api';
+import { getAvaregePrice, getClosesTrips } from '../../../services/trips/api';
 
 interface TripsState {
   searchTrips: (
@@ -26,6 +27,7 @@ interface TripsState {
     start_time_from?: string,
     start_time_to?: string,
   ) => Promise<ITrips>;
+  getAvaregePrice: (from_city: string, to_city: string) => Promise<IAverage>;
   getTripById: (id: string) => Promise<ITripResponse>;
   getSearchHistory: () => Promise<ISearchHistory[]>;
   getPopularRoutes: (locale: string) => Promise<IPopularRoutes[]>;
@@ -62,6 +64,18 @@ const useTripsStore = create<TripsState>((set) => ({
         start_time_to,
         start_time_from,
       );
+      return response;
+    } catch (error) {
+      console.log(error);
+      throw error;
+    }
+  },
+  getAvaregePrice: async (
+    from_city: string,
+    to_city: string,
+  ): Promise<IAverage> => {
+    try {
+      const response = await getAvaregePrice(from_city, to_city);
       return response;
     } catch (error) {
       console.log(error);

@@ -1,13 +1,13 @@
-import React from 'react';
-import { Brand } from './brand';
-import { Model } from './model';
-import { CarYear } from './car-year';
-import { CarSeats } from './seats';
-import { SubmitHandler, useForm } from 'react-hook-form';
-import { updateCar } from '@/services/car/api';
-import useUserStore from '@/shared/store/user/userStore';
-import { IUserCarResponse } from '@/services/user/interfaces';
 import { Button } from '@/app/[locale]/components/button';
+import { updateCar } from '@/services/car/api';
+import { IUserCarResponse } from '@/services/user/interfaces';
+import useUserStore from '@/shared/store/user/userStore';
+import React from 'react';
+import { SubmitHandler, useForm } from 'react-hook-form';
+import { Brand } from './brand';
+import { CarYear } from './car-year';
+import { Model } from './model';
+import { CarSeats } from './seats';
 interface FormProps {
   model_id: string;
   brand_id: string;
