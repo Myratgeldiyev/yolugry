@@ -19,4 +19,4 @@ npm run dev
 ## Deployment
 
 - All the public environment variables are added to `pm2.config.js` inside `env_[environment_name]` key.
-- All the secrets must be stored inside github secrets console and used inside `.github/workflows/deploy.yml` and passed to pm2 start command, example: `pm2 start pm2.config.js --env SECRET=${{ secrets.SECRET }}`
+- All the secrets must be stored inside github secrets console and used inside `.github/workflows/deploy.yml` and passed to pm2 start command, example: `SECRET=[secret] pm2 start pm2.config.js --env [environment_name]`
