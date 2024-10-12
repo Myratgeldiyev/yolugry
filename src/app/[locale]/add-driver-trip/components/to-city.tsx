@@ -7,12 +7,16 @@ import useCitiesStore from '@/shared/store/cities/cititesStore';
 import { useLocale, useTranslations } from 'next-intl';
 import { useRouter } from 'next/navigation';
 import React from 'react';
+import toast from 'react-hot-toast';
+import { Button } from '../../components/button';
 
 interface P {
   setValue: (val: string) => void;
+  fromValue: string;
+  setToCityName: (val: string) => void;
 }
 
-export const ToCity = ({ setValue }: P) => {
+export const ToCity = ({ setValue, fromValue, setToCityName }: P) => {
   const [isOpen, setIsOpen] = React.useState<boolean>(false);
   const [cities, setCities] = React.useState<ICity[]>([]);
   const [cityVal, setCityVal] = React.useState<string>('');
@@ -21,14 +25,23 @@ export const ToCity = ({ setValue }: P) => {
   const [searchedModels, setSearchedModels] = React.useState<ICity[]>([]);
   const debouncedValue = useDebounce(cityId, 500);
   const getCities = useCitiesStore((state) => state.getCities);
+  const [changeIcon, setChangeIcon] = React.useState<boolean>(false);
+
   const searchCities = useCitiesStore((state) => state.searchCities);
   const router = useRouter();
   const locale = useLocale();
   const t = useTranslations('IndexPage');
+  const l = useTranslations('CreateTrip');
   const handleChooseCity = (id: string, name: string) => {
-    setCityVal(name);
-    setValue(id);
-    setIsOpen(false);
+    if (fromValue !== id) {
+      setCityVal(name);
+      setValue(id);
+      setIsOpen(false);
+      setChangeIcon(true);
+      setToCityName(name);
+    } else {
+      toast.error(l("You can't select the same cities"));
+    }
   };
   const handleFromValue = (e: React.ChangeEvent<HTMLInputElement>) => {
     const value = e.target.value;
@@ -40,6 +53,12 @@ export const ToCity = ({ setValue }: P) => {
     setIsOpen(value.length > 0);
     setCityVal(value);
     setCityId(value);
+  };
+  // for clear value
+  const handleClearValue = () => {
+    setChangeIcon(false);
+    setCityVal('');
+    setCityId('');
   };
 
   React.useEffect(() => {
@@ -70,45 +89,61 @@ export const ToCity = ({ setValue }: P) => {
     fetchSearchResults();
   }, [debouncedValue, searchCities, locale]);
   return (
-    <div className="w-full flex flex-col gap-2 relative">
+    <div className="w-full lg:w-[50%] flex flex-col gap-2 relative">
       <label className="text-[18px] font-medium ml-3">{t('Where')}</label>
-      <div className="flex w-full border-[#AAAAAA] cursor-pointer gap-3 border rounded-2xl px-3 py-4 items-center">
-        <Icon type="circle-fill" color="#000" className="w-5 h-5" />
-        <input
-          value={cityVal}
-          type="text"
-          className="w-full outline-none  bg-transparent text-[16px]"
-          placeholder=""
-          onChange={handleFromValue}
-        />
+      <div className="flex w-full border-[#AAAAAA] min-h-[55px] max-h-[55px] cursor-pointer gap-3 border rounded-xl px-3 py-2 items-center justify-between">
+        <div className="flex w-full gap-1 rounded-2xl  items-center">
+          <Icon
+            type="new-search-to"
+            color="#525866"
+            className="w-[32px] h-[27px]"
+          />
+          <input
+            value={cityVal}
+            type="text"
+            className="w-full outline-none bg-transparent text-[16px]"
+            placeholder={l('Select a place')}
+            onChange={handleFromValue}
+          />
+        </div>
+        {!changeIcon ? (
+          <Icon type="arrow-right" className="w-9 h-9" color="#868C98" />
+        ) : (
+          <Button
+            onClick={handleClearValue}
+            className="!px-0 w-6 !h-6"
+            icon={<Icon type="close" color="#868C98" className="w-6 h-6" />}
+          />
+        )}
       </div>
+
       {isOpen && (
-        <div className="absolute py-2 z-10 overflow-y-scroll max-h-[200px] min-h-[60px] top-[105px] left-0 w-[350px] bg-white rounded-xl border shadow-lg">
+        <div className="absolute py-2 px-2 z-10 overflow-y-scroll max-h-[200px] top-[105px] left-0 w-full bg-white rounded-xl border shadow-lg">
+          <p className="text-[#868C98] text-[12px] ml-3">NIRA</p>
+
           {debouncedValue.length === 0 ? (
             cities.map((city) => (
               <div
-                className="w-full cursor-pointer hover:bg-[--gray-50] py-3 px-2 items-center border-b pb-3 flex justify-between"
+                className="w-full cursor-pointer hover:bg-[--gray-50] py-2 px-2 items-center rounded-xl flex justify-between"
                 key={city.name}
                 onClick={() => handleChooseCity(city.id.toString(), city.name)}
               >
                 <p className="text-[18px]">{city.name}</p>
-                <Icon type="arrow-right" className="w-8 h-8" />
               </div>
             ))
           ) : searchedModels.length > 0 ? (
             searchedModels.map((city) => (
               <div
-                className="w-full cursor-pointer hover:bg-[--gray-50] py-3 px-2 items-center border-b pb-3 flex justify-between"
+                className="w-full cursor-pointer hover:bg-[--gray-50] py-2 px-2 items-center rounded-xl flex justify-between"
                 key={city.name}
                 onClick={() => handleChooseCity(city.id.toString(), city.name)}
               >
                 <p className="text-[18px]">{city.name}</p>
-                <Icon type="arrow-right" className="w-8 h-8" />
               </div>
             ))
           ) : (
-            <div className="w-full py-3 px-2 items-start flex justify-start">
-              <p className="text-[18px] text-gray-500">City not found</p>
+            <div className="w-full py-1  items-start flex justify-start">
+              <p className=" text-gray-500">City not found</p>
             </div>
           )}
         </div>
