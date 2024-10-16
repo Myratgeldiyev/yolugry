@@ -170,7 +170,7 @@ export const EditUser = () => {
               <DateTime
                 setDisabled={setDisabled}
                 setValue={setBirth}
-                age={user?.birth_date.toString()}
+                age={user?.birth_date}
               />
             )}
           </div>
