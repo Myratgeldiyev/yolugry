@@ -234,15 +234,15 @@ export const MainSearch = ({ className, isFinished, setIsFinished }: P) => {
         <Container>
           <div className="flex flex-colz h-[55px] self-center xlg:flex-row  ">
             <div className="flex flex-col h-[55px] self-center xlg:flex-row  bg-white mx-auto rounded-2xl w-full xlg:shadow-lg shadow-xl xlg:p-0 pt-3">
-              <div
-                className={clsx(
-                  'flex gap-x-1 relative items-center px-4 xlg:px-2 w-full md:w-[25%] focus-within:bg-gray-200 border-b rounded-xl lg:border-none xlg:pb-0 transition-all duration-200 xlg:ml-2 h-[70px] m-2 xlg:h-auto  ',
-                )}
-              >
+              <div className="flex gap-x-1 relative items-center xlg:px-2 w-full md:w-[25%] focus-within:bg-gray-200 border-b lg:border-none xlg:pb-0 transition-all duration-200 h-[56px] xlg:h-auto my-2 rounded-xl ml-2">
                 {isLoadingFrom ? (
                   <Spinner />
                 ) : (
-                  <Icon type="circle-fill" color="#ffcd57" />
+                  <Icon
+                    type="circle-fill"
+                    color="#ffcd57"
+                    className="w-7 h-7"
+                  />
                 )}
                 <input
                   value={fromVal}
@@ -275,7 +275,11 @@ export const MainSearch = ({ className, isFinished, setIsFinished }: P) => {
                 {isLoadingWhere ? (
                   <Spinner />
                 ) : (
-                  <Icon type="circle-fill" color="#ffcd57" />
+                  <Icon
+                    type="circle-fill"
+                    color="#ffcd57"
+                    className="w-5 h-5"
+                  />
                 )}
 
                 <input
