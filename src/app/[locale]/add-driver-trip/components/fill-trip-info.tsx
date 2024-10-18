@@ -1,8 +1,8 @@
 'use client';
 import { Button } from '@/app/[locale]/components/button';
 import { Icon } from '@/app/[locale]/components/icon';
-import { IUserCarResponse } from '@/services/user/interfaces';
 import { IAverage } from '@/services/trips/interfaces';
+import { IUserCarResponse } from '@/services/user/interfaces';
 import { getAccessToken } from '@/shared/lib/cookies/token';
 import useDriverStore from '@/shared/store/driver-trip/driverTripsStore';
 import useUserStore from '@/shared/store/user/userStore';
@@ -71,7 +71,7 @@ export const FillTripInfo = () => {
       data.append('car_id', userCar.id);
       data.append('instant_booking', instantBooking ? 'true' : 'false');
       data.append('max_passengers', seats);
-
+      console.log('clicked');
       const response = await createTrip(data);
       setLoading(false);
       router.replace(`/`);
@@ -109,13 +109,14 @@ export const FillTripInfo = () => {
 
   React.useEffect(() => {
     const fetchUserCar = async () => {
-      const res = await getUserCar();
-
-      if (res) {
-        setUserCar(res);
-      }
-
-      if (!res || !res.year) {
+      try {
+        const userCarResponse = await getUserCar();
+        if (userCarResponse?.id) {
+          setUserCar(userCarResponse);
+        } else {
+          router.replace(`/${locale}/user/car`);
+        }
+      } catch (error) {
         router.replace(`/${locale}/user/car`);
       }
     };
