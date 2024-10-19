@@ -9,6 +9,7 @@ import { useRouter } from 'next/navigation';
 import React from 'react';
 import toast from 'react-hot-toast';
 import { Button } from '../../components/button';
+import { Spinner } from '../../components/spinner-loading';
 
 interface P {
   setValue: (val: string) => void;
@@ -22,6 +23,7 @@ export const FromCity = ({ setValue, toValue, setFromCityName }: P) => {
   const [cities, setCities] = React.useState<ICity[]>([]);
   const [cityVal, setCityVal] = React.useState<string>('');
   const [loading, setLoading] = React.useState<boolean>(true);
+  const [searchLoading, setSearchLoading] = React.useState<boolean>(false);
   const [cityId, setCityId] = React.useState<string>('');
   const [searchedModels, setSearchedModels] = React.useState<ICity[]>([]);
   const debouncedValue = useDebounce(cityId, 500);
@@ -76,14 +78,18 @@ export const FromCity = ({ setValue, toValue, setFromCityName }: P) => {
     const fetchSearchResults = async () => {
       try {
         if (debouncedValue.length > 0) {
+          setSearchLoading(true);
           setLoading(true);
           const data = await searchCities(debouncedValue, locale);
           setSearchedModels(data);
           setLoading(false);
+          setSearchLoading(false);
         } else {
           setSearchedModels([]);
         }
       } catch (error) {
+        setSearchLoading(false);
+
         console.error(error);
       }
     };
@@ -98,11 +104,15 @@ export const FromCity = ({ setValue, toValue, setFromCityName }: P) => {
 
       <div className="flex w-full border-[#AAAAAA]  min-h-[55px] max-h-[55px] cursor-pointer gap-3 border rounded-xl px-3 py-2 items-center justify-between">
         <div className="flex w-full gap-1 rounded-2xl  items-center">
-          <Icon
-            type="new-search"
-            color="#525866"
-            className="w-[32px] h-[27px]"
-          />
+          {searchLoading ? (
+            <Spinner className="w-[32px] h-[27px]" />
+          ) : (
+            <Icon
+              type="new-search"
+              color="#525866"
+              className="w-[32px] h-[27px]"
+            />
+          )}
           <input
             value={cityVal}
             type="text"
