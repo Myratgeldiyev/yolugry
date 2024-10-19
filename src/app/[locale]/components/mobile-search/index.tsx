@@ -172,11 +172,11 @@ export const MobileSearch = ({ className }: { className: string }) => {
             {isOpenFrom && (
               <div
                 className={clsx(
-                  'flex flex-col pt-3 gap-x-1 fixed w-screen top-0 left-0 z-10 h-screen items-center xlg:w-[30%] bg-white rounded-tr-3xl rounded-tl-3xl mt-1 transition-transform px-3 duration-500 ease-out transform',
-                  isOpenFrom ? 'translate-y-0' : 'translate-y-full',
+                  'fixed w-screen top-0 left-0 z-10 h-screen xlg:w-[30%] bg-white rounded-tr-3xl rounded-tl-3xl',
+                  isOpenFrom ? 'animate-slideUp' : 'animate-slideDown',
                 )}
               >
-                <>
+                <div className="flex flex-col pt-3 gap-x-1 items-center w-full h-full px-3">
                   <div className="flex flex-col items-center w-full rounded-2xl">
                     <div className="w-full flex items-center justify-between px-2">
                       <p className="text-[18px]">{t('From')}</p>
@@ -212,7 +212,7 @@ export const MobileSearch = ({ className }: { className: string }) => {
                       setModalOpen={setIsOpenFrom}
                     />
                   )}
-                </>
+                </div>
               </div>
             )}
 
@@ -231,11 +231,12 @@ export const MobileSearch = ({ className }: { className: string }) => {
             {isOpenWhere && (
               <div
                 className={clsx(
-                  'flex flex-col pt-3 gap-x-1 fixed w-screen top-0 left-0 z-10 h-screen items-center   xlg:w-[30%] bg-white rounded-tr-3xl rounded-tl-3xl mt-1  transition-all duration-200 px-3',
+                  'fixed w-screen top-0 left-0 z-10 h-screen xlg:w-[30%] bg-white rounded-tr-3xl rounded-tl-3xl',
+                  isOpenWhere ? 'animate-slideUp' : 'animate-slideDown',
                 )}
               >
-                <>
-                  <div className="flex flex-col items-center w-full  rounded-2xl ">
+                <div className="flex flex-col pt-3 gap-x-1 items-center w-full h-full px-3">
+                  <div className="flex flex-col items-center w-full rounded-2xl">
                     <div className="w-full flex items-center justify-between px-2">
                       <p className="text-[18px]">{t('Where')}</p>
                       <button
@@ -245,18 +246,17 @@ export const MobileSearch = ({ className }: { className: string }) => {
                         <Icon
                           type="close"
                           color="#000"
-                          className="w-7 self-end h-full
-					  flex items-center "
+                          className="w-7 self-end h-full flex items-center"
                         />
                       </button>
                     </div>
                     <div className="flex items-center w-full border rounded-xl mt-5 px-3 gap-x-3">
-                      <Icon type="circle-fill" color=" #f6a643" />
+                      <Icon type="circle-fill" color="#f6a643" />
                       <input
                         value={whereVal}
                         ref={destinationRef}
                         placeholder={t('Where')}
-                        className="px-1 py-3 placeholder:!text-gray-400 !text-gray-400 outline-none w-full  bg-transparent focus:rounded-xl pr-2"
+                        className="px-1 py-3 placeholder:!text-gray-400 !text-gray-400 outline-none w-full bg-transparent focus:rounded-xl pr-2"
                         onChange={(e) => handleWhereValue(e)}
                       />
                     </div>
@@ -270,7 +270,7 @@ export const MobileSearch = ({ className }: { className: string }) => {
                       setModalOpen={setIsOpenWhere}
                     />
                   )}
-                </>
+                </div>
               </div>
             )}
             <div
