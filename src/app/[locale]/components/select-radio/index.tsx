@@ -30,7 +30,7 @@ export const SelectRadio = ({ plans, setIsFilterValue }: P) => {
             <div
               className={clsx(
                 'flex items-center w-full justify-between rounded-2xl px-3 cursor-pointer',
-                selected === plan.type ? 'bg-gray-200' : 'bg-white',
+                selected === plan.type ? '' : 'bg-white',
               )}
             >
               <div className="flex items-center w-full py-2 gap-x-3 justify-between">

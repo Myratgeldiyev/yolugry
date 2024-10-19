@@ -29,7 +29,7 @@ export const SelectCheck = ({ plans, setGoingTimeFrom, setGoingTimeTo }: P) => {
           <div
             className={clsx(
               'flex items-center w-full justify-between py-4 hover:bg-[--gray-50] rounded-2xl px-3 cursor-pointer',
-              selected === plan.name ? 'bg-gray-200' : 'bg-white',
+              selected === plan.name ? '' : 'bg-white',
             )}
           >
             <div className="flex items-center w-full gap-x-3 justify-between">
