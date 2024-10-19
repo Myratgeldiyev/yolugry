@@ -212,17 +212,23 @@ export const MainSearch = ({ className, isFinished, setIsFinished }: P) => {
   React.useEffect(() => {
     if (isOpenDate) {
       setIsOpenPassenger(false);
+      setCityModal(false);
+      setDestinationModal(false);
     } else {
       setIsOpenDate(false);
     }
   }, [isOpenDate, setIsOpenPassenger]);
 
   React.useEffect(() => {
+    if (cityModal || destinationModal) {
+      setIsOpenDate(false);
+    }
+  }, [cityModal, destinationModal]);
+  React.useEffect(() => {
     if (isFinished === true) {
       setLoading(false);
     }
   }, [isFinished]);
-  console.log(isFinished);
   return (
     <Suspense fallback={<div>Loading...</div>}>
       <div
