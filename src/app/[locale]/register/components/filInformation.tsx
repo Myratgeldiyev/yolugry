@@ -83,6 +83,7 @@ export const FillInformation = () => {
           birth_date: date,
         };
         setInformation(JSON.stringify(formDataObject));
+        router.replace('/');
       }
     } catch (error) {
       console.error(error);
