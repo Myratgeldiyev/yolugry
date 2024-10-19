@@ -3,7 +3,7 @@ import useUserStore from '@/shared/store/user/userStore';
 import clsx from 'clsx';
 import { useLocale } from 'next-intl';
 import { usePathname, useRouter } from 'next/navigation';
-import { useEffect, useRef, useTransition } from 'react';
+import { useEffect, useRef, useState, useTransition } from 'react';
 
 interface P {
   isOpen: boolean;
@@ -17,6 +17,7 @@ export const LangDropDown = ({ isOpen, setIsOpen }: P) => {
   const localActive = useLocale();
   const userUpdate = useUserStore((state) => state.updateUserPartially);
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const [isAnimating, setIsAnimating] = useState(false);
 
   const onSelectChange = (name: string) => {
     const nextLocale = name;
@@ -48,6 +49,15 @@ export const LangDropDown = ({ isOpen, setIsOpen }: P) => {
     };
   });
 
+  useEffect(() => {
+    if (isOpen) {
+      setIsAnimating(true);
+    } else {
+      const timeout = setTimeout(() => setIsAnimating(false), 300); // Animasyon süresi ile uyumlu
+      return () => clearTimeout(timeout);
+    }
+  }, [isOpen]);
+
   return (
     <div className="flex flex-col relative" ref={dropdownRef}>
       <p
@@ -57,40 +67,52 @@ export const LangDropDown = ({ isOpen, setIsOpen }: P) => {
         <Icon type="language" color="white" className="w-5 h-5" /> {localActive}
       </p>
 
-      {isOpen && (
-        <div className="bg-white absolute top-[40px] px-1 rounded-lg py-2 shadow-md left-0 flex flex-col">
-          <p
-            onClick={() => onSelectChange('en')}
-            className={clsx(
-              'w-full px-2 py-1 cursor-pointer flex items-center gap-2',
-              { 'bg-[#E4E4E4] rounded-md': localActive === 'en' },
-            )}
-          >
-            <Icon type="en-flag" />
-            EN
-          </p>
-          <p
-            onClick={() => onSelectChange('ru')}
-            className={clsx(
-              'w-full px-2 py-1 cursor-pointer flex items-center gap-2',
-              { 'bg-[#E4E4E4] rounded-md': localActive === 'ru' },
-            )}
-          >
-            <Icon type="ru-flag" />
-            RU
-          </p>
-          <p
-            onClick={() => onSelectChange('tk')}
-            className={clsx(
-              'w-full px-2 py-1 cursor-pointer flex items-center gap-2',
-              { 'bg-[#E4E4E4] rounded-md': localActive === 'tk' },
-            )}
-          >
-            <Icon type="tm-flag" />
-            TK
-          </p>
-        </div>
-      )}
+      <div
+        className={clsx(
+          'bg-white absolute top-[40px] px-1 rounded-lg py-2 shadow-md left-0 flex flex-col transition-all duration-300 ease-in-out overflow-hidden',
+          isOpen
+            ? 'max-h-[300px] opacity-100 translate-y-0'
+            : 'max-h-0 opacity-0 -translate-y-4',
+        )}
+        style={{
+          transitionProperty: 'max-height, opacity, transform',
+        }}
+      >
+        {isAnimating && (
+          <>
+            <p
+              onClick={() => onSelectChange('en')}
+              className={clsx(
+                'w-full px-2 py-1 cursor-pointer flex items-center gap-2',
+                { 'bg-[#E4E4E4] rounded-md': localActive === 'en' },
+              )}
+            >
+              <Icon type="en-flag" />
+              EN
+            </p>
+            <p
+              onClick={() => onSelectChange('ru')}
+              className={clsx(
+                'w-full px-2 py-1 cursor-pointer flex items-center gap-2',
+                { 'bg-[#E4E4E4] rounded-md': localActive === 'ru' },
+              )}
+            >
+              <Icon type="ru-flag" />
+              RU
+            </p>
+            <p
+              onClick={() => onSelectChange('tk')}
+              className={clsx(
+                'w-full px-2 py-1 cursor-pointer flex items-center gap-2',
+                { 'bg-[#E4E4E4] rounded-md': localActive === 'tk' },
+              )}
+            >
+              <Icon type="tm-flag" />
+              TK
+            </p>
+          </>
+        )}
+      </div>
     </div>
   );
 };
