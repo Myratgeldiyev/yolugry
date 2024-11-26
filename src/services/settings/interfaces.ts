@@ -29,3 +29,8 @@ export interface IContacts {
   description: string;
   icon: string;
 }
+export interface IMetaSettings {
+  title: string;
+  description: string;
+  keywords: string;
+}

@@ -5,6 +5,7 @@ import {
   IContacts,
   ILinks,
   Ilogo,
+  IMetaSettings,
   ITerms,
 } from './interfaces';
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_IP;
@@ -73,6 +74,24 @@ export const getClickedLinks = async (): Promise<void> => {
     if (!response.ok) {
       throw new Error('Network response was not ok');
     }
+  } catch (error) {
+    throw error;
+  }
+};
+
+export const getMetaSettings = async (): Promise<IMetaSettings[]> => {
+  try {
+    const response = await fetch(
+      `${process.env.NEXT_PUBLIC_BASE_IP}api/v1/settings/meta`,
+      {
+        method: 'GET',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+      },
+    );
+    const data: IMetaSettings[] = await response.json();
+    return data;
   } catch (error) {
     throw error;
   }
