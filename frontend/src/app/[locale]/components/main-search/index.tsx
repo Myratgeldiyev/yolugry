@@ -15,7 +15,7 @@ import { ToSearchModal } from './to-search-modal';
 interface P {
   className?: string;
   isFinished?: boolean;
-  setIsFinished: (isFinished: boolean) => void;
+  setIsFinished?: (isFinished: boolean) => void;
 }
 export const MainSearch = ({ className, isFinished, setIsFinished }: P) => {
   const t = useTranslations('IndexPage');
@@ -130,7 +130,7 @@ export const MainSearch = ({ className, isFinished, setIsFinished }: P) => {
         currentSeats !== String(pasNum)
       ) {
         setLoading(true);
-        setIsFinished(true);
+        setIsFinished?.(true);
         replace(generatedUrl);
       }
     }

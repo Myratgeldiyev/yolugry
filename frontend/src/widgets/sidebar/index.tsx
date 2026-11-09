@@ -173,7 +173,8 @@ export const Sidebar = () => {
           href={localepath('/user/trips')}
           className={clsx(
             'flex flex-col w-full lg:flex-row gap-x-4 items-center py-2 px-3 rounded-xl',
-            isActive(localepath('/user/trips' || '/add-driver-trip'))
+            isActive(localepath('/user/trips')) ||
+              isActive(localepath('/add-driver-trip'))
               ? 'text-[--orange-50]'
               : '',
           )}
@@ -186,7 +187,8 @@ export const Sidebar = () => {
                   : 'sidebar-loc'
               }
               color={
-                isActive(localepath('/user/trips' || '/add-driver-trip'))
+                isActive(localepath('/user/trips')) ||
+                isActive(localepath('/add-driver-trip'))
                   ? '#f6a643'
                   : '#000'
               }
@@ -196,7 +198,8 @@ export const Sidebar = () => {
           <div
             className={clsx(
               'text-[12px] lg:text-[16px] transition-all duration-150 cursor-pointer font-semibold',
-              isActive(localepath('/user/trips' || '/add-driver-trip'))
+              isActive(localepath('/user/trips')) ||
+                isActive(localepath('/add-driver-trip'))
                 ? 'text-[--orange-50]'
                 : 'text-black',
             )}

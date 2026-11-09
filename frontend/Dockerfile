@@ -1,6 +1,6 @@
 # Use the official Node.js image.
-# Use node:18-alpine to have a smaller image.
-FROM node:18-alpine
+# Next.js 16 needs Node >= 20.9; use the current LTS.
+FROM node:24-alpine
 
 # Set the working directory inside the container.
 WORKDIR /app

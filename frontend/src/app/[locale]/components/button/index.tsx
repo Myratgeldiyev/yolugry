@@ -8,7 +8,7 @@ import { Spinner } from '../spinner-loading';
 interface Props extends React.HTMLAttributes<HTMLButtonElement> {
   className?: string;
   title?: string;
-  icon?: JSX.Element;
+  icon?: React.JSX.Element;
   isLoading?: boolean;
   loadingColor?: string;
   type?: 'button' | 'submit';
