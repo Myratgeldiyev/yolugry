@@ -19,7 +19,7 @@ def test_admin_login_page(client):
 
 
 def test_custom_user_model():
-    user = get_user_model().objects.create_user(username="demo", password="s3cret-pass")
+    user = get_user_model().objects.create_user(email="demo@example.com", password="s3cret-pass")
     assert user._meta.label == "accounts.User"
     assert user.check_password("s3cret-pass")
 
