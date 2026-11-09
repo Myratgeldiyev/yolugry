@@ -1,3 +1,4 @@
+import { SITE_URL } from '@/shared/config/env';
 import { MetadataRoute } from 'next';
 
 import fs from 'fs';
@@ -5,7 +6,7 @@ import path from 'path';
 
 // generates sitemap.xml on server-side on build-time
 export default function sitemap(config): MetadataRoute.Sitemap {
-  const baseUrl = process.env.SITE_URL;
+  const baseUrl = SITE_URL;
 
   const locales = ['en', 'tk', 'ru'];
 

@@ -5,6 +5,9 @@ const trimSlash = (url: string) => url.replace(/\/+$/, '');
 export const API_URL = trimSlash(
   process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:8000',
 );
+/** Base for REST calls, e.g. `${API_V1}/trips`. */
+export const API_V1 = `${API_URL}/api/v1`;
+
 export const WS_URL = trimSlash(
   process.env.NEXT_PUBLIC_WS_URL ?? 'ws://localhost:8000',
 );
