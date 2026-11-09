@@ -5,12 +5,11 @@ export const setInformation = (information: any) =>
     ? localStorage.setItem('information', JSON.stringify(information))
     : false;
 
-export const getInformation = (): IUserProfile =>
-  typeof window !== 'undefined'
-    ? localStorage.getItem('information')
-      ? JSON.parse(localStorage.getItem('information')!)
-      : null
-    : false;
+export const getInformation = (): IUserProfile | null => {
+  if (typeof window === 'undefined') return null;
+  const raw = localStorage.getItem('information');
+  return raw ? JSON.parse(raw) : null;
+};
 export const removeInformation = () =>
   typeof window !== 'undefined'
     ? localStorage.removeItem('information')

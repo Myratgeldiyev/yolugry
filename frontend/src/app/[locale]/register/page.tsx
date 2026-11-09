@@ -79,6 +79,8 @@ export default function RegisterPage() {
           setLoading(false);
 
           if (res.is_new_user === false) {
+            // Full reload so the header re-reads the new tokens; replaced in Sprint 1 auth rewrite.
+            // eslint-disable-next-line @next/next/no-location-assign-relative-destination
             window.location.href = '/';
           } else if (res.is_new_user === true) {
             setIsVerified(true);

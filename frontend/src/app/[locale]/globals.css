@@ -40,7 +40,7 @@ textarea {
   --success-700: #027a48;
 }
 
-*input:-webkit-autofill {
+input:-webkit-autofill {
   background-color: unset;
 }
 
