@@ -37,7 +37,8 @@ services:
       args:
         REQUIREMENTS: dev
     # Reload on code changes; migrations run in the entrypoint first.
-    command: uvicorn config.asgi:application --host 0.0.0.0 --port 8000 --reload
+    # Watch only our code; backend/.venv (if present on the host) is huge.
+    command: uvicorn config.asgi:application --host 0.0.0.0 --port 8000 --reload --reload-dir apps --reload-dir config
     environment:
       DJANGO_SETTINGS_MODULE: config.settings.dev
       DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-insecure-dev-only-key}
