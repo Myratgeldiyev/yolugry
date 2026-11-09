@@ -1,3 +1,11 @@
+/** The current user's booking on a trip (null when none). */
+export interface IMyBooking {
+  id: number;
+  status:
+    'pending' | 'accepted' | 'declined' | 'withdrawn' | 'canceled' | 'expired';
+  person_count: number;
+}
+
 export interface ITrips {
   count: number;
   next: number;
@@ -44,6 +52,7 @@ export interface ITrips {
       };
       is_client: boolean;
       is_driver: boolean;
+      my_booking: IMyBooking | null;
       status: string;
       date: string;
       start_time: string;
@@ -105,6 +114,7 @@ export interface ITripResponse {
 
   is_client: boolean;
   is_driver: boolean;
+  my_booking: IMyBooking | null;
   book_requests: [];
   passengers: [
     {

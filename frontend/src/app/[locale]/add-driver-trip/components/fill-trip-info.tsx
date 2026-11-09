@@ -54,6 +54,7 @@ export const FillTripInfo = () => {
   }, [accessToken]);
 
   React.useEffect(() => {
+    if (!fromCity || !toCity) return;
     getAvaregePrice(fromCity, toCity).then((res) => setAvarege(res));
   }, [fromCity, toCity, getAvaregePrice]);
   const createTrip = useDriverStore((state) => state.createTrip);
