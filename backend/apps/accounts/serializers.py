@@ -1,0 +1,221 @@
+from datetime import date
+
+from django.contrib.auth import authenticate, password_validation
+from django.core.exceptions import ValidationError as DjangoValidationError
+from django.utils.translation import gettext_lazy as _
+from rest_framework import serializers
+from rest_framework_simplejwt.tokens import RefreshToken
+
+from .models import User
+
+MIN_AGE = 16
+
+
+def check_password_strength(password: str, user: User) -> None:
+    try:
+        password_validation.validate_password(password, user)
+    except DjangoValidationError as exc:
+        raise serializers.ValidationError({"password": list(exc.messages)}) from exc
+
+
+def tokens_for(user: User) -> dict:
+    refresh = RefreshToken.for_user(user)
+    return {
+        "access": str(refresh.access_token),
+        "refresh": str(refresh),
+        "is_new_user": user.is_new_user,
+    }
+
+
+class TokenResponseSerializer(serializers.Serializer):
+    access = serializers.CharField()
+    refresh = serializers.CharField()
+    is_new_user = serializers.BooleanField()
+
+
+class RegisterSerializer(serializers.Serializer):
+    email = serializers.EmailField()
+    password = serializers.CharField(write_only=True, trim_whitespace=False)
+    first_name = serializers.CharField(max_length=150, required=False, allow_blank=True)
+
+    def validate_email(self, value):
+        value = value.lower()
+        if User.objects.filter(email__iexact=value).exists():
+            raise serializers.ValidationError(_("An account with this email already exists."))
+        return value
+
+    def validate(self, attrs):
+        candidate = User(email=attrs["email"], first_name=attrs.get("first_name", ""))
+        check_password_strength(attrs["password"], candidate)
+        return attrs
+
+    def create(self, validated_data):
+        return User.objects.create_user(**validated_data)
+
+
+class LoginSerializer(serializers.Serializer):
+    email = serializers.EmailField()
+    password = serializers.CharField(write_only=True, trim_whitespace=False)
+
+    def validate(self, attrs):
+        user = authenticate(
+            self.context.get("request"),
+            email=attrs["email"].lower(),
+            password=attrs["password"],
+        )
+        if user is None:
+            raise serializers.ValidationError(_("Invalid email or password."))
+        attrs["user"] = user
+        return attrs
+
+
+class PasswordResetSerializer(serializers.Serializer):
+    email = serializers.EmailField()
+
+
+class PasswordResetConfirmSerializer(serializers.Serializer):
+    uid = serializers.CharField()
+    token = serializers.CharField()
+    password = serializers.CharField(write_only=True, trim_whitespace=False)
+
+
+def _age(birth_date: date | None) -> int | None:
+    if not birth_date:
+        return None
+    today = date.today()
+    return (
+        today.year
+        - birth_date.year
+        - ((today.month, today.day) < (birth_date.month, birth_date.day))
+    )
+
+
+class UserProfileSerializer(serializers.ModelSerializer):
+    """IUserProfile. Fields owned by later sprints have fixed placeholder values."""
+
+    avatar_verified = serializers.SerializerMethodField()
+    about_verified = serializers.SerializerMethodField()
+    passport_verified = serializers.SerializerMethodField()
+    driver_license_status = serializers.SerializerMethodField()
+    driver_license_front = serializers.SerializerMethodField()
+    driver_license_back = serializers.SerializerMethodField()
+    driver_license_selfie = serializers.SerializerMethodField()
+    verified = serializers.SerializerMethodField()
+    completed_trips_as_driver = serializers.SerializerMethodField()
+    completed_trips_as_passenger = serializers.SerializerMethodField()
+    received_comments = serializers.SerializerMethodField()
+    created_at = serializers.DateTimeField(source="date_joined", read_only=True)
+
+    class Meta:
+        model = User
+        fields = [
+            "id",
+            "email",
+            "level",
+            "phone",
+            "first_name",
+            "last_name",
+            "birth_date",
+            "avatar",
+            "avatar_verified",
+            "about",
+            "about_verified",
+            "passport_verified",
+            "driver_license_status",
+            "driver_license_front",
+            "driver_license_back",
+            "driver_license_selfie",
+            "verified",
+            "completed_trips_as_driver",
+            "completed_trips_as_passenger",
+            "received_comments",
+            "created_at",
+        ]
+        read_only_fields = ["id", "email", "level"]
+
+    def validate_birth_date(self, value):
+        if value and (_age(value) or 0) < MIN_AGE:
+            raise serializers.ValidationError(_("You must be at least 16 years old."))
+        return value
+
+    # Sprint 6 (document verification)
+    def get_avatar_verified(self, obj) -> bool:
+        return False
+
+    def get_about_verified(self, obj) -> bool:
+        return False
+
+    def get_passport_verified(self, obj) -> bool:
+        return False
+
+    def get_driver_license_status(self, obj) -> str:
+        return "none"
+
+    def get_driver_license_front(self, obj) -> str | None:
+        return None
+
+    def get_driver_license_back(self, obj) -> str | None:
+        return None
+
+    def get_driver_license_selfie(self, obj) -> str | None:
+        return None
+
+    def get_verified(self, obj) -> bool:
+        return False
+
+    # Sprint 2 (trips) and Sprint 4 (reviews)
+    def get_completed_trips_as_driver(self, obj) -> int:
+        return 0
+
+    def get_completed_trips_as_passenger(self, obj) -> int:
+        return 0
+
+    def get_received_comments(self, obj) -> list:
+        return []
+
+
+class PublicProfileSerializer(serializers.ModelSerializer):
+    """IShowUser — what other users may see."""
+
+    age = serializers.SerializerMethodField()
+    created_at = serializers.DateTimeField(source="date_joined", read_only=True)
+    received_comments = serializers.SerializerMethodField()
+    completed_trips = serializers.SerializerMethodField()
+    passport_verified = serializers.SerializerMethodField()
+    driver_license_verified = serializers.SerializerMethodField()
+    verified = serializers.SerializerMethodField()
+
+    class Meta:
+        model = User
+        fields = [
+            "id",
+            "first_name",
+            "level",
+            "avatar",
+            "about",
+            "created_at",
+            "age",
+            "received_comments",
+            "completed_trips",
+            "passport_verified",
+            "driver_license_verified",
+            "verified",
+        ]
+
+    def get_age(self, obj) -> int | None:
+        return _age(obj.birth_date)
+
+    def get_received_comments(self, obj) -> list:
+        return []
+
+    def get_completed_trips(self, obj) -> int:
+        return 0
+
+    def get_passport_verified(self, obj) -> bool:
+        return False
+
+    def get_driver_license_verified(self, obj) -> bool:
+        return False
+
+    def get_verified(self, obj) -> bool:
+        return False
