@@ -30,6 +30,8 @@ docker compose up
 # backend:  http://localhost:8000/api/docs/
 ```
 
+Postgres and Redis are also published on the host at ports **5442** and **6389** (uncommon on purpose, so they don't clash with a local Postgres/Redis). Change them in `.env` with `POSTGRES_HOST_PORT` / `REDIS_HOST_PORT`.
+
 Without Docker:
 
 ```bash
