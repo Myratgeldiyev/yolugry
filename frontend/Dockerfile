@@ -1,24 +1,24 @@
-# Use the official Node.js image.
 # Next.js 16 needs Node >= 20.9; use the current LTS.
-FROM node:24-alpine
-
-# Set the working directory inside the container.
+FROM node:24-alpine AS base
 WORKDIR /app
 
-# Copy package.json and package-lock.json to install dependencies.
-COPY package*.json ./
+FROM base AS deps
+COPY package.json package-lock.json ./
+RUN npm ci
 
-# Install dependencies
-RUN npm i
+# Local development: source is bind-mounted by docker compose.
+FROM deps AS dev
+ENV NEXT_TELEMETRY_DISABLED=1
+EXPOSE 3000
+CMD ["npm", "run", "dev", "--", "--hostname", "0.0.0.0"]
 
-# Copy the rest of the application code
+FROM deps AS build
+ENV NEXT_TELEMETRY_DISABLED=1
 COPY . .
-
-# Build the application
 RUN npm run build
 
-# Expose port 3000 (Next.js default port)
+FROM base AS prod
+ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1
+COPY --from=build /app ./
 EXPOSE 3000
-
-# Start the Next.js application
 CMD ["npm", "run", "start"]

@@ -2,9 +2,16 @@
 // (see .env.example); defaults match local docker compose.
 const trimSlash = (url: string) => url.replace(/\/+$/, '');
 
-export const API_URL = trimSlash(
+const PUBLIC_API_URL = trimSlash(
   process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:8000',
 );
+
+// Server-side rendering may reach the API on a different host than the
+// browser does (inside docker compose it is http://backend:8000).
+export const API_URL =
+  typeof window === 'undefined' && process.env.API_INTERNAL_URL
+    ? trimSlash(process.env.API_INTERNAL_URL)
+    : PUBLIC_API_URL;
 /** Base for REST calls, e.g. `${API_V1}/trips`. */
 export const API_V1 = `${API_URL}/api/v1`;
 
