@@ -1,0 +1,28 @@
+{
+  "pages": {
+    "terms": {
+      "en": "<h2>Terms of use</h2><p>Yolugry connects drivers who have free seats with passengers travelling the same way. Yolugry is not a carrier and does not take part in the trip itself.</p><ul><li>Drivers set the price and the passengers they accept.</li><li>Passengers pay the driver in cash at the start of the trip.</li><li>Be on time, be polite and respect the agreed route.</li><li>Accounts that post false information or behave unsafely can be blocked.</li></ul><p>This is a portfolio project. Payments in the app run in Stripe test mode and no real money is charged.</p>",
+      "tk": "<h2>Ulanyş şertleri</h2><p>Ýolugry boş orunlary bolan sürüjileri şol bir ugra gidýän ýolagçylar bilen birleşdirýär. Ýolugry daşaýjy däl we syýahatyň özüne gatnaşmaýar.</p><ul><li>Sürüjiler bahany we kabul edýän ýolagçylaryny özleri saýlaýarlar.</li><li>Ýolagçylar syýahatyň başynda sürüjä nagt töleýärler.</li><li>Wagtynda geliň, sypaýy boluň we ylalaşylan ugry hormatlaň.</li><li>Ýalan maglumat ýerleşdirýän ýa-da howply hereket edýän hasaplar petiklenip bilner.</li></ul><p>Bu portfolio taslamasydyr. Programmadaky tölegler Stripe synag tertibinde işleýär we hakyky pul alynmaýar.</p>",
+      "ru": "<h2>Условия использования</h2><p>Yolugry соединяет водителей со свободными местами и пассажиров, которым по пути. Yolugry не является перевозчиком и не участвует в самой поездке.</p><ul><li>Водитель сам назначает цену и выбирает пассажиров.</li><li>Пассажиры оплачивают поездку водителю наличными при посадке.</li><li>Приходите вовремя, будьте вежливы и соблюдайте согласованный маршрут.</li><li>Аккаунты, публикующие ложную информацию или ведущие себя небезопасно, могут быть заблокированы.</li></ul><p>Это проект для портфолио. Платежи в приложении работают в тестовом режиме Stripe, реальные деньги не списываются.</p>"
+    },
+    "about-drivers": {
+      "en": "<h2>Drive and share the cost</h2><p>Going from Ashgabat to Mary or Turkmenabat anyway? Publish your trip, choose your passengers and split fuel costs.</p><ul><li>Add your car once and publish a trip in a minute.</li><li>Approve every booking request yourself.</li><li>Passengers pay you in cash.</li></ul>",
+      "tk": "<h2>Sürüň we çykdajylary paýlaşyň</h2><p>Aşgabatdan Mara ýa-da Türkmenabada barýarsyňyzmy? Syýahatyňyzy ýerleşdiriň, ýolagçylaryňyzy saýlaň we ýangyç çykdajylaryny paýlaşyň.</p><ul><li>Ulagyňyzy bir gezek goşuň we bir minutda syýahat ýerleşdiriň.</li><li>Her bron haýyşyny özüňiz tassyklaň.</li><li>Ýolagçylar size nagt töleýärler.</li></ul>",
+      "ru": "<h2>Водите и делите расходы</h2><p>Всё равно едете из Ашхабада в Мары или Туркменабат? Опубликуйте поездку, выберите пассажиров и разделите расходы на топливо.</p><ul><li>Добавьте машину один раз и публикуйте поездку за минуту.</li><li>Вы сами подтверждаете каждую заявку.</li><li>Пассажиры платят вам наличными.</li></ul>"
+    },
+    "about-passengers": {
+      "en": "<h2>Travel together, pay less</h2><p>Find a driver going your way, book a seat and pay in cash when you meet.</p><ul><li>Search by city, date and number of seats.</li><li>Read driver profiles and reviews before booking.</li><li>Cancel a request any time before it is accepted.</li></ul>",
+      "tk": "<h2>Bile syýahat ediň, az töläň</h2><p>Siziň ugruňyz bilen gidýän sürüjini tapyň, orun bronlaň we duşuşanyňyzda nagt töläň.</p><ul><li>Şäher, sene we orun sany boýunça gözläň.</li><li>Bronlamazdan öň sürüjiniň profilini we synlaryny okaň.</li><li>Haýyşyňyz kabul edilmänkä islendik wagt ýatyryp bilersiňiz.</li></ul>",
+      "ru": "<h2>Путешествуйте вместе, платите меньше</h2><p>Найдите водителя, которому по пути, забронируйте место и оплатите наличными при встрече.</p><ul><li>Ищите по городу, дате и количеству мест.</li><li>Читайте профили и отзывы водителей перед бронированием.</li><li>Заявку можно отменить в любой момент до её подтверждения.</li></ul>"
+    }
+  },
+  "contacts": [
+    {"en": ["Email", "hello@yolugry.example"], "tk": ["E-poçta", "hello@yolugry.example"], "ru": ["Эл. почта", "hello@yolugry.example"]},
+    {"en": ["City", "Ashgabat, Turkmenistan"], "tk": ["Şäher", "Aşgabat, Türkmenistan"], "ru": ["Город", "Ашхабад, Туркменистан"]}
+  ],
+  "meta": {
+    "en": ["Yolugry — ride sharing in Turkmenistan", "Find a ride or share your car between Ashgabat, Mary, Turkmenabat, Dashoguz, Balkanabat and more.", "ride sharing, carpool, Turkmenistan, Ashgabat, travel"],
+    "tk": ["Ýolugry — Türkmenistanda bile syýahat", "Aşgabat, Mary, Türkmenabat, Daşoguz, Balkanabat we beýleki şäherleriň arasynda ýol tapyň ýa-da ulagyňyzy paýlaşyň.", "bile syýahat, ýolagçy, sürüji, Türkmenistan, Aşgabat"],
+    "ru": ["Yolugry — попутчики по Туркменистану", "Найдите попутку или поделитесь местами в машине между Ашхабадом, Мары, Туркменабатом, Дашогузом, Балканабатом и другими городами.", "попутчики, поездки, Туркменистан, Ашхабад"]
+  }
+}
