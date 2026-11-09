@@ -11,6 +11,7 @@ Intercity ride-sharing for Turkmenistan — drivers publish trips, passengers re
 - [API contract](docs/API.md)
 - [Roadmap & sprints](docs/ROADMAP.md)
 - [Contributing](docs/CONTRIBUTING.md)
+- [Deploying](docs/DEPLOY.md)
 
 ## Stack
 

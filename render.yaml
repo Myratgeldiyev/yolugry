@@ -1,0 +1,49 @@
+# Render Blueprint for the Django API. Dashboard → New → Blueprint → this repo.
+# Values marked `sync: false` are entered in the dashboard (see docs/DEPLOY.md).
+services:
+  - type: web
+    name: yolugry-api
+    runtime: python
+    plan: free
+    region: frankfurt
+    rootDir: backend
+    healthCheckPath: /health
+    buildCommand: pip install -r requirements/prod.txt && python manage.py collectstatic --noinput
+    # Free plan has no pre-deploy step or shell, so migrations and the admin
+    # account are handled at start.
+    startCommand: >-
+      python manage.py migrate --noinput &&
+      python manage.py ensure_superuser &&
+      uvicorn config.asgi:application --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips '*'
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.4
+      - key: DJANGO_SETTINGS_MODULE
+        value: config.settings.prod
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL # Neon connection string (…?sslmode=require)
+        sync: false
+      - key: REDIS_URL # Upstash, rediss://…
+        sync: false
+      - key: CLOUDINARY_URL
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: FRONTEND_URL # https://<your-app>.vercel.app
+        sync: false
+      - key: CORS_ALLOWED_ORIGINS # same as FRONTEND_URL
+        sync: false
+      - key: CSRF_TRUSTED_ORIGINS # same as FRONTEND_URL
+        sync: false
+      - key: DJANGO_ALLOWED_HOSTS # Render adds its own hostname automatically
+        value: localhost
+      - key: EMAIL_URL # optional: smtp+tls://user:pass@host:587 (console log if empty)
+        sync: false
+      - key: DEFAULT_FROM_EMAIL
+        sync: false
+      - key: DJANGO_SUPERUSER_EMAIL
+        sync: false
+      - key: DJANGO_SUPERUSER_PASSWORD
+        sync: false
