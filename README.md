@@ -1,22 +1,24 @@
-## Getting Started
+# Yolugry
 
-Copy the contents of `.env.example` to `.env` in the root
+Intercity ride-sharing for Turkmenistan — drivers publish trips, passengers request seats, drivers approve, everyone rates each other.
 
-- Dev backend: https://api-dev.yolugry.com/
-- Prod backend: https://api.yolugry.com/
-- Test phone number: `+99361000000`
+> **Status:** being rebuilt as a full-stack project (Next.js + Django). The original company backend is gone; this repo now contains its own API. Progress is tracked in [docs/ROADMAP.md](docs/ROADMAP.md) and GitHub milestones.
 
-Run the development server:
+## Docs
 
-```bash
-npm i
-```
+- [Product requirements](docs/PRD.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [API contract](docs/API.md)
+- [Roadmap & sprints](docs/ROADMAP.md)
+- [Contributing](docs/CONTRIBUTING.md)
 
-```bash
-npm run dev
-```
+## Stack
 
-## Deployment
+**Frontend:** Next.js, React, TypeScript, Tailwind, next-intl (tk / ru / en), SWR, Zustand
+**Backend:** Django, Django REST Framework, Channels, PostgreSQL, Redis
+**Services:** Cloudinary, Stripe (test mode), Firebase Cloud Messaging
+**Hosting:** Vercel · Render · Neon
 
-- All the public environment variables are added to `pm2.config.js` inside `env_[environment_name]` key.
-- All the secrets must be stored inside github secrets console and used inside `.github/workflows/deploy.yml` and passed to pm2 start command, example: `SECRET=[secret] pm2 start pm2.config.js --env [environment_name]`
+## Getting started
+
+See [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md#local-setup).
