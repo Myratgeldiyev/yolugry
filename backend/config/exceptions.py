@@ -3,14 +3,13 @@
 from rest_framework.views import exception_handler
 
 
-def _first_message(data, field=None):
+def _first_message(data):
+    """First human-readable error; field names stay in `errors` for forms."""
     if isinstance(data, list) and data:
-        return _first_message(data[0], field)
+        return _first_message(data[0])
     if isinstance(data, dict) and data:
-        key, value = next(iter(data.items()))
-        return _first_message(value, None if key == "non_field_errors" else key)
-    text = str(data)
-    return f"{field}: {text}" if field else text
+        return _first_message(next(iter(data.values())))
+    return str(data)
 
 
 def api_exception_handler(exc, context):

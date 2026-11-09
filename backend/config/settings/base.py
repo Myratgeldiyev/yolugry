@@ -94,6 +94,7 @@ LANGUAGE_CODE = "en"
 LANGUAGES = [("en", "English"), ("tk", "Türkmen"), ("ru", "Русский")]
 TIME_ZONE = "Asia/Ashgabat"
 USE_I18N = True
+LOCALE_PATHS = [BASE_DIR / "locale"]
 # django-modeltranslation: name_en / name_tk / name_ru; empty values fall back to English.
 MODELTRANSLATION_DEFAULT_LANGUAGE = "en"
 MODELTRANSLATION_FALLBACK_LANGUAGES = ("en", "tk", "ru")

@@ -24,3 +24,6 @@ export const SITE_URL = trimSlash(
 
 export const notificationsSocketUrl = (token: string | null | undefined) =>
   `${WS_URL}/ws/notifications?access_token=${token ?? ''}`;
+
+/** OAuth web client ID for "Sign in with Google"; the button hides when empty. */
+export const GOOGLE_CLIENT_ID = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID ?? '';

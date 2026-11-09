@@ -1,0 +1,72 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: yolugry-backend\n"
+"Language: tk\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "An account with this email already exists."
+msgstr "Bu e-poçta bilen hasap eýýäm bar."
+
+msgid "Invalid email or password."
+msgstr "E-poçta ýa-da açar söz nädogry."
+
+msgid "You must be at least 16 years old."
+msgstr "Siz iň az 16 ýaşly bolmaly."
+
+msgid "Reset your Yolugry password"
+msgstr "Yolugry açar sözüňizi dikeltmek"
+
+#, python-format
+msgid ""
+"Open this link to choose a new password:\n"
+"\n"
+"%(link)s"
+msgstr ""
+"Täze açar söz saýlamak üçin şu salgyny açyň:\n"
+"\n"
+"%(link)s"
+
+msgid "If the account exists, we sent a reset link."
+msgstr "Hasap bar bolsa, dikeltmek salgysyny iberdik."
+
+msgid "This reset link is invalid or has expired."
+msgstr "Bu dikeltmek salgysy nädogry ýa-da möhleti geçdi."
+
+msgid "Password updated. You can log in now."
+msgstr "Açar söz täzelendi. Indi girip bilersiňiz."
+
+msgid "Google sign-in is not configured."
+msgstr "Google arkaly giriş sazlanmadyk."
+
+msgid "This account is disabled."
+msgstr "Bu hasap öçürildi."
+
+msgid "Invalid Google token."
+msgstr "Google tokeni nädogry."
+
+msgid "Google account has no verified email."
+msgstr "Google hasabynda tassyklanan e-poçta ýok."
+
+msgid "You have not added a car yet."
+msgstr "Siz entek ulag goşmadyňyz."
+
+msgid "You already have a car. Edit or delete it first."
+msgstr "Siziň ulagyňyz eýýäm bar. Ilki ony üýtgediň ýa-da pozuň."
+
+#, python-format
+msgid "A car can have at most %(n)d photos."
+msgstr "Ulagyň iň köp %(n)d suraty bolup biler."
+
+msgid "Year cannot be in the future."
+msgstr "Ýyl geljekde bolup bilmez."
+
+msgid "Must be a brand id."
+msgstr "Marka id-si bolmaly."
+
+#, python-format
+msgid "File is too large (max %(mb)s MB)."
+msgstr "Faýl gaty uly (iň köp %(mb)s MB)."
+
+msgid "Please write at least a few words."
+msgstr "Iň bolmanda birnäçe söz ýazyň."

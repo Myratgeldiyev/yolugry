@@ -17,7 +17,9 @@ from .serializers import (
 )
 
 # Shipped with the frontend (frontend/public), used until a logo is uploaded.
-DEFAULT_LOGOS = {"light": "/yollogo.svg", "dark": "/yollogo-white.svg"}
+# `theme` is the logo's own tone: "light" sits on the orange header (all-black
+# mark), "dark" on the white footer (orange mark + dark text).
+DEFAULT_LOGOS = {"light": "/yollogo-mono.svg", "dark": "/yollogo.svg"}
 
 
 class LogoView(APIView):

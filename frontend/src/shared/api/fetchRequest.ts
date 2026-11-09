@@ -1,9 +1,10 @@
-import { sendRefreshToken } from '@/services/auth/api';
+import { refreshTokens } from '@/services/auth/api';
 import {
-  getAccessToken,
-  setAccessToken,
-  setRefreshToken,
-} from '@/shared/lib/cookies/token';
+  clearSession,
+  getStoredRefreshToken,
+  saveSession,
+} from '@/shared/lib/auth/session';
+import { getAccessToken } from '@/shared/lib/cookies/token';
 
 interface FetchOptions extends RequestInit {
   headers?: Record<string, string>;
@@ -46,48 +47,47 @@ const fetchRequest = async <T>(
       headers,
     });
 
-    if (!response.ok) {
-      if (response.status === 401 || requiresAuth) {
-        const refresh = (localStorage.getItem('refreshToken') || '').replace(
-          /"/g,
-          '',
-        );
-        const data = new FormData();
-        data.append('refresh', refresh);
-        const newAccessToken = await sendRefreshToken(data);
-        if (newAccessToken) {
-          setAccessToken(newAccessToken.access);
-          setRefreshToken(newAccessToken.refresh);
-          localStorage.setItem('accessToken', newAccessToken.access);
-          localStorage.setItem('refreshToken', newAccessToken.refresh);
-
-          const retryHeaders = {
-            ...defaultHeaders,
-            Authorization: `Bearer ${newAccessToken.access}`,
-            ...options.headers,
-          } as HeadersInit;
-
-          const retryResponse = await fetch(url, {
-            ...options,
-            headers: retryHeaders,
-          });
-
-          if (!retryResponse.ok) {
-            const errorMessage = await extractErrorMessage(retryResponse);
-            throw { status: retryResponse.status, message: errorMessage };
-          }
-
-          return retryResponse.json();
-        } else {
-          throw { status: 401, message: 'Unable to refresh access token' };
-        }
+    if (response.status === 401) {
+      // Try one silent refresh, then retry the original request once.
+      // If that is impossible, drop the dead session and retry anonymously so
+      // public endpoints still work.
+      const refresh = getStoredRefreshToken();
+      const tokens = refresh
+        ? await refreshTokens(refresh).catch(() => null)
+        : null;
+      if (tokens) {
+        saveSession(tokens);
       } else {
-        const errorMessage = await extractErrorMessage(response);
-        throw { status: response.status, message: errorMessage };
+        clearSession();
+        if (!accessToken) {
+          throw { status: 401, message: await extractErrorMessage(response) };
+        }
       }
+      const retryResponse = await fetch(url, {
+        ...options,
+        headers: {
+          ...defaultHeaders,
+          ...(tokens ? { Authorization: `Bearer ${tokens.access}` } : {}),
+          ...options.headers,
+        } as HeadersInit,
+      });
+      if (!retryResponse.ok) {
+        throw {
+          status: retryResponse.status,
+          message: await extractErrorMessage(retryResponse),
+        };
+      }
+      return parseBody<T>(retryResponse);
     }
 
-    return response.json();
+    if (!response.ok) {
+      throw {
+        status: response.status,
+        message: await extractErrorMessage(response),
+      };
+    }
+
+    return parseBody<T>(response);
   } catch (error: any) {
     console.error('Fetch error:', error);
     if (error.status && error.message) {
@@ -97,6 +97,10 @@ const fetchRequest = async <T>(
     }
   }
 };
+
+// 204 No Content (e.g. DELETE) has no JSON body.
+const parseBody = async <T>(response: Response): Promise<T> =>
+  (response.status === 204 ? undefined : await response.json()) as T;
 
 const extractErrorMessage = async (response: Response): Promise<string> => {
   try {

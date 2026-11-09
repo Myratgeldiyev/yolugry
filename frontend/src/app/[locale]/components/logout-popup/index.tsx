@@ -1,9 +1,5 @@
-import {
-  removeAccessToken,
-  removeRefreshToken,
-} from '@/shared/lib/cookies/token';
+import { clearSession } from '@/shared/lib/auth/session';
 import { useLocale, useTranslations } from 'next-intl';
-import { useRouter } from 'next/navigation';
 import React from 'react';
 import { Button } from '../button';
 import { Icon } from '../icon';
@@ -15,18 +11,13 @@ export const LogOutPopup = ({ isOpen, setIsOpen }: P) => {
   const [isLoading, setIsLoading] = React.useState<boolean>(false);
   const locale = useLocale();
   const t = useTranslations('LogOut');
-  const router = useRouter();
   const handleLogOut = () => {
     setIsLoading(true);
-    removeAccessToken();
-    removeRefreshToken();
-    localStorage.removeItem('accessToken');
-    localStorage.removeItem('refreshToken');
-    localStorage.removeItem('information');
-
-    router.refresh();
-    const redirectPath = window.innerWidth < 1024 ? `/${locale}/register` : '/';
-    router.replace(redirectPath);
+    clearSession();
+    // Full reload so every widget forgets the old session.
+    const path =
+      window.innerWidth < 1024 ? `/${locale}/register` : `/${locale}`;
+    window.location.replace(new URL(path, window.location.origin));
   };
 
   return (

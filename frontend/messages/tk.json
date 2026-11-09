@@ -193,7 +193,6 @@
     "Aug": "Awg",
     "Sep": "Sen",
     "Oct": "Okt",
-
     "Nov": "Noy",
     "Dec": "Dek"
   },
@@ -219,5 +218,32 @@
     "Friday": "Anna",
     "Saturday": "Şenbe",
     "Sunday": "Ýekşenbe"
+  },
+  "Auth": {
+    "login": "Giriş",
+    "signup": "Hasap döret",
+    "loginSubtitle": "Ýol tapmak ýa-da hödürlemek üçin giriň",
+    "signupSubtitle": "Bile syýahat etmek üçin hasap dörediň",
+    "email": "E-poçta",
+    "password": "Açar söz",
+    "firstName": "Adyňyz",
+    "forgotPassword": "Açar sözi ýatdan çykardyňyzmy?",
+    "or": "ýa-da",
+    "noAccount": "Hasabyňyz ýokmy?",
+    "haveAccount": "Hasabyňyz barmy?",
+    "passwordHint": "Iň az 8 nyşan",
+    "forgotTitle": "Açar sözi dikeltmek",
+    "forgotSubtitle": "E-poçtaňyzy giriziň, täze açar söz saýlamak üçin size salgy ibereris",
+    "sendLink": "Salgy iber",
+    "linkSent": "Bu e-poçta bilen hasap bar bolsa, dikeltmek salgysyny iberdik. Poçtaňyzy barlaň.",
+    "resetTitle": "Täze açar söz saýlaň",
+    "newPassword": "Täze açar söz",
+    "savePassword": "Açar sözi ýatda sakla",
+    "resetDone": "Açar sözüňiz täzelendi. Indi girip bilersiňiz.",
+    "invalidLink": "Bu dikeltmek salgysy nädogry ýa-da doly däl.",
+    "backToLogin": "Giriş sahypasyna dolan",
+    "required": "Bu meýdany dolduryň",
+    "invalidEmail": "Dogry e-poçta giriziň",
+    "networkError": "Baglanyşyk ýalňyşlygy. Täzeden synanyşyň."
   }
 }

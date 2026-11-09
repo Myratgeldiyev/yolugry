@@ -13,7 +13,7 @@ class TestLogo:
 
     @pytest.mark.parametrize(
         ("theme", "expected"),
-        [("light", "/yollogo.svg"), ("dark", "/yollogo-white.svg"), ("weird", "/yollogo.svg")],
+        [("light", "/yollogo-mono.svg"), ("dark", "/yollogo.svg"), ("weird", "/yollogo-mono.svg")],
     )
     def test_defaults_to_frontend_assets(self, api, theme, expected):
         assert api.get(self.url, {"type": "web", "theme": theme}).json() == {"logo": expected}

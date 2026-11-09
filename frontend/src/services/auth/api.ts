@@ -1,80 +1,80 @@
 import { API_V1 } from '@/shared/config/env';
-import fetchRequest from '@/shared/api/fetchRequest';
-import { CheckingProps, IRefreshToken, VerifyResponse } from './interfaces';
-import { API_ENDPOINTS } from '@/shared/api/endpoint';
+import { ApiMessage, AuthTokens, IRefreshToken } from './interfaces';
 
-export const sendPhoneNumber = async (
-  phone: string,
-): Promise<VerifyResponse> => {
-  try {
-    const response = await fetch(
-      `${API_V1}/${API_ENDPOINTS.AUTH}/${API_ENDPOINTS.VERIFY}`,
-      {
-        method: 'POST',
-        body: JSON.stringify({ phone }),
-        headers: {
-          'Content-Type': 'application/json',
-        },
-      },
-    );
-
-    if (!response.ok) {
-      if (response.status === 400) {
-        const errorData = await response.json();
-        throw new Error(
-          errorData.message ||
-            'Invalid phone number format. Please check and try again.',
-        );
-      }
-
-      throw new Error('Failed to send phone number. Please try again.');
-    }
-
-    const data = await response.json();
-    return data;
-  } catch (error) {
-    console.error('Error in sendPhoneNumber:', error);
-    throw error;
+/** Error thrown by auth calls; `message` comes from the API's {"message"} body. */
+export class AuthError extends Error {
+  constructor(
+    message: string,
+    public status: number,
+    public errors?: Record<string, string[]>,
+  ) {
+    super(message);
   }
+}
+
+// Auth calls use plain fetch (not fetchRequest) so a 401 here can never
+// trigger another token refresh.
+const post = async <T>(
+  path: string,
+  body: object,
+  locale = 'en',
+): Promise<T> => {
+  let response: Response;
+  try {
+    response = await fetch(`${API_V1}/${path}`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept-Language': locale,
+      },
+      body: JSON.stringify(body),
+    });
+  } catch {
+    throw new AuthError('Network error', 0);
+  }
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    throw new AuthError(
+      data.message || 'Something went wrong',
+      response.status,
+      data.errors,
+    );
+  }
+  return data as T;
 };
 
-export const checkVerification = async (
-  unique_id: string | null,
-): Promise<CheckingProps> => {
-  try {
-    const data = await fetchRequest<CheckingProps>(
-      `${API_V1}/${API_ENDPOINTS.AUTH}/${API_ENDPOINTS.VERIFY}/${API_ENDPOINTS.CHECK}`,
-      {
-        method: 'POST',
-        body: JSON.stringify({ unique_id }),
-        headers: {
-          'Content-Type': 'application/json',
+export const login = (email: string, password: string, locale?: string) =>
+  post<AuthTokens>('auth/login', { email, password }, locale);
 
-          Accept: 'application/json',
-        },
-      },
-    );
-    return data;
-  } catch (error) {
-    console.error(error);
-    throw error;
-  }
-};
+export const register = (
+  email: string,
+  password: string,
+  first_name: string,
+  locale?: string,
+) => post<AuthTokens>('auth/register', { email, password, first_name }, locale);
 
+export const loginWithGoogle = (id_token: string, locale?: string) =>
+  post<AuthTokens>('auth/google', { id_token }, locale);
+
+export const requestPasswordReset = (email: string, locale?: string) =>
+  post<ApiMessage>('auth/password/reset', { email }, locale);
+
+export const confirmPasswordReset = (
+  uid: string,
+  token: string,
+  password: string,
+  locale?: string,
+) =>
+  post<ApiMessage>(
+    'auth/password/reset/confirm',
+    { uid, token, password },
+    locale,
+  );
+
+export const refreshTokens = (refresh: string) =>
+  post<IRefreshToken>('auth/token/refresh', { refresh });
+
+/** Kept for existing callers that pass FormData. */
 export const sendRefreshToken = async (
   data: FormData,
-): Promise<IRefreshToken> => {
-  try {
-    const response = await fetchRequest<IRefreshToken>(
-      `${API_V1}/${API_ENDPOINTS.AUTH}/${API_ENDPOINTS.TOKEN}/${API_ENDPOINTS.REFRESH}`,
-      {
-        method: 'POST',
-        body: data,
-      },
-    );
-    return response;
-  } catch (error) {
-    console.error(error);
-    throw error;
-  }
-};
+): Promise<IRefreshToken> => refreshTokens(String(data.get('refresh') ?? ''));
