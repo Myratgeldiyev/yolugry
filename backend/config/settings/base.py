@@ -103,10 +103,21 @@ STATIC_URL = "static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
 MEDIA_URL = "media/"
 MEDIA_ROOT = BASE_DIR / "media"
+# Media on Cloudinary when CLOUDINARY_URL is set, local disk otherwise.
+CLOUDINARY_URL = env("CLOUDINARY_URL", default="")
+CLOUDINARY_FOLDER = env("CLOUDINARY_FOLDER", default="yolugry")
+MEDIA_BACKEND = (
+    "config.storage.CloudinaryMediaStorage"
+    if CLOUDINARY_URL
+    else "django.core.files.storage.FileSystemStorage"
+)
 STORAGES = {
-    "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+    "default": {"BACKEND": MEDIA_BACKEND},
     "staticfiles": {"BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage"},
 }
+# Uploads larger than this are rejected (photos, avatars, documents).
+MAX_UPLOAD_MB = env.int("MAX_UPLOAD_MB", default=5)
+DATA_UPLOAD_MAX_MEMORY_SIZE = (MAX_UPLOAD_MB + 1) * 1024 * 1024
 
 # CORS — the Next.js origin(s).
 CORS_ALLOWED_ORIGINS = env.list("CORS_ALLOWED_ORIGINS", default=["http://localhost:3000"])
