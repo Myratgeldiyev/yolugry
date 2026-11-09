@@ -4,26 +4,27 @@ Each sprint is a GitHub **Milestone**; each line below is an **Issue**. Work hap
 
 ## Sprint 0 — Foundation
 Details: [sprints/sprint-00.md](sprints/sprint-00.md)
-- [ ] Planning docs (PRD, architecture, API contract, roadmap, contributing)
-- [ ] Remove previous company's config (Firebase keys, Sentry DSN, SSH deploy workflow, hard-coded API hosts)
-- [ ] Move the Next.js app into `frontend/`
-- [ ] Upgrade Next.js, React, next-intl and other dependencies; build passes
-- [ ] Replace hard-coded `api(-dev).yolugry.com` and `wss://` URLs with env vars
-- [ ] Django project skeleton (`backend/`): settings, apps layout, health check, OpenAPI
-- [ ] `docker-compose.yml`: postgres, redis, backend, frontend
-- [ ] CI: lint + test + build for both apps on every PR
+- [x] Planning docs (PRD, architecture, API contract, roadmap, contributing)
+- [x] Remove previous company's config (Firebase keys, Sentry DSN, SSH deploy workflow, hard-coded API hosts)
+- [x] Move the Next.js app into `frontend/`
+- [x] Upgrade Next.js, React, next-intl and other dependencies; build passes
+- [x] Replace hard-coded `api(-dev).yolugry.com` and `wss://` URLs with env vars
+- [x] Django project skeleton (`backend/`): settings, apps layout, health check, OpenAPI
+- [x] `docker-compose.yml`: postgres, redis, backend, frontend
+- [x] CI: lint + test + build for both apps on every PR
 
 ## Sprint 1 — Accounts, profile, first deploy
-- [ ] Custom user model (email login) + JWT endpoints
-- [ ] Google sign-in (backend + button)
-- [ ] Rewrite login/register pages for email/password (replace OTP flow)
-- [ ] Password reset
-- [ ] Profile get/update, public profile
-- [ ] Regions & cities seed (tk/ru/en) + `cities` endpoint
-- [ ] Car brands/models seed + user car CRUD + photos
-- [ ] Cloudinary media storage
-- [ ] Content endpoints (terms, about, links, contacts, meta, logo) + feedback
-- [ ] Deploy: Neon + Render + Vercel, env docs
+Details: [sprints/sprint-01.md](sprints/sprint-01.md)
+- [x] Custom user model (email login) + JWT endpoints
+- [x] Google sign-in (backend + button)
+- [x] Rewrite login/register pages for email/password (replace OTP flow)
+- [x] Password reset
+- [x] Profile get/update, public profile
+- [x] Regions & cities seed (tk/ru/en) + `cities` endpoint
+- [x] Car brands/models seed + user car CRUD + photos
+- [x] Cloudinary media storage
+- [x] Content endpoints (terms, about, links, contacts, meta, logo) + feedback
+- [ ] Deploy: Neon + Render + Vercel (config + [DEPLOY.md](DEPLOY.md) done; accounts pending)
 
 ## Sprint 2 — Trips & booking
 - [ ] Trip model + driver-trips CRUD + status changes
