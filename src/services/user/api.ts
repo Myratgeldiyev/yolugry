@@ -17,11 +17,7 @@ export const getUser = async (): Promise<IUserProfile> => {
 };
 export const getUserProfile = async (id: string): Promise<IShowUser> => {
   const url = `${BASE_URL}api/v1/profiles/${id}`;
-  const userProfile = await fetchRequest<IShowUser>(url, {});
-
-  const optimizedAvatarUrl = `https://api-dev.yolugry.com/image?url=${userProfile.avatar}&w=256&q=75`;
-
-  return { ...userProfile, avatar: optimizedAvatarUrl };
+  return fetchRequest<IShowUser>(url, {});
 };
 
 export const updateUser = async (

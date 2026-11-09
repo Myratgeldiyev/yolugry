@@ -7,6 +7,7 @@ import Link from 'next/link';
 import React from 'react';
 import { Icon } from '../icon';
 import { MainSearch } from '../main-search';
+import { notificationsSocketUrl } from '@/shared/config/env';
 
 export const Banner = () => {
   const t = useTranslations('IndexPage');
@@ -30,7 +31,7 @@ export const Banner = () => {
     const token = getAccessToken();
 
     const socket = new WebSocket(
-      `wss://api-dev.yolugry.com/ws/notifications?access_token=${token}`,
+      notificationsSocketUrl(token),
     );
 
     socket.addEventListener('open', () => {
