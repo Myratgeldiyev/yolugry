@@ -148,3 +148,9 @@ msgstr "Siz syýahatdan çykdyňyz."
 #, python-format
 msgid "Your car has only %(n)d seats."
 msgstr "Ulagyňyzda diňe %(n)d orun bar."
+
+msgid "Demo mode is turned off."
+msgstr "Demo tertibi öçürildi."
+
+msgid "Not allowed."
+msgstr "Rugsat ýok."

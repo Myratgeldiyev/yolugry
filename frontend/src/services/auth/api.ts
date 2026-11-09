@@ -56,6 +56,9 @@ export const register = (
 export const loginWithGoogle = (id_token: string, locale?: string) =>
   post<AuthTokens>('auth/google', { id_token }, locale);
 
+export const loginAsDemo = (role: 'driver' | 'passenger', locale?: string) =>
+  post<AuthTokens>('auth/demo', { role }, locale);
+
 export const requestPasswordReset = (email: string, locale?: string) =>
   post<ApiMessage>('auth/password/reset', { email }, locale);
 

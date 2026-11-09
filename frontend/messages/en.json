@@ -259,6 +259,9 @@
     "backToLogin": "Back to log in",
     "required": "This field is required",
     "invalidEmail": "Enter a valid email",
-    "networkError": "Connection problem. Please try again."
+    "networkError": "Connection problem. Please try again.",
+    "tryDemo": "Just looking? Try a demo account",
+    "demoDriver": "Demo driver",
+    "demoPassenger": "Demo passenger"
   }
 }

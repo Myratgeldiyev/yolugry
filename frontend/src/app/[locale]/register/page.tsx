@@ -3,12 +3,13 @@ import { Button } from '@/app/[locale]/components/button';
 import {
   AuthError,
   login,
+  loginAsDemo,
   loginWithGoogle,
   register as registerUser,
 } from '@/services/auth/api';
 import { AuthTokens } from '@/services/auth/interfaces';
 import { saveSession } from '@/shared/lib/auth/session';
-import { GOOGLE_CLIENT_ID } from '@/shared/config/env';
+import { DEMO_MODE, GOOGLE_CLIENT_ID } from '@/shared/config/env';
 import { useLocale, useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
@@ -87,6 +88,18 @@ function AuthPage() {
     }
   };
 
+  const [demoLoading, setDemoLoading] = React.useState<string | null>(null);
+  const onDemo = async (role: 'driver' | 'passenger') => {
+    setError(null);
+    setDemoLoading(role);
+    try {
+      finish(await loginAsDemo(role, locale));
+    } catch (err) {
+      fail(err);
+      setDemoLoading(null);
+    }
+  };
+
   const switchMode = () => {
     setError(null);
     setMode(mode === 'login' ? 'signup' : 'login');
@@ -161,6 +174,31 @@ function AuthPage() {
         </div>
       )}
       <GoogleButton onCredential={onGoogle} locale={locale} />
+
+      {DEMO_MODE && (
+        <div className="mt-6 rounded-2xl bg-[#FFF6EA] p-4">
+          <p className="text-center text-[14px] text-gray-700 mb-3">
+            {t('tryDemo')}
+          </p>
+          <div className="grid grid-cols-2 gap-2">
+            {(['driver', 'passenger'] as const).map((role) => (
+              <button
+                key={role}
+                type="button"
+                onClick={() => onDemo(role)}
+                disabled={!!demoLoading}
+                className="h-[44px] rounded-xl border border-[#F6A643] bg-white text-[14px] font-semibold hover:bg-[#F6A643] hover:text-white transition-colors disabled:opacity-60"
+              >
+                {demoLoading === role
+                  ? '…'
+                  : role === 'driver'
+                    ? t('demoDriver')
+                    : t('demoPassenger')}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
 
       <p className="text-center text-[14px] text-gray-600 mt-6">
         {mode === 'login' ? t('noAccount') : t('haveAccount')}{' '}

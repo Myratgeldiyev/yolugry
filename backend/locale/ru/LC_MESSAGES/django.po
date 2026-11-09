@@ -148,3 +148,9 @@ msgstr "Вы покинули поездку."
 #, python-format
 msgid "Your car has only %(n)d seats."
 msgstr "В вашей машине только %(n)d мест."
+
+msgid "Demo mode is turned off."
+msgstr "Демо-режим выключен."
+
+msgid "Not allowed."
+msgstr "Нет доступа."

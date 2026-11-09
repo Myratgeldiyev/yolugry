@@ -1,0 +1,78 @@
+import pytest
+from django.core.management import call_command
+
+from apps.accounts.models import User
+from apps.demo.seed import DEMO_DOMAIN, DRIVER_EMAIL, is_demo_user, reset_demo
+from apps.trips.models import Booking, Trip
+from tests.factories import BookingFactory, UserFactory
+
+pytestmark = pytest.mark.django_db
+
+
+def test_seed_builds_a_usable_world():
+    counts = reset_demo()
+    assert counts["users"] == 10 and counts["trips"] > 40 and counts["bookings"] > 20
+    assert Trip.objects.upcoming().count() > 30
+    assert Trip.objects.filter(status="finished").exists()
+    driver = User.objects.get(email=DRIVER_EMAIL)
+    assert not driver.has_usable_password() and not driver.is_new_user
+    assert is_demo_user(driver)
+    # the demo driver always has a request to answer
+    assert Booking.objects.filter(trip__driver=driver, status="pending").exists()
+
+
+def test_reset_is_repeatable_and_keeps_real_users():
+    real = UserFactory()
+    reset_demo()
+    first = Trip.objects.count()
+    BookingFactory(passenger=real, trip=Trip.objects.upcoming().first())
+    reset_demo()
+    assert Trip.objects.count() == first
+    assert User.objects.filter(pk=real.pk).exists()
+    assert User.objects.filter(email__endswith=f"@{DEMO_DOMAIN}").count() == 10
+
+
+def test_command(capsys):
+    call_command("seed_demo")
+    assert "demo data:" in capsys.readouterr().out
+
+
+class TestDemoLogin:
+    url = "/api/v1/auth/demo"
+
+    @pytest.mark.parametrize("role", ["driver", "passenger"])
+    def test_login_seeds_on_first_use(self, api, role):
+        res = api.post(self.url, {"role": role}, format="json")
+        assert res.status_code == 200
+        assert res.json()["is_new_user"] is False
+        me = api.get("/api/v1/user", HTTP_AUTHORIZATION=f"Bearer {res.json()['access']}")
+        assert me.json()["email"] == f"{role}@{DEMO_DOMAIN}"
+
+    def test_driver_sees_trips_and_requests(self, api):
+        token = api.post(self.url, {"role": "driver"}, format="json").json()["access"]
+        api.credentials(HTTP_AUTHORIZATION=f"Bearer {token}")
+        trips = api.get("/api/v1/driver-trips").json()
+        assert trips and any(t["book_requests"] for t in trips)
+
+    def test_bad_role(self, api):
+        assert api.post(self.url, {"role": "admin"}, format="json").status_code == 400
+
+    def test_disabled(self, api, settings):
+        settings.DEMO_MODE = False
+        res = api.post(self.url, {"role": "driver"}, format="json")
+        assert res.status_code == 404 and res.json()["message"] == "Demo mode is turned off."
+
+
+class TestReset:
+    url = "/api/v1/demo/reset"
+
+    def test_requires_matching_token(self, api, settings):
+        settings.DEMO_RESET_TOKEN = "s3cret-token"
+        assert api.post(self.url).status_code == 403
+        assert api.post(self.url, HTTP_X_DEMO_TOKEN="wrong").status_code == 403
+        res = api.post(self.url, HTTP_X_DEMO_TOKEN="s3cret-token")
+        assert res.status_code == 200 and res.json()["users"] == 10
+
+    def test_disabled_without_token(self, api, settings):
+        settings.DEMO_RESET_TOKEN = ""
+        assert api.post(self.url, HTTP_X_DEMO_TOKEN="").status_code == 403
