@@ -80,7 +80,8 @@ def test_rejects_under_16(auth_api):
     too_young = date.today().replace(year=date.today().year - 15)
     res = auth_api.patch("/api/v1/user", {"birth_date": too_young.isoformat()}, format="json")
     assert res.status_code == 400
-    assert "birth_date" in res.json()["message"]  # frontend checks this substring
+    assert res.json()["message"] == "You must be at least 16 years old."
+    assert "birth_date" in res.json()["errors"]
 
 
 def test_public_profile(api):

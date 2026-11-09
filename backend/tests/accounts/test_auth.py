@@ -31,7 +31,7 @@ class TestRegister:
         res = api.post(self.url, {"email": user.email.upper(), "password": PASSWORD})
         assert res.status_code == 400
         body = res.json()
-        assert body["message"].startswith("email:")
+        assert body["message"] == "An account with this email already exists."
         assert "email" in body["errors"]
 
     def test_weak_password_rejected(self, api):

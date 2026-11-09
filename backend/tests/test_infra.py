@@ -27,3 +27,48 @@ def test_custom_user_model():
 def test_cors_allows_frontend_origin(client):
     response = client.get("/health", HTTP_ORIGIN="http://localhost:3000")
     assert response["access-control-allow-origin"] == "http://localhost:3000"
+
+
+@pytest.mark.parametrize(
+    ("lang", "message"),
+    [
+        ("en", "Invalid email or password."),
+        ("ru", "Неверный email или пароль."),
+        ("tk", "E-poçta ýa-da açar söz nädogry."),
+    ],
+)
+def test_api_errors_are_translated(client, lang, message):
+    res = client.post(
+        "/api/v1/auth/login",
+        {"email": "nobody@example.com", "password": "x"},
+        HTTP_ACCEPT_LANGUAGE=lang,
+    )
+    assert res.json()["message"] == message
+
+
+def test_every_translatable_message_has_ru_and_tk():
+    """Fails when a new _("...") string is added without a translation."""
+    import re
+    from pathlib import Path
+
+    import polib
+
+    root = Path(__file__).resolve().parent.parent
+    pattern = re.compile(r'_\(\s*"((?:[^"\\]|\\.)*)"', re.S)
+    used = {
+        m.replace("\\n", "\n")
+        for path in list((root / "apps").rglob("*.py")) + list((root / "config").rglob("*.py"))
+        if "migrations" not in path.parts
+        for m in pattern.findall(path.read_text(encoding="utf-8"))
+    }
+    # Model labels and choices are admin-only; the API never returns them.
+    admin_only = {
+        "email address", "Newcomer", "Intermediate", "Experienced", "Expert", "Ambassador",
+        "Profile", "Status", "Permissions", "Dates", "Light background", "Dark background",
+        "Terms of use", "About: drivers", "About: passengers",
+        "Basic HTML: p, h2–h4, lists, links, bold.", "Phone, email or address",
+    }  # fmt: skip
+    for lang in ("ru", "tk"):
+        po = polib.pofile(str(root / "locale" / lang / "LC_MESSAGES" / "django.po"))
+        translated = {e.msgid for e in po.translated_entries()}
+        assert used - admin_only - translated == set(), lang

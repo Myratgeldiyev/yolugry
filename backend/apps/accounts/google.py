@@ -4,6 +4,7 @@ from dataclasses import dataclass
 
 from django.conf import settings
 from django.db import transaction
+from django.utils.translation import gettext as _
 from google.auth.transport import requests as google_requests
 from google.oauth2 import id_token
 
@@ -29,9 +30,9 @@ def verify_id_token(token: str) -> GoogleIdentity:
             token, google_requests.Request(), settings.GOOGLE_CLIENT_ID
         )
     except ValueError as exc:
-        raise GoogleAuthError("Invalid Google token.") from exc
+        raise GoogleAuthError(_("Invalid Google token.")) from exc
     if not claims.get("email") or not claims.get("email_verified"):
-        raise GoogleAuthError("Google account has no verified email.")
+        raise GoogleAuthError(_("Google account has no verified email."))
     return GoogleIdentity(
         sub=claims["sub"],
         email=claims["email"].lower(),

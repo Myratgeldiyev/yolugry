@@ -1,16 +1,13 @@
-export interface VerifyResponse {
-  success: boolean;
-  message: string;
-  unique_id: string;
-  verification_number: string;
-}
 export interface IRefreshToken {
   access: string;
   refresh: string;
 }
 
-export interface CheckingProps {
-  access: string;
-  refresh: string;
+export interface AuthTokens extends IRefreshToken {
+  /** True until the profile step (name + birth date) is completed. */
   is_new_user: boolean;
+}
+
+export interface ApiMessage {
+  message: string;
 }

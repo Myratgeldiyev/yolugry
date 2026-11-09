@@ -233,5 +233,32 @@
     "Model": "Model",
     "Year of issue": "Year of issue",
     "Seats": "Seats"
+  },
+  "Auth": {
+    "login": "Log in",
+    "signup": "Sign up",
+    "loginSubtitle": "Log in to find or offer a ride",
+    "signupSubtitle": "Create an account to start travelling together",
+    "email": "Email",
+    "password": "Password",
+    "firstName": "First name",
+    "forgotPassword": "Forgot password?",
+    "or": "or",
+    "noAccount": "No account yet?",
+    "haveAccount": "Already have an account?",
+    "passwordHint": "At least 8 characters",
+    "forgotTitle": "Reset your password",
+    "forgotSubtitle": "Enter your email and we will send you a link to choose a new password",
+    "sendLink": "Send link",
+    "linkSent": "If an account exists for this email, we sent a reset link. Check your inbox.",
+    "resetTitle": "Choose a new password",
+    "newPassword": "New password",
+    "savePassword": "Save password",
+    "resetDone": "Your password was updated. You can log in now.",
+    "invalidLink": "This reset link is invalid or incomplete.",
+    "backToLogin": "Back to log in",
+    "required": "This field is required",
+    "invalidEmail": "Enter a valid email",
+    "networkError": "Connection problem. Please try again."
   }
 }

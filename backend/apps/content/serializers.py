@@ -1,3 +1,4 @@
+from django.utils.translation import gettext_lazy as _
 from rest_framework import serializers
 
 from .models import Contact, Feedback, Link, Page, SiteMeta
@@ -40,5 +41,5 @@ class FeedbackSerializer(serializers.ModelSerializer):
     def validate_text(self, value):
         value = value.strip()
         if len(value) < 5:
-            raise serializers.ValidationError("Please write at least a few words.")
+            raise serializers.ValidationError(_("Please write at least a few words."))
         return value

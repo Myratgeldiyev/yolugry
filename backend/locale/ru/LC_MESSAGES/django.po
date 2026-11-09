@@ -1,0 +1,72 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: yolugry-backend\n"
+"Language: ru\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "An account with this email already exists."
+msgstr "Аккаунт с таким email уже существует."
+
+msgid "Invalid email or password."
+msgstr "Неверный email или пароль."
+
+msgid "You must be at least 16 years old."
+msgstr "Вам должно быть не меньше 16 лет."
+
+msgid "Reset your Yolugry password"
+msgstr "Сброс пароля Yolugry"
+
+#, python-format
+msgid ""
+"Open this link to choose a new password:\n"
+"\n"
+"%(link)s"
+msgstr ""
+"Откройте ссылку, чтобы выбрать новый пароль:\n"
+"\n"
+"%(link)s"
+
+msgid "If the account exists, we sent a reset link."
+msgstr "Если аккаунт существует, мы отправили ссылку для сброса."
+
+msgid "This reset link is invalid or has expired."
+msgstr "Ссылка для сброса недействительна или устарела."
+
+msgid "Password updated. You can log in now."
+msgstr "Пароль обновлён. Теперь можно войти."
+
+msgid "Google sign-in is not configured."
+msgstr "Вход через Google не настроен."
+
+msgid "This account is disabled."
+msgstr "Этот аккаунт отключён."
+
+msgid "Invalid Google token."
+msgstr "Недействительный токен Google."
+
+msgid "Google account has no verified email."
+msgstr "У аккаунта Google нет подтверждённого email."
+
+msgid "You have not added a car yet."
+msgstr "Вы ещё не добавили машину."
+
+msgid "You already have a car. Edit or delete it first."
+msgstr "У вас уже есть машина. Сначала измените или удалите её."
+
+#, python-format
+msgid "A car can have at most %(n)d photos."
+msgstr "У машины может быть не больше %(n)d фото."
+
+msgid "Year cannot be in the future."
+msgstr "Год не может быть в будущем."
+
+msgid "Must be a brand id."
+msgstr "Должен быть id марки."
+
+#, python-format
+msgid "File is too large (max %(mb)s MB)."
+msgstr "Файл слишком большой (максимум %(mb)s МБ)."
+
+msgid "Please write at least a few words."
+msgstr "Напишите хотя бы несколько слов."
