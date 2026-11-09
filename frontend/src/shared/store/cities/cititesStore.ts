@@ -1,3 +1,4 @@
+import { API_V1 } from '@/shared/config/env';
 import { create } from 'zustand';
 import { ICity } from '../../../services/cities/interfaces';
 
@@ -9,16 +10,13 @@ interface CitiesState {
 const useCitiesStore = create<CitiesState>((set) => ({
   getCities: async (locale: string): Promise<ICity[]> => {
     try {
-      const response = await fetch(
-        `${process.env.NEXT_PUBLIC_BASE_IP}api/v1/cities`,
-        {
-          method: 'GET',
-          headers: {
-            'Content-Type': 'application/json',
-            'Accept-Language': locale,
-          },
+      const response = await fetch(`${API_V1}/cities`, {
+        method: 'GET',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept-Language': locale,
         },
-      );
+      });
       if (!response.ok) {
         throw new Error('Network response was not ok');
       }
@@ -31,16 +29,13 @@ const useCitiesStore = create<CitiesState>((set) => ({
   },
   searchCities: async (params: string, locale: string): Promise<ICity[]> => {
     try {
-      const response = await fetch(
-        `${process.env.NEXT_PUBLIC_BASE_IP}api/v1/cities?search=${params}`,
-        {
-          method: 'GET',
-          headers: {
-            'Content-Type': 'application/json',
-            'Accept-Language': locale,
-          },
+      const response = await fetch(`${API_V1}/cities?search=${params}`, {
+        method: 'GET',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept-Language': locale,
         },
-      );
+      });
       if (!response.ok) {
         throw new Error('Network response was not ok');
       }

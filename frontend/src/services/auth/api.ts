@@ -1,3 +1,4 @@
+import { API_V1 } from '@/shared/config/env';
 import fetchRequest from '@/shared/api/fetchRequest';
 import { CheckingProps, IRefreshToken, VerifyResponse } from './interfaces';
 import { API_ENDPOINTS } from '@/shared/api/endpoint';
@@ -7,7 +8,7 @@ export const sendPhoneNumber = async (
 ): Promise<VerifyResponse> => {
   try {
     const response = await fetch(
-      `${process.env.NEXT_PUBLIC_BASE_IP}api/v1/${API_ENDPOINTS.AUTH}/${API_ENDPOINTS.VERIFY}`,
+      `${API_V1}/${API_ENDPOINTS.AUTH}/${API_ENDPOINTS.VERIFY}`,
       {
         method: 'POST',
         body: JSON.stringify({ phone }),
@@ -42,7 +43,7 @@ export const checkVerification = async (
 ): Promise<CheckingProps> => {
   try {
     const data = await fetchRequest<CheckingProps>(
-      `${process.env.NEXT_PUBLIC_BASE_IP}api/v1/${API_ENDPOINTS.AUTH}/${API_ENDPOINTS.VERIFY}/${API_ENDPOINTS.CHECK}`,
+      `${API_V1}/${API_ENDPOINTS.AUTH}/${API_ENDPOINTS.VERIFY}/${API_ENDPOINTS.CHECK}`,
       {
         method: 'POST',
         body: JSON.stringify({ unique_id }),
@@ -65,7 +66,7 @@ export const sendRefreshToken = async (
 ): Promise<IRefreshToken> => {
   try {
     const response = await fetchRequest<IRefreshToken>(
-      `${process.env.NEXT_PUBLIC_BASE_IP}api/v1/${API_ENDPOINTS.AUTH}/${API_ENDPOINTS.TOKEN}/${API_ENDPOINTS.REFRESH}`,
+      `${API_V1}/${API_ENDPOINTS.AUTH}/${API_ENDPOINTS.TOKEN}/${API_ENDPOINTS.REFRESH}`,
       {
         method: 'POST',
         body: data,

@@ -1,3 +1,4 @@
+import { API_V1 } from '@/shared/config/env';
 // services/user/api.ts
 
 import fetchRequest from '@/shared/api/fetchRequest';
@@ -9,14 +10,12 @@ import {
   IVerifyPassport,
 } from './interfaces';
 
-const BASE_URL = process.env.NEXT_PUBLIC_BASE_IP;
-
 export const getUser = async (): Promise<IUserProfile> => {
-  const url = `${BASE_URL}api/v1/user`;
+  const url = `${API_V1}/user`;
   return fetchRequest<IUserProfile>(url, {});
 };
 export const getUserProfile = async (id: string): Promise<IShowUser> => {
-  const url = `${BASE_URL}api/v1/profiles/${id}`;
+  const url = `${API_V1}/profiles/${id}`;
   return fetchRequest<IShowUser>(url, {});
 };
 
@@ -24,7 +23,7 @@ export const updateUser = async (
   userData: FormData,
   access: string,
 ): Promise<void> => {
-  const url = `${BASE_URL}api/v1/user`;
+  const url = `${API_V1}/user`;
   try {
     const response = await fetch(url, {
       headers: {
@@ -55,7 +54,7 @@ export const updateUser = async (
 export const updateUserPartially = async (
   userData: FormData,
 ): Promise<void> => {
-  const url = `${BASE_URL}api/v1/user`;
+  const url = `${API_V1}/user`;
   try {
     const response = await fetchRequest(url, {
       method: 'PATCH',
@@ -71,18 +70,18 @@ export const updateUserPartially = async (
   }
 };
 export const getUserCars = async (): Promise<IUserCarResponse> => {
-  const url = `${BASE_URL}api/v1/user/car`;
+  const url = `${API_V1}/user/car`;
   return fetchRequest<IUserCarResponse>(url, {});
 };
 
 export const getUserCarById = async (): Promise<IUserCarResponse> => {
-  const url = `${BASE_URL}api/v1/user/car`;
+  const url = `${API_V1}/user/car`;
   return fetchRequest<IUserCarResponse>(url, {});
 };
 export const verifyPassword = async (
   data: FormData,
 ): Promise<IVerifyPassport> => {
-  const url = `${BASE_URL}api/v1/user/verify-passport`;
+  const url = `${API_V1}/user/verify-passport`;
   return fetchRequest<IVerifyPassport>(url, {
     method: 'PUT',
     body: data,
@@ -91,7 +90,7 @@ export const verifyPassword = async (
 export const verifyDriverLicense = async (
   data: FormData,
 ): Promise<IVerifyLicence> => {
-  const url = `${BASE_URL}api/v1/user/verify-driver-license`;
+  const url = `${API_V1}/user/verify-driver-license`;
   return fetchRequest<IVerifyLicence>(url, {
     method: 'PUT',
     body: data,

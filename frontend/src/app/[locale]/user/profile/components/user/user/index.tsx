@@ -1,4 +1,5 @@
 'use client';
+import { API_V1 } from '@/shared/config/env';
 
 import { Icon } from '@/app/[locale]/components/icon';
 import { getUser } from '@/services/user/api';
@@ -14,7 +15,6 @@ import { Comments } from '../../comments';
 const fetcher = () => getUser();
 
 const CACHE_TIME = 3600 * 1000;
-const BASE_URL = process.env.NEXT_PUBLIC_BASE_IP;
 
 export const User = () => {
   const t = useTranslations('IndexPage');
@@ -25,7 +25,7 @@ export const User = () => {
     data: user,
     error,
     mutate,
-  } = useSWR<IUserProfile>(`${BASE_URL}api/v1/user`, fetcher, {
+  } = useSWR<IUserProfile>(`${API_V1}/user`, fetcher, {
     refreshInterval: CACHE_TIME,
     revalidateOnFocus: true,
   });

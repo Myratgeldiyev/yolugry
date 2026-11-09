@@ -1,4 +1,5 @@
 'use client';
+import { API_V1 } from '@/shared/config/env';
 import { Ilogo } from '@/services/settings/interfaces';
 import { fetcher } from '@/shared/api/fetcher';
 import useSettingsStore from '@/shared/store/settings/settingsStore';
@@ -16,7 +17,7 @@ export const Logo = ({ theme }: P) => {
   const getLogo = useSettingsStore((state) => state.getLogo);
 
   const { data: logo, error } = useSWR(
-    `${process.env.NEXT_PUBLIC_BASE_IP}api/v1/settings/logo?type=web&theme=${theme}`,
+    `${API_V1}/settings/logo?type=web&theme=${theme}`,
     fetcher,
   );
 
