@@ -3,13 +3,14 @@ import Image from 'next/image';
 import QRCode from 'qrcode';
 import React from 'react';
 import { BaseSkeleton } from '../loading-skeleton';
+import { SITE_URL } from '@/shared/config/env';
 
 export const QRCodes = () => {
   const [src, setSrc] = React.useState<string>('');
   const [isLoading, setIsloading] = React.useState<boolean>(true);
 
   React.useEffect(() => {
-    const link = 'https://links.yolugry.com';
+    const link = SITE_URL;
     if (link) {
       QRCode.toDataURL(link)
         .then((res) => {

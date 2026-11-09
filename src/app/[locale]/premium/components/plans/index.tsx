@@ -1,4 +1,5 @@
 'use client';
+import { SITE_URL } from '@/shared/config/env';
 import { Button } from '@/app/[locale]/components/button';
 import { SelectBank } from '../select-bank';
 import { ICreatePay, IPlans } from '@/services/subscriptions/interfaces';
@@ -25,8 +26,8 @@ export const PremiumPlans = ({ plans, duration }: P) => {
     const data = new FormData();
     data.append('bank_id', bankId);
     data.append('plan_id', plan_id);
-    data.append('return_url', 'https//yolugry.com/premium/return');
-    data.append('fail_url', 'https');
+    data.append('return_url', `${SITE_URL}/premium/return`);
+    data.append('fail_url', `${SITE_URL}/premium`);
     data.append('language', 'ru');
     createPayment(data).then((payment) => {
       setResult(payment);

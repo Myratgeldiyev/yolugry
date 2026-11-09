@@ -8,6 +8,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import React from 'react';
+import { notificationsSocketUrl } from '@/shared/config/env';
 
 export const NavItems = () => {
   const [isOpen, setIsOpen] = React.useState<boolean>(false);
@@ -28,7 +29,7 @@ export const NavItems = () => {
 
         unreadNotifications.forEach((notification) => {
           const socket = new WebSocket(
-            `wss://api-dev.yolugry.com/ws/notifications?access_token=${accessToken}`,
+            notificationsSocketUrl(accessToken),
           );
 
           socket.addEventListener('open', () => {
@@ -69,7 +70,7 @@ export const NavItems = () => {
     const token = getAccessToken();
 
     const socket = new WebSocket(
-      `wss://api.yolugry.com/ws/notifications?access_token=${token}`,
+      notificationsSocketUrl(token),
     );
 
     socket.addEventListener('open', () => {

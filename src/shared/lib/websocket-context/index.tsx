@@ -5,6 +5,7 @@ import toast from 'react-hot-toast';
 import { INotifications } from '@/services/notifications/interfaces';
 import Link from 'next/link';
 import { useLocale } from 'next-intl';
+import { notificationsSocketUrl } from '@/shared/config/env';
 
 interface Notification {
   id: string;
@@ -52,7 +53,7 @@ export const WebSocketProvider: React.FC<WebSocketProviderProps> = ({
     }
 
     const socket = new WebSocket(
-      `wss://api-dev.yolugry.com/ws/notifications?access_token=${token}`,
+      notificationsSocketUrl(token),
     );
 
     socket.addEventListener('open', () => {
