@@ -11,8 +11,10 @@ from rest_framework.parsers import FormParser, JSONParser, MultiPartParser
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from . import google
 from .models import User
 from .serializers import (
+    GoogleLoginSerializer,
     LoginSerializer,
     PasswordResetConfirmSerializer,
     PasswordResetSerializer,
@@ -46,6 +48,28 @@ class LoginView(AuthView):
         serializer = LoginSerializer(data=request.data, context={"request": request})
         serializer.is_valid(raise_exception=True)
         return Response(tokens_for(serializer.validated_data["user"]))
+
+
+class GoogleLoginView(AuthView):
+    @extend_schema(request=GoogleLoginSerializer, responses={200: TokenResponseSerializer})
+    def post(self, request):
+        if not settings.GOOGLE_CLIENT_ID:
+            return Response(
+                {"message": _("Google sign-in is not configured.")},
+                status=status.HTTP_503_SERVICE_UNAVAILABLE,
+            )
+        serializer = GoogleLoginSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        try:
+            identity = google.verify_id_token(serializer.validated_data["id_token"])
+        except google.GoogleAuthError as exc:
+            return Response({"message": str(exc)}, status=status.HTTP_400_BAD_REQUEST)
+        user = google.user_for_identity(identity)
+        if not user.is_active:
+            return Response(
+                {"message": _("This account is disabled.")}, status=status.HTTP_403_FORBIDDEN
+            )
+        return Response(tokens_for(user))
 
 
 class MessageSerializer(serializers.Serializer):

@@ -69,6 +69,10 @@ class LoginSerializer(serializers.Serializer):
         return attrs
 
 
+class GoogleLoginSerializer(serializers.Serializer):
+    id_token = serializers.CharField()
+
+
 class PasswordResetSerializer(serializers.Serializer):
     email = serializers.EmailField()
 
