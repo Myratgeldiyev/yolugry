@@ -10,3 +10,9 @@ uvicorn==0.54.0
 websockets==17.4
 psycopg[binary]==3.3.8
 whitenoise==6.12.0
+Pillow==13.0.0
+google-auth==2.62.1
+requests==2.34.2
+django-modeltranslation==0.20.6
+cloudinary==1.47.0
+nh3==0.3.7

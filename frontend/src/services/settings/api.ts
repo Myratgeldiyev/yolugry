@@ -57,9 +57,9 @@ export const getContacts = async (locale: string): Promise<IContacts[]> => {
     throw error;
   }
 };
-export const getClickedLinks = async (): Promise<void> => {
+export const getClickedLinks = async (linkId: string): Promise<void> => {
   try {
-    const response = await fetch(`${API_V1}/settings/link/link_id/click`, {
+    const response = await fetch(`${API_V1}/settings/link/${linkId}/click`, {
       method: 'GET',
       headers: {
         'Content-Type': 'application/json',
@@ -73,7 +73,7 @@ export const getClickedLinks = async (): Promise<void> => {
   }
 };
 
-export const getMetaSettings = async (): Promise<IMetaSettings[]> => {
+export const getMetaSettings = async (): Promise<IMetaSettings> => {
   try {
     const response = await fetch(`${API_V1}/settings/meta`, {
       method: 'GET',
@@ -81,7 +81,7 @@ export const getMetaSettings = async (): Promise<IMetaSettings[]> => {
         'Content-Type': 'application/json',
       },
     });
-    const data: IMetaSettings[] = await response.json();
+    const data: IMetaSettings = await response.json();
     return data;
   } catch (error) {
     throw error;

@@ -1,0 +1,71 @@
+{
+  "regions": [
+    {"slug": "ashgabat", "order": 1, "en": "Ashgabat", "tk": "Aşgabat", "ru": "Ашхабад",
+     "cities": [
+       {"slug": "ashgabat", "order": 1, "en": "Ashgabat", "tk": "Aşgabat", "ru": "Ашхабад"}
+     ]},
+    {"slug": "arkadag", "order": 2, "en": "Arkadag", "tk": "Arkadag", "ru": "Аркадаг",
+     "cities": [
+       {"slug": "arkadag", "order": 20, "en": "Arkadag", "tk": "Arkadag", "ru": "Аркадаг"}
+     ]},
+    {"slug": "ahal", "order": 3, "en": "Ahal Province", "tk": "Ahal welaýaty", "ru": "Ахалский велаят",
+     "cities": [
+       {"slug": "anew", "order": 30, "en": "Anew", "tk": "Änew", "ru": "Анау"},
+       {"slug": "tejen", "order": 30, "en": "Tejen", "tk": "Tejen", "ru": "Теджен"},
+       {"slug": "gokdepe", "order": 50, "en": "Gokdepe", "tk": "Gökdepe", "ru": "Гёкдепе"},
+       {"slug": "baharly", "order": 50, "en": "Baharly", "tk": "Baharly", "ru": "Бахарлы"},
+       {"slug": "kaka", "order": 50, "en": "Kaka", "tk": "Kaka", "ru": "Каахка"},
+       {"slug": "sarahs", "order": 50, "en": "Sarahs", "tk": "Sarahs", "ru": "Серахс"},
+       {"slug": "babadayhan", "order": 50, "en": "Babadayhan", "tk": "Babadaýhan", "ru": "Бабадайхан"}
+     ]},
+    {"slug": "balkan", "order": 4, "en": "Balkan Province", "tk": "Balkan welaýaty", "ru": "Балканский велаят",
+     "cities": [
+       {"slug": "balkanabat", "order": 10, "en": "Balkanabat", "tk": "Balkanabat", "ru": "Балканабат"},
+       {"slug": "turkmenbashy", "order": 10, "en": "Turkmenbashy", "tk": "Türkmenbaşy", "ru": "Туркменбаши"},
+       {"slug": "awaza", "order": 30, "en": "Awaza", "tk": "Awaza", "ru": "Аваза"},
+       {"slug": "serdar", "order": 30, "en": "Serdar", "tk": "Serdar", "ru": "Сердар"},
+       {"slug": "bereket", "order": 50, "en": "Bereket", "tk": "Bereket", "ru": "Берекет"},
+       {"slug": "hazar", "order": 50, "en": "Hazar", "tk": "Hazar", "ru": "Хазар"},
+       {"slug": "gumdag", "order": 50, "en": "Gumdag", "tk": "Gumdag", "ru": "Гумдаг"},
+       {"slug": "magtymguly", "order": 50, "en": "Magtymguly", "tk": "Magtymguly", "ru": "Махтумкули"},
+       {"slug": "esenguly", "order": 50, "en": "Esenguly", "tk": "Esenguly", "ru": "Эсенгулы"},
+       {"slug": "etrek", "order": 50, "en": "Etrek", "tk": "Etrek", "ru": "Этрек"}
+     ]},
+    {"slug": "dashoguz", "order": 5, "en": "Dashoguz Province", "tk": "Daşoguz welaýaty", "ru": "Дашогузский велаят",
+     "cities": [
+       {"slug": "dashoguz", "order": 10, "en": "Dashoguz", "tk": "Daşoguz", "ru": "Дашогуз"},
+       {"slug": "koneurgench", "order": 30, "en": "Koneurgench", "tk": "Köneürgenç", "ru": "Кёнеургенч"},
+       {"slug": "gubadag", "order": 50, "en": "Gubadag", "tk": "Gubadag", "ru": "Губадаг"},
+       {"slug": "boldumsaz", "order": 50, "en": "Boldumsaz", "tk": "Boldumsaz", "ru": "Болдумсаз"},
+       {"slug": "gorogly", "order": 50, "en": "Gorogly", "tk": "Görogly", "ru": "Гёроглы"},
+       {"slug": "akdepe", "order": 50, "en": "Akdepe", "tk": "Akdepe", "ru": "Акдепе"},
+       {"slug": "ruhubelent", "order": 50, "en": "Ruhubelent", "tk": "Ruhubelent", "ru": "Рухубелент"}
+     ]},
+    {"slug": "lebap", "order": 6, "en": "Lebap Province", "tk": "Lebap welaýaty", "ru": "Лебапский велаят",
+     "cities": [
+       {"slug": "turkmenabat", "order": 10, "en": "Turkmenabat", "tk": "Türkmenabat", "ru": "Туркменабат"},
+       {"slug": "kerki", "order": 30, "en": "Kerki", "tk": "Kerki", "ru": "Керки"},
+       {"slug": "seydi", "order": 30, "en": "Seydi", "tk": "Seýdi", "ru": "Сейди"},
+       {"slug": "gazojak", "order": 50, "en": "Gazojak", "tk": "Gazojak", "ru": "Газоджак"},
+       {"slug": "farap", "order": 50, "en": "Farap", "tk": "Farap", "ru": "Фараб"},
+       {"slug": "darganata", "order": 50, "en": "Darganata", "tk": "Darganata", "ru": "Дарганата"},
+       {"slug": "halach", "order": 50, "en": "Halach", "tk": "Halaç", "ru": "Халач"},
+       {"slug": "sayat", "order": 50, "en": "Sayat", "tk": "Saýat", "ru": "Саят"},
+       {"slug": "danew", "order": 50, "en": "Danew", "tk": "Dänew", "ru": "Дянев"},
+       {"slug": "koytendag", "order": 50, "en": "Koytendag", "tk": "Köýtendag", "ru": "Койтендаг"}
+     ]},
+    {"slug": "mary", "order": 7, "en": "Mary Province", "tk": "Mary welaýaty", "ru": "Марыйский велаят",
+     "cities": [
+       {"slug": "mary", "order": 10, "en": "Mary", "tk": "Mary", "ru": "Мары"},
+       {"slug": "bayramaly", "order": 30, "en": "Bayramaly", "tk": "Baýramaly", "ru": "Байрамали"},
+       {"slug": "yoloten", "order": 50, "en": "Yoloten", "tk": "Ýolöten", "ru": "Йолотань"},
+       {"slug": "murgap", "order": 50, "en": "Murgap", "tk": "Murgap", "ru": "Мургаб"},
+       {"slug": "sakarchage", "order": 50, "en": "Sakarchage", "tk": "Sakarçäge", "ru": "Сакарчага"},
+       {"slug": "tagtabazar", "order": 50, "en": "Tagtabazar", "tk": "Tagtabazar", "ru": "Тагтабазар"},
+       {"slug": "turkmengala", "order": 50, "en": "Turkmengala", "tk": "Türkmengala", "ru": "Туркменкала"},
+       {"slug": "wekilbazar", "order": 50, "en": "Wekilbazar", "tk": "Wekilbazar", "ru": "Векильбазар"},
+       {"slug": "serhetabat", "order": 50, "en": "Serhetabat", "tk": "Serhetabat", "ru": "Серхетабат"},
+       {"slug": "shatlyk", "order": 50, "en": "Shatlyk", "tk": "Şatlyk", "ru": "Шатлык"}
+     ]}
+  ]
+}

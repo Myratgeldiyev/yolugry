@@ -1,0 +1,20 @@
+{
+  "Toyota": ["Avalon", "Camry", "Corolla", "Highlander", "Hilux", "Land Cruiser", "Land Cruiser Prado", "RAV4", "Sequoia", "Sienna"],
+  "Lexus": ["ES", "GX", "IS", "LX", "RX"],
+  "Hyundai": ["Accent", "Elantra", "Santa Fe", "Solaris", "Sonata", "Tucson"],
+  "Kia": ["K5", "Optima", "Rio", "Sorento", "Sportage"],
+  "Chevrolet": ["Captiva", "Cobalt", "Cruze", "Lacetti", "Malibu", "Nexia", "Spark"],
+  "Nissan": ["Altima", "Maxima", "Pathfinder", "Patrol", "Sentra", "X-Trail"],
+  "Honda": ["Accord", "Civic", "CR-V", "Pilot"],
+  "Mercedes-Benz": ["C-Class", "E-Class", "GLE", "S-Class", "Sprinter", "Vito"],
+  "BMW": ["3 Series", "5 Series", "7 Series", "X5"],
+  "Volkswagen": ["Jetta", "Passat", "Polo", "Tiguan"],
+  "Ford": ["Explorer", "Fusion", "Transit"],
+  "Mitsubishi": ["Lancer", "Outlander", "Pajero"],
+  "Lada": ["Granta", "Largus", "Niva", "Priora", "Vesta"],
+  "Daewoo": ["Gentra", "Matiz", "Nexia"],
+  "Opel": ["Astra", "Vectra", "Zafira"],
+  "Chery": ["Tiggo 4", "Tiggo 7", "Tiggo 8"],
+  "Haval": ["H6", "Jolion"],
+  "Geely": ["Coolray", "Monjaro"]
+}

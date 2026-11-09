@@ -10,7 +10,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent.parent
 env = environ.Env()
 environ.Env.read_env(BASE_DIR / ".env", overwrite=False)
 
-SECRET_KEY = env("DJANGO_SECRET_KEY", default="insecure-dev-only-key")
+SECRET_KEY = env("DJANGO_SECRET_KEY", default="insecure-dev-only-key-do-not-use-in-production")
 DEBUG = env.bool("DJANGO_DEBUG", default=False)
 ALLOWED_HOSTS = env.list("DJANGO_ALLOWED_HOSTS", default=["localhost", "127.0.0.1"])
 
@@ -29,6 +29,7 @@ LOCAL_APPS = [
 ]
 
 INSTALLED_APPS = [
+    "modeltranslation",  # must come before admin
     "django.contrib.admin",
     "django.contrib.auth",
     "django.contrib.contenttypes",
@@ -37,6 +38,7 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "rest_framework",
     "rest_framework_simplejwt",
+    "rest_framework_simplejwt.token_blacklist",
     "drf_spectacular",
     "corsheaders",
     "channels",
@@ -92,16 +94,30 @@ LANGUAGE_CODE = "en"
 LANGUAGES = [("en", "English"), ("tk", "Türkmen"), ("ru", "Русский")]
 TIME_ZONE = "Asia/Ashgabat"
 USE_I18N = True
+# django-modeltranslation: name_en / name_tk / name_ru; empty values fall back to English.
+MODELTRANSLATION_DEFAULT_LANGUAGE = "en"
+MODELTRANSLATION_FALLBACK_LANGUAGES = ("en", "tk", "ru")
 USE_TZ = True
 
 STATIC_URL = "static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
 MEDIA_URL = "media/"
 MEDIA_ROOT = BASE_DIR / "media"
+# Media on Cloudinary when CLOUDINARY_URL is set, local disk otherwise.
+CLOUDINARY_URL = env("CLOUDINARY_URL", default="")
+CLOUDINARY_FOLDER = env("CLOUDINARY_FOLDER", default="yolugry")
+MEDIA_BACKEND = (
+    "config.storage.CloudinaryMediaStorage"
+    if CLOUDINARY_URL
+    else "django.core.files.storage.FileSystemStorage"
+)
 STORAGES = {
-    "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+    "default": {"BACKEND": MEDIA_BACKEND},
     "staticfiles": {"BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage"},
 }
+# Uploads larger than this are rejected (photos, avatars, documents).
+MAX_UPLOAD_MB = env.int("MAX_UPLOAD_MB", default=5)
+DATA_UPLOAD_MAX_MEMORY_SIZE = (MAX_UPLOAD_MB + 1) * 1024 * 1024
 
 # CORS — the Next.js origin(s).
 CORS_ALLOWED_ORIGINS = env.list("CORS_ALLOWED_ORIGINS", default=["http://localhost:3000"])
@@ -115,12 +131,32 @@ REST_FRAMEWORK = {
     "DEFAULT_PAGINATION_CLASS": "rest_framework.pagination.PageNumberPagination",
     "PAGE_SIZE": 20,
     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
+    "EXCEPTION_HANDLER": "config.exceptions.api_exception_handler",
+    "DEFAULT_THROTTLE_CLASSES": ["rest_framework.throttling.ScopedRateThrottle"],
+    "DEFAULT_THROTTLE_RATES": {
+        "auth": env("AUTH_THROTTLE_RATE", default="20/min"),
+        "feedback": env("FEEDBACK_THROTTLE_RATE", default="10/hour"),
+    },
 }
 
 SIMPLE_JWT = {
     "ACCESS_TOKEN_LIFETIME": timedelta(minutes=env.int("JWT_ACCESS_MINUTES", default=30)),
     "REFRESH_TOKEN_LIFETIME": timedelta(days=env.int("JWT_REFRESH_DAYS", default=30)),
+    # The frontend stores the refresh token returned by token/refresh.
+    "ROTATE_REFRESH_TOKENS": True,
+    "BLACKLIST_AFTER_ROTATION": True,
+    "UPDATE_LAST_LOGIN": True,
 }
+
+# OAuth client ID from Google Cloud Console; empty disables auth/google.
+GOOGLE_CLIENT_ID = env("GOOGLE_CLIENT_ID", default="")
+
+# Where emailed links (password reset) point to.
+FRONTEND_URL = env("FRONTEND_URL", default="http://localhost:3000").rstrip("/")
+
+# Console email in dev; set EMAIL_URL (e.g. smtp+tls://user:pass@smtp.host:587) in prod.
+vars().update(env.email("EMAIL_URL", default="consolemail://"))
+DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", default="Yolugry <no-reply@yolugry.local>")
 
 SPECTACULAR_SETTINGS = {
     "TITLE": "Yolugry API",

@@ -16,7 +16,7 @@ Conventions
 | Method | Path | Status | Notes |
 |---|---|---|---|
 | POST | `auth/register` | **new** | `{email, password, first_name}` → `{access, refresh, is_new_user: true}` |
-| POST | `auth/login` | **new** | `{email, password}` → `{access, refresh, is_new_user}` |
+| POST | `auth/login` | **new** | `{email, password}` → `{access, refresh, is_new_user}`; wrong credentials → `400`. `is_new_user` = name or birth date still empty. Auth endpoints are throttled (20/min) |
 | POST | `auth/google` | **new** | `{id_token}` → `{access, refresh, is_new_user}` |
 | POST | `auth/demo` | **new** | `{role: driver\|passenger}` → tokens for a demo user (demo mode only) |
 | POST | `auth/token/refresh` | kept | form `refresh` → `{access, refresh}` |
@@ -28,8 +28,8 @@ Conventions
 
 | Method | Path | Notes |
 |---|---|---|
-| GET 🔒 | `user` | `IUserProfile` |
-| PUT 🔒 | `user` | multipart: first_name, last_name, birth_date, phone, about, avatar |
+| GET 🔒 | `user` | `IUserProfile` + `email` (**new**). Verification/trip/comment fields are placeholders until Sprints 2, 4, 6 |
+| PUT 🔒 | `user` | multipart: first_name, last_name, birth_date, phone, about, avatar — treated as partial; `birth_date` must be ≥ 16 years |
 | PATCH 🔒 | `user` | partial update |
 | GET | `profiles/{id}` | `IShowUser` (public) |
 | PUT 🔒 | `user/verify-passport` | multipart `photo, selfie` → `IVerifyPassport` — Sprint 6 |
