@@ -29,6 +29,7 @@ LOCAL_APPS = [
 ]
 
 INSTALLED_APPS = [
+    "modeltranslation",  # must come before admin
     "django.contrib.admin",
     "django.contrib.auth",
     "django.contrib.contenttypes",
@@ -93,6 +94,9 @@ LANGUAGE_CODE = "en"
 LANGUAGES = [("en", "English"), ("tk", "Türkmen"), ("ru", "Русский")]
 TIME_ZONE = "Asia/Ashgabat"
 USE_I18N = True
+# django-modeltranslation: name_en / name_tk / name_ru; empty values fall back to English.
+MODELTRANSLATION_DEFAULT_LANGUAGE = "en"
+MODELTRANSLATION_FALLBACK_LANGUAGES = ("en", "tk", "ru")
 USE_TZ = True
 
 STATIC_URL = "static/"

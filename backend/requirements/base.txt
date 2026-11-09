@@ -13,3 +13,4 @@ whitenoise==6.12.0
 Pillow==13.0.0
 google-auth==2.62.1
 requests==2.34.2
+django-modeltranslation==0.20.6
