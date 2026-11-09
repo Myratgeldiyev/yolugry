@@ -167,12 +167,16 @@ class UserProfileSerializer(serializers.ModelSerializer):
     def get_verified(self, obj) -> bool:
         return False
 
-    # Sprint 2 (trips) and Sprint 4 (reviews)
+    # Sprint 4 (reviews)
     def get_completed_trips_as_driver(self, obj) -> int:
-        return 0
+        from apps.trips.serializers import completed_as_driver
+
+        return completed_as_driver(obj)
 
     def get_completed_trips_as_passenger(self, obj) -> int:
-        return 0
+        from apps.trips.serializers import completed_as_passenger
+
+        return completed_as_passenger(obj)
 
     def get_received_comments(self, obj) -> list:
         return []
@@ -213,7 +217,9 @@ class PublicProfileSerializer(serializers.ModelSerializer):
         return []
 
     def get_completed_trips(self, obj) -> int:
-        return 0
+        from apps.trips.serializers import completed_as_driver
+
+        return completed_as_driver(obj)
 
     def get_passport_verified(self, obj) -> bool:
         return False

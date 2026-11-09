@@ -70,3 +70,81 @@ msgstr "Faýl gaty uly (iň köp %(mb)s MB)."
 
 msgid "Please write at least a few words."
 msgstr "Iň bolmanda birnäçe söz ýazyň."
+
+#, python-format
+msgid "%(n)d seats are already booked."
+msgstr "Eýýäm %(n)d orun bronlandy."
+
+msgid "Add your car before publishing a trip."
+msgstr "Syýahat ýerleşdirmezden öň ulagyňyzy goşuň."
+
+#, python-format
+msgid "Cannot change a %(old)s trip to %(new)s."
+msgstr "Syýahatyň ýagdaýyny %(old)s-dan %(new)s-a üýtgedip bolmaýar."
+
+msgid "Departure and destination must be different."
+msgstr "Ugraýan we barjak ýeriňiz dürli bolmaly."
+
+#, python-format
+msgid ""
+"Free plan allows %(limit)d trips per month. Upgrade to Premium to publish "
+"more."
+msgstr ""
+"Mugt meýilnama aýda %(limit)d syýahata rugsat berýär. Has köp ýerleşdirmek "
+"üçin Premium-a geçiň."
+
+msgid "Not enough free seats to accept this request."
+msgstr "Bu haýyşy kabul etmek üçin boş orun ýeterlik däl."
+
+#, python-format
+msgid "Only %(n)d seats are left."
+msgstr "Diňe %(n)d orun galdy."
+
+msgid "Only planned trips can be edited."
+msgstr "Diňe meýilleşdirilen syýahatlary üýtgedip bolýar."
+
+msgid "Only the driver can do this."
+msgstr "Muny diňe sürüji edip biler."
+
+msgid "Request accepted."
+msgstr "Haýyş kabul edildi."
+
+msgid "Request declined."
+msgstr "Haýyş ret edildi."
+
+msgid "Request sent. The driver will answer soon."
+msgstr "Haýyş iberildi. Sürüji ýakyn wagtda jogap berer."
+
+msgid "Request withdrawn."
+msgstr "Haýyş yzyna alyndy."
+
+msgid "The trip must start in the future."
+msgstr "Syýahat geljekde başlamaly."
+
+msgid "This request is no longer pending."
+msgstr "Bu haýyş indi garaşylmaýar."
+
+msgid "This trip is no longer available."
+msgstr "Bu syýahat indi elýeterli däl."
+
+msgid "You already have a booking on this trip."
+msgstr "Bu syýahatda siziň eýýäm bronuňyz bar."
+
+msgid "You are booked on this trip."
+msgstr "Siz bu syýahatda orun bronladyňyz."
+
+msgid "You are not a passenger on this trip."
+msgstr "Siz bu syýahatyň ýolagçysy däl."
+
+msgid "You cannot book your own trip."
+msgstr "Öz syýahatyňyzy bronlap bilmersiňiz."
+
+msgid "You have no pending request on this trip."
+msgstr "Bu syýahatda garaşylýan haýyşyňyz ýok."
+
+msgid "You left the trip."
+msgstr "Siz syýahatdan çykdyňyz."
+
+#, python-format
+msgid "Your car has only %(n)d seats."
+msgstr "Ulagyňyzda diňe %(n)d orun bar."
