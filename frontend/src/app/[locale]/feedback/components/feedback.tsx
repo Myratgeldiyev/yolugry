@@ -80,6 +80,7 @@ export const Feedback = () => {
             maxLength={200}
             className="w-full min-h-[120px] max-h-[120px] p-1 outline-none rounded-lg "
             placeholder={ui('feedbackPlaceholder')}
+            aria-label={ui('feedbackPlaceholder')}
           />
         </div>
         <Button

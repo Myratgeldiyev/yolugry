@@ -1,3 +1,4 @@
+import { Card } from '@/shared/ui/card';
 import { useTranslations } from 'next-intl';
 import { Button } from '@/app/[locale]/components/button';
 import { Icon } from '@/app/[locale]/components/icon';
@@ -5,7 +6,7 @@ import { Icon } from '@/app/[locale]/components/icon';
 export const GiftCard = () => {
   const ui = useTranslations('UI');
   return (
-    <div className="w-full flex flex-col gap-2 bg-white rounded-3xl shadow-md py-8 px-7">
+    <Card className="w-full gap-2">
       <Button
         icon={
           <Icon
@@ -14,6 +15,7 @@ export const GiftCard = () => {
             color="#000"
           />
         }
+        aria-label={ui('back')}
         className="!self-start lg:hidden !px-0"
       />
       <h1 className="text-[22px]  font-semibold">{ui('giftCardTitle')}</h1>
@@ -34,6 +36,6 @@ export const GiftCard = () => {
           className="w-full bg-[--black-100] !rounded-lg mt-5 h-[52px]"
         />
       </div>
-    </div>
+    </Card>
   );
 };
