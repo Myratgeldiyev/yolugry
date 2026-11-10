@@ -244,6 +244,9 @@
     "backToLogin": "Giriş sahypasyna dolan",
     "required": "Bu meýdany dolduryň",
     "invalidEmail": "Dogry e-poçta giriziň",
-    "networkError": "Baglanyşyk ýalňyşlygy. Täzeden synanyşyň."
+    "networkError": "Baglanyşyk ýalňyşlygy. Täzeden synanyşyň.",
+    "tryDemo": "Diňe synap görmek isleýärsiňizmi? Demo hasaby saýlaň",
+    "demoDriver": "Demo sürüji",
+    "demoPassenger": "Demo ýolagçy"
   }
 }

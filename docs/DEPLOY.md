@@ -58,6 +58,12 @@ Order matters a little: create the database first, then the API, then the fronte
 
 4. Deploy, then copy the final URL back into Render's `FRONTEND_URL` / `CORS_ALLOWED_ORIGINS` / `CSRF_TRUSTED_ORIGINS` and Google's authorized origins.
 
+## 7. Demo data (optional)
+Demo accounts are created the first time someone presses a demo login button. To reset them every night:
+1. In Render, copy the generated `DEMO_RESET_TOKEN`.
+2. In GitHub → Settings → Secrets and variables → Actions, add `DEMO_RESET_TOKEN` (that value) and `DEMO_API_URL` (`https://<service>.onrender.com`).
+3. The **Reset demo data** workflow runs at 00:00 UTC; trigger it once by hand from the Actions tab to check it.
+
 ## After deploying
 - Both services redeploy automatically on every push to `main`.
 - Images uploaded to the API come from `res.cloudinary.com`, which `frontend/next.config.mjs` already allows.

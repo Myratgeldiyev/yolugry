@@ -22,7 +22,7 @@ export const Sort = ({
 }: P) => {
   const t = useTranslations('Filter');
   const planlist = [
-    { icon: 'time', name: t('Earliest trips'), type: '-price' },
+    { icon: 'time', name: t('Earliest trips'), type: 'start_time' },
     { icon: 'database', name: t('Cheapest trips'), type: 'price' },
   ];
   const checkList = [

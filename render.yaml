@@ -43,6 +43,10 @@ services:
         sync: false
       - key: DEFAULT_FROM_EMAIL
         sync: false
+      - key: DEMO_MODE
+        value: "true"
+      - key: DEMO_RESET_TOKEN # copy into the GitHub secret of the same name
+        generateValue: true
       - key: DJANGO_SUPERUSER_EMAIL
         sync: false
       - key: DJANGO_SUPERUSER_PASSWORD

@@ -27,3 +27,6 @@ export const notificationsSocketUrl = (token: string | null | undefined) =>
 
 /** OAuth web client ID for "Sign in with Google"; the button hides when empty. */
 export const GOOGLE_CLIENT_ID = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID ?? '';
+
+/** Show the one-click demo login buttons (the API must have DEMO_MODE on). */
+export const DEMO_MODE = process.env.NEXT_PUBLIC_DEMO_MODE !== 'false';

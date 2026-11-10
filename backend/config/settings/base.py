@@ -152,6 +152,13 @@ SIMPLE_JWT = {
 # OAuth client ID from Google Cloud Console; empty disables auth/google.
 GOOGLE_CLIENT_ID = env("GOOGLE_CLIENT_ID", default="")
 
+# Free-plan drivers may publish this many trips per calendar month.
+FREE_TRIPS_PER_MONTH = env.int("FREE_TRIPS_PER_MONTH", default=5)
+
+# Demo accounts (auth/demo) and the token for POST demo/reset.
+DEMO_MODE = env.bool("DEMO_MODE", default=True)
+DEMO_RESET_TOKEN = env("DEMO_RESET_TOKEN", default="")
+
 # Where emailed links (password reset) point to.
 FRONTEND_URL = env("FRONTEND_URL", default="http://localhost:3000").rstrip("/")
 

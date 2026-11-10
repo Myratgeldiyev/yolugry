@@ -67,6 +67,8 @@ def test_every_translatable_message_has_ru_and_tk():
         "Profile", "Status", "Permissions", "Dates", "Light background", "Dark background",
         "Terms of use", "About: drivers", "About: passengers",
         "Basic HTML: p, h2–h4, lists, links, bold.", "Phone, email or address",
+        "Anyone", "Driver", "Passenger", "Planned", "In progress", "Finished", "Canceled",
+        "Pending", "Accepted", "Declined", "Withdrawn by passenger",
     }  # fmt: skip
     for lang in ("ru", "tk"):
         po = polib.pofile(str(root / "locale" / lang / "LC_MESSAGES" / "django.po"))

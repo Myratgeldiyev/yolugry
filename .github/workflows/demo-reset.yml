@@ -1,0 +1,26 @@
+name: Reset demo data
+
+# Every night at 00:00 UTC (05:00 in Ashgabat), and on demand.
+on:
+  schedule:
+    - cron: '0 0 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  reset:
+    runs-on: ubuntu-latest
+    env:
+      API_URL: ${{ secrets.DEMO_API_URL }}
+      TOKEN: ${{ secrets.DEMO_RESET_TOKEN }}
+    steps:
+      - name: Skip until the deployment secrets are set
+        if: env.API_URL == '' || env.TOKEN == ''
+        run: echo "DEMO_API_URL / DEMO_RESET_TOKEN not configured; nothing to do."
+      - name: Reset
+        if: env.API_URL != '' && env.TOKEN != ''
+        # Render's free instance may be asleep: allow a slow first response.
+        run: |
+          curl --fail-with-body --retry 3 --retry-delay 20 --max-time 120 \
+            -X POST -H "X-Demo-Token: $TOKEN" "$API_URL/api/v1/demo/reset"

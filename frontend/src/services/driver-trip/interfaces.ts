@@ -65,10 +65,9 @@ export interface IDriverRequest {
     driver_license_verified: string;
     verified: string;
   };
-  person_count: {
-    maximum: string;
-    minimum: string;
-  };
+  person_count: number;
+  message: string;
+  status: string;
   expire_date: string;
   active: boolean;
 }

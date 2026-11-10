@@ -97,7 +97,7 @@ export const Footer = () => {
                       }&to_cityId=${
                         route.to_city.id
                       }&db=${getCurrentDate()}&seats=1`}
-                      key={route.trip_count}
+                      key={`${route.from_city.id}-${route.to_city.id}`}
                       className="hover:text-[--orange-50] transition-all duration-200"
                     >
                       {route.from_city.name} - {route.to_city.name}

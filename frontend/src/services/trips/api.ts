@@ -36,7 +36,7 @@ export const getClosesTrips = async (
   start_time_to?: string,
   start_time_from?: string,
 ): Promise<IClosesTrip[]> => {
-  const url = `${API_V1}/trips/availability?from_city=${from_city}&to_city=${to_city}&start_date=${start_date}&end_date=${end_date}&person_count=${person_count}&start_time_from=${start_time_from}&start_time_to=${start_time_to}' `;
+  const url = `${API_V1}/trips/availability?from_city=${from_city}&to_city=${to_city}&start_date=${start_date}&end_date=${end_date}&person_count=${person_count}&start_time_from=${start_time_from}&start_time_to=${start_time_to}`;
   return fetchRequest<IClosesTrip[]>(url, {});
 };
 

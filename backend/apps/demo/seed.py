@@ -1,0 +1,183 @@
+"""Demo data so visitors can try Yolugry without signing up.
+
+All demo accounts use the @demo.yolugry.local domain and have no usable
+password; they are reached only through POST auth/demo. `reset_demo()` wipes
+everything owned by demo accounts (their trips, bookings, cars) and rebuilds it.
+"""
+
+import random
+from datetime import date, time, timedelta
+
+from django.db import transaction
+from django.utils import timezone
+
+from apps.accounts.models import User
+from apps.cars.models import CarModel, UserCar
+from apps.geo.models import City
+from apps.trips.models import Booking, Trip
+
+DEMO_DOMAIN = "demo.yolugry.local"
+DRIVER_EMAIL = f"driver@{DEMO_DOMAIN}"
+PASSENGER_EMAIL = f"passenger@{DEMO_DOMAIN}"
+
+# (email local part, first, last, phone, about, car brand, model)
+DRIVERS = [
+    ("driver", "Merdan", "Amanov", "+99365100001", "Ashgabat ⇄ Mary every week.", "Toyota", "Camry"),
+    ("aylar", "Aylar", "Berdiyeva", "+99365100002", "Calm driver, no smoking.", "Hyundai", "Sonata"),
+    ("dovlet", "Döwlet", "Orazow", "+99365100003", "Trips to the Caspian coast.", "Toyota", "Land Cruiser Prado"),
+    ("serdar", "Serdar", "Annayev", "+99365100004", "Lebap ⇄ Ashgabat, early starts.", "Kia", "K5"),
+    ("maya", "Maýa", "Gurbanowa", "+99365100005", "Music, AC and a big trunk.", "Chevrolet", "Malibu"),
+    ("batyr", "Batyr", "Hojayev", "+99365100006", "Daşoguz route, 10 years driving.", "Lexus", "ES"),
+]  # fmt: skip
+PASSENGERS = [
+    ("passenger", "Jeren", "Saparova", "+99365200001"),
+    ("arslan", "Arslan", "Muhammedov", "+99365200002"),
+    ("lale", "Läle", "Ataýewa", "+99365200003"),
+    ("kerim", "Kerim", "Nazarov", "+99365200004"),
+]
+# (from, to, typical price in TMT)
+ROUTES = [
+    ("ashgabat", "mary", 90),
+    ("mary", "ashgabat", 90),
+    ("ashgabat", "turkmenabat", 140),
+    ("turkmenabat", "ashgabat", 140),
+    ("ashgabat", "dashoguz", 150),
+    ("ashgabat", "balkanabat", 110),
+    ("ashgabat", "turkmenbashy", 160),
+    ("ashgabat", "awaza", 170),
+    ("mary", "turkmenabat", 70),
+    ("ashgabat", "tejen", 45),
+]
+START_TIMES = [time(6, 30), time(8, 0), time(9, 30), time(12, 0), time(15, 0), time(18, 30)]
+
+
+def is_demo_user(user) -> bool:
+    return user.email.endswith(f"@{DEMO_DOMAIN}")
+
+
+def _user(local, first, last, phone, about="", birth=date(1992, 4, 12)):
+    user = User.objects.create_user(
+        email=f"{local}@{DEMO_DOMAIN}",
+        first_name=first,
+        last_name=last,
+        phone=phone,
+        about=about,
+        birth_date=birth,
+    )
+    return user
+
+
+def _car(user, brand, model, rng):
+    return UserCar.objects.create(
+        user=user,
+        model=CarModel.objects.get(brand__name=brand, name=model),
+        year=rng.randint(2014, 2023),
+        number=f"AG {rng.randint(1000, 9999)} {rng.choice('ABCDEHKMOPTX')}{rng.choice('ABCDEHKMOPTX')}",
+        seats=7 if "Land Cruiser" in model else 4,
+    )
+
+
+@transaction.atomic
+def reset_demo(seed: int = 42) -> dict:
+    """Delete all demo-owned data and rebuild it. Returns counts."""
+    demo_users = User.objects.filter(email__endswith=f"@{DEMO_DOMAIN}")
+    # Trips first: a car is protected while trips reference it.
+    Trip.objects.filter(driver__in=demo_users).delete()
+    demo_users.delete()  # cascades to cars and the remaining bookings
+    rng = random.Random(seed)
+    cities = {c.slug: c for c in City.objects.all()}
+    today = timezone.localdate()
+
+    drivers = []
+    for local, first, last, phone, about, brand, model in DRIVERS:
+        user = _user(local, first, last, phone, about, date(1985 + rng.randint(0, 12), 3, 9))
+        drivers.append((user, _car(user, brand, model, rng)))
+    passengers = [_user(*p) for p in PASSENGERS]
+
+    trips = []
+    # Upcoming trips for the next two weeks.
+    for day in range(0, 14):
+        for route_from, route_to, price in rng.sample(ROUTES, k=4):
+            driver, car = rng.choice(drivers)
+            start = rng.choice(START_TIMES)
+            if day == 0 and start <= timezone.localtime().time():
+                continue
+            trips.append(
+                Trip.objects.create(
+                    driver=driver,
+                    car=car,
+                    from_city=cities[route_from],
+                    to_city=cities[route_to],
+                    date=today + timedelta(days=day),
+                    start_time=start,
+                    price=price + rng.choice([-10, 0, 0, 10, 20]),
+                    max_passengers=min(car.seats, rng.choice([3, 3, 4])),
+                    instant_booking=rng.random() < 0.4,
+                )
+            )
+
+    # Some seats are already taken; some requests wait for the driver.
+    for trip in rng.sample(trips, k=min(18, len(trips))):
+        rider = rng.choice(passengers)
+        accepted = rng.random() < 0.7
+        Booking.objects.create(
+            trip=trip,
+            passenger=rider,
+            person_count=1,
+            status=Booking.Status.ACCEPTED if accepted else Booking.Status.PENDING,
+            expire_date=Booking.default_expiry(48),
+        )
+
+    # Finished trips, so profiles and "popular routes" are not empty.
+    for days_ago in range(3, 40, 3):
+        driver, car = rng.choice(drivers)
+        route_from, route_to, price = rng.choice(ROUTES)
+        trip = Trip.objects.create(
+            driver=driver,
+            car=car,
+            from_city=cities[route_from],
+            to_city=cities[route_to],
+            date=today - timedelta(days=days_ago),
+            start_time=rng.choice(START_TIMES),
+            price=price,
+            max_passengers=min(car.seats, 3),
+            status=Trip.Status.FINISHED,
+        )
+        for rider in rng.sample(passengers, k=2):
+            Booking.objects.create(
+                trip=trip,
+                passenger=rider,
+                status=Booking.Status.ACCEPTED,
+                expire_date=timezone.now(),
+            )
+
+    # The demo driver always has a trip with a pending request to answer.
+    main_driver, main_car = drivers[0]
+    showcase = Trip.objects.create(
+        driver=main_driver,
+        car=main_car,
+        from_city=cities["ashgabat"],
+        to_city=cities["mary"],
+        date=today + timedelta(days=1),
+        start_time=time(9, 0),
+        price=90,
+        max_passengers=3,
+    )
+    Booking.objects.create(
+        trip=showcase,
+        passenger=passengers[1],
+        person_count=1,
+        message="Salam! I have one small bag.",
+        expire_date=Booking.default_expiry(48),
+    )
+
+    return {
+        "users": User.objects.filter(email__endswith=f"@{DEMO_DOMAIN}").count(),
+        "trips": Trip.objects.filter(driver__email__endswith=f"@{DEMO_DOMAIN}").count(),
+        "bookings": Booking.objects.filter(trip__driver__email__endswith=f"@{DEMO_DOMAIN}").count(),
+    }
+
+
+def ensure_demo() -> None:
+    if not User.objects.filter(email=DRIVER_EMAIL).exists():
+        reset_demo()

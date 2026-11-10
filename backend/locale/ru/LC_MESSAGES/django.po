@@ -70,3 +70,87 @@ msgstr "Файл слишком большой (максимум %(mb)s МБ)."
 
 msgid "Please write at least a few words."
 msgstr "Напишите хотя бы несколько слов."
+
+#, python-format
+msgid "%(n)d seats are already booked."
+msgstr "Уже забронировано мест: %(n)d."
+
+msgid "Add your car before publishing a trip."
+msgstr "Добавьте машину, прежде чем публиковать поездку."
+
+#, python-format
+msgid "Cannot change a %(old)s trip to %(new)s."
+msgstr "Нельзя изменить статус поездки с %(old)s на %(new)s."
+
+msgid "Departure and destination must be different."
+msgstr "Пункты отправления и назначения должны различаться."
+
+#, python-format
+msgid ""
+"Free plan allows %(limit)d trips per month. Upgrade to Premium to publish "
+"more."
+msgstr ""
+"Бесплатный тариф позволяет %(limit)d поездок в месяц. Перейдите на Premium, "
+"чтобы публиковать больше."
+
+msgid "Not enough free seats to accept this request."
+msgstr "Недостаточно свободных мест, чтобы принять заявку."
+
+#, python-format
+msgid "Only %(n)d seats are left."
+msgstr "Осталось мест: %(n)d."
+
+msgid "Only planned trips can be edited."
+msgstr "Редактировать можно только запланированные поездки."
+
+msgid "Only the driver can do this."
+msgstr "Это может сделать только водитель."
+
+msgid "Request accepted."
+msgstr "Заявка принята."
+
+msgid "Request declined."
+msgstr "Заявка отклонена."
+
+msgid "Request sent. The driver will answer soon."
+msgstr "Заявка отправлена. Водитель скоро ответит."
+
+msgid "Request withdrawn."
+msgstr "Заявка отозвана."
+
+msgid "The trip must start in the future."
+msgstr "Поездка должна начинаться в будущем."
+
+msgid "This request is no longer pending."
+msgstr "Эта заявка уже не ожидает ответа."
+
+msgid "This trip is no longer available."
+msgstr "Эта поездка больше недоступна."
+
+msgid "You already have a booking on this trip."
+msgstr "У вас уже есть бронь на эту поездку."
+
+msgid "You are booked on this trip."
+msgstr "Вы забронировали место в этой поездке."
+
+msgid "You are not a passenger on this trip."
+msgstr "Вы не пассажир этой поездки."
+
+msgid "You cannot book your own trip."
+msgstr "Нельзя забронировать собственную поездку."
+
+msgid "You have no pending request on this trip."
+msgstr "У вас нет ожидающей заявки на эту поездку."
+
+msgid "You left the trip."
+msgstr "Вы покинули поездку."
+
+#, python-format
+msgid "Your car has only %(n)d seats."
+msgstr "В вашей машине только %(n)d мест."
+
+msgid "Demo mode is turned off."
+msgstr "Демо-режим выключен."
+
+msgid "Not allowed."
+msgstr "Нет доступа."
