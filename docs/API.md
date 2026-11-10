@@ -54,6 +54,17 @@ Conventions
 | DELETE 🔒 | `user/car` | |
 | POST 🔒 | `user/car/photos` | multipart `photo` → `ICarPhoto` |
 
+## Trip status values
+
+Responses use the original frontend vocabulary: `active` (planned, seats left), `full` (planned, no seats), `continue` (in progress), `completed`, `cancelled`. `driver-trips/{id}/status` accepts these or `planned` / `in_progress` / `finished` / `canceled`.
+
+## Demo — Sprint 2
+
+| Method | Path | Notes |
+|---|---|---|
+| POST | `auth/demo` | `{role: driver\|passenger}` → tokens; seeds demo data on first use (`DEMO_MODE`) |
+| POST | `demo/reset` | header `X-Demo-Token: $DEMO_RESET_TOKEN`; rebuilds demo data (nightly GitHub Action) |
+
 ## Trips (public search) — Sprint 2
 
 | Method | Path | Notes |

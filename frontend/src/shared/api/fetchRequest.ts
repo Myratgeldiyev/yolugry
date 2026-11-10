@@ -1,4 +1,5 @@
 import { refreshTokens } from '@/services/auth/api';
+import { IRefreshToken } from '@/services/auth/interfaces';
 import {
   clearSession,
   getStoredRefreshToken,
@@ -14,6 +15,23 @@ interface FetchError {
   status: number;
   message: string;
 }
+
+// Refresh tokens rotate: the old one is blacklisted on first use. When several
+// requests get 401 at once they must share one refresh, or all but the first
+// would fail and log the user out.
+let refreshInFlight: Promise<IRefreshToken | null> | null = null;
+
+const refreshOnce = (): Promise<IRefreshToken | null> => {
+  if (!refreshInFlight) {
+    const refresh = getStoredRefreshToken();
+    refreshInFlight = (refresh ? refreshTokens(refresh) : Promise.reject())
+      .catch(() => null)
+      .finally(() => {
+        refreshInFlight = null;
+      });
+  }
+  return refreshInFlight;
+};
 
 const fetchRequest = async <T>(
   url: string,
@@ -51,10 +69,7 @@ const fetchRequest = async <T>(
       // Try one silent refresh, then retry the original request once.
       // If that is impossible, drop the dead session and retry anonymously so
       // public endpoints still work.
-      const refresh = getStoredRefreshToken();
-      const tokens = refresh
-        ? await refreshTokens(refresh).catch(() => null)
-        : null;
+      const tokens = await refreshOnce();
       if (tokens) {
         saveSession(tokens);
       } else {

@@ -20,7 +20,7 @@ interface ClientTripsState {
   bookTheTrip: (
     id: string,
     data: FormData,
-    accessToken: string,
+    locale?: string,
   ) => Promise<IBookReq>;
   cancelTrip: (id: string, data: FormData) => Promise<void>;
   cancelBookReq: (id: string, data: FormData) => Promise<void>;
@@ -67,10 +67,10 @@ const useClientTripStore = create<ClientTripsState>((set) => ({
   bookTheTrip: async (
     id: string,
     data: FormData,
-    accessToken: string,
+    locale?: string,
   ): Promise<IBookReq> => {
     try {
-      const result = await bookTheTrip(id, data, accessToken);
+      const result = await bookTheTrip(id, data, locale);
       return result;
     } catch (error) {
       console.log(error);

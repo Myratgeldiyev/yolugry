@@ -10,12 +10,14 @@ interface P {
 }
 
 export const SelectCheck = ({ plans, setGoingTimeFrom, setGoingTimeTo }: P) => {
-  let [selected, setSelected] = React.useState(plans[0].name);
+  // Nothing selected = any time; clicking the selected option clears it.
+  const [selected, setSelected] = React.useState<string | null>(null);
 
-  const handleChange = (plan: any) => {
-    setSelected(plan.name);
-    setGoingTimeFrom(plan.valueFrom);
-    setGoingTimeTo(plan.valueTo);
+  const handleChange = (plan: P['plans'][number]) => {
+    const clear = selected === plan.name;
+    setSelected(clear ? null : plan.name);
+    setGoingTimeFrom(clear ? '' : plan.valueFrom);
+    setGoingTimeTo(clear ? '' : plan.valueTo);
   };
 
   return (

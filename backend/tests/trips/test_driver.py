@@ -134,9 +134,9 @@ class TestStatus:
 
     def test_full_lifecycle(self, driver_api):
         trip = TripFactory(driver=driver_api.user)
-        assert self._post(driver_api, trip, "in_progress").json()["status"] == "in_progress"
-        assert self._post(driver_api, trip, "finished").json()["status"] == "finished"
-        assert self._post(driver_api, trip, "planned").status_code == 400
+        assert self._post(driver_api, trip, "in_progress").json()["status"] == "continue"
+        assert self._post(driver_api, trip, "completed").json()["status"] == "completed"
+        assert self._post(driver_api, trip, "active").status_code == 400
 
     def test_cancelled_spelling_with_reason(self, driver_api, auth_api):
         trip = TripFactory(driver=driver_api.user)
@@ -145,7 +145,7 @@ class TestStatus:
             {"status": "cancelled", "reason_id": 3, "cancel_text": "Car broke"},
             format="json",
         )
-        assert res.status_code == 200 and res.json()["status"] == "canceled"
+        assert res.status_code == 200 and res.json()["status"] == "cancelled"
         trip.refresh_from_db()
         assert trip.cancel_reason_id == 3 and trip.cancel_text == "Car broke"
 

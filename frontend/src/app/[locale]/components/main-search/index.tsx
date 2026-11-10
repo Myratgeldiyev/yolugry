@@ -1,4 +1,5 @@
 'use client';
+import { toLocalDateString } from '@/shared/lib/date';
 import { DateInput } from '@/app/[locale]/components/date-input';
 import { MobileSearch } from '@/app/[locale]/components/mobile-search';
 import { Spinner } from '@/app/[locale]/components/spinner-loading';
@@ -108,7 +109,7 @@ export const MainSearch = ({ className, isFinished, setIsFinished }: P) => {
   };
   const handleSearchTakenValue = () => {
     if (fromVal && whereVal && pasNum) {
-      const currentDate = dateVal || new Date().toISOString().split('T')[0];
+      const currentDate = dateVal || toLocalDateString(new Date());
 
       const generatedUrl = `/${locale}/search/trips?fn=${fromVal}&from_cityId=${fromCityValue}&tn=${whereVal}&to_cityId=${toCityValue}&db=${currentDate}&seats=${pasNum}`;
 
@@ -325,7 +326,7 @@ export const MainSearch = ({ className, isFinished, setIsFinished }: P) => {
                   <DateInput
                     setIsOpen={setIsOpenDate}
                     onDateSelect={(date) =>
-                      setDateVal(date ? date.toISOString().split('T')[0] : '')
+                      setDateVal(date ? toLocalDateString(date) : '')
                     }
                   />
                 </div>
@@ -333,7 +334,7 @@ export const MainSearch = ({ className, isFinished, setIsFinished }: P) => {
               <div
                 className="flex  gap-x-1 items-center px-4 xlg:px-2 w-full xlg:w-[20%] focus-within:bg-gray-200 border-b lg:border-none xlg:pb-0 transition-all duration-200 h-[56px] xlg:h-auto xlg:mt-0 relative cursor-pointer"
                 onClick={() => {
-                  setIsOpenPassenger(true), setIsOpenDate(false);
+                  (setIsOpenPassenger(true), setIsOpenDate(false));
                 }}
               >
                 <Icon type="user" color="#ffcd57" />

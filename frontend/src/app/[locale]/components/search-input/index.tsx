@@ -1,4 +1,5 @@
 'use client';
+import { toLocalDateString } from '@/shared/lib/date';
 import { useDebounce } from '@/shared/hooks/useDebounce';
 import clsx from 'clsx';
 import { useRouter } from 'next/navigation';
@@ -212,7 +213,7 @@ export const SearchInput = ({ className }: P) => {
                 <DateInput
                   setIsOpen={setIsOpenDate}
                   onDateSelect={(date) =>
-                    setDateVal(date ? date.toISOString().split('T')[0] : '')
+                    setDateVal(date ? toLocalDateString(date) : '')
                   }
                 />
               </div>

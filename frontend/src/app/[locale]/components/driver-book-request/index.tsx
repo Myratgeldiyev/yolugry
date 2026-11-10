@@ -3,31 +3,41 @@ import { Button } from '../button';
 import { Icon } from '../icon';
 import useUserStore from '@/shared/store/user/userStore';
 import React from 'react';
+import toast from 'react-hot-toast';
 import { IShowUser, IUserProfile } from '@/services/user/interfaces';
 import useDriverStore from '@/shared/store/driver-trip/driverTripsStore';
 import { useSearchParams } from 'next/navigation';
 
 interface P {
   setIsOpen: (val: boolean) => void;
+  /** The passenger's user id. */
   id: string;
-  tripId: string;
+  /** The booking request id. */
+  requestId: string;
+  /** Called after accept/decline so the trip page can reload. */
+  onDone?: () => void;
 }
 
-export const DriverBookRequest = ({ setIsOpen, id, tripId }: P) => {
+export const DriverBookRequest = ({ setIsOpen, id, requestId, onDone }: P) => {
   const [user, setUser] = React.useState<IShowUser>();
   const getUserProfile = useUserStore((state) => state.getUserProfile);
   const searchParams = useSearchParams();
-  const reqid = searchParams.get('id') || '';
+  const tripId = searchParams.get('id') || '';
   const acceptReq = useDriverStore((state) => state.acceptTrip);
   const declineReq = useDriverStore((state) => state.declineTrip);
-  const handleAccept = () => {
-    acceptReq(tripId, reqid);
-    setIsOpen(false);
+  const answer = async (action: typeof acceptReq) => {
+    try {
+      const { message } = await action(requestId, tripId);
+      toast.success(message);
+      onDone?.();
+    } catch (error) {
+      toast.error((error as { message?: string })?.message || 'Error');
+    } finally {
+      setIsOpen(false);
+    }
   };
-  const handleDecline = () => {
-    declineReq(tripId, reqid);
-    setIsOpen(false);
-  };
+  const handleAccept = () => answer(acceptReq);
+  const handleDecline = () => answer(declineReq);
   React.useEffect(() => {
     getUserProfile(id).then((user) => setUser(user));
   }, [getUserProfile, id]);
@@ -58,19 +68,18 @@ export const DriverBookRequest = ({ setIsOpen, id, tripId }: P) => {
               {user?.first_name}
             </h3>
             <p className="text-[18px]">Age {user?.age}</p>
-            <span className="text-[--gray-150]">+99363878793</span>
           </div>
         </div>
         <div className="flex  gap-3">
           <Button
             title="Reject"
             className="border !border-[--brand-100] !text-[--brand-100] !py-0 !text-[14px] !h-7"
-            onClick={handleAccept}
+            onClick={handleDecline}
           />
           <Button
             title="Allow"
             className="bg-[--brand-100] !py-0 !text-[14px] !h-7"
-            onClick={handleDecline}
+            onClick={handleAccept}
           />
         </div>
       </div>

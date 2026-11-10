@@ -76,3 +76,27 @@ class TestReset:
     def test_disabled_without_token(self, api, settings):
         settings.DEMO_RESET_TOKEN = ""
         assert api.post(self.url, HTTP_X_DEMO_TOKEN="").status_code == 403
+
+
+def test_demo_driver_can_publish_despite_free_limit(api, settings):
+    from datetime import date, timedelta
+
+    from tests.factories import city
+
+    settings.FREE_TRIPS_PER_MONTH = 1
+    token = api.post("/api/v1/auth/demo", {"role": "driver"}, format="json").json()["access"]
+    api.credentials(HTTP_AUTHORIZATION=f"Bearer {token}")
+    form = {
+        "from_city_id": city("ashgabat").id,
+        "to_city_id": city("mary").id,
+        "date": (date.today() + timedelta(days=5)).isoformat(),
+        "start_time": "07:15",
+        "end_time": "07:15",
+        "price": "85",
+        "car_id": "",
+        "instant_booking": "true",
+        "max_passengers": "3",
+    }
+    res = api.post("/api/v1/driver-trips", form, format="multipart")
+    assert res.status_code == 201, res.json()
+    assert res.json()["status"] == "active" and res.json()["instant_booking"] is True

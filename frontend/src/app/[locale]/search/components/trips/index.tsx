@@ -1,4 +1,5 @@
 'use client';
+import { parseLocalDate, toLocalDateString } from '@/shared/lib/date';
 
 import { Button } from '@/app/[locale]/components/button';
 import { Icon } from '@/app/[locale]/components/icon';
@@ -130,7 +131,7 @@ export const Trips = ({
   const getDatesWithResults = () => {
     const datesWithResults = new Set<string>();
     trips?.results.forEach((trip) => {
-      const tripDate = new Date(trip.date).toISOString().split('T')[0];
+      const tripDate = trip.date.slice(0, 10);
       datesWithResults.add(tripDate);
     });
     return datesWithResults;
@@ -216,42 +217,35 @@ export const Trips = ({
 
   React.useEffect(() => {
     if (dateParams) {
-      const startDate = new Date(dateParams);
+      const startDate = parseLocalDate(dateParams);
       const endDate = new Date(startDate);
       const data = new FormData();
       endDate.setDate(startDate.getDate() + 13);
-      const startTime = startDate.toISOString().split('T')[0];
-      const endTime = endDate.toISOString().split('T')[0];
+      const startTime = toLocalDateString(startDate);
+      const endTime = toLocalDateString(endDate);
 
+      // Store signature: (..., start_time_to, start_time_from).
       getClosestTrips(
         from_cityId,
         to_cityId,
-        '1',
+        seatsParams || '1',
         startTime,
         endTime,
-        '02:00',
         filterGoingTimeTo,
+        filterGoingTimeFrom,
       ).then((data) => {
+        // Only marks days with trips; the trip list decides "not found".
         setClosestTrips(data);
-        setIsFinished(false);
-
-        if (data.length <= 0) {
-          setNotFound(true);
-          setLoading(false);
-        } else {
-          setNotFound(false);
-          setLoading(false);
-        }
       });
     }
   }, [
     dateParams,
     from_cityId,
     to_cityId,
+    seatsParams,
     getClosestTrips,
     filterGoingTimeFrom,
     filterGoingTimeTo,
-    setIsFinished,
   ]);
 
   return (
@@ -301,7 +295,7 @@ export const Trips = ({
             }}
           >
             {getDatesForNextWeek().map((date) => {
-              const dateString = date.toISOString().split('T')[0];
+              const dateString = toLocalDateString(date);
               const isActive = selectedDate === dateString;
               const monthName = formatMonth(date.getMonth());
 

@@ -10,6 +10,7 @@ import { BaseSkeleton } from '@/shared/ui/loading-skeleton';
 import { useLocale, useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import toast from 'react-hot-toast';
 import React from 'react';
 import useTripsStore from '../../../../shared/store/trips/tripsStore';
 import { DateTime } from './date-time';
@@ -69,16 +70,19 @@ export const FillTripInfo = () => {
       data.append('start_time', startTime);
       data.append('end_time', startTime);
       data.append('price', price);
-      data.append('car_id', userCar.id);
+      data.append('car_id', userCar?.id ?? '');
       data.append('instant_booking', instantBooking ? 'true' : 'false');
       data.append('max_passengers', seats);
-      console.log('clicked');
       const response = await createTrip(data);
-      setLoading(false);
-      router.replace(`/`);
       sessionStorage.setItem('trip_id', response.id.toString());
+      router.replace(`/${locale}/trip/source?id=${response.id}&isDriver=true`);
     } catch (error) {
-      console.log(error);
+      // Old task 235: errors were swallowed and the button spun forever.
+      toast.error(
+        (error as { message?: string })?.message || 'Could not create the trip',
+      );
+    } finally {
+      setLoading(false);
     }
   };
 

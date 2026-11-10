@@ -52,12 +52,6 @@ export const TripInfo = () => {
   const getBookReq = useDriverStore((state) => state.getDriverBookReqs);
   const getTripById = useTripsStore((state) => state.getTripById);
   const getDriverTrip = useDriverStore((state) => state.getDriverTripById);
-  const getClientTripHistoryById = useClientTripStore(
-    (state) => state.getClientTripHistoryById,
-  );
-  const getDriverTripHistoryById = useDriverStore(
-    (state) => state.getDriverTripHistoryById,
-  );
 
   const driverPassenger = (phone: string) => {
     localStorage.setItem('currentPassenger', phone);
@@ -119,29 +113,14 @@ export const TripInfo = () => {
     }
   }, [getBookReq, id, requests.length, trip?.is_driver, locale]);
 
+  // Both endpoints return the trip in any status (planned, finished, cancelled).
   React.useEffect(() => {
     if (isDriver === 'true') {
       getDriverTrip(id, locale).then((trip) => setTrip(trip));
-      if (trip?.status === 'completed' || 'cancelled') {
-        getDriverTripHistoryById(id, locale).then((trip) => setTrip(trip));
-      }
     } else if (isDriver === 'false') {
       getTripById(id).then((trip) => setTrip(trip));
-      if (trip?.status === 'completed' || 'cancelled') {
-        getClientTripHistoryById(id).then((trip) => setTrip(trip));
-      }
     }
-  }, [
-    isDriver,
-    getDriverTrip,
-    getTripById,
-    getClientTripHistoryById,
-    getDriverTripHistoryById,
-    client,
-    trip?.status,
-    id,
-    locale,
-  ]);
+  }, [isDriver, getDriverTrip, getTripById, id, locale]);
 
   React.useEffect(() => {
     if (trip?.id) {
@@ -216,7 +195,11 @@ export const TripInfo = () => {
         <DriverBookRequest
           setIsOpen={setIsOpenShow}
           id={userId}
-          tripId={tripId}
+          requestId={tripId}
+          onDone={() => {
+            getDriverTrip(id, locale).then((trip) => setTrip(trip));
+            getBookReq(id, locale).then((requests) => setRequests(requests));
+          }}
         />
       ) : (
         <>
@@ -328,7 +311,7 @@ export const TripInfo = () => {
                 <h3 className="text-[18px] lg:text-[22px] font-semibold mb-1">
                   {t('Requests')}
                 </h3>
-                {requests.length < 0 ? (
+                {requests.length > 0 ? (
                   <>
                     {requests.map((req) => {
                       return (
@@ -348,7 +331,8 @@ export const TripInfo = () => {
                             <div className="flex flex-col gap-2">
                               <h4>{req.user.first_name}</h4>
                               <p className="text-[--gray-150]">
-                                13 august 14:29
+                                {'👤 '.repeat(req.person_count).trim()}
+                                {req.message ? ` · ${req.message}` : ''}
                               </p>
                             </div>
                           </div>
@@ -374,7 +358,7 @@ export const TripInfo = () => {
               </>
             )}
           </div>
-          {isDriver === 'true' && trip?.status === 'full' && (
+          {isDriver === 'true' && (trip?.passengers.length ?? 0) > 0 && (
             <div className="flex w-full flex-col gap-3 mt-5 border-b pb-3">
               <h3 className="text-[18px] lg:text-[22px] font-semibold">
                 {t('Passengers')}
@@ -476,7 +460,11 @@ export const TripInfo = () => {
               </div>
               <Toaster position="bottom-center" />
             </div>
-            {client && trip?.status === 'active' ? (
+            {client &&
+            trip?.status === 'active' &&
+            !['pending', 'accepted'].includes(
+              trip?.my_booking?.status ?? '',
+            ) ? (
               <Button
                 title="Add"
                 className="bg-[--orange-50] !rounded-xl w-full mt-3"
@@ -484,7 +472,13 @@ export const TripInfo = () => {
               />
             ) : null}{' '}
           </div>
-          {isOpenModal && <SendReqModal id={id} setIsOpen={setIsOpenModal} />}
+          {isOpenModal && (
+            <SendReqModal
+              id={id}
+              setIsOpen={setIsOpenModal}
+              onBooked={() => getTripById(id).then((trip) => setTrip(trip))}
+            />
+          )}
           {isOpenMenu && (
             <div className="min-w-[150px]  border z-10 bg-white flex flex-col rounded-xl shadow-lg absolute top-[50px] right-0">
               {client && (
@@ -493,8 +487,8 @@ export const TripInfo = () => {
                     title={t('Cancel trip')}
                     className="w-full  !text-red-500 !self-start "
                     onClick={() => {
-                      setIsOpenCancel((current) => !current),
-                        setIsOpenMenu(false);
+                      (setIsOpenCancel((current) => !current),
+                        setIsOpenMenu(false));
                     }}
                   />
                   {trip?.instant_booking === false && (
