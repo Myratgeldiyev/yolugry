@@ -1,3 +1,4 @@
+import { EmptyState } from '@/shared/ui/empty-state';
 import { TripCard } from '@/app/[locale]/components/trip-card';
 import { IDriverTrips } from '@/services/driver-trip/interfaces';
 import useClientTripStore from '@/shared/store/client-trip/ clientStore';
@@ -64,28 +65,11 @@ export const ActiveTrips = ({ filter }: P) => {
       {loading ? (
         <Loading />
       ) : notFound ? (
-        <div className="w-full flex flex-col gap-5 h-full lg:mt-8 items-center justify-center">
-          <Image
-            src="/my_trips.svg"
-            alt="empty"
-            width={100}
-            height={100}
-            className="w-full sm:w-[70%]"
-          />
-          <h3 className="text-center w-[70%] text-black text-[18px] lg:text-[24px] font-semibold">
-            {ui('emptyActive')}
-          </h3>
-        </div>
+        <EmptyState title={ui('emptyActive')} />
       ) : (
         <>
-          {filter === 'driver' &&
-            driverTrips.map((_, idx) => (
-              <TripCard key={idx} data={driverTrips} />
-            ))}
-          {filter === 'client' &&
-            clientTrips.map((_, idx) => (
-              <TripCard key={idx} data={clientTrips} />
-            ))}
+          {filter === 'driver' && <TripCard data={driverTrips} />}
+          {filter === 'client' && <TripCard data={clientTrips} />}
         </>
       )}
     </div>
