@@ -1,4 +1,5 @@
 'use client';
+import { toLocalDateString } from '@/shared/lib/date';
 import { Button } from '@/app/[locale]/components/button';
 import { Icon } from '@/app/[locale]/components/icon';
 import { useDebounce } from '@/shared/hooks/useDebounce';
@@ -287,7 +288,7 @@ export const MobileSearch = ({ className }: { className: string }) => {
                 <MobDateInput
                   setIsOpen={setIsOpenDate}
                   onDateSelect={(date) =>
-                    setDateVal(date ? date.toISOString().split('T')[0] : '')
+                    setDateVal(date ? toLocalDateString(date) : '')
                   }
                 />
               </div>

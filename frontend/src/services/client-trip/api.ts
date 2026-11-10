@@ -22,42 +22,18 @@ export const getClientTripHistoryById = async (
   const url = `${API_V1}/client-trips/history/${id}`;
   return fetchRequest<ITripResponse>(url, {});
 };
-const isResponseData = (data: unknown): data is IBookReq => {
-  return typeof data === 'object' && data !== null && 'message' in data;
-};
-
+/** Book seats; throws {status, message} with the API's (translated) reason. */
 export const bookTheTrip = async (
   id: string,
   data: FormData,
-  accessToken: string,
-): Promise<{ message: string }> => {
-  const url = `${API_V1}/client-trips/book/${id}`;
-
-  try {
-    const response = await fetch(url, {
-      method: 'POST',
-      body: data,
-      headers: {
-        Authorization: `Bearer ${accessToken}`,
-      },
-    });
-
-    if (response.ok) {
-      const responseData: unknown = await response.json();
-      if (isResponseData(responseData)) {
-        return responseData;
-      } else {
-        return { message: 'Unexpected response format.' };
-      }
-    } else if (response.status === 409) {
-      return { message: 'You already booked that trip' };
-    } else {
-      return { message: 'You already booked that trip' };
-    }
-  } catch (error) {
-    return { message: 'Network or server error.' };
-  }
-};
+  locale = 'en',
+): Promise<{ message: string; status: string }> =>
+  fetchRequest(
+    `${API_V1}/client-trips/book/${id}`,
+    { method: 'POST', body: data },
+    true,
+    locale,
+  );
 export const cancelTrip = async (id: string, data: FormData): Promise<void> => {
   const url = `${API_V1}/client-trips/cancel/${id}`;
   return fetchRequest<void>(url, {

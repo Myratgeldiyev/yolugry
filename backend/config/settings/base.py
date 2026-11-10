@@ -158,6 +158,7 @@ FREE_TRIPS_PER_MONTH = env.int("FREE_TRIPS_PER_MONTH", default=5)
 # Demo accounts (auth/demo) and the token for POST demo/reset.
 DEMO_MODE = env.bool("DEMO_MODE", default=True)
 DEMO_RESET_TOKEN = env("DEMO_RESET_TOKEN", default="")
+DEMO_EMAIL_DOMAIN = "demo.yolugry.local"
 
 # Where emailed links (password reset) point to.
 FRONTEND_URL = env("FRONTEND_URL", default="http://localhost:3000").rstrip("/")

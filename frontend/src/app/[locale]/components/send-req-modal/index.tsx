@@ -1,5 +1,4 @@
 'use client';
-import { getAccessToken } from '@/shared/lib/cookies/token';
 import useClientTripStore from '@/shared/store/client-trip/ clientStore';
 import { useLocale } from 'next-intl';
 import { useRouter } from 'next/navigation';
@@ -11,16 +10,17 @@ import { Icon } from '../icon';
 interface P {
   setIsOpen: (val: boolean) => void;
   id: string;
+  /** Called after a successful booking so the page can reload the trip. */
+  onBooked?: () => void;
 }
 
-export const SendReqModal = ({ setIsOpen, id }: P) => {
+export const SendReqModal = ({ setIsOpen, id, onBooked }: P) => {
   const [isOpenPerson, setIsOpenPerson] = React.useState<boolean>(true);
   const [message, setMessage] = React.useState<string | undefined>(undefined);
 
   const [pasNum, setPasNum] = React.useState<number>(1);
   const [addColor, setAddColor] = React.useState<string>('#f6a643');
   const [minColor, setMinColor] = React.useState<string>('#6f8b90');
-  const accessToken = getAccessToken();
   const router = useRouter();
   const locale = useLocale();
   const bookTheTrip = useClientTripStore((state) => state.bookTheTrip);
@@ -51,27 +51,17 @@ export const SendReqModal = ({ setIsOpen, id }: P) => {
     }
   };
   const bookTrip = async () => {
+    const data = new FormData();
+    data.append('person_count', pasNum.toString());
+    data.append('wait_hour', '24');
     try {
-      const data = new FormData();
-      data.append('person_count', pasNum.toString());
-      data.append('wait_hour', '1');
-
-      if (accessToken) {
-        const response = await bookTheTrip(id, data, accessToken);
-
-        if (response.message === 'You already booked that trip') {
-          router.replace(`/${locale}/user/trips`);
-          toast.error('You already booked that trip');
-        } else if (response.message === 'Unexpected response format.') {
-          toast.error('Unexpected response format.');
-        } else {
-          toast.success('You successfully booked that trip');
-        }
-
-        setIsOpen(false);
-      }
+      const response = await bookTheTrip(id, data, locale);
+      toast.success(response.message);
+      onBooked?.();
     } catch (error) {
-      toast.error('Network or server error.');
+      const message = (error as { message?: string })?.message;
+      toast.error(message || 'Network or server error.');
+    } finally {
       setIsOpen(false);
     }
   };

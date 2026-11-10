@@ -88,6 +88,17 @@ class TestSearch:
     def test_history_requires_login(self, api):
         assert api.get(f"{URL}/search-history").status_code == 401
 
+    def test_status_uses_frontend_vocabulary(self, api):
+        trip = TripFactory(max_passengers=1)
+        assert api.get(f"{URL}/{trip.id}").json()["status"] == "active"
+        BookingFactory(trip=trip, status="accepted")
+        assert api.get(f"{URL}/{trip.id}").json()["status"] == "full"
+        for internal, public in [("in_progress", "continue"), ("finished", "completed"),
+                                 ("canceled", "cancelled")]:  # fmt: skip
+            trip.status = internal
+            trip.save()
+            assert api.get(f"{URL}/{trip.id}").json()["status"] == public
+
     def test_detail_is_public(self, api):
         trip = TripFactory()
         body = api.get(f"{URL}/{trip.id}").json()

@@ -1,4 +1,5 @@
 'use client';
+import { toLocalDateString } from '@/shared/lib/date';
 
 import { DateInput } from '@/app/[locale]/components/date-input';
 import { Icon } from '@/app/[locale]/components/icon';
@@ -73,7 +74,7 @@ export const DateTime = ({ setValue }: P) => {
             className="left-0 shadow-lg mt-6 !border w-full max-w-[355px] lg:max-w-auto md:w-full z-50"
             setIsOpen={setIsOpen}
             onDateSelect={(date) =>
-              setDateVal(date ? date.toISOString().split('T')[0] : '')
+              setDateVal(date ? toLocalDateString(date) : '')
             }
           />
         </div>

@@ -1,4 +1,5 @@
 'use client';
+import { toLocalDateString } from '@/shared/lib/date';
 
 import { Icon } from '@/app/[locale]/components/icon';
 import clsx from 'clsx';
@@ -65,7 +66,7 @@ export const DateTime = ({ setValue, age, setDisabled }: P) => {
             className=" shadow-lg !border w-full max-w-[455px] md:w-[70%] z-50"
             setIsOpen={setIsOpen}
             onDateSelect={(date) =>
-              setDateVal(date ? date.toISOString().split('T')[0] : '')
+              setDateVal(date ? toLocalDateString(date) : '')
             }
           />
         </div>

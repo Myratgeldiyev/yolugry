@@ -8,6 +8,7 @@ everything owned by demo accounts (their trips, bookings, cars) and rebuilds it.
 import random
 from datetime import date, time, timedelta
 
+from django.conf import settings
 from django.db import transaction
 from django.utils import timezone
 
@@ -16,7 +17,7 @@ from apps.cars.models import CarModel, UserCar
 from apps.geo.models import City
 from apps.trips.models import Booking, Trip
 
-DEMO_DOMAIN = "demo.yolugry.local"
+DEMO_DOMAIN = settings.DEMO_EMAIL_DOMAIN
 DRIVER_EMAIL = f"driver@{DEMO_DOMAIN}"
 PASSENGER_EMAIL = f"passenger@{DEMO_DOMAIN}"
 

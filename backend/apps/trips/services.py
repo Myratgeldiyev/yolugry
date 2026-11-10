@@ -29,7 +29,25 @@ TRANSITIONS = {
     Trip.Status.FINISHED: set(),
     Trip.Status.CANCELED: set(),
 }
-STATUS_ALIASES = {"cancelled": Trip.Status.CANCELED}
+# The frontend speaks the original API's vocabulary; the database uses ours.
+PUBLIC_STATUS = {
+    Trip.Status.PLANNED: "active",  # or "full" when no seats are left
+    Trip.Status.IN_PROGRESS: "continue",
+    Trip.Status.FINISHED: "completed",
+    Trip.Status.CANCELED: "cancelled",
+}
+STATUS_ALIASES = {
+    "active": Trip.Status.PLANNED,
+    "continue": Trip.Status.IN_PROGRESS,
+    "completed": Trip.Status.FINISHED,
+    "cancelled": Trip.Status.CANCELED,
+}
+
+
+def public_status(trip: Trip) -> str:
+    if trip.status == Trip.Status.PLANNED and trip.free_seats == 0:
+        return "full"
+    return PUBLIC_STATUS[trip.status]
 
 
 def active_car_for(user) -> UserCar:
@@ -46,6 +64,9 @@ def trips_this_month(user) -> int:
 
 def check_trip_limit(user) -> None:
     limit = settings.FREE_TRIPS_PER_MONTH
+    # Demo accounts are seeded with many trips; visitors must still be able to publish.
+    if user.email.endswith(f"@{settings.DEMO_EMAIL_DOMAIN}"):
+        return
     if not has_premium(user) and trips_this_month(user) >= limit:
         raise PaymentRequired(
             _("Free plan allows %(limit)d trips per month. Upgrade to Premium to publish more.")

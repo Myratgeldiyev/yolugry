@@ -142,6 +142,7 @@ class TripSerializer(serializers.ModelSerializer):
     is_driver = serializers.SerializerMethodField()
     is_client = serializers.SerializerMethodField()
     my_booking = serializers.SerializerMethodField()
+    status = serializers.SerializerMethodField()
 
     class Meta:
         model = Trip
@@ -175,6 +176,11 @@ class TripSerializer(serializers.ModelSerializer):
 
     def get_free_seats(self, trip) -> int:
         return trip.free_seats
+
+    def get_status(self, trip) -> str:
+        from .services import public_status
+
+        return public_status(trip)
 
     def get_is_driver(self, trip) -> bool:
         user = _viewer(self.context)
@@ -276,8 +282,9 @@ class TripWriteSerializer(serializers.ModelSerializer):
 
 
 class StatusSerializer(serializers.Serializer):
+    # Our values or the frontend's (active / continue / completed / cancelled).
     status = serializers.ChoiceField(
-        choices=[*Trip.Status.values, "cancelled"]  # frontend spells it both ways
+        choices=[*Trip.Status.values, "active", "continue", "completed", "cancelled"]
     )
     reason_id = serializers.IntegerField(required=False, allow_null=True)
     cancel_text = serializers.CharField(required=False, allow_blank=True, default="")
