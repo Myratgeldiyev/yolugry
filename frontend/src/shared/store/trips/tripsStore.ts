@@ -28,7 +28,7 @@ interface TripsState {
     start_time_to?: string,
   ) => Promise<ITrips>;
   getAvaregePrice: (from_city: string, to_city: string) => Promise<IAverage>;
-  getTripById: (id: string) => Promise<ITripResponse>;
+  getTripById: (id: string, locale?: string) => Promise<ITripResponse>;
   getSearchHistory: () => Promise<ISearchHistory[]>;
   getPopularRoutes: (locale: string) => Promise<IPopularRoutes[]>;
   getClosesTrips: (
@@ -112,9 +112,9 @@ const useTripsStore = create<TripsState>((set) => ({
     }
   },
 
-  getTripById: async (id: string): Promise<ITripResponse> => {
+  getTripById: async (id: string, locale?: string): Promise<ITripResponse> => {
     try {
-      const response = await getTrip(id);
+      const response = await getTrip(id, locale);
       return response;
     } catch (error) {
       console.log(error);

@@ -26,7 +26,7 @@ export const getClientTripHistoryById = async (
 export const bookTheTrip = async (
   id: string,
   data: FormData,
-  locale = 'en',
+  locale?: string,
 ): Promise<{ message: string; status: string }> =>
   fetchRequest(
     `${API_V1}/client-trips/book/${id}`,
