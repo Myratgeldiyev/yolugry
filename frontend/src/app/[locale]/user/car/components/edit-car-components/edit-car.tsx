@@ -1,3 +1,4 @@
+import { useTranslations } from 'next-intl';
 import { Button } from '@/app/[locale]/components/button';
 import { updateCar } from '@/services/car/api';
 import { IUserCarResponse } from '@/services/user/interfaces';
@@ -16,6 +17,7 @@ interface FormProps {
   seats: string;
 }
 export const EditCar = () => {
+  const ui = useTranslations('UI');
   const [car, setCar] = React.useState<IUserCarResponse>();
 
   const [brand_id, setBrandId] = React.useState<string>('');
@@ -51,7 +53,7 @@ export const EditCar = () => {
       className="flex flex-col w-full h-full"
     >
       <h1 className="text-[22px] lg:text-[36px] font-semibold mb-3">
-        Редактировать Автомобиль
+        {ui('editCar')}
       </h1>
       <div className="flex flex-col gap-3 w-full ">
         <Brand setValue={setBrandId} name={car?.model.brand.name} />
@@ -60,7 +62,8 @@ export const EditCar = () => {
         <CarSeats setVal={setSeats} title={car?.seats} />
         <div className="w-full flex flex-col gap-2">
           <label className="font-semibold text-[16px] pl-3">
-            Гос номер<span className="text-red-500">*</span>
+            {ui('plate')}
+            <span className="text-red-500">*</span>
           </label>
           <input
             {...register('carNumber', {
@@ -70,18 +73,19 @@ export const EditCar = () => {
             maxLength={8}
             minLength={8}
             placeholder={car?.number}
+            aria-label={car?.number}
             onChange={(e) => setCarNumber(e.target.value)}
             className="rounded-2xl uppercase outline-none focus:border-[--brand-100] w-full py-3 border-[#AAAAAA] px-5 text-[18px] font-semibold border"
           />
         </div>
         <Button
-          title="Save changes"
+          title={ui('saveChanges')}
           className="w-full !rounded-xl !bg-[--orange-50] mt-3 lg:text-[18px]"
           onClick={handleSubmit(onSubmit)}
         />
 
         <Button
-          title="Delete account"
+          title={ui('deleteCar')}
           className="w-full !bg-red-600 !rounded-xl   lg:text-[18px] font-medium"
         />
       </div>

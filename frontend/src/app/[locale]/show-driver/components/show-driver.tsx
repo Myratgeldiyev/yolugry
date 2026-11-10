@@ -1,4 +1,5 @@
 'use client';
+import { useStoredValue } from '@/shared/hooks/client-state';
 
 import { Icon } from '@/app/[locale]/components/icon';
 import { IShowUser } from '@/services/user/interfaces';
@@ -9,16 +10,13 @@ import { useSearchParams } from 'next/navigation';
 import React from 'react';
 
 export const ShowDriver = () => {
+  const ui = useTranslations('UI');
   const [driver, setDriver] = React.useState<IShowUser>();
   const getUserProfile = useUserStore((state) => state.getUserProfile);
   const searchParams = useSearchParams();
   const id = searchParams.get('id') || '';
-  const [phone, setPhone] = React.useState<string>('');
+  const phone = useStoredValue('currentPassenger');
   const t = useTranslations('IndexPage');
-  React.useEffect(() => {
-    const storedPhone = localStorage.getItem('currentPassenger') || '';
-    setPhone(storedPhone);
-  }, []);
   React.useEffect(() => {
     getUserProfile(id).then((driver) => setDriver(driver));
   }, [getUserProfile, id]);
@@ -48,17 +46,17 @@ export const ShowDriver = () => {
         <div className="flex flex-col items-center w-[45%]">
           <Icon type="car" color="" className="w-7 h-7" />
           <span className="text-[28px] font-semibold">0</span>
-          <p className="text-[#7C7C7C]">Был водителем</p>
+          <p className="text-[#7C7C7C]">{ui('asDriver')}</p>
         </div>
         <div className="flex flex-col items-center w-[45%]">
           <Icon type="users" color="" className="w-8 h-8" />
           <span className="text-[28px] font-semibold">0</span>
-          <p className="text-[#7C7C7C]">Был пассажиром</p>
+          <p className="text-[#7C7C7C]">{ui('asPassenger')}</p>
         </div>
       </div>
       <div className="w-full mt-5">
         <div className="flex flex-col gap-y-3">
-          <h1 className="text-[26px] font-semibold">Рейтинг</h1>
+          <h1 className="text-[26px] font-semibold">{ui('rating')}</h1>
           <div className="flex gap-x-2 items-center ">
             <Icon type="star-fill" color="#FFBF3C" className="w-6 h-6" />
             <div className="flex text-[22px] gap-1 text-[--gray-150]">
@@ -76,7 +74,7 @@ export const ShowDriver = () => {
               />
             </div>
             <h4 className="text-[22px] w-[50%] font-semibold text-center">
-              Пока никто не оставил отзыв
+              {ui('noReviews')}
             </h4>
           </div>
         </div>

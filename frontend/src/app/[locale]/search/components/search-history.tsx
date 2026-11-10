@@ -4,7 +4,7 @@ import { getAccessToken } from '@/shared/lib/cookies/token';
 import useTripsStore from '@/shared/store/trips/tripsStore';
 import { Container } from '@/shared/ui/container';
 import clsx from 'clsx';
-import { useLocale } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import Link from 'next/link';
 import React from 'react';
 import { Icon } from '../../components/icon';
@@ -14,6 +14,7 @@ interface P {
 }
 
 export const SearchHistory = ({ className }: P) => {
+  const t = useTranslations('IndexPage');
   const accessToken = getAccessToken();
   const [activeId, setActiveId] = React.useState<string | null>(null);
   const [history, setHistory] = React.useState<ISearchHistory[]>([]);
@@ -33,7 +34,7 @@ export const SearchHistory = ({ className }: P) => {
         ) : (
           <>
             <h3 className="lg:text-[30px] text-[20px] font-semibold">
-              Search history
+              {t('SearchHistory')}
             </h3>
             <div className="flex flex-col gap-3 w-full max-h-[180px] overflow-y-scroll">
               {history.map((his) => {

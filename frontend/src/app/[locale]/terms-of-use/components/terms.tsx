@@ -8,16 +8,11 @@ import React from 'react';
 
 export const TermsOfUse = () => {
   const [terms, setTerms] = React.useState<ITerms | null>(null);
-  const [loading, setLoading] = React.useState<boolean>(true);
   const locale = useLocale();
+  const loading = !terms;
   React.useEffect(() => {
     getTerms(locale).then((res) => setTerms(res));
   }, [locale]);
-  React.useEffect(() => {
-    if (terms) {
-      setLoading(false);
-    }
-  }, [terms]);
   if (!terms) {
     return <></>;
   }

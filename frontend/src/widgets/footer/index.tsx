@@ -12,8 +12,13 @@ import React from 'react';
 export const Footer = () => {
   const locale = useLocale();
   const t = useTranslations('IndexPage');
-  const [routes, setRoutes] = React.useState<IPopularRoutes[]>([]);
-  const [isLoadingRoutes, setIsloadingRoutes] = React.useState<boolean>(true);
+  // Routes are kept together with the language they were loaded in.
+  const [loaded, setLoaded] = React.useState<{
+    locale: string;
+    routes: IPopularRoutes[];
+  } | null>(null);
+  const routes = loaded?.routes ?? [];
+  const isLoadingRoutes = loaded?.locale !== locale;
 
   const getRoutes = useTripsStore((state) => state.getPopularRoutes);
   const clearRoutesCache = useTripsStore((state) => state.clearRoutesCache);
@@ -29,19 +34,10 @@ export const Footer = () => {
 
   // for getting popular routes and when locale is changed cache is cleared
   React.useEffect(() => {
-    setIsloadingRoutes(true);
     clearRoutesCache();
-    getRoutes(locale).then((res) => {
-      setRoutes(res);
-      setIsloadingRoutes(false);
-    });
+    getRoutes(locale).then((res) => setLoaded({ locale, routes: res }));
   }, [locale, getRoutes, clearRoutesCache]);
 
-  React.useEffect(() => {
-    if (routes.length > 0) {
-      setIsloadingRoutes(false);
-    }
-  }, [routes.length]);
   return (
     <div className="w-full  justify-center  absolute bottom-0 h-[55%] hidden lg:flex flex-col py-12 bg-white ">
       <Container>
@@ -115,8 +111,10 @@ export const Footer = () => {
             <QRCodes />
           </div>
         </div>
-        <div className="flex flex-col gap-3 w-full items-center justify-center">
-          <span className="text-[18px] font-semibold  ">2024, Yolugry</span>
+        <div className="flex flex-col gap-3 w-full items-center justify-center mt-8 pt-6 border-t">
+          <span className="text-[16px] text-gray-600">
+            © {new Date().getFullYear()} Yolugry
+          </span>
         </div>
       </Container>
     </div>

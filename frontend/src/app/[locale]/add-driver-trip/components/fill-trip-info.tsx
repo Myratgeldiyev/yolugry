@@ -1,4 +1,5 @@
 'use client';
+import { useIsLoggedIn } from '@/shared/hooks/client-state';
 import { Button } from '@/app/[locale]/components/button';
 import { Icon } from '@/app/[locale]/components/icon';
 import { IAverage } from '@/services/trips/interfaces';
@@ -21,10 +22,9 @@ import { StartTime } from './start-time';
 import { ToCity } from './to-city';
 
 export const FillTripInfo = () => {
+  const ui = useTranslations('UI');
   const t = useTranslations('IndexPage');
   const l = useTranslations('CreateTrip');
-  const [disabled, setDisabled] = React.useState<boolean>(true);
-  const [layout, setLayout] = React.useState<boolean>(true);
   const [loading, setLoading] = React.useState<boolean>(false);
   const [priceLoading, setPriceLoading] = React.useState<boolean>(false);
   const [instantBooking, setInstantBooking] = React.useState<boolean>(false);
@@ -41,24 +41,21 @@ export const FillTripInfo = () => {
   const [isAvarege, setIsAvarege] = React.useState<boolean>(true);
   const [userCar, setUserCar] = React.useState<IUserCarResponse>();
   const [isCarAvailable, setIscarAvailble] = React.useState<boolean>(false);
-  const [isRegistered, setIsRegistered] = React.useState<boolean>(false);
+  const isRegistered = useIsLoggedIn();
   const accessToken = getAccessToken();
   const getUserCar = useUserStore((state) => state.getUserCars);
   const router = useRouter();
   const getAvaregePrice = useTripsStore((state) => state.getAvaregePrice);
 
   const locale = useLocale();
-  React.useEffect(() => {
-    if (accessToken) {
-      setIsRegistered(true);
-    }
-  }, [accessToken]);
 
   React.useEffect(() => {
     if (!fromCity || !toCity) return;
     getAvaregePrice(fromCity, toCity).then((res) => setAvarege(res));
   }, [fromCity, toCity, getAvaregePrice]);
   const createTrip = useDriverStore((state) => state.createTrip);
+
+  const disabled = !(fromCity && toCity && date && startTime && price && seats);
 
   const handleTripCreation = async () => {
     try {
@@ -75,11 +72,11 @@ export const FillTripInfo = () => {
       data.append('max_passengers', seats);
       const response = await createTrip(data);
       sessionStorage.setItem('trip_id', response.id.toString());
-      router.replace(`/${locale}/trip/source?id=${response.id}&isDriver=true`);
+      router.replace(`/${locale}/trip/${response.id}?isDriver=true`);
     } catch (error) {
       // Old task 235: errors were swallowed and the button spun forever.
       toast.error(
-        (error as { message?: string })?.message || 'Could not create the trip',
+        (error as { message?: string })?.message || ui('tripCreateError'),
       );
     } finally {
       setLoading(false);
@@ -89,18 +86,6 @@ export const FillTripInfo = () => {
   const handleBack = () => {
     router.back();
   };
-
-  React.useEffect(() => {
-    setLayout(false);
-  }, [layout]);
-
-  React.useEffect(() => {
-    if (fromCity && toCity && date && startTime && price && seats) {
-      setDisabled(false);
-    } else {
-      setDisabled(true);
-    }
-  }, [fromCity, toCity, date, startTime, price, carId, instantBooking, seats]);
 
   React.useEffect(() => {
     if (price) {
@@ -171,7 +156,9 @@ export const FillTripInfo = () => {
               <StartTime setValue={setStartTime} />
             </div>
             <div className="flex flex-col items-start w-full gap-1">
-              <h2 className="text-[16px] font-semibold">Cykdayjy</h2>
+              <h2 className="text-[16px] font-semibold">
+                {ui('averagePrice')}
+              </h2>
               {avarege && avarege.average_value ? (
                 <p className="">
                   {l('In the direction of your choice')} {fromCityName} -{' '}
@@ -237,7 +224,7 @@ export const FillTripInfo = () => {
           </h1>
           <Link href="/register" className="w-full">
             <Button
-              title="Login"
+              title={t('Login')}
               className="!bg-[--black-100] h-[55px] text-[22px] font-semibold  w-full"
             />
           </Link>

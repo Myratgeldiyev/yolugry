@@ -1,4 +1,5 @@
 'use client';
+import { useIsLoggedIn } from '@/shared/hooks/client-state';
 import { Button } from '@/app/[locale]/components/button';
 import { Icon } from '@/app/[locale]/components/icon';
 import { IDriverRequest } from '@/services/driver-trip/interfaces';
@@ -33,7 +34,8 @@ interface IWebSocket {
 }
 
 export const Notifications = () => {
-  const [isRegistered, setIsRegistered] = React.useState<boolean>(false);
+  const ui = useTranslations('UI');
+  const isRegistered = useIsLoggedIn();
   const [notification, setNotification] = React.useState<INotifications[]>([]);
   const [requests, setRequests] = React.useState<IDriverRequest[]>([]);
   const [notfound, setNotFound] = React.useState<boolean>(false);
@@ -53,44 +55,33 @@ export const Notifications = () => {
   const handleAccept = (req: string) => {
     try {
       acceptReq(req, id);
-      toast.success('Request is accepted');
+      toast.success(ui('requestAccepted'));
       router.refresh();
     } catch {
-      toast.error('Something went wrong');
+      toast.error(ui('somethingWrong'));
     }
   };
   const handleDecline = (req: string) => {
     try {
       declineReq(req, id);
-      toast.success('Request is accepted');
+      toast.success(ui('requestDeclined'));
       router.refresh();
     } catch {
-      toast.error('Something went wrong');
+      toast.error(ui('somethingWrong'));
     }
   };
-  React.useEffect(() => {
-    if (typeof window !== 'undefined') {
-      const registered = localStorage.getItem('isRegistered') || '';
-      if (registered === 'true') {
-        setIsRegistered(true);
-      } else if (registered === 'false') {
-        setIsRegistered(false);
-      } else {
-        setIsRegistered(false);
-      }
-    }
-  }, []);
 
   React.useEffect(() => {
-    getBookReq(id, locale).then((requests) => setRequests(requests));
-    if (requests.length === 0) {
-      setNotFound(true);
-    }
-  }, [getBookReq, id, requests.length, locale]);
+    if (!id) return; // no trip selected
+    getBookReq(id, locale).then((requests) => {
+      setRequests(requests);
+      setNotFound(requests.length === 0);
+    });
+  }, [getBookReq, id, locale]);
 
   React.useEffect(() => {
     getNotifications().then((res) => {
-      setNotification(res), console.log(res);
+      (setNotification(res), console.log(res));
       setLoading(false);
     });
   }, []);
@@ -99,7 +90,7 @@ export const Notifications = () => {
     <Suspense>
       <div className="flex flex-col lg:bg-white p-2 lg:p-8 rounded-3xl overflow-y-scroll lg:shadow-lg h-[calc(100vh-30vh)] w-full gap-5">
         <h1 className="text-[26px] lg:text-[36px] font-semibold">
-          Уведомления
+          {ui('notifications')}
         </h1>
 
         <div className="flex flex-col w-full gap-3 ">

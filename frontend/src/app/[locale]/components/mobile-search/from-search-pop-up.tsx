@@ -1,7 +1,7 @@
 import { Icon } from '@/app/[locale]/components/icon';
 import { ICity } from '@/services/cities/interfaces';
 import useCitiesStore from '@/shared/store/cities/cititesStore';
-import { useLocale } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import React, { useState } from 'react';
 import toast from 'react-hot-toast';
 
@@ -20,19 +20,18 @@ export const FromSearchModal = ({
   setCityValue,
   toCityValue,
 }: P) => {
+  const ui = useTranslations('UI');
   const [cities, setCities] = useState<ICity[]>([]);
   const searchCities = useCitiesStore((state) => state.searchCities);
   const [notFound, setNotFound] = useState<boolean>(false);
   const locale = useLocale();
 
   React.useEffect(() => {
-    searchCities(params, locale).then((city) => setCities(city));
-    if (cities.length === 0) {
-      setNotFound(true);
-    } else {
-      setNotFound(false);
-    }
-  }, [params, cities.length, searchCities, locale]);
+    searchCities(params, locale).then((city) => {
+      setCities(city);
+      setNotFound(city.length === 0);
+    });
+  }, [params, searchCities, locale]);
 
   const handleSaveChanges = (e: string, id: string) => {
     if (toCityValue !== id) {
@@ -40,13 +39,13 @@ export const FromSearchModal = ({
       setCityValue(id);
       setModalOpen(false);
     } else {
-      toast.error('You can not select the same city');
+      toast.error(ui('sameCity'));
     }
   };
   return (
     <div className="w-full h-full overflow-y-scroll  gap-y-1 bg-white transition-all duration-300 ">
       {notFound ? (
-        <p className="px-4 py-3 text-[--gray-150]">Your trip is not founded</p>
+        <p className="px-4 py-3 text-[--gray-150]">{ui('noMatchingCities')}</p>
       ) : (
         <>
           {cities.map((city, idx) => {

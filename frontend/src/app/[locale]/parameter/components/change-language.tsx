@@ -32,9 +32,6 @@ interface L {
 }
 
 const LanguageModal = ({ setIsOpen }: L) => {
-  const [tk, setTk] = React.useState<boolean>(false);
-  const [ru, setRu] = React.useState<boolean>(false);
-  const [en, setEn] = React.useState<boolean>(false);
   const [isPending, startTransition] = useTransition();
   const pathname = usePathname();
   const router = useRouter();
@@ -50,16 +47,10 @@ const LanguageModal = ({ setIsOpen }: L) => {
     setIsOpen(false);
   };
   const locale = useLocale();
+  const tk = locale === 'tk';
+  const ru = locale === 'ru';
+  const en = locale === 'en';
 
-  React.useEffect(() => {
-    if (locale === 'tk') {
-      setTk(true);
-    } else if (locale === 'en') {
-      setEn(true);
-    } else if (locale === 'ru') {
-      setRu(true);
-    }
-  }, [locale]);
   return (
     <div className="fixed transition-all duration-200 ease-in-out z-20  bg-black/25 bg-opacity-25  inset-0 left-0  w-full z-30 items-end justify-end  flex flex-col h-screen">
       <div className="bg-white rounded-tl-3xl gap-5 flex flex-col rounded-tr-3xl px-7 py-9 w-full h-[200px] ">
@@ -67,7 +58,7 @@ const LanguageModal = ({ setIsOpen }: L) => {
           className="flex items-center w-full gap-3 cursor-pointer justify-between"
           onClick={() => onSelectChange('tk')}
         >
-          <p className="text-[18px] font-semibold">Turkmen</p>
+          <p className="text-[18px] font-semibold">Türkmençe</p>
           <Icon
             type={tk === true ? 'lang-circle' : 'circles'}
             color="#f6a643"
@@ -78,7 +69,7 @@ const LanguageModal = ({ setIsOpen }: L) => {
           className="flex items-center w-full gap-3 cursor-pointer justify-between"
           onClick={() => onSelectChange('ru')}
         >
-          <p className="text-[18px] font-semibold">Russian</p>
+          <p className="text-[18px] font-semibold">Русский</p>
           <Icon
             type={ru === true ? 'lang-circle' : 'circles'}
             color="#f6a643"

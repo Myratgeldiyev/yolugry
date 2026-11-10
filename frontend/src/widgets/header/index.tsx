@@ -8,13 +8,8 @@ import { NavItems } from './nav-items';
 
 export const Header = () => {
   const t = useTranslations('IndexPage');
-  const [hide, setHide] = React.useState<boolean>(false);
   const pathname = usePathname();
-  React.useEffect(() => {
-    if (pathname.includes('/register')) {
-      setHide(true);
-    } else setHide(false);
-  }, [pathname, setHide]);
+  const hide = pathname.includes('/register');
   return (
     !hide && (
       <div className="w-full z-20 bg-[#f7f7f7] fixed hidden border-t lg:border-none md:top-0 md:bg-[--orange-50] h-[70px] md:h-[80px] py-2 md:flex md:!flex-row flex-col items-center">

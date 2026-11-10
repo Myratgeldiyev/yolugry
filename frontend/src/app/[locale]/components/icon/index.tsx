@@ -204,7 +204,7 @@ export const Icon: FC<P> = ({ type, color = '#054751', className }) => {
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
         >
-          <g clip-path="url(#clip0_23_117)">
+          <g clipPath="url(#clip0_23_117)">
             <path
               d="M5 9V11H11.11V16H13V18C13 18.53 12.79 19.04 12.41 19.41C12.04 19.79 11.53 20 11 20H2C1.47 20 0.96 19.79 0.58 19.41C0.2 19.03 0 18.53 0 18V2C0 1.47 0.21 0.96 0.58 0.59C0.95 0.22 1.47 0 2 0H11C11.53 0 12.04 0.21 12.41 0.59C12.79 0.96 13 1.47 13 2V4H11.11V9H5Z"
               fill="#F6A643"
@@ -249,16 +249,16 @@ export const Icon: FC<P> = ({ type, color = '#054751', className }) => {
           <path
             d="M11.962 17.986H18.772C19.0372 18.0008 19.3018 17.9475 19.5405 17.8311C19.7793 17.7147 19.9842 17.5391 20.1358 17.321C20.2874 17.1029 20.3806 16.8496 20.4066 16.5853C20.4325 16.321 20.3903 16.0544 20.284 15.811C19.924 14.723 18.489 13.418 18.489 12.134C18.489 9.28397 18.489 8.53397 17.085 6.85797C16.6307 6.31851 16.0673 5.88127 15.432 5.57497L14.649 5.19497C14.5176 5.11567 14.4043 5.00976 14.3163 4.88403C14.2283 4.75831 14.1675 4.61557 14.138 4.46497C14.0597 3.95738 13.7913 3.49856 13.3873 3.18156C12.9832 2.86457 12.4736 2.71313 11.962 2.75797C11.4596 2.72781 10.964 2.88599 10.572 3.20163C10.18 3.51728 9.91971 3.96772 9.842 4.46497C9.80675 4.62076 9.73769 4.7669 9.63971 4.89305C9.54173 5.0192 9.41722 5.12227 9.275 5.19497L8.492 5.57497C7.85704 5.88139 7.29405 6.31862 6.84 6.85797C5.437 8.53397 5.437 9.28397 5.437 12.134C5.437 13.418 4.067 14.592 3.707 15.745C3.49 16.442 3.37 17.986 5.187 17.986H11.962Z"
             stroke="#161616"
-            stroke-width="1.5"
-            stroke-linecap="round"
-            stroke-linejoin="round"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
           />
           <path
             d="M15.225 17.986C15.2336 18.4168 15.155 18.845 14.9941 19.2447C14.8331 19.6445 14.5931 20.0076 14.2884 20.3123C13.9837 20.6171 13.6205 20.8571 13.2208 21.018C12.821 21.179 12.3929 21.2575 11.962 21.249C11.531 21.2581 11.1027 21.1799 10.7027 21.0192C10.3028 20.8584 9.93947 20.6184 9.63471 20.3135C9.32995 20.0087 9.09003 19.6453 8.9294 19.2453C8.76876 18.8453 8.69073 18.4169 8.7 17.986"
             stroke="#161616"
-            stroke-width="1.5"
-            stroke-linecap="round"
-            stroke-linejoin="round"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
           />
         </svg>
       )}
@@ -289,16 +289,16 @@ export const Icon: FC<P> = ({ type, color = '#054751', className }) => {
           <path
             d="M9 12C10.6569 12 12 10.6569 12 9C12 7.34315 10.6569 6 9 6C7.34315 6 6 7.34315 6 9C6 10.6569 7.34315 12 9 12Z"
             stroke="#161616"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
           />
           <path
             d="M9 1C6.87827 1 4.84344 1.84285 3.34315 3.34315C1.84285 4.84344 1 6.87827 1 9C1 10.892 1.402 12.13 2.5 13.5L9 21L15.5 13.5C16.598 12.13 17 10.892 17 9C17 6.87827 16.1571 4.84344 14.6569 3.34315C13.1566 1.84285 11.1217 1 9 1Z"
             stroke="#161616"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
           />
         </svg>
       )}
@@ -356,7 +356,7 @@ export const Icon: FC<P> = ({ type, color = '#054751', className }) => {
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
         >
-          <g clip-path="url(#clip0_23_45)">
+          <g clipPath="url(#clip0_23_45)">
             <path
               d="M11.75 20.5H0.75C0.34 20.5 0 20.16 0 19.75V18.75C0 14.48 3.48 11 7.75 11H11.75C12.57 11 13.38 11.13 14.15 11.38C14.45 11.48 14.66 11.76 14.67 12.07C14.67 12.39 14.49 12.67 14.19 12.79C12.55 13.43 11.49 14.99 11.49 16.75C11.49 17.68 11.78 18.56 12.34 19.3C12.51 19.53 12.54 19.83 12.41 20.09C12.28 20.34 12.02 20.51 11.74 20.51L11.75 20.5ZM1.5 19H10.46C10.16 18.29 10 17.54 10 16.75C10 15.09 10.7 13.57 11.87 12.5C11.83 12.5 11.79 12.5 11.75 12.5H7.75C4.3 12.5 1.5 15.3 1.5 18.75V19ZM9.75 10.5C6.86 10.5 4.5 8.15 4.5 5.25C4.5 2.35 6.86 0 9.75 0C12.64 0 15 2.35 15 5.25C15 8.15 12.64 10.5 9.75 10.5ZM9.75 1.5C7.68 1.5 6 3.18 6 5.25C6 7.32 7.68 9 9.75 9C11.82 9 13.5 7.32 13.5 5.25C13.5 3.18 11.82 1.5 9.75 1.5Z"
               fill="#161616"
@@ -382,7 +382,7 @@ export const Icon: FC<P> = ({ type, color = '#054751', className }) => {
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
         >
-          <g clip-path="url(#clip0_23_45)">
+          <g clipPath="url(#clip0_23_45)">
             <path
               d="M11.75 20.5H0.75C0.34 20.5 0 20.16 0 19.75V18.75C0 14.48 3.48 11 7.75 11H11.75C12.57 11 13.38 11.13 14.15 11.38C14.45 11.48 14.66 11.76 14.67 12.07C14.67 12.39 14.49 12.67 14.19 12.79C12.55 13.43 11.49 14.99 11.49 16.75C11.49 17.68 11.78 18.56 12.34 19.3C12.51 19.53 12.54 19.83 12.41 20.09C12.28 20.34 12.02 20.51 11.74 20.51L11.75 20.5ZM1.5 19H10.46C10.16 18.29 10 17.54 10 16.75C10 15.09 10.7 13.57 11.87 12.5C11.83 12.5 11.79 12.5 11.75 12.5H7.75C4.3 12.5 1.5 15.3 1.5 18.75V19ZM9.75 10.5C6.86 10.5 4.5 8.15 4.5 5.25C4.5 2.35 6.86 0 9.75 0C12.64 0 15 2.35 15 5.25C15 8.15 12.64 10.5 9.75 10.5ZM9.75 1.5C7.68 1.5 6 3.18 6 5.25C6 7.32 7.68 9 9.75 9C11.82 9 13.5 7.32 13.5 5.25C13.5 3.18 11.82 1.5 9.75 1.5Z"
               fill="#161616"
@@ -468,7 +468,7 @@ export const Icon: FC<P> = ({ type, color = '#054751', className }) => {
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
         >
-          <g clip-path="url(#clip0_1248_6971)">
+          <g clipPath="url(#clip0_1248_6971)">
             <rect x="2" y="2" width="16" height="16" rx="8" fill="#E2E4E9" />
             <g filter="url(#filter0_d_1248_6971)">
               <rect
@@ -489,9 +489,9 @@ export const Icon: FC<P> = ({ type, color = '#054751', className }) => {
               width="17"
               height="17"
               filterUnits="userSpaceOnUse"
-              color-interpolation-filters="sRGB"
+              colorInterpolationFilters="sRGB"
             >
-              <feFlood flood-opacity="0" result="BackgroundImageFix" />
+              <feFlood floodOpacity="0" result="BackgroundImageFix" />
               <feColorMatrix
                 in="SourceAlpha"
                 type="matrix"
@@ -565,9 +565,9 @@ export const Icon: FC<P> = ({ type, color = '#054751', className }) => {
               width="16"
               height="18"
               filterUnits="userSpaceOnUse"
-              color-interpolation-filters="sRGB"
+              colorInterpolationFilters="sRGB"
             >
-              <feFlood flood-opacity="0" result="BackgroundImageFix" />
+              <feFlood floodOpacity="0" result="BackgroundImageFix" />
               <feBlend
                 mode="normal"
                 in="SourceGraphic"
@@ -605,9 +605,9 @@ export const Icon: FC<P> = ({ type, color = '#054751', className }) => {
               width="12"
               height="14"
               filterUnits="userSpaceOnUse"
-              color-interpolation-filters="sRGB"
+              colorInterpolationFilters="sRGB"
             >
-              <feFlood flood-opacity="0" result="BackgroundImageFix" />
+              <feFlood floodOpacity="0" result="BackgroundImageFix" />
               <feColorMatrix
                 in="SourceAlpha"
                 type="matrix"
@@ -728,33 +728,33 @@ export const Icon: FC<P> = ({ type, color = '#054751', className }) => {
           xmlns="http://www.w3.org/2000/svg"
           className={className}
         >
-          <g clip-path="url(#clip0_1077_5068)">
+          <g clipPath="url(#clip0_1077_5068)">
             <rect width="21.3333" height="16" rx="2" fill="#485CC2" />
             <path
               d="M12.6667 0L12.6667 16L8.66669 16L8.66669 -1.74846e-07L12.6667 0Z"
               fill="#F9F9F9"
             />
             <path
-              fill-rule="evenodd"
-              clip-rule="evenodd"
+              fillRule="evenodd"
+              clipRule="evenodd"
               d="M22.3333 1.33268L1 17.3327L-1 14.666L20.3333 -1.33398L22.3333 1.33268Z"
               fill="#F9F9F9"
             />
             <path
-              fill-rule="evenodd"
-              clip-rule="evenodd"
+              fillRule="evenodd"
+              clipRule="evenodd"
               d="M-1 1.33268L20.3333 17.3327L22.3333 14.666L1 -1.33398L-1 1.33268Z"
               fill="#F9F9F9"
             />
             <path
-              fill-rule="evenodd"
-              clip-rule="evenodd"
+              fillRule="evenodd"
+              clipRule="evenodd"
               d="M20.3687 16.4009L-0.297924 1.06756L0.297923 0.264467L20.9646 15.5978L20.3687 16.4009Z"
               fill="#D74B4B"
             />
             <path
-              fill-rule="evenodd"
-              clip-rule="evenodd"
+              fillRule="evenodd"
+              clipRule="evenodd"
               d="M0.964589 16.4009L21.6313 1.06756L21.0354 0.264467L0.368741 15.5978L0.964589 16.4009Z"
               fill="#D74B4B"
             />
@@ -784,7 +784,7 @@ export const Icon: FC<P> = ({ type, color = '#054751', className }) => {
           xmlns="http://www.w3.org/2000/svg"
           className={className}
         >
-          <g clip-path="url(#clip0_1077_5065)">
+          <g clipPath="url(#clip0_1077_5065)">
             <rect width="21.3333" height="16" rx="2" fill="#485CC2" />
             <rect y="10.666" width="21.3333" height="5.33333" fill="#D74B4B" />
             <rect width="21.3333" height="5.33333" fill="#F9F9F9" />
@@ -892,14 +892,14 @@ export const Icon: FC<P> = ({ type, color = '#054751', className }) => {
             fill="#F8D74C"
           />
           <path
-            fill-rule="evenodd"
-            clip-rule="evenodd"
+            fillRule="evenodd"
+            clipRule="evenodd"
             d="M3.69506 5.83154C3.6619 5.83154 3.62998 5.84435 3.60573 5.86737L3.12995 6.31916C3.12245 6.32628 3.11597 6.33406 3.1105 6.34234H2.34313C2.29972 6.34234 2.26454 6.37816 2.26454 6.42235C2.26454 6.46653 2.29972 6.50235 2.34313 6.50235H3.11896C3.12234 6.50644 3.126 6.51037 3.12995 6.51412L3.60573 6.96591C3.62998 6.98893 3.6619 7.00173 3.69506 7.00173H4.2542C4.28736 7.00173 4.31928 6.98893 4.34353 6.96591L4.81932 6.51412C4.82326 6.51037 4.82692 6.50644 4.83031 6.50235H5.6814C5.72481 6.50235 5.75999 6.46653 5.75999 6.42235C5.75999 6.37816 5.72481 6.34234 5.6814 6.34234H4.83877C4.83329 6.33406 4.82681 6.32628 4.81932 6.31916L4.34353 5.86737C4.31928 5.84435 4.28736 5.83154 4.2542 5.83154H3.69506Z"
             fill="#D74B4B"
           />
           <path
-            fill-rule="evenodd"
-            clip-rule="evenodd"
+            fillRule="evenodd"
+            clipRule="evenodd"
             d="M3.97361 8.67564L4.30272 8.95487H5.35946V9.14982H5.65099V9.34046H5.93846V9.98164H5.65099V10.1721H5.35946V10.3671H4.354L3.97574 10.669L3.61989 10.3671H2.59177V10.1721H2.30021V9.98164H2V9.34046H2.30021V9.14982H2.59177V8.95487H3.62378L3.97361 8.67564Z"
             fill="#377649"
           />
@@ -972,8 +972,8 @@ export const Icon: FC<P> = ({ type, color = '#054751', className }) => {
             fill="#F9F9F9"
           />
           <path
-            fill-rule="evenodd"
-            clip-rule="evenodd"
+            fillRule="evenodd"
+            clipRule="evenodd"
             d="M3.09546 12.1978L2.18475 12.7721V13.8797L3.09546 14.454H4.95824L5.75892 13.886V12.7658L4.95824 12.1978H3.09546ZM5.01375 12.0179H3.04515L2.00798 12.6719V13.9799L3.04515 14.6339H5.01375L5.93568 13.9799V12.6719L5.01375 12.0179Z"
             fill="#377649"
           />
@@ -986,8 +986,8 @@ export const Icon: FC<P> = ({ type, color = '#054751', className }) => {
             fill="#E77D42"
           />
           <path
-            fill-rule="evenodd"
-            clip-rule="evenodd"
+            fillRule="evenodd"
+            clipRule="evenodd"
             d="M3.09546 12.1978L2.18475 12.7721V13.8797L3.09546 14.454H4.95824L5.75892 13.886V12.7658L4.95824 12.1978H3.09546ZM5.01375 12.0179H3.04515L2.00798 12.6719V13.9799L3.04515 14.6339H5.01375L5.93568 13.9799V12.6719L5.01375 12.0179Z"
             fill="#377649"
           />
@@ -1126,8 +1126,8 @@ export const Icon: FC<P> = ({ type, color = '#054751', className }) => {
               y2="61"
               gradientUnits="userSpaceOnUse"
             >
-              <stop offset="0.187925" stop-color="#FE9C93" />
-              <stop offset="1" stop-color="#E54545" />
+              <stop offset="0.187925" stopColor="#FE9C93" />
+              <stop offset="1" stopColor="#E54545" />
             </linearGradient>
           </defs>
         </svg>
@@ -1201,7 +1201,7 @@ export const Icon: FC<P> = ({ type, color = '#054751', className }) => {
             height="113.886"
             rx="56.9432"
             stroke="url(#paint1_linear_486_6211)"
-            stroke-width="1.20455"
+            strokeWidth="1.20455"
           />
           <g filter="url(#filter0_d_486_6211)">
             <rect
@@ -1219,7 +1219,7 @@ export const Icon: FC<P> = ({ type, color = '#054751', className }) => {
               height="75.3409"
               rx="37.6705"
               stroke="#E2E4E9"
-              stroke-width="1.20455"
+              strokeWidth="1.20455"
             />
             <path
               d="M54.2293 39.2694C51.5776 38.4336 48.6949 39.5962 47.4268 42.0129L45.9023 44.9184C45.7212 45.2636 45.4329 45.5443 45.0783 45.7207L42.0944 47.2051C39.6123 48.4398 38.4183 51.2466 39.2767 53.8285L40.3087 56.9326C40.4313 57.3014 40.4313 57.6985 40.3087 58.0673L39.2767 61.1714C38.4183 63.7534 39.6123 66.5601 42.0944 67.7949L45.0783 69.2791C45.4329 69.4556 45.7212 69.7364 45.9023 70.0816L47.4268 72.9871C48.6949 75.4038 51.5776 76.5664 54.2293 75.7306L57.4172 74.7257C57.796 74.6063 58.2039 74.6063 58.5827 74.7257L61.7706 75.7306C64.4224 76.5664 67.305 75.4038 68.5731 72.9871L70.0975 70.0816C70.2787 69.7364 70.5671 69.4556 70.9216 69.2791L73.9056 67.7949C76.3877 66.5601 77.5817 63.7534 76.7233 61.1714L75.6912 58.0673C75.5686 57.6985 75.5686 57.3014 75.6912 56.9326L76.7233 53.8285C77.5817 51.2466 76.3877 48.4398 73.9056 47.2051L70.9216 45.7207C70.5671 45.5443 70.2787 45.2636 70.0975 44.9184L68.5731 42.0129C67.305 39.5962 64.4224 38.4336 61.7706 39.2694L58.5827 40.2742C58.2039 40.3936 57.796 40.3936 57.4172 40.2742L54.2293 39.2694ZM48.0856 57.0528L50.7613 54.4475L56.1125 59.658L66.8151 49.2372L69.4907 51.8424L56.1125 64.8684L48.0856 57.0528Z"
@@ -1234,9 +1234,9 @@ export const Icon: FC<P> = ({ type, color = '#054751', className }) => {
               width="85.0908"
               height="84.5469"
               filterUnits="userSpaceOnUse"
-              color-interpolation-filters="sRGB"
+              colorInterpolationFilters="sRGB"
             >
-              <feFlood flood-opacity="0" result="BackgroundImageFix" />
+              <feFlood floodOpacity="0" result="BackgroundImageFix" />
               <feColorMatrix
                 in="SourceAlpha"
                 type="matrix"
@@ -1269,9 +1269,9 @@ export const Icon: FC<P> = ({ type, color = '#054751', className }) => {
               y2="115.091"
               gradientUnits="userSpaceOnUse"
             >
-              <stop stop-color="#E4E5E7" stop-opacity="0.48" />
-              <stop offset="1" stop-color="#F7F8F8" stop-opacity="0" />
-              <stop offset="1" stop-color="#E4E5E7" stop-opacity="0" />
+              <stop stopColor="#E4E5E7" stopOpacity="0.48" />
+              <stop offset="1" stopColor="#F7F8F8" stopOpacity="0" />
+              <stop offset="1" stopColor="#E4E5E7" stopOpacity="0" />
             </linearGradient>
             <linearGradient
               id="paint1_linear_486_6211"
@@ -1281,8 +1281,8 @@ export const Icon: FC<P> = ({ type, color = '#054751', className }) => {
               y2="115.091"
               gradientUnits="userSpaceOnUse"
             >
-              <stop stop-color="#E4E5E7" />
-              <stop offset="0.765625" stop-color="#E4E5E7" stop-opacity="0" />
+              <stop stopColor="#E4E5E7" />
+              <stop offset="0.765625" stopColor="#E4E5E7" stopOpacity="0" />
             </linearGradient>
           </defs>
         </svg>
@@ -1311,7 +1311,7 @@ export const Icon: FC<P> = ({ type, color = '#054751', className }) => {
             height="113.886"
             rx="56.9432"
             stroke="url(#paint1_linear_486_6143)"
-            stroke-width="1.20455"
+            strokeWidth="1.20455"
           />
           <g filter="url(#filter0_d_486_6143)">
             <rect
@@ -1329,7 +1329,7 @@ export const Icon: FC<P> = ({ type, color = '#054751', className }) => {
               height="75.3409"
               rx="37.6705"
               stroke="#E2E4E9"
-              stroke-width="1.20455"
+              strokeWidth="1.20455"
             />
             <path
               d="M54.2293 39.2694C51.5776 38.4336 48.6949 39.5962 47.4268 42.0129L45.9023 44.9184C45.7212 45.2636 45.4329 45.5443 45.0783 45.7207L42.0944 47.2051C39.6123 48.4398 38.4183 51.2466 39.2767 53.8285L40.3087 56.9326C40.4313 57.3014 40.4313 57.6985 40.3087 58.0673L39.2767 61.1714C38.4183 63.7534 39.6123 66.5601 42.0944 67.7949L45.0783 69.2791C45.4329 69.4556 45.7212 69.7364 45.9023 70.0816L47.4268 72.9871C48.6949 75.4038 51.5776 76.5664 54.2293 75.7306L57.4172 74.7257C57.796 74.6063 58.2039 74.6063 58.5827 74.7257L61.7706 75.7306C64.4224 76.5664 67.305 75.4038 68.5731 72.9871L70.0975 70.0816C70.2787 69.7364 70.5671 69.4556 70.9216 69.2791L73.9056 67.7949C76.3877 66.5601 77.5817 63.7534 76.7233 61.1714L75.6912 58.0673C75.5686 57.6985 75.5686 57.3014 75.6912 56.9326L76.7233 53.8285C77.5817 51.2466 76.3877 48.4398 73.9056 47.2051L70.9216 45.7207C70.5671 45.5443 70.2787 45.2636 70.0975 44.9184L68.5731 42.0129C67.305 39.5962 64.4224 38.4336 61.7706 39.2694L58.5827 40.2742C58.2039 40.3936 57.796 40.3936 57.4172 40.2742L54.2293 39.2694ZM48.0856 57.0528L50.7613 54.4475L56.1125 59.658L66.8151 49.2372L69.4907 51.8424L56.1125 64.8684L48.0856 57.0528Z"
@@ -1344,9 +1344,9 @@ export const Icon: FC<P> = ({ type, color = '#054751', className }) => {
               width="85.0908"
               height="84.5469"
               filterUnits="userSpaceOnUse"
-              color-interpolation-filters="sRGB"
+              colorInterpolationFilters="sRGB"
             >
-              <feFlood flood-opacity="0" result="BackgroundImageFix" />
+              <feFlood floodOpacity="0" result="BackgroundImageFix" />
               <feColorMatrix
                 in="SourceAlpha"
                 type="matrix"
@@ -1379,9 +1379,9 @@ export const Icon: FC<P> = ({ type, color = '#054751', className }) => {
               y2="115.091"
               gradientUnits="userSpaceOnUse"
             >
-              <stop stop-color="#E4E5E7" stop-opacity="0.48" />
-              <stop offset="1" stop-color="#F7F8F8" stop-opacity="0" />
-              <stop offset="1" stop-color="#E4E5E7" stop-opacity="0" />
+              <stop stopColor="#E4E5E7" stopOpacity="0.48" />
+              <stop offset="1" stopColor="#F7F8F8" stopOpacity="0" />
+              <stop offset="1" stopColor="#E4E5E7" stopOpacity="0" />
             </linearGradient>
             <linearGradient
               id="paint1_linear_486_6143"
@@ -1391,8 +1391,8 @@ export const Icon: FC<P> = ({ type, color = '#054751', className }) => {
               y2="115.091"
               gradientUnits="userSpaceOnUse"
             >
-              <stop stop-color="#E4E5E7" />
-              <stop offset="0.765625" stop-color="#E4E5E7" stop-opacity="0" />
+              <stop stopColor="#E4E5E7" />
+              <stop offset="0.765625" stopColor="#E4E5E7" stopOpacity="0" />
             </linearGradient>
           </defs>
         </svg>
@@ -1421,7 +1421,7 @@ export const Icon: FC<P> = ({ type, color = '#054751', className }) => {
             height="113.886"
             rx="56.9432"
             stroke="url(#paint1_linear_486_6117)"
-            stroke-width="1.20455"
+            strokeWidth="1.20455"
           />
           <g filter="url(#filter0_d_486_6117)">
             <rect
@@ -1439,7 +1439,7 @@ export const Icon: FC<P> = ({ type, color = '#054751', className }) => {
               height="75.3409"
               rx="37.6705"
               stroke="#E2E4E9"
-              stroke-width="1.20455"
+              strokeWidth="1.20455"
             />
             <path
               d="M54.2293 39.2694C51.5776 38.4336 48.6949 39.5962 47.4268 42.0129L45.9023 44.9184C45.7212 45.2636 45.4329 45.5443 45.0783 45.7207L42.0944 47.2051C39.6123 48.4398 38.4183 51.2466 39.2767 53.8285L40.3087 56.9326C40.4313 57.3014 40.4313 57.6985 40.3087 58.0673L39.2767 61.1714C38.4183 63.7534 39.6123 66.5601 42.0944 67.7949L45.0783 69.2791C45.4329 69.4556 45.7212 69.7364 45.9023 70.0816L47.4268 72.9871C48.6949 75.4038 51.5776 76.5664 54.2293 75.7306L57.4172 74.7257C57.796 74.6063 58.2039 74.6063 58.5827 74.7257L61.7706 75.7306C64.4224 76.5664 67.305 75.4038 68.5731 72.9871L70.0975 70.0816C70.2787 69.7364 70.5671 69.4556 70.9216 69.2791L73.9056 67.7949C76.3877 66.5601 77.5817 63.7534 76.7233 61.1714L75.6912 58.0673C75.5686 57.6985 75.5686 57.3014 75.6912 56.9326L76.7233 53.8285C77.5817 51.2466 76.3877 48.4398 73.9056 47.2051L70.9216 45.7207C70.5671 45.5443 70.2787 45.2636 70.0975 44.9184L68.5731 42.0129C67.305 39.5962 64.4224 38.4336 61.7706 39.2694L58.5827 40.2742C58.2039 40.3936 57.796 40.3936 57.4172 40.2742L54.2293 39.2694ZM48.0856 57.0528L50.7613 54.4475L56.1125 59.658L66.8151 49.2372L69.4907 51.8424L56.1125 64.8684L48.0856 57.0528Z"
@@ -1454,9 +1454,9 @@ export const Icon: FC<P> = ({ type, color = '#054751', className }) => {
               width="85.0908"
               height="84.5469"
               filterUnits="userSpaceOnUse"
-              color-interpolation-filters="sRGB"
+              colorInterpolationFilters="sRGB"
             >
-              <feFlood flood-opacity="0" result="BackgroundImageFix" />
+              <feFlood floodOpacity="0" result="BackgroundImageFix" />
               <feColorMatrix
                 in="SourceAlpha"
                 type="matrix"
@@ -1489,9 +1489,9 @@ export const Icon: FC<P> = ({ type, color = '#054751', className }) => {
               y2="115.091"
               gradientUnits="userSpaceOnUse"
             >
-              <stop stop-color="#E4E5E7" stop-opacity="0.48" />
-              <stop offset="1" stop-color="#F7F8F8" stop-opacity="0" />
-              <stop offset="1" stop-color="#E4E5E7" stop-opacity="0" />
+              <stop stopColor="#E4E5E7" stopOpacity="0.48" />
+              <stop offset="1" stopColor="#F7F8F8" stopOpacity="0" />
+              <stop offset="1" stopColor="#E4E5E7" stopOpacity="0" />
             </linearGradient>
             <linearGradient
               id="paint1_linear_486_6117"
@@ -1501,8 +1501,8 @@ export const Icon: FC<P> = ({ type, color = '#054751', className }) => {
               y2="115.091"
               gradientUnits="userSpaceOnUse"
             >
-              <stop stop-color="#E4E5E7" />
-              <stop offset="0.765625" stop-color="#E4E5E7" stop-opacity="0" />
+              <stop stopColor="#E4E5E7" />
+              <stop offset="0.765625" stopColor="#E4E5E7" stopOpacity="0" />
             </linearGradient>
           </defs>
         </svg>
@@ -1624,13 +1624,13 @@ export const Icon: FC<P> = ({ type, color = '#054751', className }) => {
         >
           <rect x="3.75" y="35" width="2.5" height="2.5" fill="#F6A643" />
           <rect x="1.25" y="38.75" width="7.5" height="1.25" fill="#F6A643" />
-          <circle cx="5" cy="5" r="3.75" stroke="#F6A643" stroke-width="2.5" />
+          <circle cx="5" cy="5" r="3.75" stroke="#F6A643" strokeWidth="2.5" />
           <circle
             cx="5"
             cy="31.25"
             r="3.75"
             stroke="#F6A643"
-            stroke-width="2.5"
+            strokeWidth="2.5"
           />
           <line
             x1="5"
@@ -1638,8 +1638,8 @@ export const Icon: FC<P> = ({ type, color = '#054751', className }) => {
             x2="5"
             y2="27.5"
             stroke="#F6A643"
-            stroke-width="2.5"
-            stroke-dasharray="2.5 0"
+            strokeWidth="2.5"
+            strokeDasharray="2.5 0"
           />
         </svg>
       )}
@@ -1654,16 +1654,16 @@ export const Icon: FC<P> = ({ type, color = '#054751', className }) => {
         >
           <rect x="4.5" y="42" width="3" height="3" fill={color} />
           <rect x="1.5" y="46.5" width="9" height="1.5" fill={color} />
-          <circle cx="6" cy="6" r="4.75" stroke={color} stroke-width="2.5" />
-          <circle cx="6" cy="37.5" r="4.75" stroke={color} stroke-width="2.5" />
+          <circle cx="6" cy="6" r="4.75" stroke={color} strokeWidth="2.5" />
+          <circle cx="6" cy="37.5" r="4.75" stroke={color} strokeWidth="2.5" />
           <line
             x1="5.75"
             y1="10.5"
             x2="5.75"
             y2="33"
             stroke={color}
-            stroke-width="2.5"
-            stroke-dasharray="2.5 0"
+            strokeWidth="2.5"
+            strokeDasharray="2.5 0"
           />
         </svg>
       )}
@@ -1802,16 +1802,16 @@ export const Icon: FC<P> = ({ type, color = '#054751', className }) => {
           <path
             d="M18.2219 17C19.6169 18.988 20.2839 20.047 19.8869 20.9C19.8469 20.9853 19.8002 21.0677 19.7469 21.147C19.1719 22 17.6869 22 14.7169 22H9.28287C6.31287 22 4.82887 22 4.25387 21.147C4.20141 21.0681 4.15463 20.9855 4.11387 20.9C3.71687 20.048 4.38387 18.988 5.77887 17M14.4999 9C14.4999 9.66304 14.2365 10.2989 13.7676 10.7678C13.2988 11.2366 12.6629 11.5 11.9999 11.5C11.3368 11.5 10.7009 11.2366 10.2321 10.7678C9.76326 10.2989 9.49987 9.66304 9.49987 9C9.49987 8.33696 9.76326 7.70107 10.2321 7.23223C10.7009 6.76339 11.3368 6.5 11.9999 6.5C12.6629 6.5 13.2988 6.76339 13.7676 7.23223C14.2365 7.70107 14.4999 8.33696 14.4999 9Z"
             stroke={color}
-            stroke-width="1.5"
-            stroke-linecap="round"
-            stroke-linejoin="round"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
           />
           <path
             d="M13.257 17.494C12.9192 17.819 12.4687 18.0005 12 18.0005C11.5313 18.0005 11.0808 17.819 10.743 17.494C7.65399 14.501 3.51499 11.158 5.53299 6.304C6.62599 3.679 9.24599 2 12 2C14.754 2 17.375 3.68 18.467 6.304C20.483 11.151 16.354 14.511 13.257 17.494Z"
             stroke={color}
-            stroke-width="1.5"
-            stroke-linecap="round"
-            stroke-linejoin="round"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
           />
         </svg>
       )}
@@ -2325,7 +2325,7 @@ export const Icon: FC<P> = ({ type, color = '#054751', className }) => {
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
         >
-          <g clip-path="url(#clip0_30_1849)">
+          <g clipPath="url(#clip0_30_1849)">
             <path
               d="M17.6129 15.5161C19.0653 13.5342 19.7159 11.0769 19.4343 8.63587C19.1528 6.19486 17.96 3.95016 16.0945 2.35085C14.2291 0.751532 11.8285 -0.0844439 9.37314 0.0101658C6.91777 0.104776 4.58866 1.12299 2.85178 2.86111C1.11491 4.59923 0.0983577 6.92907 0.00550496 9.3845C-0.0873478 11.8399 0.750346 14.2399 2.35099 16.1042C3.95164 17.9685 6.1972 19.1598 8.63841 19.4395C11.0796 19.7193 13.5365 19.067 15.5174 17.6131H15.5159C15.5609 17.6731 15.6089 17.7302 15.6629 17.7857L21.4379 23.5606C21.7191 23.8421 22.1007 24.0003 22.4986 24.0005C22.8965 24.0006 23.2782 23.8427 23.5596 23.5614C23.8411 23.2801 23.9993 22.8986 23.9994 22.5007C23.9996 22.1028 23.8416 21.7211 23.5604 21.4397L17.7854 15.6646C17.7318 15.6104 17.6741 15.5617 17.6129 15.5161ZM17.9999 9.75015C17.9999 10.8336 17.7865 11.9064 17.3719 12.9073C16.9573 13.9082 16.3496 14.8177 15.5835 15.5838C14.8174 16.3499 13.908 16.9576 12.907 17.3722C11.9061 17.7868 10.8333 18.0002 9.74988 18.0002C8.66648 18.0002 7.59368 17.7868 6.59274 17.3722C5.59181 16.9576 4.68233 16.3499 3.91625 15.5838C3.15017 14.8177 2.54248 13.9082 2.12788 12.9073C1.71327 11.9064 1.49988 10.8336 1.49988 9.75015C1.49988 7.56211 2.36908 5.4637 3.91625 3.91652C5.46343 2.36935 7.56185 1.50015 9.74988 1.50015C11.9379 1.50015 14.0363 2.36935 15.5835 3.91652C17.1307 5.4637 17.9999 7.56211 17.9999 9.75015Z"
               fill={color}
@@ -2372,44 +2372,44 @@ export const Icon: FC<P> = ({ type, color = '#054751', className }) => {
           xmlns="http://www.w3.org/2000/svg"
         >
           <path
-            fill-rule="evenodd"
-            clip-rule="evenodd"
+            fillRule="evenodd"
+            clipRule="evenodd"
             d="M54.8892 9.5C58.1121 12.1449 61.2809 14.8632 64.3951 17.655C59.5045 21.9438 54.6135 26.2328 49.7229 30.5217C46.6231 27.8033 43.5234 25.085 40.4236 22.3667C45.3291 18.1256 50.1507 13.8367 54.8892 9.5Z"
             fill="#8C8C8C"
           />
           <path
-            fill-rule="evenodd"
-            clip-rule="evenodd"
+            fillRule="evenodd"
+            clipRule="evenodd"
             d="M22.6746 17.5C23.3166 18.5414 23.6223 19.7571 23.5917 21.1471C24.5089 20.2353 25.426 19.3236 26.3432 18.4118C27.3716 18.1364 28.3499 18.258 29.2781 18.7765C33.9862 23.457 38.6944 28.1375 43.4024 32.8179C43.8797 33.498 44.0022 34.2274 43.7692 35.0062C42.9886 36.1478 42.0714 37.1811 41.0178 38.1063C41.3846 38.471 41.7515 38.8357 42.1184 39.2004C44.7047 38.2858 47.395 37.6172 50.1894 37.1945C54.0491 37.3579 57.4122 38.6951 60.2781 41.2063C60.5228 41.4495 60.5228 41.6926 60.2781 41.9358C57.5879 44.6102 54.8973 47.285 52.2071 49.9594C51.9624 50.3242 51.9624 50.6889 52.2071 51.0536C53.5623 52.2152 53.9901 53.6131 53.4911 55.2478C51.896 55.49 50.5511 55.0038 49.4556 53.7889C49.0888 53.5457 48.7219 53.5457 48.355 53.7889C45.6648 56.4634 42.9742 59.1382 40.284 61.8126C39.9359 62.0376 39.6303 61.9771 39.3669 61.6303C36.0856 57.8 34.985 53.4235 36.0651 48.5006C36.7284 46.5848 37.4621 44.7612 38.2663 43.0299C37.8994 42.6652 37.5326 42.3005 37.1657 41.9358C36.235 42.9832 35.1956 43.895 34.0473 44.6711C33.2943 44.7896 32.5606 44.6678 31.8462 44.3064C26.8827 39.4938 22.0523 34.5702 17.355 29.5355C17.1104 28.8061 17.1104 28.0767 17.355 27.3472C18.2722 26.4355 19.1893 25.5237 20.1065 24.6119C18.8658 24.5476 17.6429 24.3652 16.4379 24.0648C18.5247 21.8691 20.6036 19.6808 22.6746 17.5Z"
             fill="#8C8C8C"
           />
           <path
-            fill-rule="evenodd"
-            clip-rule="evenodd"
+            fillRule="evenodd"
+            clipRule="evenodd"
             d="M20.8402 36.8296C23.7012 39.4911 26.5138 42.2264 29.2781 45.0356C24.9369 49.3513 20.5957 53.6673 16.2544 57.9829C13.503 55.2476 10.7515 52.5122 8 49.7769C12.3542 45.509 16.6343 41.1934 20.8402 36.8296Z"
             fill="#8C8C8C"
           />
           <path
-            fill-rule="evenodd"
-            clip-rule="evenodd"
+            fillRule="evenodd"
+            clipRule="evenodd"
             d="M56.4261 51.4185C57.1598 51.4185 57.8935 51.4185 58.6272 51.4185C58.2604 56.8892 55.3255 59.8069 49.8225 60.1716C49.8225 59.4421 49.8225 58.7127 49.8225 57.9833C54.1027 57.8618 56.3039 55.6736 56.4261 51.4185Z"
             fill="#8C8C8C"
           />
           <path
-            fill-rule="evenodd"
-            clip-rule="evenodd"
+            fillRule="evenodd"
+            clipRule="evenodd"
             d="M64.1302 51.4185C64.8639 51.4185 65.5977 51.4185 66.3314 51.4185C65.353 61.3872 59.85 66.8579 49.8225 67.8305C49.8225 67.1011 49.8225 66.3717 49.8225 65.6423C58.6254 64.9147 63.3946 60.1734 64.1302 51.4185Z"
             fill="#8C8C8C"
           />
           <path
-            fill-rule="evenodd"
-            clip-rule="evenodd"
+            fillRule="evenodd"
+            clipRule="evenodd"
             d="M67.7988 51.4185C68.5326 51.4185 69.2663 51.4185 70 51.4185C69.2274 62.0962 63.6023 68.7215 53.1243 71.2953C52.0303 71.4769 50.9297 71.5378 49.8225 71.4777C49.8225 70.7482 49.8225 70.0188 49.8225 69.2894C57.9735 68.975 63.6599 65.0846 66.8817 57.6186C67.5751 55.609 67.8807 53.5425 67.7988 51.4185Z"
             fill="#8C8C8C"
           />
           <path
-            fill-rule="evenodd"
-            clip-rule="evenodd"
+            fillRule="evenodd"
+            clipRule="evenodd"
             d="M60.4615 51.4185C61.0731 51.4185 61.6843 51.4185 62.2959 51.4185C61.6861 58.8338 57.6506 63.0885 50.1894 64.1834C49.835 63.4919 49.7128 62.7625 49.8225 61.9951C56.181 61.2661 59.7274 57.7408 60.4615 51.4185Z"
             fill="#8C8C8C"
           />

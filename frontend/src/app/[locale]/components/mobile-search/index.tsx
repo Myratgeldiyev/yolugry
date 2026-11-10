@@ -1,5 +1,6 @@
 'use client';
-import { toLocalDateString } from '@/shared/lib/date';
+import { useDateLabel } from '@/shared/hooks/date-label';
+import { parseLocalDate, toLocalDateString } from '@/shared/lib/date';
 import { Button } from '@/app/[locale]/components/button';
 import { Icon } from '@/app/[locale]/components/icon';
 import { useDebounce } from '@/shared/hooks/useDebounce';
@@ -23,6 +24,8 @@ export const MobileSearch = ({ className }: { className: string }) => {
   const [isOpenDate, setIsOpenDate] = useState<boolean>(false);
   const h = useTranslations('Header');
   const t = useTranslations('IndexPage');
+  const ui = useTranslations('UI');
+  const dateLabel = useDateLabel();
   const [dateVal, setDateVal] = useState<string>('');
   const debounceFromVal = useDebounce(fromVal, 300);
   const debounceWhereVal = useDebounce(whereVal, 300);
@@ -34,7 +37,6 @@ export const MobileSearch = ({ className }: { className: string }) => {
   const [cityModal, setCityModal] = useState<boolean>(false);
   const [destinationModal, setDestinationModal] = useState<boolean>(false);
   const [isOpenPassenger, setIsOpenPassenger] = useState<boolean>(false);
-  const [formattedDateVal, setFormattedDateVal] = useState<string>('');
   const dateRef = useRef<HTMLDivElement>(null);
   const locale = useLocale();
   const [pasNum, setPasNum] = useState<number>(1);
@@ -106,33 +108,19 @@ export const MobileSearch = ({ className }: { className: string }) => {
   const handleOpenWhereModal = () => {
     setIsOpenWhere((current) => !current);
   };
-  const formatDate = (dateString: string): string => {
-    const date = new Date(dateString);
-    const options: Intl.DateTimeFormatOptions = {
-      weekday: 'long',
-      day: '2-digit',
-      month: 'short',
-    };
-    return new Intl.DateTimeFormat('en-GB', options).format(date);
-  };
-  React.useEffect(() => {
-    if (dateVal) {
-      setFormattedDateVal(formatDate(dateVal));
-    }
-  }, [dateVal]);
-  React.useEffect(() => {
-    if (fromParams && toParams && dateParams && seatsParams) {
-      setFromVal(fromParams);
-      setWhereVal(toParams);
-      setDateVal(dateParams);
-      setPasNum(Number(seatsParams));
-    } else {
-      setFromVal('');
-      setWhereVal('');
-      setDateVal('');
-      setPasNum(1);
-    }
-  }, [fromParams, toParams, dateParams, seatsParams]);
+  const formattedDateVal = dateVal ? dateLabel(dateVal) : '';
+
+  // Copy the search URL into the form whenever it changes.
+  const paramsKey = [fromParams, toParams, dateParams, seatsParams].join('|');
+  const [syncedParams, setSyncedParams] = useState<string | null>(null);
+  if (syncedParams !== paramsKey) {
+    setSyncedParams(paramsKey);
+    const complete = !!(fromParams && toParams && dateParams && seatsParams);
+    setFromVal(complete ? fromParams : '');
+    setWhereVal(complete ? toParams : '');
+    setDateVal(complete ? dateParams : '');
+    setPasNum(complete ? Number(seatsParams) : 1);
+  }
   React.useEffect(() => {
     if (isOpenPassenger) {
       document.addEventListener('click', handleClickOutside);
@@ -145,7 +133,7 @@ export const MobileSearch = ({ className }: { className: string }) => {
   }, [isOpenPassenger]);
 
   return (
-    <Suspense fallback={<div>Loading...</div>}>
+    <Suspense fallback={<div>{ui('loading')}</div>}>
       <Container>
         <div
           className={clsx('flex flex-col w-full  xlg:hidden my-5 ', className)}
@@ -159,7 +147,7 @@ export const MobileSearch = ({ className }: { className: string }) => {
                   <Icon
                     type="circle-fill"
                     color="#000"
-                    className="w-[17px] mr-2 h-[17px]"
+                    className="w-5 h-5 mr-2 shrink-0"
                   />
                 }
                 onClick={handleOpenFromModal}
@@ -183,6 +171,7 @@ export const MobileSearch = ({ className }: { className: string }) => {
                       <p className="text-[18px]">{t('From')}</p>
                       <button
                         className="h-full flex self-end"
+                        aria-label={t('From')}
                         onClick={handleOpenFromModal}
                       >
                         <Icon
@@ -199,6 +188,7 @@ export const MobileSearch = ({ className }: { className: string }) => {
                         value={fromVal}
                         ref={cityRef}
                         placeholder={t('From')}
+                        aria-label={t('From')}
                         className="px-1 py-3 placeholder:text-[#6f8b90] text-[--black-100] outline-none xlg:border-r w-full bg-transparent focus:rounded-xl pr-2"
                         onChange={(e) => handleFromValue(e)}
                       />
@@ -224,7 +214,7 @@ export const MobileSearch = ({ className }: { className: string }) => {
                 <Icon
                   type="circle-fill"
                   color="#000"
-                  className="w-[17px] mr-2 h-[17px]"
+                  className="w-5 h-5 mr-2 shrink-0"
                 />
               }
               onClick={handleOpenWhereModal}
@@ -242,6 +232,7 @@ export const MobileSearch = ({ className }: { className: string }) => {
                       <p className="text-[18px]">{t('Where')}</p>
                       <button
                         className="h-full flex self-end"
+                        aria-label={t('Where')}
                         onClick={handleOpenWhereModal}
                       >
                         <Icon
@@ -257,6 +248,7 @@ export const MobileSearch = ({ className }: { className: string }) => {
                         value={whereVal}
                         ref={destinationRef}
                         placeholder={t('Where')}
+                        aria-label={t('Where')}
                         className="px-1 py-3 placeholder:!text-gray-400 !text-gray-400 outline-none w-full bg-transparent focus:rounded-xl pr-2"
                         onChange={(e) => handleWhereValue(e)}
                       />

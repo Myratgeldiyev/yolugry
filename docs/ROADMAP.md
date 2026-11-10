@@ -27,24 +27,27 @@ Details: [sprints/sprint-01.md](sprints/sprint-01.md)
 - [ ] Deploy: Neon + Render + Vercel (config + [DEPLOY.md](DEPLOY.md) done; accounts pending)
 
 ## Sprint 2 — Trips & booking
-- [ ] Trip model + driver-trips CRUD + status changes
-- [ ] Search endpoint: filters, ordering, pagination, Premium boost
-- [ ] Availability, average price, search history, popular routes
-- [ ] Booking requests: request / accept / decline / withdraw / cancel
-- [ ] Free-plan monthly trip limit
-- [ ] Cancel reasons
-- [ ] `seed_demo` command + demo login buttons + nightly reset
-- [ ] Fix known bug: cannot add driver trip (old task 235)
-- [ ] Block trip creation without a car (old task 219)
+Details: [sprints/sprint-02.md](sprints/sprint-02.md)
+- [x] Trip model + driver-trips CRUD + status changes
+- [x] Search endpoint: filters, ordering, pagination (Premium boost is wired in Sprint 6)
+- [x] Availability, average price, search history, popular routes
+- [x] Booking requests: request / accept / decline / withdraw / cancel
+- [x] Free-plan monthly trip limit
+- [x] Cancel reasons
+- [x] `seed_demo` command + demo login buttons + nightly reset
+- [x] Fix known bug: cannot add driver trip (old task 235)
+- [x] Block trip creation without a car (old task 219)
 
 ## Sprint 3 — UI audit & responsive fixes
-- [ ] Audit every page at 375 / 768 / 1440 px → `docs/BUGS.md`, one issue per bug
-- [ ] Design tokens (colors, spacing, type scale) in Tailwind config
-- [ ] Shared components: Button, Input, Modal, Card, EmptyState
-- [ ] Fix responsive bugs (header, search, trip cards, forms, modals)
-- [ ] Date input locale bug (old task 223), search icon sizes (227), search sticky background (232)
-- [ ] Missing / wrong translations in tk and ru
-- [ ] Accessibility pass (labels, focus, contrast)
+Details: [sprints/sprint-03.md](sprints/sprint-03.md) · findings: [BUGS.md](BUGS.md)
+- [x] Audit every page at 375 / 768 / 1440 px → `docs/BUGS.md` (fixed in the sprint; leftovers are issues in later milestones)
+- [x] Design tokens (colors, type scale, radii, shadow) in Tailwind config → [DESIGN.md](DESIGN.md)
+- [x] Shared components: Button, TextField, Modal, Card, EmptyState
+- [x] Fix responsive bugs (header, search, trip cards, forms, modals)
+- [x] Date input locale bug (old task 223), search icon sizes (227), search sticky background (232)
+- [x] Missing / wrong translations in tk and ru, with an `i18n:check` step in CI
+- [x] Accessibility pass (labels, focus, accessible names; contrast is tracked in #46)
+- [x] React `set-state-in-effect` lint rule back on (#12)
 
 ## Sprint 4 — Reviews & notifications
 - [ ] Comments & ratings after finished trips

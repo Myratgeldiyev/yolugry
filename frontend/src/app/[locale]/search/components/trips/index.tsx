@@ -36,7 +36,7 @@ export const Trips = ({
   const [trips, setTrips] = React.useState<ITrips>();
   const [closestTrips, setClosestTrips] = React.useState<IClosesTrip[]>([]);
   const [notFound, setNotFound] = React.useState<boolean>(false);
-  const [loading, setLoading] = React.useState<boolean>(true);
+  const [loadedKey, setLoadedKey] = React.useState<string | null>(null);
   const [selectedDate, setSelectedDate] = React.useState<string>('');
   const [scrollPosition, setScrollPosition] = React.useState<number>(0);
   const [maxScrollWidth, setMaxScrollWidth] = React.useState<number>(0);
@@ -52,10 +52,18 @@ export const Trips = ({
   const dateParams = searchParams?.get('db') || '';
   const seatsParams = searchParams?.get('seats') || '';
   const t = useTranslations('Filter');
+  const ui = useTranslations('UI');
   const [isOpenSort, setIsOpenSort] = React.useState<boolean>(true);
   const [windowWidth, setWindowWidth] = React.useState<number>(
     typeof window !== 'undefined' ? window.innerWidth : 0,
   );
+  // Close the filter panel when the window becomes narrow.
+  const isNarrow = windowWidth > 0 && windowWidth < 1056;
+  const [wasNarrow, setWasNarrow] = React.useState(false);
+  if (isNarrow !== wasNarrow) {
+    setWasNarrow(isNarrow);
+    if (isNarrow) setIsOpenSort(false);
+  }
 
   // for language
   const l = useTranslations('SearchMonths');
@@ -150,21 +158,30 @@ export const Trips = ({
     };
   }, [windowWidth]);
 
-  React.useEffect(() => {
-    if (typeof window !== 'undefined') {
-      if (windowWidth < 1056) {
-        setIsOpenSort(false);
-      }
-    }
-  }, [windowWidth]);
-
-  React.useEffect(() => {
+  // Follow the date in the URL (the date strip updates it too).
+  const [syncedDateParam, setSyncedDateParam] = React.useState<string | null>(
+    null,
+  );
+  if (syncedDateParam !== dateParams) {
+    setSyncedDateParam(dateParams);
     setSelectedDate(dateParams);
-  }, [dateParams]);
+  }
+
+  const tripsKey = [
+    from_cityId,
+    to_cityId,
+    selectedDate || dateParams,
+    seatsParams,
+    limit,
+    page,
+    filterValue,
+    filterGoingTimeFrom,
+    filterGoingTimeTo,
+  ].join('|');
+  const loading = loadedKey !== tripsKey;
 
   // for get the trips
   React.useEffect(() => {
-    setLoading(true);
     const dateToUse = selectedDate || dateParams;
 
     getTrips(
@@ -183,16 +200,16 @@ export const Trips = ({
 
       if (data.results.length <= 0) {
         setNotFound(true);
-        setLoading(false);
       } else {
         setNotFound(false);
-        setLoading(false);
       }
+      setLoadedKey(tripsKey);
     });
   }, [
     getTrips,
     dateParams,
     selectedDate,
+    tripsKey,
     from_cityId,
     to_cityId,
     seatsParams,
@@ -277,6 +294,7 @@ export const Trips = ({
         <div className="relative w-full flex items-center justify-center mt-5">
           <button
             className="absolute left-0  rounded-full"
+            aria-label={ui('previous')}
             onClick={() => handleScroll('left')}
           >
             <Icon
@@ -321,6 +339,7 @@ export const Trips = ({
           </div>
           <button
             className="absolute top-0 right-0  rounded-full"
+            aria-label={ui('next')}
             onClick={() => handleScroll('right')}
           >
             <Icon type="arrow-right" color="#000" className="w-8 h-8" />

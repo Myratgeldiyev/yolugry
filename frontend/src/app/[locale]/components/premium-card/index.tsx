@@ -44,16 +44,19 @@ export const PremiumCard = () => {
   };
 
   React.useEffect(() => {
-    getUserSub().then((res) => {
-      setSub(res);
-      if (res?.is_active === false) {
-        setIsLoading(false);
-        setFound(true);
-      } else if (res?.is_active === true) {
-        setIsLoading(false);
-        setFound(false);
-      }
-    });
+    getUserSub()
+      .then((res) => {
+        setSub(res);
+        if (res?.is_active === false) {
+          setIsLoading(false);
+          setFound(true);
+        } else if (res?.is_active === true) {
+          setIsLoading(false);
+          setFound(false);
+        }
+      })
+      // No subscription (or the request failed): keep the "get premium" card.
+      .catch(() => setIsLoading(false));
   }, [getUserSub]);
 
   const start = sub?.start_date ? new Date(sub.start_date) : null;

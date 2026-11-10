@@ -1,16 +1,18 @@
 import { Container } from '@/shared/ui/container';
 import { Sidebar } from '@/widgets/sidebar';
+import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { Premium } from './components/premium';
 import { Icon } from '@/app/[locale]/components/icon';
 
 export default function PremiumPage() {
+  const ui = useTranslations('UI');
   return (
     <Container>
       <div className=" w-full flex gap-x-5 mb-5  lg:mt-20  pt-5 lg:pt-10">
         <Sidebar />
         <div className="w-full absolute justify-between top-0 bg-white left-0 py-3 px-5 flex items-center lg:hidden ">
-          <Link href="/" className=" ">
+          <Link href="/" className=" " aria-label={ui('back')}>
             <Icon
               type="narrow-right"
               color="#000"

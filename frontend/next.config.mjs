@@ -4,6 +4,8 @@ const withNextIntl = createNextIntlPlugin();
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Don't generate frontend/AGENTS.md on `next dev`.
+  agentRules: false,
   // Pin the project root to frontend/ so Next ignores lockfiles further up.
   outputFileTracingRoot: import.meta.dirname,
   turbopack: { root: import.meta.dirname },

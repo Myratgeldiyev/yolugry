@@ -1,3 +1,4 @@
+import { useTranslations } from 'next-intl';
 import React from 'react';
 interface P {
   setVal: (val: string) => void;
@@ -19,6 +20,7 @@ interface P {
 }
 
 export const CarSeats = ({ setVal, title }: P) => {
+  const t = useTranslations('CarCreate');
   const [isOpen, setIsOpen] = React.useState<boolean>(false);
   const [value, setValue] = React.useState<number>();
   const handleClickOutside = (e: MouseEvent) => {
@@ -43,7 +45,8 @@ export const CarSeats = ({ setVal, title }: P) => {
   return (
     <div className="w-full flex flex-col gap-2">
       <label className="font-semibold text-[16px] pl-3">
-        Seats<span className="text-red-500">*</span>
+        {t('Seats')}
+        <span className="text-red-500">*</span>
       </label>
       <button
         className="rounded-2xl text-start outline-none py-3 h-[55px] focus:border-[--brand-100] placeholder:text-black w-full py-3 border-[#AAAAAA] px-5 text-[18px] font-semibold border"
@@ -59,9 +62,9 @@ export const CarSeats = ({ setVal, title }: P) => {
                 key={year.id}
                 className="cursor-pointer hover:bg-[--gray-50] px-2 text-[22px]"
                 onClick={() => {
-                  setValue(year.seat),
+                  (setValue(year.seat),
                     setIsOpen(false),
-                    setVal(year.seat.toString());
+                    setVal(year.seat.toString()));
                 }}
               >
                 {year.seat}

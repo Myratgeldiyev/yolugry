@@ -15,16 +15,13 @@ interface P {
 export const TripCard: FC<P> = ({ data, status }) => {
   const locale = useLocale();
   const t = useTranslations('IndexPage');
+  const ui = useTranslations('UI');
   return (
     <>
       {data?.map((result) => {
         return (
           <Link
-            href={
-              result.is_driver
-                ? `/${locale}/trip/source?id=${result.id}&isDriver=true`
-                : `/${locale}/trip/source?id=${result.id}&isDriver=false`
-            }
+            href={`/${locale}/trip/${result.id}?isDriver=${!!result.is_driver}`}
             className={clsx(
               'w-full min-h-[180px] justify-center flex flex-col px-4 xl:px-7 py-4 bg-white transtion-all duration-100 rounded-2xl border mt-5 cursor-pointer hover:border-[--black-100] ',
               {
@@ -104,7 +101,7 @@ export const TripCard: FC<P> = ({ data, status }) => {
               </div>
               <div className="flex items-center gap-1 ">
                 <span className="text-[--gray-150] font-semibold">
-                  Free seats:
+                  {ui('freeSeats')}:
                 </span>
                 <p
                   className={clsx('text-black font-semibold', {

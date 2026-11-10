@@ -23,9 +23,12 @@ export const searchTrips = async (
   const url = `${API_V1}/trips?ordering=${ordering}&page=${page}&page_size=${limit}&from_city=${from_city}&to_city=${to_city}&date=${date}&person_count=${person_count}&start_time_from=${start_time_from}&start_time_to=${start_time_to}`;
   return fetchRequest<ITrips>(url, {});
 };
-export const getTrip = async (id: string): Promise<ITripResponse> => {
+export const getTrip = async (
+  id: string,
+  locale?: string,
+): Promise<ITripResponse> => {
   const url = `${API_V1}/trips/${id}`;
-  return fetchRequest<ITripResponse>(url, {});
+  return fetchRequest<ITripResponse>(url, {}, false, locale);
 };
 export const getClosesTrips = async (
   from_city: string,

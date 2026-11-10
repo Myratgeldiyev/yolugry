@@ -1,10 +1,11 @@
 'use client';
+import { EmptyState } from '@/shared/ui/empty-state';
 
 import { TripCard } from '@/app/[locale]/components/trip-card';
 import { IDriverTrips } from '@/services/driver-trip/interfaces';
 import useClientTripStore from '@/shared/store/client-trip/ clientStore';
 import useDriverStore from '@/shared/store/driver-trip/driverTripsStore';
-import { useLocale } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import Image from 'next/image';
 import React from 'react';
 import { Loading } from './loading';
@@ -14,15 +15,18 @@ interface P {
 }
 
 export const CanceledTrips = ({ filter }: P) => {
+  const ui = useTranslations('UI');
   const [cancelledDriverTrips, setCancelledDriverTrips] = React.useState<
     IDriverTrips[]
   >([]);
   const [cancelledClientTrips, setCancelledClientTrips] = React.useState<
     IDriverTrips[]
   >([]);
-  const [loading, setLoading] = React.useState<boolean>(true);
+  // Which filter/locale the current list belongs to; anything else = loading.
+  const [loadedKey, setLoadedKey] = React.useState<string | null>(null);
   const [notFound, setNotFound] = React.useState<boolean>(false);
   const locale = useLocale();
+  const loading = loadedKey !== `${filter}|${locale}`;
   const getDriverTripHistory = useDriverStore(
     (state) => state.getDriverTripHistory,
   );
@@ -31,9 +35,6 @@ export const CanceledTrips = ({ filter }: P) => {
   );
 
   React.useEffect(() => {
-    setLoading(true);
-    setNotFound(false);
-
     const fetchTrips = async () => {
       try {
         if (filter === 'driver') {
@@ -61,7 +62,7 @@ export const CanceledTrips = ({ filter }: P) => {
         console.error('Error fetching trips:', error);
         setNotFound(true);
       } finally {
-        setLoading(false);
+        setLoadedKey(`${filter}|${locale}`);
       }
     };
 
@@ -75,28 +76,11 @@ export const CanceledTrips = ({ filter }: P) => {
       ) : (
         <>
           {notFound ? (
-            <div className="w-full flex flex-col gap-5 h-[calc(100vh-20vh)] items-center justify-center">
-              <Image
-                src="/my_trips.svg"
-                alt="empty"
-                width={100}
-                height={100}
-                className="w-full sm:w-[70%]"
-              />
-              <h3 className="text-center w-[70%] text-black text-[18px] lg:text-[24px] font-semibold">
-                Тут будут отображаться ваши отмененные поездки
-              </h3>
-            </div>
+            <EmptyState title={ui('emptyCanceled')} />
           ) : (
             <>
-              {filter === 'driver' &&
-                cancelledDriverTrips.map((_, idx) => (
-                  <TripCard key={idx} data={cancelledDriverTrips} />
-                ))}
-              {filter === 'client' &&
-                cancelledClientTrips.map((_, idx) => (
-                  <TripCard key={idx} data={cancelledClientTrips} />
-                ))}
+              {filter === 'driver' && <TripCard data={cancelledDriverTrips} />}
+              {filter === 'client' && <TripCard data={cancelledClientTrips} />}
             </>
           )}
         </>

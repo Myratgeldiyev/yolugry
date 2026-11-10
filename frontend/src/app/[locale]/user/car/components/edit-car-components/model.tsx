@@ -1,3 +1,4 @@
+import { useTranslations } from 'next-intl';
 import { Icon } from '@/app/[locale]/components/icon';
 import { ICarBrand, ICarModel } from '@/services/car/interfaces';
 import { useDebounce } from '@/shared/hooks/useDebounce';
@@ -9,6 +10,7 @@ interface P {
   name: string | undefined;
 }
 export const Model = ({ setValue, name }: P) => {
+  const ui = useTranslations('UI');
   const [openBrand, setOpenBrand] = React.useState<boolean>(false);
   const [carModels, setCarModels] = React.useState<ICarModel[]>([]);
   const [models, setModels] = React.useState<string>('');
@@ -78,7 +80,8 @@ export const Model = ({ setValue, name }: P) => {
   return (
     <div className="w-full flex flex-col gap-2 relative">
       <label className="font-semibold text-[16px] pl-3">
-        Модель<span className="text-red-500">*</span>
+        {ui('model')}
+        <span className="text-red-500">*</span>
       </label>
       <input
         value={models}

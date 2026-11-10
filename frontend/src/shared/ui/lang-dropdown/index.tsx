@@ -49,13 +49,13 @@ export const LangDropDown = ({ isOpen, setIsOpen }: P) => {
     };
   });
 
+  // Opening starts the animation immediately; closing keeps it for 300 ms
+  // so the exit transition can play.
+  if (isOpen && !isAnimating) setIsAnimating(true);
   useEffect(() => {
-    if (isOpen) {
-      setIsAnimating(true);
-    } else {
-      const timeout = setTimeout(() => setIsAnimating(false), 300); // Animasyon süresi ile uyumlu
-      return () => clearTimeout(timeout);
-    }
+    if (isOpen) return;
+    const timeout = setTimeout(() => setIsAnimating(false), 300);
+    return () => clearTimeout(timeout);
   }, [isOpen]);
 
   return (

@@ -7,7 +7,7 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import { IPopularRoutes } from '@/services/trips/interfaces';
 import useTripsStore from '@/shared/store/trips/tripsStore';
 import { Container } from '@/shared/ui/container';
-import { useLocale } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import Image from 'next/image';
 import Link from 'next/link';
 import React, { useRef } from 'react';
@@ -17,6 +17,7 @@ import { Button } from '../button';
 import { Icon } from '../icon';
 
 const Slider = () => {
+  const ui = useTranslations('UI');
   const getCurrentDate = (): string => {
     const today = new Date();
     const year = today.getFullYear();
@@ -49,7 +50,7 @@ const Slider = () => {
       <Container>
         <div className="bg-[#f7f7f7] w-full rounded-3xl shadow-lg flex flex-col  py-6 px-8">
           <div className="flex w-full justify-between items-center">
-            <h1 className="text-[28px] font-semibold">Популярные маршруты</h1>
+            <h1 className="text-[28px] font-semibold">{ui('popularRoutes')}</h1>
             <div className="flex gap-x-3 items-center">
               <Button
                 icon={
@@ -87,11 +88,11 @@ const Slider = () => {
             >
               {routes.map((card) => (
                 <SwiperSlide
-                  key={card.trip_count}
+                  key={`${card.from_city.id}-${card.to_city.id}`}
                   className="!w-[250px] mt-7 cursor-pointer shadow-lg  rounded-2xl"
                 >
                   <Link
-                    href={`/search/trips?fn=${
+                    href={`/${locale}/search/trips?fn=${
                       card.from_city.name
                     }&from_cityId=${card.from_city.id}&tn=${
                       card.to_city.name
@@ -110,10 +111,9 @@ const Slider = () => {
                     <div className="flex flex-col py-2 px-3 ">
                       <h1 className="text-gray-600">{card.from_city.name}</h1>
                       <p className="font-semibold mt-2">{card.to_city.name}</p>
-                      <p className="text-[12px] text-gray-600 mt-3">
-                        Medium price passsengers
-                      </p>
-                      <span className="font-bold mt-1">1200$</span>
+                      <span className="font-bold mt-3">
+                        {ui('tripsCount', { count: Number(card.trip_count) })}
+                      </span>
                     </div>
                   </Link>
                 </SwiperSlide>

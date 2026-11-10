@@ -13,7 +13,7 @@ export const Passengers = () => {
   const { back } = useRouter();
   const locale = useLocale();
 
-  const t = useTranslations();
+  const t = useTranslations('IndexPage');
   React.useEffect(() => {
     getAboutPassengers(locale).then((res) => setAboutPassengers(res));
   }, [locale]);

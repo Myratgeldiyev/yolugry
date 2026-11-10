@@ -11,7 +11,7 @@ import clsx from 'clsx';
 import { useLocale, useTranslations } from 'next-intl';
 import Image from 'next/image';
 import Link from 'next/link';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useParams, useRouter, useSearchParams } from 'next/navigation';
 import React from 'react';
 import { Toaster } from 'react-hot-toast';
 import { Button } from '../button';
@@ -21,6 +21,7 @@ import { Icon } from '../icon';
 import { SendReqModal } from '../send-req-modal';
 
 export const TripInfo = () => {
+  const ui = useTranslations('UI');
   // data objects
   const [tripId, setTripId] = React.useState<string>('');
   const [userId, setUserId] = React.useState<string>('');
@@ -34,16 +35,21 @@ export const TripInfo = () => {
 
   // for trip
   const [trip, setTrip] = React.useState<ITripResponse>();
-  const [client, setClient] = React.useState<boolean>(false);
+  const loading = !trip?.id;
+  // Anyone who is not this trip's driver sees the passenger view.
+  const client = trip ? trip.is_driver === false : false;
   const [requests, setRequests] = React.useState<IDriverRequest[]>([]);
 
   // feature
-  const [loading, setLoading] = React.useState<boolean>(true);
-  const [notfound, setNotFound] = React.useState<boolean>(false);
   const searchparams = useSearchParams();
   const { replace } = useRouter();
   const locale = useLocale();
-  const id = searchparams.get('id') || '';
+  const params = useParams<{ id: string }>();
+  // Old links used /trip/source?id=…; keep them working.
+  const id =
+    params.id && params.id !== 'source'
+      ? params.id
+      : searchparams.get('id') || '';
   const isDriver = searchparams.get('isDriver') || '';
   const t = useTranslations('IndexPage');
   const b = useTranslations('TripStatus');
@@ -107,36 +113,19 @@ export const TripInfo = () => {
   React.useEffect(() => {
     if (trip?.is_driver) {
       getBookReq(id, locale).then((requests) => setRequests(requests));
-      if (requests.length === 0) {
-        setNotFound(true);
-      }
     }
-  }, [getBookReq, id, requests.length, trip?.is_driver, locale]);
+  }, [getBookReq, id, trip?.is_driver, locale]);
 
   // Both endpoints return the trip in any status (planned, finished, cancelled).
   React.useEffect(() => {
+    if (!id) return;
+    // Links without ?isDriver (e.g. a shared URL) open the public view.
     if (isDriver === 'true') {
       getDriverTrip(id, locale).then((trip) => setTrip(trip));
-    } else if (isDriver === 'false') {
-      getTripById(id).then((trip) => setTrip(trip));
+    } else {
+      getTripById(id, locale).then((trip) => setTrip(trip));
     }
   }, [isDriver, getDriverTrip, getTripById, id, locale]);
-
-  React.useEffect(() => {
-    if (trip?.id) {
-      setLoading(false);
-    }
-  }, [trip?.id]);
-
-  React.useEffect(() => {
-    if (trip) {
-      if (trip.is_driver === true) {
-        setClient(false);
-      } else if (trip.is_driver === false) {
-        setClient(true);
-      }
-    }
-  }, [trip, id, trip?.status]);
 
   let button;
   if (trip?.status === 'active') {
@@ -298,7 +287,7 @@ export const TripInfo = () => {
               ) : (
                 <>
                   <p className="text-[18px] lg:text-[22px] font-semibold">
-                    {trip?.price} man
+                    {trip?.price} TMT
                   </p>
                   <span className="text-[--gray-150]">{t('for a place')}</span>
                 </>
@@ -466,7 +455,7 @@ export const TripInfo = () => {
               trip?.my_booking?.status ?? '',
             ) ? (
               <Button
-                title="Add"
+                title={ui('book')}
                 className="bg-[--orange-50] !rounded-xl w-full mt-3"
                 onClick={() => setIsOpenModal((current) => !current)}
               />
@@ -476,7 +465,9 @@ export const TripInfo = () => {
             <SendReqModal
               id={id}
               setIsOpen={setIsOpenModal}
-              onBooked={() => getTripById(id).then((trip) => setTrip(trip))}
+              onBooked={() =>
+                getTripById(id, locale).then((trip) => setTrip(trip))
+              }
             />
           )}
           {isOpenMenu && (
@@ -493,7 +484,7 @@ export const TripInfo = () => {
                   />
                   {trip?.instant_booking === false && (
                     <Button
-                      title="Cancel book request"
+                      title={ui('cancelBooking')}
                       className="w-full  !text-red-500 !self-start "
                       onClick={() => handleCancelBookReq(trip.id.toString())}
                     />
@@ -538,16 +529,16 @@ export const TripInfo = () => {
           {isOpenDelete && (
             <div className="flex flex-col absolute top-0 bottom-0 left-0 bg-black/25 right-0 px-4 py-3 items-center gap-3   justify-center z-20 rounded-xl">
               <div className="flex flex-col gap-3 min-w-[400px] items-center rounded-xl p-4 bg-white">
-                <h1>Do you want to delete the trip</h1>
+                <h1>{ui('confirmDeleteTrip')}</h1>
                 <div className="flex flex-col gap-2 w-full">
                   <Button
                     className="!rounded-xl h-[45px] w-full border text-[--black-50] !border-[--black-50]"
-                    title="Cancel"
+                    title={ui('cancel')}
                     onClick={() => setIsOpenDelete(false)}
                   />
                   <Button
                     className="!rounded-xl h-[45px] w-full bg-red-500"
-                    title="Delete"
+                    title={ui('delete')}
                     onClick={() =>
                       handleDeleteDriverTrip(trip?.id.toString() || '')
                     }

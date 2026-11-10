@@ -1,5 +1,6 @@
 'use client';
-import { toLocalDateString } from '@/shared/lib/date';
+import { useDateLabel } from '@/shared/hooks/date-label';
+import { parseLocalDate, toLocalDateString } from '@/shared/lib/date';
 import { DateInput } from '@/app/[locale]/components/date-input';
 import { MobileSearch } from '@/app/[locale]/components/mobile-search';
 import { Spinner } from '@/app/[locale]/components/spinner-loading';
@@ -20,14 +21,13 @@ interface P {
 }
 export const MainSearch = ({ className, isFinished, setIsFinished }: P) => {
   const t = useTranslations('IndexPage');
+  const ui = useTranslations('UI');
   const h = useTranslations('Header');
-  const m = useTranslations('Months');
-  const w = useTranslations('WeekDays');
+  const dateLabel = useDateLabel();
   const [fromVal, setFromVal] = React.useState<string>('');
   const [whereVal, setWhereVal] = React.useState<string>('');
   const [fromCityValue, setfromCityValue] = React.useState<string>('');
   const [toCityValue, setToCityValue] = React.useState<string>('');
-  const [formattedDateVal, setFormattedDateVal] = React.useState<string>('');
   const [dateVal, setDateVal] = React.useState<string>('');
   const debounceFromVal = useDebounce(fromVal, 300);
   const debounceWhereVal = useDebounce(whereVal, 300);
@@ -52,6 +52,45 @@ export const MainSearch = ({ className, isFinished, setIsFinished }: P) => {
   const locale = useLocale();
   const [isLoadingFrom, setIsLoadingFrom] = React.useState<boolean>(false);
   const [isLoadingWhere, setIsLoadingWhere] = React.useState<boolean>(false);
+
+  // Copy the search URL into the form whenever it changes (render-time adjust,
+  // see react.dev "Adjusting some state when a prop changes").
+  const fromCityIdParams = searchParams?.get('from_cityId') || '';
+  const toCityIdParams = searchParams?.get('to_cityId') || '';
+  const paramsKey = [
+    fromParams,
+    toParams,
+    dateParams,
+    seatsParams,
+    fromCityIdParams,
+    toCityIdParams,
+  ].join('|');
+  const [syncedParams, setSyncedParams] = React.useState<string | null>(null);
+  if (syncedParams !== paramsKey) {
+    setSyncedParams(paramsKey);
+    const complete = !!(fromParams && toParams && dateParams && seatsParams);
+    setFromVal(complete ? fromParams : '');
+    setWhereVal(complete ? toParams : '');
+    setDateVal(complete ? dateParams : '');
+    setPasNum(complete ? Number(seatsParams) : 1);
+    setfromCityValue(complete ? fromCityIdParams : '');
+    setToCityValue(complete ? toCityIdParams : '');
+  }
+  // A city list opening closes the date picker; a finished search stops the spinner.
+  if ((cityModal || destinationModal) && isOpenDate) setIsOpenDate(false);
+  if (isFinished && loading) setLoading(false);
+
+  const formattedDateVal = dateVal ? dateLabel(dateVal) : t('Today');
+
+  const toggleDate = () => {
+    const next = !isOpenDate;
+    setIsOpenDate(next);
+    if (next) {
+      setIsOpenPassenger(false);
+      setCityModal(false);
+      setDestinationModal(false);
+    }
+  };
   const { replace } = useRouter();
 
   // For add passenger
@@ -155,27 +194,6 @@ export const MainSearch = ({ className, isFinished, setIsFinished }: P) => {
     }
   };
 
-  React.useEffect(() => {
-    const fromCityIdParams = searchParams?.get('from_cityId') || '';
-    const toCityIdParams = searchParams?.get('to_cityId') || '';
-
-    if (fromParams && toParams && dateParams && seatsParams) {
-      setFromVal(fromParams);
-      setWhereVal(toParams);
-      setDateVal(dateParams);
-      setPasNum(Number(seatsParams));
-      setfromCityValue(fromCityIdParams);
-      setToCityValue(toCityIdParams);
-    } else {
-      setFromVal('');
-      setWhereVal('');
-      setDateVal('');
-      setPasNum(1);
-      setfromCityValue('');
-      setToCityValue('');
-    }
-  }, [fromParams, toParams, dateParams, seatsParams, searchParams]);
-
   //  for passsenger
   React.useEffect(() => {
     if (isOpenPassenger || isOpenDate) {
@@ -189,49 +207,9 @@ export const MainSearch = ({ className, isFinished, setIsFinished }: P) => {
   }, [isOpenPassenger, isOpenDate]);
 
   // for date
-  React.useEffect(() => {
-    if (dateVal) {
-      const date = new Date(dateVal);
 
-      const day = date.getDate();
-      const month = new Intl.DateTimeFormat('en', { month: 'long' }).format(
-        date,
-      );
-      const weekday = new Intl.DateTimeFormat('en', { weekday: 'long' }).format(
-        date,
-      );
-      const translatedMonth = m(`${month}`);
-      const translatedWeekday = w(`${weekday}`);
-
-      const formattedDate = `${translatedMonth} ${day}, ${translatedWeekday}`;
-      setFormattedDateVal(formattedDate);
-    } else {
-      setFormattedDateVal(t('Today'));
-    }
-  }, [dateVal, t, m, w]);
-
-  React.useEffect(() => {
-    if (isOpenDate) {
-      setIsOpenPassenger(false);
-      setCityModal(false);
-      setDestinationModal(false);
-    } else {
-      setIsOpenDate(false);
-    }
-  }, [isOpenDate, setIsOpenPassenger]);
-
-  React.useEffect(() => {
-    if (cityModal || destinationModal) {
-      setIsOpenDate(false);
-    }
-  }, [cityModal, destinationModal]);
-  React.useEffect(() => {
-    if (isFinished === true) {
-      setLoading(false);
-    }
-  }, [isFinished]);
   return (
-    <Suspense fallback={<div>Loading...</div>}>
+    <Suspense fallback={<div>{ui('loading')}</div>}>
       <div
         className={clsx(
           'hidden xlg:flex  mt-10 flex-col z-10  left-0 absolute justify-center  xlg:flex-row items-center w-full   justify-between',
@@ -248,13 +226,14 @@ export const MainSearch = ({ className, isFinished, setIsFinished }: P) => {
                   <Icon
                     type="circle-fill"
                     color="#ffcd57"
-                    className="w-7 h-7"
+                    className="w-5 h-5 shrink-0"
                   />
                 )}
                 <input
                   value={fromVal}
                   ref={cityRef}
                   placeholder={t('From')}
+                  aria-label={t('From')}
                   className="px-3 py-1 placeholder:text-[#6f8b90] placeholder:text-[16px] font-semibold text-[--black-100] pr-5 outline-none  w-full bg-transparent focus:rounded-xl"
                   onChange={handleFromValue}
                 />
@@ -285,7 +264,7 @@ export const MainSearch = ({ className, isFinished, setIsFinished }: P) => {
                   <Icon
                     type="circle-fill"
                     color="#ffcd57"
-                    className="w-5 h-5"
+                    className="w-5 h-5 shrink-0"
                   />
                 )}
 
@@ -293,6 +272,7 @@ export const MainSearch = ({ className, isFinished, setIsFinished }: P) => {
                   ref={destinationRef}
                   value={whereVal}
                   placeholder={t('Where')}
+                  aria-label={t('Where')}
                   className="px-3 py-1 placeholder:text-[#6f8b90] placeholder:text-[16px] font-semibold text-[--black-100] outline-none xlg:border-r w-full bg-transparent"
                   onChange={handleWhereValue}
                 />
@@ -310,12 +290,12 @@ export const MainSearch = ({ className, isFinished, setIsFinished }: P) => {
               </div>
               <div
                 className="flex gap-x-3 my-2 ml-2 items-center hover:bg-gray-200 cursor-pointer px-4 xlg:px-2 w-full xlg:w-[25%] focus-within:bg-gray-200 border-b lg:border-none xlg:pb-0 transition-all duration-200 h-[56px] xlg:h-auto xl:rounded-xl"
-                onClick={() => setIsOpenDate((current) => !current)}
+                onClick={toggleDate}
               >
                 <Icon
                   type="search-calendar"
                   color="#ffcd57"
-                  className="w-5 h-5"
+                  className="w-5 h-5 shrink-0"
                 />
                 <div className="text-black font-semibold text-[16px]">
                   {formattedDateVal || t('Today')}
@@ -337,7 +317,11 @@ export const MainSearch = ({ className, isFinished, setIsFinished }: P) => {
                   (setIsOpenPassenger(true), setIsOpenDate(false));
                 }}
               >
-                <Icon type="user" color="#ffcd57" />
+                <Icon
+                  type="user"
+                  color="#ffcd57"
+                  className="w-5 h-5 shrink-0"
+                />
                 <p className="text-black font-semibold lowercase text-[16px]">
                   {pasNum} {t('Passenger')}
                 </p>
@@ -371,7 +355,7 @@ export const MainSearch = ({ className, isFinished, setIsFinished }: P) => {
                         setIsOpenPassenger(false);
                       }}
                     >
-                      <p className="text-[22px] text-white">Next</p>
+                      <p className="text-[22px] text-white">{t('Next')}</p>
                     </button>
                   </>
                 )}

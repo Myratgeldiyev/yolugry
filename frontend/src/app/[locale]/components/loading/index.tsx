@@ -1,9 +1,11 @@
+import { useTranslations } from 'next-intl';
 import clsx from 'clsx';
 
 interface P {
   className?: string;
 }
 export const Loading = ({ className }: P) => {
+  const ui = useTranslations('UI');
   return (
     <div
       role="status"
@@ -28,7 +30,7 @@ export const Loading = ({ className }: P) => {
           fill="currentFill"
         />
       </svg>
-      <span className="sr-only">Loading...</span>
+      <span className="sr-only">{ui('loading')}</span>
     </div>
   );
 };

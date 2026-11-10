@@ -8,19 +8,13 @@ import Link from 'next/link';
 import React from 'react';
 
 export const ProfileHeader = () => {
-  const [isLoading, setIsLoading] = React.useState<boolean>(true);
-
   const [user, setUser] = React.useState<IUserProfile>();
+  const isLoading = !user?.first_name;
   const locale = useLocale();
   const getUser = useUserStore((state) => state.getUser);
   React.useEffect(() => {
     getUser().then((res) => setUser(res));
   }, [getUser]);
-  React.useEffect(() => {
-    if (user?.first_name) {
-      setIsLoading(false);
-    }
-  }, [user?.first_name]);
   return (
     <>
       {isLoading ? (

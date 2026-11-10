@@ -18,6 +18,7 @@ interface P {
 }
 
 export const FromCity = ({ setValue, toValue, setFromCityName }: P) => {
+  const ui = useTranslations('UI');
   const t = useTranslations('IndexPage');
   const [isOpen, setIsOpen] = React.useState<boolean>(false);
   const [cities, setCities] = React.useState<ICity[]>([]);
@@ -67,8 +68,10 @@ export const FromCity = ({ setValue, toValue, setFromCityName }: P) => {
   };
   React.useEffect(() => {
     try {
-      getCities(locale).then((data) => setCities(data));
-      setLoading(false);
+      getCities(locale).then((data) => {
+        setCities(data);
+        setLoading(false);
+      });
     } catch (error) {
       console.log(error);
     }
@@ -118,6 +121,7 @@ export const FromCity = ({ setValue, toValue, setFromCityName }: P) => {
             type="text"
             className="w-full outline-none bg-transparent text-[16px]"
             placeholder={l('Select a place')}
+            aria-label={l('Select a place')}
             onChange={handleFromValue}
           />
         </div>
@@ -133,7 +137,9 @@ export const FromCity = ({ setValue, toValue, setFromCityName }: P) => {
       </div>
       {isOpen && (
         <div className="absolute py-2 px-2 z-10 overflow-y-scroll max-h-[200px] top-[105px] left-0 w-full bg-white rounded-xl border shadow-lg">
-          <p className="text-[#868C98] text-[12px] ml-3">NIRDEN</p>
+          <p className="text-[#868C98] text-[12px] ml-3 uppercase">
+            {ui('from')}
+          </p>
           {debouncedValue.length === 0 ? (
             cities.map((city) => (
               <div
@@ -156,7 +162,7 @@ export const FromCity = ({ setValue, toValue, setFromCityName }: P) => {
             ))
           ) : (
             <div className="w-full py-1  items-start flex justify-start">
-              <p className=" text-gray-500">City not found</p>
+              <p className=" text-gray-500">{ui('cityNotFound')}</p>
             </div>
           )}
         </div>

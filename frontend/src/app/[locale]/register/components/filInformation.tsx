@@ -19,6 +19,7 @@ interface FormProps {
 
 export const FillInformation = () => {
   const t = useTranslations('IndexPage');
+  const ui = useTranslations('UI');
 
   const [loading, setLoading] = React.useState<boolean>(false);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -135,7 +136,7 @@ export const FillInformation = () => {
                 accept="image/*"
               />
               <Button
-                title="Upload your image"
+                title={ui('uploadPhoto')}
                 className="bg-[--orange-50] !rounded-xl border-none"
                 onClick={handleChooseFile}
               />
@@ -148,7 +149,8 @@ export const FillInformation = () => {
                 <input
                   {...register('firstName')}
                   type="text"
-                  placeholder="Your name"
+                  placeholder={ui('yourName')}
+                  aria-label={ui('yourName')}
                   className="w-full rounded-lg outline-none bg-transparent pl-2 focus:border-[--orange-50] focus:border border py-3"
                 />
               </div>
@@ -157,7 +159,8 @@ export const FillInformation = () => {
                   {t('LastName')}
                 </label>
                 <input
-                  placeholder="Your surname"
+                  placeholder={ui('yourSurname')}
+                  aria-label={ui('yourSurname')}
                   {...register('lastName')}
                   type="text"
                   className="w-full rounded-lg outline-none bg-transparent pl-2 focus:border-[--orange-50] focus:border border py-3"
@@ -165,12 +168,13 @@ export const FillInformation = () => {
               </div>
               <div className="flex flex-col gap-y-2 w-full">
                 <label className="font-semibold" htmlFor="date">
-                  Birth date
+                  {ui('birthDate')}
                 </label>
                 <input
                   {...register('date')}
                   type="text"
                   placeholder="DD/MM/YYYY"
+                  aria-label={ui('birthDate')}
                   maxLength={10}
                   onChange={handleDateChange}
                   className="w-full rounded-lg outline-none bg-transparent pl-2 focus:border-[--orange-50] focus:border border py-3"
@@ -190,7 +194,7 @@ export const FillInformation = () => {
               </div>
               <Button
                 type="submit"
-                title="Next"
+                title={t('Next')}
                 className="bg-[--black-100] !rounded-xl border-none w-full sm:w-[250px] sm:self-center xl:w-full"
               />
             </div>

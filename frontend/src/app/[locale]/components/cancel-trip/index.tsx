@@ -1,3 +1,4 @@
+import { useTranslations } from 'next-intl';
 import { ICancelReasons } from '@/services/subscriptions/interfaces';
 import useClientTripStore from '@/shared/store/client-trip/ clientStore';
 import useSubStore from '@/shared/store/subscriptions/useSubStore';
@@ -28,6 +29,7 @@ export const CancelTrip = ({
   to_city,
   date,
 }: P) => {
+  const ui = useTranslations('UI');
   const [val, setVal] = React.useState<string>('');
   const [openModal, setOpenModal] = React.useState<boolean>(false);
   const [active, setActive] = React.useState<boolean>(false);
@@ -61,8 +63,10 @@ export const CancelTrip = ({
   };
 
   React.useEffect(() => {
-    cancelReasons().then((reasons) => setReasons(reasons));
-    setLoading(false);
+    cancelReasons().then((reasons) => {
+      setReasons(reasons);
+      setLoading(false);
+    });
   }, [cancelReasons]);
 
   return (
@@ -87,7 +91,7 @@ export const CancelTrip = ({
                 }
                 onClick={() => setIsopen(false)}
               />
-              <p className="text-[22px] font-semibold">Cancel Trip</p>
+              <p className="text-[22px] font-semibold">{ui('cancelTrip')}</p>
             </div>
           )}
         </div>
@@ -103,7 +107,7 @@ export const CancelTrip = ({
           <h3 className="text-[20px] font-semibold">{user}</h3>
         </div>
         <div className="flex items-center border-b pb-3 gap-3 w-full">
-          <p className="text-[22px] w-[30%] font-semibold">Trip:</p>
+          <p className="text-[22px] w-[30%] font-semibold">{ui('trip')}:</p>
           <div className="flex flex-col w-full mt-3 pb-3 w-full">
             <p className="text-[18px] font-semibold">
               {from_city} - {to_city}
@@ -113,7 +117,7 @@ export const CancelTrip = ({
         </div>
 
         <div className="flex flex-col w-full gap-3">
-          <h3 className="text-[18px] font-semibold">Select a reason:</h3>
+          <h3 className="text-[18px] font-semibold">{ui('selectReason')}</h3>
           {reasons.map((reason) => {
             const isSelected = reason.id === selectedReasonId;
             return (
@@ -134,7 +138,7 @@ export const CancelTrip = ({
         </div>
       </div>
       <Button
-        title="Send"
+        title={ui('send')}
         className="w-full h-[55px] bg-[--black-100] !rounded-lg"
         onClick={handleSend}
       />

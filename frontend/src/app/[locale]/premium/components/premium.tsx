@@ -1,4 +1,5 @@
 'use client';
+import { useStoredValue } from '@/shared/hooks/client-state';
 import React, { useState, useEffect } from 'react';
 import { PremiumHeader } from './premium-header';
 
@@ -9,22 +10,16 @@ import useSubStore from '@/shared/store/subscriptions/useSubStore';
 import { IPlans } from '@/services/subscriptions/interfaces';
 
 export const Premium = () => {
-  const [activeComponent, setActiveComponent] = React.useState<string>('4');
+  const savedComponent = useStoredValue('activeComponent');
+  const [picked, setPicked] = React.useState<string | null>(null);
+  const activeComponent = picked ?? (savedComponent || '4');
   const [open, setOpen] = React.useState<boolean>(true);
   const [plans, setPlans] = React.useState<IPlans[]>([]);
   const getplans = useSubStore((state) => state.getPlans);
   const setIsOpen = (componentName: string) => {
-    setActiveComponent(componentName);
+    setPicked(componentName);
     localStorage.setItem('activeComponent', componentName);
   };
-  React.useEffect(() => {
-    const savedComponent = localStorage.getItem('activeComponent');
-    if (savedComponent) {
-      setActiveComponent(savedComponent);
-    } else {
-      setActiveComponent(activeComponent);
-    }
-  }, [activeComponent]);
   React.useEffect(() => {
     getplans(activeComponent).then((plans) => setPlans(plans));
   }, [activeComponent, getplans]);

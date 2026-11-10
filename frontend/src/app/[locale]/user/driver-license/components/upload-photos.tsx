@@ -13,9 +13,9 @@ interface P {
 export const UploadPhotos: React.FC<P> = ({ setValue, setFirst, setBack }) => {
   const [selfieFile, setSelfieFile] = useState<File | null>(null);
   const [licenseFile, setLicenseFile] = useState<File | null>(null);
-  const [disabled, setDisabled] = useState(true);
   const [loading, setLoading] = useState(false);
   const t = useTranslations('IndexPage');
+  const ui = useTranslations('UI');
 
   const [uploadStatus, setUploadStatus] = useState({
     selfie: 'idle',
@@ -25,6 +25,9 @@ export const UploadPhotos: React.FC<P> = ({ setValue, setFirst, setBack }) => {
     selfie: 0,
     license: 0,
   });
+  const disabled = !(
+    uploadStatus.selfie === 'completed' && uploadStatus.license === 'completed'
+  );
 
   const selfieInputRef = useRef<HTMLInputElement>(null);
   const licenseInputRef = useRef<HTMLInputElement>(null);
@@ -132,17 +135,6 @@ export const UploadPhotos: React.FC<P> = ({ setValue, setFirst, setBack }) => {
     }
   };
 
-  useEffect(() => {
-    if (
-      uploadStatus.selfie === 'completed' &&
-      uploadStatus.license === 'completed'
-    ) {
-      setDisabled(false);
-    } else {
-      setDisabled(true);
-    }
-  }, [uploadStatus]);
-
   return (
     <div className="flex flex-col w-full">
       <div className="w-full flex flex-col gap-3 mt-8">
@@ -180,7 +172,7 @@ export const UploadPhotos: React.FC<P> = ({ setValue, setFirst, setBack }) => {
             </label>
             <p className="text-[#525866]">{t('FileFormats')}</p>
             <Button
-              title="Upload File"
+              title={t('Upload')}
               className="w-[160px] border !rounded-lg !border-[--gray-150] !text-[#525866]"
               onClick={() => handleButtonClick(type as 'selfie' | 'license')}
             />
@@ -209,7 +201,7 @@ export const UploadPhotos: React.FC<P> = ({ setValue, setFirst, setBack }) => {
                         className="rounded-md"
                       />
                       <div className="flex flex-col">
-                        <h1>Back side.jpg</h1>
+                        <h1>{ui('backSide')}</h1>
                         {uploadStatus[type as 'selfie' | 'license'] ===
                           'completed' && (
                           <p className="text-[12px] text-green-500">
@@ -228,7 +220,7 @@ export const UploadPhotos: React.FC<P> = ({ setValue, setFirst, setBack }) => {
                       <Button
                         onClick={() => handleRetryUpload('selfie')}
                         className="bg-red-500 text-white"
-                        title="Try Again"
+                        title={ui('tryAgain')}
                       />
                     ) : (
                       <Button
@@ -271,7 +263,7 @@ export const UploadPhotos: React.FC<P> = ({ setValue, setFirst, setBack }) => {
                         className="rounded-md"
                       />
                       <div className="flex flex-col">
-                        <h1>Front side.jpg</h1>
+                        <h1>{ui('frontSide')}</h1>
                         {uploadStatus[type as 'selfie' | 'license'] ===
                           'completed' && (
                           <p className="text-[12px] text-green-500">
@@ -291,7 +283,7 @@ export const UploadPhotos: React.FC<P> = ({ setValue, setFirst, setBack }) => {
                       <Button
                         onClick={() => handleRetryUpload('license')}
                         className="bg-red-500 text-white"
-                        title="Try Again"
+                        title={ui('tryAgain')}
                       />
                     ) : (
                       <Button
@@ -327,7 +319,7 @@ export const UploadPhotos: React.FC<P> = ({ setValue, setFirst, setBack }) => {
         ))}
 
         <Button
-          title="Start"
+          title={t('Start')}
           className="bg-[--black-100] !rounded-lg w-full h-[55px]"
           onClick={handleSendDriverLicense}
           disabled={disabled}

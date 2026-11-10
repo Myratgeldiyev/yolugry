@@ -6,12 +6,13 @@ import { useTranslations } from 'next-intl';
 import React from 'react';
 
 export const Feedback = () => {
-  const [disabled, setDisabled] = React.useState<boolean>(true);
   const [loading, setLoading] = React.useState<boolean>(false);
   const [phone, setPhone] = React.useState<string>('');
   const [text, setText] = React.useState<string>('');
   const [error, setError] = React.useState<string>('');
   const t = useTranslations('IndexPage');
+  const disabled = !(text.length > 0 && phone.length > 0);
+  const ui = useTranslations('UI');
 
   const handleCreate = async (e: React.FormEvent) => {
     setError('');
@@ -37,14 +38,6 @@ export const Feedback = () => {
     }
   };
 
-  React.useEffect(() => {
-    if (text.length > 0 && phone.length > 0) {
-      setDisabled(false);
-    } else {
-      setDisabled(true);
-    }
-  }, [phone.length, text.length]);
-
   const phoneInputClass = `w-full py-3 px-2 outline-none ${
     error ? 'border-red-500' : ''
   }`;
@@ -64,7 +57,8 @@ export const Feedback = () => {
           <Icon type="phone" color="#e3e3e3" className="w-6 h-6" />
           <span>+993</span>
           <input
-            type="text"
+            type="tel"
+            aria-label={ui('phone')}
             className={phoneInputClass}
             onChange={(e) => setPhone(e.target.value)}
             value={phone}
@@ -85,7 +79,8 @@ export const Feedback = () => {
             value={text}
             maxLength={200}
             className="w-full min-h-[120px] max-h-[120px] p-1 outline-none rounded-lg "
-            placeholder="Submit your feedback"
+            placeholder={ui('feedbackPlaceholder')}
+            aria-label={ui('feedbackPlaceholder')}
           />
         </div>
         <Button

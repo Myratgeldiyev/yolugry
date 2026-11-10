@@ -15,14 +15,34 @@ const config: Config = {
         'gradient-conic':
           'conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))',
       },
-      color: {
-        brand: {
-          50: '#01AFF5',
-        },
-        green: {
-          100: '#6F8B90',
-          300: '#054751',
-        },
+      // Design tokens. Values live in CSS variables (globals.css) so older
+      // arbitrary classes like bg-[--orange-50] and these names stay in sync.
+      colors: {
+        primary: 'var(--orange-50)', // brand orange: header, prices, accents
+        accent: 'var(--yellow-50)',
+        ink: 'var(--black-100)', // main text, dark buttons
+        muted: 'var(--gray-150)', // secondary text
+        surface: 'var(--gray-100)', // page background
+        line: 'var(--gray-50)', // borders, dividers
+        link: '#406CD2',
+        info: 'var(--brand-100)',
+        success: 'var(--success-700)',
+        warning: 'var(--warning-700)',
+        danger: 'var(--error-500)',
+      },
+      fontSize: {
+        caption: ['12px', { lineHeight: '16px' }],
+        body: ['16px', { lineHeight: '24px' }],
+        title: ['18px', { lineHeight: '26px', fontWeight: '600' }],
+        heading: ['24px', { lineHeight: '32px', fontWeight: '600' }],
+        display: ['42px', { lineHeight: '50px', fontWeight: '600' }],
+      },
+      borderRadius: {
+        field: '1rem', // inputs, small buttons (rounded-2xl)
+        card: '1.5rem', // cards and panels (rounded-3xl)
+      },
+      boxShadow: {
+        card: '0 4px 16px rgba(22, 22, 22, 0.06)',
       },
 
       screens: {

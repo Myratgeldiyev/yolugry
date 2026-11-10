@@ -1,6 +1,6 @@
 'use client';
 import useClientTripStore from '@/shared/store/client-trip/ clientStore';
-import { useLocale } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { useRouter } from 'next/navigation';
 import React from 'react';
 import toast from 'react-hot-toast';
@@ -15,6 +15,7 @@ interface P {
 }
 
 export const SendReqModal = ({ setIsOpen, id, onBooked }: P) => {
+  const ui = useTranslations('UI');
   const [isOpenPerson, setIsOpenPerson] = React.useState<boolean>(true);
   const [message, setMessage] = React.useState<string | undefined>(undefined);
 
@@ -60,7 +61,7 @@ export const SendReqModal = ({ setIsOpen, id, onBooked }: P) => {
       onBooked?.();
     } catch (error) {
       const message = (error as { message?: string })?.message;
-      toast.error(message || 'Network or server error.');
+      toast.error(message || ui('networkError'));
     } finally {
       setIsOpen(false);
     }
@@ -71,19 +72,17 @@ export const SendReqModal = ({ setIsOpen, id, onBooked }: P) => {
         {!isOpenPerson ? (
           <>
             <h2 className="text-2xl font-semibold mb-4 text-center">
-              Do you want to send request?
+              {ui('sendRequestTitle')}
             </h2>
-            <p className="text-center">
-              Your request will be send after confirm the request
-            </p>
+            <p className="text-center">{ui('sendRequestText')}</p>
             <div className="mt-6 flex w-full justify-center gap-5 items-center">
               <Button
-                title="Cancel"
+                title={ui('cancel')}
                 className="!bg-red-600 w-[30%] text-[18px] !rounded-xl"
                 onClick={() => setIsOpen(false)}
               />
               <Button
-                title="Send"
+                title={ui('send')}
                 onClick={bookTrip}
                 className="!bg-[--orange-50] w-[30%] text-[18px] !rounded-xl"
               />
@@ -92,11 +91,11 @@ export const SendReqModal = ({ setIsOpen, id, onBooked }: P) => {
         ) : (
           <div className="flex flex-col">
             <h2 className="text-xl text-[--black-100] font-semibold mb-4 text-center">
-              How many passenger do you choose?
+              {ui('howManyPassengers')}
             </h2>
             <div className=" p-4 justify-between flex items-center w-full">
               <p className="text-[--orange-50] text-[22px] font-semibold">
-                Passengers
+                {ui('passengers')}
               </p>
               <div className="flex gap-x-5 items-center">
                 <div onClick={handleRemovePasNum}>
@@ -118,7 +117,7 @@ export const SendReqModal = ({ setIsOpen, id, onBooked }: P) => {
               </div>
             </div>
             <Button
-              title="Next"
+              title={ui('next')}
               className="!bg-[--orange-50] w-[50%] !self-center mt-5 text-[18px] !rounded-xl"
               onClick={() => setIsOpenPerson(false)}
             />

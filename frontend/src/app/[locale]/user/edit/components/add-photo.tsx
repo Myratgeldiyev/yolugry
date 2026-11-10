@@ -12,14 +12,12 @@ interface P {
 }
 export const AddPhoto = ({ img, setIsOpen }: P) => {
   const t = useTranslations('IndexPage');
-  const [currentImg, setCurrentImg] = React.useState<string | undefined>(() => {
-    return localStorage.getItem('userImage') || img || '/user-avatar.svg';
-  });
   const [selectedImage, setSelectedImage] = React.useState<string | null>(null);
-  const [disabled, setDisabled] = React.useState<boolean>(true);
+  const currentImg = selectedImage || img || '/user-avatar.svg';
+  const disabled = !selectedImage;
   const [loading, setLoading] = React.useState<boolean>(false);
   const [file, setFile] = React.useState<File | null>(null);
-  const [btnText, setBtnText] = React.useState<string>(t('Add'));
+  const btnText = img ? t('Edit') : t('Add');
   const updateUserPartially = useUserStore(
     (state) => state.updateUserPartially,
   );
@@ -60,21 +58,6 @@ export const AddPhoto = ({ img, setIsOpen }: P) => {
       console.error('File is null or undefined');
     }
   };
-
-  React.useEffect(() => {
-    if (selectedImage) {
-      setDisabled(false);
-      setCurrentImg(selectedImage);
-    } else if (!selectedImage) {
-      setCurrentImg(img);
-    }
-  }, [selectedImage, img]);
-
-  React.useEffect(() => {
-    if (img) {
-      setBtnText(t('Edit'));
-    }
-  }, [img, setBtnText, t]);
 
   React.useEffect(() => {
     return () => {};

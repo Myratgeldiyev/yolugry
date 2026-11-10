@@ -2,7 +2,7 @@ import { Icon } from '@/app/[locale]/components/icon';
 import { ICity } from '@/services/cities/interfaces';
 import useCitiesStore from '@/shared/store/cities/cititesStore';
 import clsx from 'clsx';
-import { useLocale } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 import toast from 'react-hot-toast';
 
@@ -27,6 +27,7 @@ export const FromSearchModal = ({
   className,
   toCityValue,
 }: P) => {
+  const ui = useTranslations('UI');
   const [cities, setCities] = useState<ICity[]>([]);
   const searchCities = useCitiesStore((state) => state.searchCities);
   const [notFound, setNotFound] = useState<boolean>(false);
@@ -34,17 +35,17 @@ export const FromSearchModal = ({
   const locale = useLocale();
 
   useEffect(() => {
-    searchCities(params, locale).then((city) => setCities(city));
-    if (cities.length === 0) {
-      setNotFound(true);
-    } else {
-      setNotFound(false);
+    searchCities(params, locale).then((city) => {
+      setCities(city);
+      setNotFound(city.length === 0);
       setIsloading(false);
-    }
-  }, [params, cities.length, searchCities, setIsloading, locale]);
+    });
+  }, [params, searchCities, setIsloading, locale]);
 
   useEffect(() => {
-    setShow(true);
+    // Next frame, so the enter transition runs.
+    const frame = requestAnimationFrame(() => setShow(true));
+    return () => cancelAnimationFrame(frame);
   }, []);
 
   const handleSaveChanges = (e: string, id: string) => {
@@ -57,7 +58,7 @@ export const FromSearchModal = ({
       }, 300);
       console.log(e, id);
     } else {
-      toast.error('You cannot select the same city');
+      toast.error(ui('sameCity'));
     }
   };
 
@@ -70,7 +71,7 @@ export const FromSearchModal = ({
       )}
     >
       {notFound ? (
-        <p className="px-4 py-3 text-[--green-200]">Your trip is not found</p>
+        <p className="px-4 py-3 text-[--green-200]">{ui('noMatchingCities')}</p>
       ) : (
         <>
           {cities.map((city, idx) => {

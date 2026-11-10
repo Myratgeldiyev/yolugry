@@ -11,7 +11,8 @@ export const Drivers = () => {
   const [aboutDrivers, setAboutDrivers] = React.useState<IAboutDrivers | null>(
     null,
   );
-  const t = useTranslations();
+  const t = useTranslations('IndexPage');
+  const ui = useTranslations('UI');
   const locale = useLocale();
   const { back } = useRouter();
 
@@ -20,7 +21,7 @@ export const Drivers = () => {
   }, [locale]);
 
   if (!aboutDrivers) {
-    return <div>Loading...</div>;
+    return <div>{ui('loading')}</div>;
   }
 
   return (

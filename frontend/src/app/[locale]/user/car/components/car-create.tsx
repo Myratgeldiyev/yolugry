@@ -10,6 +10,7 @@ import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import React from 'react';
 import { SubmitHandler, useForm } from 'react-hook-form';
+import { API_V1 } from '@/shared/config/env';
 import useSWR from 'swr';
 import { Brand } from './brand';
 import { CarYear } from './car-year';
@@ -25,9 +26,9 @@ interface FormProps {
 }
 
 export const CarCreate = () => {
+  const ui = useTranslations('UI');
   const t = useTranslations('IndexPage');
 
-  const [disabled, setDisabled] = React.useState<boolean>(true);
   const [loading, setLoading] = React.useState<boolean>(false);
   const [isOpen, setIsOpen] = React.useState<boolean>(false);
   const [isOpenEdit, setIsOpenEdit] = React.useState<boolean>(false);
@@ -43,7 +44,7 @@ export const CarCreate = () => {
     data: car,
     error: carError,
     mutate: mutateCar,
-  } = useSWR<IUserCarResponse>('/api/v1/user/car', fetcher);
+  } = useSWR<IUserCarResponse>(`${API_V1}/user/car`, fetcher);
 
   const {
     register,
@@ -51,10 +52,11 @@ export const CarCreate = () => {
     formState: { errors },
   } = useForm<FormProps>();
 
+  const disabled = loading || !(modelId && brand_id && year && carNumber);
+
   const onSubmit: SubmitHandler<FormProps> = async ({ carNumber }) => {
     try {
       setLoading(true);
-      setDisabled(true);
 
       const formData = new FormData();
       formData.append('model_id', modelId);
@@ -69,30 +71,20 @@ export const CarCreate = () => {
       console.error(error);
     } finally {
       setLoading(false);
-      setDisabled(false);
     }
   };
 
   const handleDeleteCar = async () => {
     try {
       setLoading(true);
-      setDisabled(true);
       await deleteCar();
       mutateCar();
     } catch (error) {
       console.log(error);
     } finally {
-      setDisabled(false);
       setLoading(false);
     }
   };
-  React.useEffect(() => {
-    if (modelId && brand_id && year && carNumber) {
-      setDisabled(false);
-    } else {
-      setDisabled(true);
-    }
-  }, [modelId, brand_id, year, carNumber]);
 
   return (
     <>
@@ -133,6 +125,7 @@ export const CarCreate = () => {
                     maxLength={8}
                     minLength={8}
                     placeholder="BI 0000 AG "
+                    aria-label="BI 0000 AG "
                     onChange={(e) => setCarNumber(e.target.value)}
                     className="rounded-xl uppercase outline-none focus:border-[--black-100] w-full py-3 border-[#E2E4E9] px-3 text-[18px] font-semibold border"
                   />
@@ -178,7 +171,7 @@ export const CarCreate = () => {
           {!isOpenEdit ? (
             <>
               <h1 className="text-[22px] flex self-start lg:text-[36px] font-semibold">
-                Автомобиль
+                {ui('car')}
               </h1>
               <div className="flex w-full gap-5 mt-5 items-center">
                 <div>

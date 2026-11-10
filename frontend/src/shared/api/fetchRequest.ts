@@ -1,4 +1,5 @@
 import { refreshTokens } from '@/services/auth/api';
+import { routing } from '@/i18n/routing';
 import { IRefreshToken } from '@/services/auth/interfaces';
 import {
   clearSession,
@@ -33,11 +34,21 @@ const refreshOnce = (): Promise<IRefreshToken | null> => {
   return refreshInFlight;
 };
 
+// Callers that do not pass a locale still get data in the page's language:
+// the locale is the first segment of the URL (/ru/..., /tk/...).
+const pageLocale = (): string => {
+  if (typeof window === 'undefined') return routing.defaultLocale;
+  const segment = window.location.pathname.split('/')[1];
+  return (routing.locales as readonly string[]).includes(segment)
+    ? segment
+    : routing.defaultLocale;
+};
+
 const fetchRequest = async <T>(
   url: string,
   options: FetchOptions = {},
   requiresAuth: boolean = false,
-  locale: string = 'en',
+  locale: string = pageLocale(),
 ): Promise<T> => {
   const accessToken = getAccessToken();
 

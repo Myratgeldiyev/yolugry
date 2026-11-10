@@ -1,3 +1,4 @@
+import { useStoredValue } from '@/shared/hooks/client-state';
 import clsx from 'clsx';
 import { useTranslations } from 'next-intl';
 import React, { useState } from 'react';
@@ -41,7 +42,11 @@ export const DateInput: React.FC<DateInputProps> = ({
   today.setHours(0, 0, 0, 0);
   const maxSelectableDate = new Date(today);
   maxSelectableDate.setDate(today.getDate() + 14);
-  const [whichIsActive, setIsWhichActive] = useState<boolean>(false);
+  // 'Today' is highlighted when the stored choice is today's date.
+  const storedDate = useStoredValue('selectedDate');
+  const whichIsActive =
+    !!storedDate &&
+    new Date(storedDate).toDateString() === new Date().toDateString();
   const [selectedDate, setSelectedDate] = useState<Date | null>(null);
   const [currentMonth, setCurrentMonth] = useState<number>(today.getMonth());
   const [currentYear, setCurrentYear] = useState<number>(today.getFullYear());
@@ -132,10 +137,6 @@ export const DateInput: React.FC<DateInputProps> = ({
     return days;
   };
 
-  React.useEffect(() => {
-    const activedate = localStorage.getItem('selectedDate') || '';
-    setIsWhichActive(activedate === new Date().toString());
-  }, []);
   return (
     <div
       className={clsx(

@@ -1,4 +1,5 @@
 'use client';
+import { useIsLoggedIn } from '@/shared/hooks/client-state';
 import { Icon } from '@/app/[locale]/components/icon';
 import { getAccessToken } from '@/shared/lib/cookies/token';
 import clsx from 'clsx';
@@ -17,22 +18,13 @@ export const MobItems = ({ setIsOpen, isOpen }: P) => {
   const localepath = (path: string) => `/${locale}${path}`;
   const t = useTranslations('IndexPage');
   const h = useTranslations('Header');
-  const [isRegistered, setIsRegistered] = React.useState<boolean>(false);
+  const isRegistered = useIsLoggedIn();
   const accessToken = getAccessToken();
   const router = useRouter();
 
   // check if is register
 
-  React.useEffect(() => {
-    if (accessToken) {
-      setIsRegistered(true);
-    } else {
-      setIsRegistered(false);
-      const redirectPath =
-        window.innerWidth < 1024 ? `/${locale}/register` : '/';
-      router.replace(redirectPath);
-    }
-  }, [accessToken, setIsRegistered, locale, router]);
+  // Browsing and search are public; only remember whether we are logged in.
 
   React.useEffect(() => {
     if (!accessToken) {

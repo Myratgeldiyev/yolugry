@@ -12,8 +12,10 @@ export const ContactUs = () => {
   const [loading, setLoading] = React.useState<boolean>(true);
   const locale = useLocale();
   React.useEffect(() => {
-    getContacts(locale).then((res) => setContacts(res));
-    setLoading(false);
+    getContacts(locale).then((res) => {
+      setContacts(res);
+      setLoading(false);
+    });
   }, [locale]);
   return (
     <div className="w-full flex flex-col   gap-3 h-auto bg-transparent">
