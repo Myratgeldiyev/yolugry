@@ -1,3 +1,4 @@
+import { useTranslations } from 'next-intl';
 import React from 'react';
 
 interface P {
@@ -23,6 +24,7 @@ const years = [
 ];
 
 export const CarYear = ({ setVal, title }: P) => {
+  const ui = useTranslations('UI');
   const [isOpen, setIsOpen] = React.useState<boolean>(false);
   const [value, setValue] = React.useState<string>('');
   const handleClickOutside = (e: MouseEvent) => {
@@ -47,7 +49,8 @@ export const CarYear = ({ setVal, title }: P) => {
   return (
     <div className="w-full flex flex-col gap-2">
       <label className="font-semibold text-[16px] pl-3">
-        Год выпуска<span className="text-red-500">*</span>
+        {ui('year')}
+        <span className="text-red-500">*</span>
       </label>
       <button
         className="rounded-2xl text-start outline-none py-3 h-[55px] focus:border-[--brand-100] placeholder:text-black w-full py-3 border-[#AAAAAA] px-5 text-[18px] font-semibold border"
@@ -63,7 +66,7 @@ export const CarYear = ({ setVal, title }: P) => {
                 key={year.id}
                 className="cursor-pointer hover:bg-[--gray-50] px-2 text-[22px]"
                 onClick={() => {
-                  setValue(year.year), setIsOpen(false), setVal(year.year);
+                  (setValue(year.year), setIsOpen(false), setVal(year.year));
                 }}
               >
                 {year.year}

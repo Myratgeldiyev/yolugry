@@ -7,7 +7,7 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import { IPopularRoutes } from '@/services/trips/interfaces';
 import useTripsStore from '@/shared/store/trips/tripsStore';
 import { Container } from '@/shared/ui/container';
-import { useLocale } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import Image from 'next/image';
 import Link from 'next/link';
 import React, { useRef } from 'react';
@@ -17,6 +17,7 @@ import { Button } from '../button';
 import { Icon } from '../icon';
 
 const Slider = () => {
+  const ui = useTranslations('UI');
   const getCurrentDate = (): string => {
     const today = new Date();
     const year = today.getFullYear();
@@ -49,7 +50,7 @@ const Slider = () => {
       <Container>
         <div className="bg-[#f7f7f7] w-full rounded-3xl shadow-lg flex flex-col  py-6 px-8">
           <div className="flex w-full justify-between items-center">
-            <h1 className="text-[28px] font-semibold">Популярные маршруты</h1>
+            <h1 className="text-[28px] font-semibold">{ui('popularRoutes')}</h1>
             <div className="flex gap-x-3 items-center">
               <Button
                 icon={

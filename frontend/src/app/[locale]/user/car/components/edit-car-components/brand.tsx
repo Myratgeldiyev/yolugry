@@ -1,3 +1,4 @@
+import { useTranslations } from 'next-intl';
 import { Icon } from '@/app/[locale]/components/icon';
 import { ICarBrand } from '@/services/car/interfaces';
 import { IUserCarResponse } from '@/services/user/interfaces';
@@ -13,6 +14,7 @@ interface P {
 }
 
 export const Brand = ({ setValue, name }: P) => {
+  const ui = useTranslations('UI');
   const [car, setCar] = React.useState<IUserCarResponse>();
 
   const [openBrand, setOpenBrand] = React.useState<boolean>(false);
@@ -88,7 +90,8 @@ export const Brand = ({ setValue, name }: P) => {
   return (
     <div className="w-full flex flex-col gap-2 relative">
       <label className="font-semibold text-[16px] pl-3">
-        Марка<span className="text-red-500">*</span>
+        {ui('brand')}
+        <span className="text-red-500">*</span>
       </label>
       <input
         value={brand}

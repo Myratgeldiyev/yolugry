@@ -129,7 +129,8 @@
     "Soon": "Soon",
     "Final cost": "Final cost",
     "Driver:": "Driver:",
-    "Full": "Full"
+    "Full": "Full",
+    "InvalidDate": "Invalid date"
   },
   "Header": {
     "Create": "Create",
@@ -159,7 +160,7 @@
   "WeekDays": {
     "Monday": "Monday",
     "Tuesday": "Tuesday",
-    "Wensday": "Wensday",
+    "Wednesday": "Wednesday",
     "Thursday": "Thursday",
     "Friday": "Friday",
     "Saturday": "Saturday",
@@ -263,5 +264,35 @@
     "tryDemo": "Just looking? Try a demo account",
     "demoDriver": "Demo driver",
     "demoPassenger": "Demo passenger"
+  },
+  "UI": {
+    "averagePrice": "Average price",
+    "cityNotFound": "City not found",
+    "noMatchingCities": "No matching cities",
+    "profile": "Profile",
+    "leaveReview": "Leave a review",
+    "yourReview": "Your review:",
+    "finalCost": "Final cost",
+    "adFindTitle": "Find travel companions",
+    "adFindText": "Choose a companion or a trip from many options. Ratings and reviews help you choose well.",
+    "adPostTitle": "Announce your trip",
+    "adPostText": "Passengers can request a trip and get offers from drivers, and drivers can publish a trip and wait for passengers to respond.",
+    "popularRoutes": "Popular routes",
+    "confirmDeleteTrip": "Do you want to delete the trip?",
+    "pay": "Pay",
+    "asDriver": "As driver",
+    "asPassenger": "As passenger",
+    "rating": "Rating",
+    "noReviews": "No reviews yet",
+    "car": "Car",
+    "brand": "Brand",
+    "year": "Year",
+    "editCar": "Edit car",
+    "plate": "Licence plate",
+    "model": "Model",
+    "notifications": "Notifications",
+    "emptyActive": "Your active trips will appear here",
+    "emptyCanceled": "Your cancelled trips will appear here",
+    "emptyFinished": "Your finished trips will appear here"
   }
 }

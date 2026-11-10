@@ -33,6 +33,7 @@ interface IWebSocket {
 }
 
 export const Notifications = () => {
+  const ui = useTranslations('UI');
   const [isRegistered, setIsRegistered] = React.useState<boolean>(false);
   const [notification, setNotification] = React.useState<INotifications[]>([]);
   const [requests, setRequests] = React.useState<IDriverRequest[]>([]);
@@ -90,7 +91,7 @@ export const Notifications = () => {
 
   React.useEffect(() => {
     getNotifications().then((res) => {
-      setNotification(res), console.log(res);
+      (setNotification(res), console.log(res));
       setLoading(false);
     });
   }, []);
@@ -99,7 +100,7 @@ export const Notifications = () => {
     <Suspense>
       <div className="flex flex-col lg:bg-white p-2 lg:p-8 rounded-3xl overflow-y-scroll lg:shadow-lg h-[calc(100vh-30vh)] w-full gap-5">
         <h1 className="text-[26px] lg:text-[36px] font-semibold">
-          Уведомления
+          {ui('notifications')}
         </h1>
 
         <div className="flex flex-col w-full gap-3 ">

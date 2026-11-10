@@ -6,7 +6,7 @@ import { Icon } from '../icon';
 import { IDriverTrips } from '@/services/driver-trip/interfaces';
 import { ITrips } from '@/services/trips/interfaces';
 import clsx from 'clsx';
-import { useLocale } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 
 interface P {
   data: ITrips | undefined;
@@ -14,6 +14,7 @@ interface P {
 }
 
 export const PublicTripCard: FC<P> = ({ data, status }) => {
+  const ui = useTranslations('UI');
   const locale = useLocale();
 
   return (
@@ -77,7 +78,7 @@ export const PublicTripCard: FC<P> = ({ data, status }) => {
                     </span>
                   </div>
                   <div className="flex flex-col ">
-                    <h2 className="text-[--gray-150]">Final cost</h2>
+                    <h2 className="text-[--gray-150]">{ui('finalCost')}</h2>
                     <h4 className="text-[--orange-50] font-semibold text-[18px] xl:text-[28px] self-start">
                       {trip.price} TMT
                     </h4>

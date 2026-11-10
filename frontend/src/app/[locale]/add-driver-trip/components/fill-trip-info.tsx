@@ -21,6 +21,7 @@ import { StartTime } from './start-time';
 import { ToCity } from './to-city';
 
 export const FillTripInfo = () => {
+  const ui = useTranslations('UI');
   const t = useTranslations('IndexPage');
   const l = useTranslations('CreateTrip');
   const [disabled, setDisabled] = React.useState<boolean>(true);
@@ -171,7 +172,9 @@ export const FillTripInfo = () => {
               <StartTime setValue={setStartTime} />
             </div>
             <div className="flex flex-col items-start w-full gap-1">
-              <h2 className="text-[16px] font-semibold">Cykdayjy</h2>
+              <h2 className="text-[16px] font-semibold">
+                {ui('averagePrice')}
+              </h2>
               {avarege && avarege.average_value ? (
                 <p className="">
                   {l('In the direction of your choice')} {fromCityName} -{' '}

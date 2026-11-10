@@ -2,7 +2,7 @@ import { Icon } from '@/app/[locale]/components/icon';
 import { ICity } from '@/services/cities/interfaces';
 import useCitiesStore from '@/shared/store/cities/cititesStore';
 import clsx from 'clsx';
-import { useLocale } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 import toast from 'react-hot-toast';
 
@@ -25,6 +25,7 @@ export const ToSearchModal = ({
   setCityValue,
   fromCityValue,
 }: P) => {
+  const ui = useTranslations('UI');
   const [cities, setCities] = useState<ICity[]>([]);
   const searchCities = useCitiesStore((state) => state.searchCities);
   const [notFound, setNotFound] = useState<boolean>(false);
@@ -63,7 +64,7 @@ export const ToSearchModal = ({
       )}
     >
       {notFound ? (
-        <p className="px-4 py-3 text-[--green-200]">Your trip is not found</p>
+        <p className="px-4 py-3 text-[--green-200]">{ui('noMatchingCities')}</p>
       ) : (
         <>
           {cities.map((city, idx) => {

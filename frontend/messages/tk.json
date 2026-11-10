@@ -124,7 +124,13 @@
     "Save": "Tassykla",
     "Start": "Başla",
     "Discard": "Öçür",
-    "Soon": "Yakynda"
+    "Soon": "Yakynda",
+    "InvalidDate": "Nädogry sene",
+    "Driver:": "Sürüji:",
+    "Final cost": "Jemi baha",
+    "Full": "Doly",
+    "Registered": "Hasaba alnan",
+    "Time": "Wagt"
   },
   "Header": {
     "Create": "Doretmek",
@@ -132,7 +138,7 @@
     "Profile": "Profil",
     "Login": "Gir",
     "Search": "Gözle",
-    "Messages": "Messages"
+    "Messages": "Hatlar"
   },
   "TripStatus": {
     "Active trip": "Işjeň sapar",
@@ -213,7 +219,7 @@
   "WeekDays": {
     "Monday": "Duşenbe",
     "Tuesday": "Sişenbe",
-    "Wensday": "Çarşenbe",
+    "Wednesday": "Çarşenbe",
     "Thursday": "Penşenbe",
     "Friday": "Anna",
     "Saturday": "Şenbe",
@@ -248,5 +254,45 @@
     "tryDemo": "Diňe synap görmek isleýärsiňizmi? Demo hasaby saýlaň",
     "demoDriver": "Demo sürüji",
     "demoPassenger": "Demo ýolagçy"
+  },
+  "UI": {
+    "averagePrice": "Ortaça baha",
+    "cityNotFound": "Şäher tapylmady",
+    "noMatchingCities": "Laýyk şäher tapylmady",
+    "profile": "Profil",
+    "leaveReview": "Syn galdyryň",
+    "yourReview": "Siziň synyňyz:",
+    "finalCost": "Jemi baha",
+    "adFindTitle": "Ýoldaş tapyň",
+    "adFindText": "Köp sanly ýoldaşdan ýa-da syýahatdan saýlaň. Reýtingler we synlar dogry saýlamaga kömek eder.",
+    "adPostTitle": "Syýahatyňyzy yglan ediň",
+    "adPostText": "Ýolagçylar syýahat haýyşyny döredip, sürüjilerden teklip alyp bilerler, sürüjiler bolsa syýahat ýerleşdirip, ýolagçylaryň jogabyna garaşyp bilerler.",
+    "popularRoutes": "Meşhur ugurlar",
+    "confirmDeleteTrip": "Syýahaty pozmak isleýärsiňizmi?",
+    "pay": "Tölemek",
+    "asDriver": "Sürüji bolupdy",
+    "asPassenger": "Ýolagçy bolupdy",
+    "rating": "Reýting",
+    "noReviews": "Entek syn ýok",
+    "car": "Ulag",
+    "brand": "Marka",
+    "year": "Öndürilen ýyly",
+    "editCar": "Ulagy üýtgetmek",
+    "plate": "Döwlet belgisi",
+    "model": "Model",
+    "notifications": "Bildirişler",
+    "emptyActive": "Işjeň syýahatlaryňyz şu ýerde görüner",
+    "emptyCanceled": "Ýatyrylan syýahatlaryňyz şu ýerde görüner",
+    "emptyFinished": "Tamamlanan syýahatlaryňyz şu ýerde görüner"
+  },
+  "Notifications": {
+    "Accept": "Kabul et",
+    "Reject": "Ret et",
+    "Trip to": "Syýahat:",
+    "ask you travel permit": "syýahata rugsat soraýar"
+  },
+  "Pagination": {
+    "Next": "Indiki",
+    "Previous": "Öňki"
   }
 }

@@ -1,8 +1,10 @@
+import { useTranslations } from 'next-intl';
 import { Container } from '@/shared/ui/container';
 import Image from 'next/image';
 import { Button } from '../button';
 
 export const ServiceAd = () => {
+  const ui = useTranslations('UI');
   return (
     <Container>
       <div className="hidden md:flex w-full items-center mt-20 justify-between pt-10 mb-5  gap-x-12">
@@ -16,11 +18,8 @@ export const ServiceAd = () => {
           />
         </div>
         <div className="flex flex-col gap-y-5 w-[40%] ">
-          <h1 className="text-[42px] font-semibold">Найди попутчиков</h1>
-          <p className="text-[20px]">
-            Выбирай попутчика или поездку из множества доступных вариантов.
-            Рейтинги и отзывы помогут сделать правильный выбор.
-          </p>
+          <h1 className="text-[42px] font-semibold">{ui('adFindTitle')}</h1>
+          <p className="text-[20px]">{ui('adFindText')}</p>
           <Button
             title="Search"
             className="bg-[--orange-50]  w-[150px]   text-[16px] font-medium rounded-none rounded-br-2xl rounded-bl-2xl  md:rounded-2xl border-none outline-none hover:brightness-50 transition-all duration-200 ease-in-out cursor-pointer h-full md:!h-[55px]"
@@ -38,12 +37,8 @@ export const ServiceAd = () => {
           />
         </div>
         <div className="flex flex-col gap-y-5 w-[40%] ">
-          <h1 className="text-[42px] font-semibold">Объяви о поездке</h1>
-          <p className="text-[20px]">
-            Пассажиры могут создать заявку на поездку и получить предложения от
-            водителей, а водители могут опубликовать поездку и дождаться отклика
-            пассажиров.
-          </p>
+          <h1 className="text-[42px] font-semibold">{ui('adPostTitle')}</h1>
+          <p className="text-[20px]">{ui('adPostText')}</p>
           <Button
             title="Create"
             className="bg-[--orange-50] w-[150px]   text-[16px] font-medium rounded-none rounded-br-2xl rounded-bl-2xl  md:rounded-2xl border-none outline-none hover:brightness-50 transition-all duration-200 ease-in-out cursor-pointer h-full md:!h-[55px]"

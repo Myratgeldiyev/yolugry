@@ -4,7 +4,7 @@ import { TripCard } from '@/app/[locale]/components/trip-card';
 import { IDriverTrips } from '@/services/driver-trip/interfaces';
 import useClientTripStore from '@/shared/store/client-trip/ clientStore';
 import useDriverStore from '@/shared/store/driver-trip/driverTripsStore';
-import { useLocale } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import Image from 'next/image';
 import React from 'react';
 import { Loading } from './loading';
@@ -14,6 +14,7 @@ interface P {
 }
 
 export const CanceledTrips = ({ filter }: P) => {
+  const ui = useTranslations('UI');
   const [cancelledDriverTrips, setCancelledDriverTrips] = React.useState<
     IDriverTrips[]
   >([]);
@@ -84,7 +85,7 @@ export const CanceledTrips = ({ filter }: P) => {
                 className="w-full sm:w-[70%]"
               />
               <h3 className="text-center w-[70%] text-black text-[18px] lg:text-[24px] font-semibold">
-                Тут будут отображаться ваши отмененные поездки
+                {ui('emptyCanceled')}
               </h3>
             </div>
           ) : (

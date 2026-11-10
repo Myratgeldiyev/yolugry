@@ -21,6 +21,7 @@ import { Icon } from '../icon';
 import { SendReqModal } from '../send-req-modal';
 
 export const TripInfo = () => {
+  const ui = useTranslations('UI');
   // data objects
   const [tripId, setTripId] = React.useState<string>('');
   const [userId, setUserId] = React.useState<string>('');
@@ -538,7 +539,7 @@ export const TripInfo = () => {
           {isOpenDelete && (
             <div className="flex flex-col absolute top-0 bottom-0 left-0 bg-black/25 right-0 px-4 py-3 items-center gap-3   justify-center z-20 rounded-xl">
               <div className="flex flex-col gap-3 min-w-[400px] items-center rounded-xl p-4 bg-white">
-                <h1>Do you want to delete the trip</h1>
+                <h1>{ui('confirmDeleteTrip')}</h1>
                 <div className="flex flex-col gap-2 w-full">
                   <Button
                     className="!rounded-xl h-[45px] w-full border text-[--black-50] !border-[--black-50]"

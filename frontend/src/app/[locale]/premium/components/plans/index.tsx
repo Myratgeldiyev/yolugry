@@ -1,4 +1,5 @@
 'use client';
+import { useTranslations } from 'next-intl';
 import { SITE_URL } from '@/shared/config/env';
 import { Button } from '@/app/[locale]/components/button';
 import { SelectBank } from '../select-bank';
@@ -13,6 +14,7 @@ interface P {
 }
 
 export const PremiumPlans = ({ plans, duration }: P) => {
+  const ui = useTranslations('UI');
   const [result, setResult] = React.useState<ICreatePay>();
   const [bankId, setBankId] = React.useState<string>('');
   const [disabled, setDisabled] = React.useState<boolean>(true);
@@ -50,7 +52,7 @@ export const PremiumPlans = ({ plans, duration }: P) => {
       {plans.map((plan) =>
         plan.id.toString() === duration ? (
           <div className="flex flex-col w-full " key={plan.id}>
-            <h2 className="text-[26px]">Toleg etmek</h2>
+            <h2 className="text-[26px]">{ui('pay')}</h2>
             <p className="">{plan.name}</p>
             <div className="flex flex-col w-full gap-2 mt-5">
               <div className="flex items-center w-full justify-between">

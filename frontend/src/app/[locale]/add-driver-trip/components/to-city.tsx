@@ -18,6 +18,7 @@ interface P {
 }
 
 export const ToCity = ({ setValue, fromValue, setToCityName }: P) => {
+  const ui = useTranslations('UI');
   const [isOpen, setIsOpen] = React.useState<boolean>(false);
   const [cities, setCities] = React.useState<ICity[]>([]);
   const [cityVal, setCityVal] = React.useState<string>('');
@@ -152,7 +153,7 @@ export const ToCity = ({ setValue, fromValue, setToCityName }: P) => {
             ))
           ) : (
             <div className="w-full py-1  items-start flex justify-start">
-              <p className=" text-gray-500">City not found</p>
+              <p className=" text-gray-500">{ui('cityNotFound')}</p>
             </div>
           )}
         </div>

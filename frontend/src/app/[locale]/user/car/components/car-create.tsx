@@ -25,6 +25,7 @@ interface FormProps {
 }
 
 export const CarCreate = () => {
+  const ui = useTranslations('UI');
   const t = useTranslations('IndexPage');
 
   const [disabled, setDisabled] = React.useState<boolean>(true);
@@ -178,7 +179,7 @@ export const CarCreate = () => {
           {!isOpenEdit ? (
             <>
               <h1 className="text-[22px] flex self-start lg:text-[36px] font-semibold">
-                Автомобиль
+                {ui('car')}
               </h1>
               <div className="flex w-full gap-5 mt-5 items-center">
                 <div>

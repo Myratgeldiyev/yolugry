@@ -1,4 +1,5 @@
 'use client';
+import { useTranslations } from 'next-intl';
 import { Button } from '@/app/[locale]/components/button';
 import { Icon } from '@/app/[locale]/components/icon';
 import { ITripResponse } from '@/services/trips/interfaces';
@@ -11,6 +12,7 @@ import React from 'react';
 interface P {}
 
 export const SendComment = ({}) => {
+  const ui = useTranslations('UI');
   const [trip, setTrip] = React.useState<ITripResponse>();
   const [comment, setComment] = React.useState<string>('');
   const [rating, setRating] = React.useState<number>(0);
@@ -57,7 +59,7 @@ export const SendComment = ({}) => {
                 />
               }
             />
-            <p className="text-[22px] font-semibold">Оставить отзыв</p>
+            <p className="text-[22px] font-semibold">{ui('leaveReview')}</p>
           </div>
         </div>
         <div className="flex items-center border-b pb-3 gap-3 w-full">
@@ -84,7 +86,7 @@ export const SendComment = ({}) => {
         </div>
 
         <div className="flex flex-col w-full h-full">
-          <h3 className="text-[18px] font-semibold">Оставите отзыв:</h3>
+          <h3 className="text-[18px] font-semibold">{ui('yourReview')}</h3>
           <div className="flex items-center mt-3 gap-2 justify-between border-t border-r border-l rounded-tl-xl rounded-tr-xl px-6 py-1">
             {[1, 2, 3, 4, 5].map((star, index) => (
               <Button
