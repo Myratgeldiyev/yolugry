@@ -299,7 +299,7 @@ export const TripInfo = () => {
               ) : (
                 <>
                   <p className="text-[18px] lg:text-[22px] font-semibold">
-                    {trip?.price} man
+                    {trip?.price} TMT
                   </p>
                   <span className="text-[--gray-150]">{t('for a place')}</span>
                 </>

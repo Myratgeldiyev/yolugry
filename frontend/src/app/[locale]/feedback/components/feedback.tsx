@@ -12,6 +12,7 @@ export const Feedback = () => {
   const [text, setText] = React.useState<string>('');
   const [error, setError] = React.useState<string>('');
   const t = useTranslations('IndexPage');
+  const ui = useTranslations('UI');
 
   const handleCreate = async (e: React.FormEvent) => {
     setError('');
@@ -64,7 +65,8 @@ export const Feedback = () => {
           <Icon type="phone" color="#e3e3e3" className="w-6 h-6" />
           <span>+993</span>
           <input
-            type="text"
+            type="tel"
+            aria-label={ui('phone')}
             className={phoneInputClass}
             onChange={(e) => setPhone(e.target.value)}
             value={phone}

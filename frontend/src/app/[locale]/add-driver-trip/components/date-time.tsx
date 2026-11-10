@@ -44,9 +44,9 @@ export const DateTime = ({ setValue }: P) => {
         )}
       >
         <div className="flex gap-3 items-center w-full">
-          <button className="py-4">
+          <span className="py-4" aria-hidden="true">
             <Icon type="new-calendar" color="#000" className="w-5 h-5" />
-          </button>
+          </span>
           <button
             className="w-full py-4 text-start h-full"
             onClick={() => {

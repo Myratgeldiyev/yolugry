@@ -134,6 +134,7 @@ export const CarCreate = () => {
                     maxLength={8}
                     minLength={8}
                     placeholder="BI 0000 AG "
+                    aria-label="BI 0000 AG "
                     onChange={(e) => setCarNumber(e.target.value)}
                     className="rounded-xl uppercase outline-none focus:border-[--black-100] w-full py-3 border-[#E2E4E9] px-3 text-[18px] font-semibold border"
                   />

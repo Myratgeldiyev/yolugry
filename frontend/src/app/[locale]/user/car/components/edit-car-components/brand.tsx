@@ -96,6 +96,7 @@ export const Brand = ({ setValue, name }: P) => {
       <input
         value={brand}
         placeholder={name}
+        aria-label={name}
         onChange={(e) => onChangeBrand(e.target.value)}
         required
         type="text"

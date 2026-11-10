@@ -52,6 +52,7 @@ export const Trips = ({
   const dateParams = searchParams?.get('db') || '';
   const seatsParams = searchParams?.get('seats') || '';
   const t = useTranslations('Filter');
+  const ui = useTranslations('UI');
   const [isOpenSort, setIsOpenSort] = React.useState<boolean>(true);
   const [windowWidth, setWindowWidth] = React.useState<number>(
     typeof window !== 'undefined' ? window.innerWidth : 0,
@@ -277,6 +278,7 @@ export const Trips = ({
         <div className="relative w-full flex items-center justify-center mt-5">
           <button
             className="absolute left-0  rounded-full"
+            aria-label={ui('previous')}
             onClick={() => handleScroll('left')}
           >
             <Icon
@@ -321,6 +323,7 @@ export const Trips = ({
           </div>
           <button
             className="absolute top-0 right-0  rounded-full"
+            aria-label={ui('next')}
             onClick={() => handleScroll('right')}
           >
             <Icon type="arrow-right" color="#000" className="w-8 h-8" />

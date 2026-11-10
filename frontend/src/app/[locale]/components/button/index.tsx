@@ -1,5 +1,6 @@
 'use client';
 import clsx from 'clsx';
+import { useTranslations } from 'next-intl';
 import React from 'react';
 import { Spinner } from '../spinner-loading';
 
@@ -16,6 +17,28 @@ interface Props extends React.HTMLAttributes<HTMLButtonElement> {
   disabled?: boolean;
 }
 
+// Accessible names for icon-only buttons, derived from the icon.
+const ICON_LABELS: Record<string, string> = {
+  close: 'close',
+  'narrow-right': 'back',
+  change: 'swapCities',
+  menu: 'menu',
+  filtering: 'filter',
+  'check-fill': 'toggle',
+  square: 'toggle',
+};
+
+const iconLabelKey = (icon?: React.JSX.Element): string | undefined => {
+  const props = (icon?.props ?? {}) as { type?: string; className?: string };
+  if (!props.type) return undefined;
+  if (props.type === 'arrow-right') {
+    return String(props.className ?? '').includes('rotate-180')
+      ? 'previous'
+      : 'next';
+  }
+  return ICON_LABELS[props.type];
+};
+
 export const Button: React.FC<Props> = ({
   title,
   className,
@@ -27,10 +50,13 @@ export const Button: React.FC<Props> = ({
   disabled,
   ...props
 }) => {
+  const ui = useTranslations('UI');
+  const labelKey = !title ? iconLabelKey(icon) : undefined;
   return (
     <button
       disabled={disabled}
       type={type}
+      aria-label={labelKey ? ui(labelKey) : undefined}
       {...props}
       className={clsx(
         ' px-3 h-[44px] text-[16px] disabled:opacity-50 rounded-2xl text-white font-medium flex items-center justify-center  border-gray-50  ',

@@ -23,16 +23,10 @@ export const MobItems = ({ setIsOpen, isOpen }: P) => {
 
   // check if is register
 
+  // Browsing and search are public; only remember whether we are logged in.
   React.useEffect(() => {
-    if (accessToken) {
-      setIsRegistered(true);
-    } else {
-      setIsRegistered(false);
-      const redirectPath =
-        window.innerWidth < 1024 ? `/${locale}/register` : '/';
-      router.replace(redirectPath);
-    }
-  }, [accessToken, setIsRegistered, locale, router]);
+    setIsRegistered(!!accessToken);
+  }, [accessToken]);
 
   React.useEffect(() => {
     if (!accessToken) {

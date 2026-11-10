@@ -109,6 +109,7 @@ export const SendComment = ({}) => {
             <textarea
               className="w-full h-full resize-none flex flex-col items-start justify-start outline-none"
               placeholder="Type your comment here..."
+              aria-label="Type your comment here..."
               value={comment}
               onChange={(e) => setComment(e.target.value)}
             />

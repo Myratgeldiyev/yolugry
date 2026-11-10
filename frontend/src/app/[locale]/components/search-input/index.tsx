@@ -150,12 +150,17 @@ export const SearchInput = ({ className }: P) => {
               {isLoadingFrom ? (
                 <Spinner />
               ) : (
-                <Icon type="circle-fill" color="#6f8b90" />
+                <Icon
+                  type="circle-fill"
+                  color="#6f8b90"
+                  className="w-5 h-5 shrink-0"
+                />
               )}
               <input
                 value={fromVal}
                 ref={cityRef}
                 placeholder="From"
+                aria-label="From"
                 className="px-3 py-1 placeholder:text-[#6f8b90] placeholder:text-[16px] placeholder:font-semibold text-[#6f8b90] pr-5 outline-none xlg:border-r w-full bg-transparent focus:rounded-xl"
                 onChange={handleFromValue}
               />
@@ -174,13 +179,18 @@ export const SearchInput = ({ className }: P) => {
               {isLoadingWhere ? (
                 <Spinner />
               ) : (
-                <Icon type="circle-fill" color="#6f8b90" />
+                <Icon
+                  type="circle-fill"
+                  color="#6f8b90"
+                  className="w-5 h-5 shrink-0"
+                />
               )}
 
               <input
                 ref={destinationRef}
                 value={whereVal}
                 placeholder="Where"
+                aria-label="Where"
                 className="px-3 py-1 placeholder:text-[#6f8b90] placeholder:text-[16px] placeholder:font-semibold text-[#6f8b90] outline-none xlg:border-r w-full bg-transparent"
                 onChange={handleWhereValue}
               />
@@ -202,7 +212,7 @@ export const SearchInput = ({ className }: P) => {
               <Icon
                 type="search-calendar"
                 color="#6f8b90"
-                className="w-5 h-5"
+                className="w-5 h-5 shrink-0"
               />
               <div className="text-[--green-100] font-semibold text-[16px]">
                 {formattedDateVal || 'Today'}
@@ -222,7 +232,7 @@ export const SearchInput = ({ className }: P) => {
               className="flex  gap-x-1 items-center px-4 xlg:px-2 w-full xlg:w-[20%] focus-within:bg-gray-200 border-b xl:border-none xlg:pb-0 transition-all duration-200 h-[56px] xlg:h-auto xlg:mt-0 relative cursor-pointer"
               onClick={() => setIsOpenPassenger(true)}
             >
-              <Icon type="user" color="#6f8b90" />
+              <Icon type="user" color="#6f8b90" className="w-5 h-5 shrink-0" />
               <p className="text-[#6f8b90] font-semibold text-[16px]">
                 {pasNum} passenger
               </p>

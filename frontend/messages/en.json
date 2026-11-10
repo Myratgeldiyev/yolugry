@@ -293,6 +293,17 @@
     "notifications": "Notifications",
     "emptyActive": "Your active trips will appear here",
     "emptyCanceled": "Your cancelled trips will appear here",
-    "emptyFinished": "Your finished trips will appear here"
+    "emptyFinished": "Your finished trips will appear here",
+    "close": "Close",
+    "back": "Back",
+    "previous": "Previous",
+    "next": "Next",
+    "swapCities": "Swap cities",
+    "menu": "More actions",
+    "filter": "Filters",
+    "toggle": "Toggle",
+    "phone": "Phone number",
+    "chooseDate": "Choose date",
+    "chooseTime": "Choose time"
   }
 }

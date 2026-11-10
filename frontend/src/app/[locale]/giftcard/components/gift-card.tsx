@@ -26,6 +26,7 @@ export const GiftCard = () => {
           <input
             type="text"
             placeholder="000 000 000"
+            aria-label="000 000 000"
             className="w-full outline-none px-1 py-2"
           />
         </div>

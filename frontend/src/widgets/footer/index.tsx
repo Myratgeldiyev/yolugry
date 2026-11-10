@@ -115,8 +115,10 @@ export const Footer = () => {
             <QRCodes />
           </div>
         </div>
-        <div className="flex flex-col gap-3 w-full items-center justify-center">
-          <span className="text-[18px] font-semibold  ">2024, Yolugry</span>
+        <div className="flex flex-col gap-3 w-full items-center justify-center mt-8 pt-6 border-t">
+          <span className="text-[16px] text-gray-600">
+            © {new Date().getFullYear()} Yolugry
+          </span>
         </div>
       </Container>
     </div>

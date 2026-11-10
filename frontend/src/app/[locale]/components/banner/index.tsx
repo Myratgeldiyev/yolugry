@@ -11,6 +11,7 @@ import { notificationsSocketUrl } from '@/shared/config/env';
 
 export const Banner = () => {
   const t = useTranslations('IndexPage');
+  const ui = useTranslations('UI');
   const [notifications, setNotifications] = React.useState<IWebSocket>();
   const [count, setCount] = React.useState<number>(0);
   const [isFinished, setIsFinished] = React.useState<boolean>(false);
@@ -30,9 +31,7 @@ export const Banner = () => {
   React.useEffect(() => {
     const token = getAccessToken();
 
-    const socket = new WebSocket(
-      notificationsSocketUrl(token),
-    );
+    const socket = new WebSocket(notificationsSocketUrl(token));
 
     socket.addEventListener('open', () => {
       console.log('WebSocket connected');
@@ -74,6 +73,7 @@ export const Banner = () => {
           <p className="text-[22px] hidden md:flex">{t('WhereAreYouGoing')}</p>
           <Link
             className="flex self-end md:hidden relative"
+            aria-label={ui('notifications')}
             href={`/${locale}/user/notifications`}
           >
             {}

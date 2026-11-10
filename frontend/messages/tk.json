@@ -283,7 +283,18 @@
     "notifications": "Bildirişler",
     "emptyActive": "Işjeň syýahatlaryňyz şu ýerde görüner",
     "emptyCanceled": "Ýatyrylan syýahatlaryňyz şu ýerde görüner",
-    "emptyFinished": "Tamamlanan syýahatlaryňyz şu ýerde görüner"
+    "emptyFinished": "Tamamlanan syýahatlaryňyz şu ýerde görüner",
+    "close": "Ýap",
+    "back": "Yza",
+    "previous": "Öňki",
+    "next": "Indiki",
+    "swapCities": "Şäherleri çalyş",
+    "menu": "Başga hereketler",
+    "filter": "Süzgüçler",
+    "toggle": "Üýtget",
+    "phone": "Telefon belgisi",
+    "chooseDate": "Sene saýlaň",
+    "chooseTime": "Wagt saýlaň"
   },
   "Notifications": {
     "Accept": "Kabul et",

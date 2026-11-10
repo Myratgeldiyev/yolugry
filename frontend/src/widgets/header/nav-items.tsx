@@ -16,6 +16,7 @@ export const NavItems = () => {
   const [isRegistered, setIsRegistered] = React.useState<boolean>(false);
   const accessToken = getAccessToken();
   const t = useTranslations('Header');
+  const ui = useTranslations('UI');
   const locale = useLocale();
   const [notifications, setNotifications] = React.useState<IWebSocket>();
   const [count, setCount] = React.useState<number>(0);
@@ -28,9 +29,7 @@ export const NavItems = () => {
         );
 
         unreadNotifications.forEach((notification) => {
-          const socket = new WebSocket(
-            notificationsSocketUrl(accessToken),
-          );
+          const socket = new WebSocket(notificationsSocketUrl(accessToken));
 
           socket.addEventListener('open', () => {
             console.log('Marking notification as read');
@@ -69,9 +68,7 @@ export const NavItems = () => {
   React.useEffect(() => {
     const token = getAccessToken();
 
-    const socket = new WebSocket(
-      notificationsSocketUrl(token),
-    );
+    const socket = new WebSocket(notificationsSocketUrl(token));
 
     socket.addEventListener('open', () => {
       console.log('WebSocket connected');
@@ -165,8 +162,8 @@ export const NavItems = () => {
         ) : (
           <>
             <Link
-              locale="en"
               href={localpath('/user/notifications')}
+              aria-label={ui('notifications')}
               onClick={handleNotificationClick}
               className="flex transtion-all duration-200 relative easi-in-out  hover:bg-black/25 hover:bg-opacity-50 flex-row gap-x-4 py-2 px-3 rounded-xl items-center"
             >

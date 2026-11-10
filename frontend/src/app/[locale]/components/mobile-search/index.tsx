@@ -159,7 +159,7 @@ export const MobileSearch = ({ className }: { className: string }) => {
                   <Icon
                     type="circle-fill"
                     color="#000"
-                    className="w-[17px] mr-2 h-[17px]"
+                    className="w-5 h-5 mr-2 shrink-0"
                   />
                 }
                 onClick={handleOpenFromModal}
@@ -183,6 +183,7 @@ export const MobileSearch = ({ className }: { className: string }) => {
                       <p className="text-[18px]">{t('From')}</p>
                       <button
                         className="h-full flex self-end"
+                        aria-label={t('From')}
                         onClick={handleOpenFromModal}
                       >
                         <Icon
@@ -199,6 +200,7 @@ export const MobileSearch = ({ className }: { className: string }) => {
                         value={fromVal}
                         ref={cityRef}
                         placeholder={t('From')}
+                        aria-label={t('From')}
                         className="px-1 py-3 placeholder:text-[#6f8b90] text-[--black-100] outline-none xlg:border-r w-full bg-transparent focus:rounded-xl pr-2"
                         onChange={(e) => handleFromValue(e)}
                       />
@@ -224,7 +226,7 @@ export const MobileSearch = ({ className }: { className: string }) => {
                 <Icon
                   type="circle-fill"
                   color="#000"
-                  className="w-[17px] mr-2 h-[17px]"
+                  className="w-5 h-5 mr-2 shrink-0"
                 />
               }
               onClick={handleOpenWhereModal}
@@ -242,6 +244,7 @@ export const MobileSearch = ({ className }: { className: string }) => {
                       <p className="text-[18px]">{t('Where')}</p>
                       <button
                         className="h-full flex self-end"
+                        aria-label={t('Where')}
                         onClick={handleOpenWhereModal}
                       >
                         <Icon
@@ -257,6 +260,7 @@ export const MobileSearch = ({ className }: { className: string }) => {
                         value={whereVal}
                         ref={destinationRef}
                         placeholder={t('Where')}
+                        aria-label={t('Where')}
                         className="px-1 py-3 placeholder:!text-gray-400 !text-gray-400 outline-none w-full bg-transparent focus:rounded-xl pr-2"
                         onChange={(e) => handleWhereValue(e)}
                       />

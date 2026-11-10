@@ -149,6 +149,7 @@ export const FillInformation = () => {
                   {...register('firstName')}
                   type="text"
                   placeholder="Your name"
+                  aria-label="Your name"
                   className="w-full rounded-lg outline-none bg-transparent pl-2 focus:border-[--orange-50] focus:border border py-3"
                 />
               </div>
@@ -158,6 +159,7 @@ export const FillInformation = () => {
                 </label>
                 <input
                   placeholder="Your surname"
+                  aria-label="Your surname"
                   {...register('lastName')}
                   type="text"
                   className="w-full rounded-lg outline-none bg-transparent pl-2 focus:border-[--orange-50] focus:border border py-3"
@@ -171,6 +173,7 @@ export const FillInformation = () => {
                   {...register('date')}
                   type="text"
                   placeholder="DD/MM/YYYY"
+                  aria-label="DD/MM/YYYY"
                   maxLength={10}
                   onChange={handleDateChange}
                   className="w-full rounded-lg outline-none bg-transparent pl-2 focus:border-[--orange-50] focus:border border py-3"

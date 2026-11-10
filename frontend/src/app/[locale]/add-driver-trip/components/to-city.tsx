@@ -113,6 +113,7 @@ export const ToCity = ({ setValue, fromValue, setToCityName }: P) => {
             type="text"
             className="w-full outline-none bg-transparent text-[16px]"
             placeholder={l('Select a place')}
+            aria-label={l('Select a place')}
             onChange={handleFromValue}
           />
         </div>

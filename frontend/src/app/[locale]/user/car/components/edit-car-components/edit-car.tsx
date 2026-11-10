@@ -73,6 +73,7 @@ export const EditCar = () => {
             maxLength={8}
             minLength={8}
             placeholder={car?.number}
+            aria-label={car?.number}
             onChange={(e) => setCarNumber(e.target.value)}
             className="rounded-2xl uppercase outline-none focus:border-[--brand-100] w-full py-3 border-[#AAAAAA] px-5 text-[18px] font-semibold border"
           />

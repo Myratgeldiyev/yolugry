@@ -12,7 +12,7 @@ export default function GiftCardPage() {
       <div className=" w-full flex gap-x-5 mb-5  lg:mt-20  pt-5 lg:pt-10">
         <Sidebar />
         <div className="w-full absolute justify-between top-0 bg-white left-0 p-3 flex items-center lg:hidden ">
-          <Link href="/parameter" className=" ">
+          <Link href="/parameter" className=" " aria-label={ui('back')}>
             <Icon
               type="narrow-right"
               color="#000"

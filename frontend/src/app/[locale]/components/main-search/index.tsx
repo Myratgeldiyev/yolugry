@@ -248,13 +248,14 @@ export const MainSearch = ({ className, isFinished, setIsFinished }: P) => {
                   <Icon
                     type="circle-fill"
                     color="#ffcd57"
-                    className="w-7 h-7"
+                    className="w-5 h-5 shrink-0"
                   />
                 )}
                 <input
                   value={fromVal}
                   ref={cityRef}
                   placeholder={t('From')}
+                  aria-label={t('From')}
                   className="px-3 py-1 placeholder:text-[#6f8b90] placeholder:text-[16px] font-semibold text-[--black-100] pr-5 outline-none  w-full bg-transparent focus:rounded-xl"
                   onChange={handleFromValue}
                 />
@@ -285,7 +286,7 @@ export const MainSearch = ({ className, isFinished, setIsFinished }: P) => {
                   <Icon
                     type="circle-fill"
                     color="#ffcd57"
-                    className="w-5 h-5"
+                    className="w-5 h-5 shrink-0"
                   />
                 )}
 
@@ -293,6 +294,7 @@ export const MainSearch = ({ className, isFinished, setIsFinished }: P) => {
                   ref={destinationRef}
                   value={whereVal}
                   placeholder={t('Where')}
+                  aria-label={t('Where')}
                   className="px-3 py-1 placeholder:text-[#6f8b90] placeholder:text-[16px] font-semibold text-[--black-100] outline-none xlg:border-r w-full bg-transparent"
                   onChange={handleWhereValue}
                 />
@@ -315,7 +317,7 @@ export const MainSearch = ({ className, isFinished, setIsFinished }: P) => {
                 <Icon
                   type="search-calendar"
                   color="#ffcd57"
-                  className="w-5 h-5"
+                  className="w-5 h-5 shrink-0"
                 />
                 <div className="text-black font-semibold text-[16px]">
                   {formattedDateVal || t('Today')}
@@ -337,7 +339,11 @@ export const MainSearch = ({ className, isFinished, setIsFinished }: P) => {
                   (setIsOpenPassenger(true), setIsOpenDate(false));
                 }}
               >
-                <Icon type="user" color="#ffcd57" />
+                <Icon
+                  type="user"
+                  color="#ffcd57"
+                  className="w-5 h-5 shrink-0"
+                />
                 <p className="text-black font-semibold lowercase text-[16px]">
                   {pasNum} {t('Passenger')}
                 </p>

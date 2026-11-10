@@ -32,9 +32,9 @@ export const StartTime = ({ setValue }: P) => {
           className="flex gap-3 items-center w-full"
           onClick={() => setIsOpen((current) => !current)}
         >
-          <button className="py-4">
+          <span className="py-4" aria-hidden="true">
             <Icon type="time" color="#000" className="w-6 h-6" />
-          </button>
+          </span>
           <button className="w-full py-4 text-start h-full">
             {startValue}
           </button>

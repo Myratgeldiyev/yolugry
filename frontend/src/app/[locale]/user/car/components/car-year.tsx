@@ -55,8 +55,9 @@ export const CarYear = ({ setVal }: P) => {
         maxLength={4}
         className="rounded-xl text-start outline-none  h-[55px] focus:border-[--black-100]  w-full py-3 border-[#E2E4E9] px-5 text-[18px] font-semibold border"
         placeholder=""
+        aria-label=""
         onChange={(e) => {
-          setValue(e.target.value), setVal(e.target.value);
+          (setValue(e.target.value), setVal(e.target.value));
         }}
       />
     </div>
