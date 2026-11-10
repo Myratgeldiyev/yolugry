@@ -1,4 +1,5 @@
 'use client';
+import { useStoredValue } from '@/shared/hooks/client-state';
 import { Loading } from '@/app/[locale]/components/loading';
 import useSubStore from '@/shared/store/subscriptions/useSubStore';
 import { Container } from '@/shared/ui/container';
@@ -8,23 +9,15 @@ import { Success } from '../components/success';
 
 export default function PremiumReturnPage() {
   const [loading, setLoading] = React.useState<boolean>(true);
-  const [orderId, setOrderId] = React.useState<string>('');
+  const orderId = useStoredValue('orderId');
 
   const createSub = useSubStore((state) => state.createSub);
-
-  React.useEffect(() => {
-    if (typeof window !== 'undefined') {
-      const storedOrderId = localStorage.getItem('orderId') || '';
-      setOrderId(storedOrderId);
-    }
-  }, []);
 
   React.useEffect(() => {
     if (orderId) {
       const data = new FormData();
       data.append('order_id', orderId);
-      createSub(data);
-      setLoading(false);
+      Promise.resolve(createSub(data)).finally(() => setLoading(false));
     }
   }, [createSub, orderId]);
 

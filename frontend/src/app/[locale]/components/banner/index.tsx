@@ -13,19 +13,8 @@ export const Banner = () => {
   const t = useTranslations('IndexPage');
   const ui = useTranslations('UI');
   const [notifications, setNotifications] = React.useState<IWebSocket>();
-  const [count, setCount] = React.useState<number>(0);
   const [isFinished, setIsFinished] = React.useState<boolean>(false);
-
-  React.useEffect(() => {
-    if (notifications && notifications.notifications.length > 0) {
-      const unreadNotifications = notifications.notifications.filter(
-        (notification) => !notification.read,
-      );
-
-      setCount(unreadNotifications.length);
-      console.log(unreadNotifications.length);
-    }
-  }, [notifications?.notifications.length, notifications]);
+  const count = notifications?.notifications.filter((n) => !n.read).length ?? 0;
 
   // websocket
   React.useEffect(() => {

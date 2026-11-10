@@ -16,16 +16,15 @@ export const ActiveTrips = ({ filter }: P) => {
   const ui = useTranslations('UI');
   const [driverTrips, setDriverTrips] = React.useState<IDriverTrips[]>([]);
   const [clientTrips, setClientTrips] = React.useState<IDriverTrips[]>([]);
-  const [loading, setLoading] = React.useState<boolean>(true);
+  // Which filter/locale the current list belongs to; anything else = loading.
+  const [loadedKey, setLoadedKey] = React.useState<string | null>(null);
   const [notFound, setNotFound] = React.useState<boolean>(false);
   const locale = useLocale();
+  const loading = loadedKey !== `${filter}|${locale}`;
   const getDriverTrips = useDriverStore((state) => state.getDriverTrips);
   const getClientTrips = useClientTripStore((state) => state.getClientsTrips);
 
   React.useEffect(() => {
-    setLoading(true);
-    setNotFound(false);
-
     const fetchTrips = async () => {
       try {
         if (filter === 'driver') {
@@ -53,7 +52,7 @@ export const ActiveTrips = ({ filter }: P) => {
         console.error('Error fetching trips:', error);
         setNotFound(true);
       } finally {
-        setLoading(false);
+        setLoadedKey(`${filter}|${locale}`);
       }
     };
 

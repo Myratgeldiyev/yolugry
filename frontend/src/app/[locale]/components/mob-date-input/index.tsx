@@ -1,3 +1,4 @@
+import { useStoredValue } from '@/shared/hooks/client-state';
 import clsx from 'clsx';
 import { useTranslations } from 'next-intl';
 import React, { useEffect, useState } from 'react';
@@ -42,15 +43,14 @@ export const MobDateInput: React.FC<DateInputProps> = ({
 
   const t = useTranslations('Weeks');
   const [selectedDate, setSelectedDate] = useState<Date | null>(null);
+  const storedDate = useStoredValue('selectedDate');
+  const [syncedStored, setSyncedStored] = useState('');
+  if (storedDate && storedDate !== syncedStored) {
+    setSyncedStored(storedDate);
+    setSelectedDate(new Date(storedDate));
+  }
   const [currentMonth, setCurrentMonth] = useState<number>(today.getMonth());
   const [currentYear, setCurrentYear] = useState<number>(today.getFullYear());
-
-  useEffect(() => {
-    const storedDate = localStorage.getItem('selectedDate');
-    if (storedDate) {
-      setSelectedDate(new Date(storedDate));
-    }
-  }, []);
 
   const isLeapYear = (year: number) =>
     (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;

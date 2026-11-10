@@ -68,8 +68,10 @@ export const FromCity = ({ setValue, toValue, setFromCityName }: P) => {
   };
   React.useEffect(() => {
     try {
-      getCities(locale).then((data) => setCities(data));
-      setLoading(false);
+      getCities(locale).then((data) => {
+        setCities(data);
+        setLoading(false);
+      });
     } catch (error) {
       console.log(error);
     }

@@ -1,4 +1,5 @@
 'use client';
+import { useStoredValue } from '@/shared/hooks/client-state';
 import { Icon } from '@/app/[locale]/components/icon';
 import { LogOutPopup } from '@/app/[locale]/components/logout-popup';
 import { PremiumCard } from '@/app/[locale]/components/premium-card';
@@ -16,15 +17,9 @@ export const Sidebar = () => {
 
   const locale = useLocale();
   const localepath = (path: string) => `/${locale}${path}`;
-  const [isApprove, setIsApprove] = React.useState<string>('');
+  const isApprove = useStoredValue('approve');
   const [isOpenlogOut, setisOpenlogout] = React.useState<boolean>(false);
 
-  React.useEffect(() => {
-    if (typeof window !== 'undefined') {
-      const approveStatus = localStorage.getItem('approve') || '';
-      setIsApprove(approveStatus);
-    }
-  }, []);
   const handleLogOut = () => {
     setisOpenlogout(true);
     setTimeout(() => {

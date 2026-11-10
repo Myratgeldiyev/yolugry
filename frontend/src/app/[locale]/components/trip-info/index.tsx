@@ -35,12 +35,12 @@ export const TripInfo = () => {
 
   // for trip
   const [trip, setTrip] = React.useState<ITripResponse>();
-  const [client, setClient] = React.useState<boolean>(false);
+  const loading = !trip?.id;
+  // Anyone who is not this trip's driver sees the passenger view.
+  const client = trip ? trip.is_driver === false : false;
   const [requests, setRequests] = React.useState<IDriverRequest[]>([]);
 
   // feature
-  const [loading, setLoading] = React.useState<boolean>(true);
-  const [notfound, setNotFound] = React.useState<boolean>(false);
   const searchparams = useSearchParams();
   const { replace } = useRouter();
   const locale = useLocale();
@@ -108,11 +108,8 @@ export const TripInfo = () => {
   React.useEffect(() => {
     if (trip?.is_driver) {
       getBookReq(id, locale).then((requests) => setRequests(requests));
-      if (requests.length === 0) {
-        setNotFound(true);
-      }
     }
-  }, [getBookReq, id, requests.length, trip?.is_driver, locale]);
+  }, [getBookReq, id, trip?.is_driver, locale]);
 
   // Both endpoints return the trip in any status (planned, finished, cancelled).
   React.useEffect(() => {
@@ -122,22 +119,6 @@ export const TripInfo = () => {
       getTripById(id).then((trip) => setTrip(trip));
     }
   }, [isDriver, getDriverTrip, getTripById, id, locale]);
-
-  React.useEffect(() => {
-    if (trip?.id) {
-      setLoading(false);
-    }
-  }, [trip?.id]);
-
-  React.useEffect(() => {
-    if (trip) {
-      if (trip.is_driver === true) {
-        setClient(false);
-      } else if (trip.is_driver === false) {
-        setClient(true);
-      }
-    }
-  }, [trip, id, trip?.status]);
 
   let button;
   if (trip?.status === 'active') {

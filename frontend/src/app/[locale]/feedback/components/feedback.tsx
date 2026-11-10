@@ -6,12 +6,12 @@ import { useTranslations } from 'next-intl';
 import React from 'react';
 
 export const Feedback = () => {
-  const [disabled, setDisabled] = React.useState<boolean>(true);
   const [loading, setLoading] = React.useState<boolean>(false);
   const [phone, setPhone] = React.useState<string>('');
   const [text, setText] = React.useState<string>('');
   const [error, setError] = React.useState<string>('');
   const t = useTranslations('IndexPage');
+  const disabled = !(text.length > 0 && phone.length > 0);
   const ui = useTranslations('UI');
 
   const handleCreate = async (e: React.FormEvent) => {
@@ -37,14 +37,6 @@ export const Feedback = () => {
       }
     }
   };
-
-  React.useEffect(() => {
-    if (text.length > 0 && phone.length > 0) {
-      setDisabled(false);
-    } else {
-      setDisabled(true);
-    }
-  }, [phone.length, text.length]);
 
   const phoneInputClass = `w-full py-3 px-2 outline-none ${
     error ? 'border-red-500' : ''

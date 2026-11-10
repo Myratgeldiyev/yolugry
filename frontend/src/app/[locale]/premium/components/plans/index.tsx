@@ -17,7 +17,7 @@ export const PremiumPlans = ({ plans, duration }: P) => {
   const ui = useTranslations('UI');
   const [result, setResult] = React.useState<ICreatePay>();
   const [bankId, setBankId] = React.useState<string>('');
-  const [disabled, setDisabled] = React.useState<boolean>(true);
+  const disabled = !bankId;
   const router = useRouter();
   const convertMillisecondsToDays = (milliseconds: any) => {
     const millisecondsInADay = 24 * 60 * 60 * 1000;
@@ -36,11 +36,6 @@ export const PremiumPlans = ({ plans, duration }: P) => {
     });
     router.replace(result?.formUrl.toString() || '');
   };
-  React.useEffect(() => {
-    if (bankId) {
-      setDisabled(false);
-    } else [setDisabled(true)];
-  }, [bankId]);
   React.useEffect(() => {
     if (result?.formUrl) {
       router.replace(result.formUrl.toString());

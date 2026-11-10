@@ -1,5 +1,5 @@
+'use client';
 import { EmptyState } from '@/shared/ui/empty-state';
-('use client');
 
 import { TripCard } from '@/app/[locale]/components/trip-card';
 import { IDriverTrips } from '@/services/driver-trip/interfaces';
@@ -22,9 +22,11 @@ export const CanceledTrips = ({ filter }: P) => {
   const [cancelledClientTrips, setCancelledClientTrips] = React.useState<
     IDriverTrips[]
   >([]);
-  const [loading, setLoading] = React.useState<boolean>(true);
+  // Which filter/locale the current list belongs to; anything else = loading.
+  const [loadedKey, setLoadedKey] = React.useState<string | null>(null);
   const [notFound, setNotFound] = React.useState<boolean>(false);
   const locale = useLocale();
+  const loading = loadedKey !== `${filter}|${locale}`;
   const getDriverTripHistory = useDriverStore(
     (state) => state.getDriverTripHistory,
   );
@@ -33,9 +35,6 @@ export const CanceledTrips = ({ filter }: P) => {
   );
 
   React.useEffect(() => {
-    setLoading(true);
-    setNotFound(false);
-
     const fetchTrips = async () => {
       try {
         if (filter === 'driver') {
@@ -63,7 +62,7 @@ export const CanceledTrips = ({ filter }: P) => {
         console.error('Error fetching trips:', error);
         setNotFound(true);
       } finally {
-        setLoading(false);
+        setLoadedKey(`${filter}|${locale}`);
       }
     };
 

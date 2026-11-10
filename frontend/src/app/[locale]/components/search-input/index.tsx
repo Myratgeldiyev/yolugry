@@ -1,5 +1,5 @@
 'use client';
-import { toLocalDateString } from '@/shared/lib/date';
+import { parseLocalDate, toLocalDateString } from '@/shared/lib/date';
 import { useDebounce } from '@/shared/hooks/useDebounce';
 import clsx from 'clsx';
 import { useRouter } from 'next/navigation';
@@ -22,7 +22,12 @@ export const SearchInput = ({ className }: P) => {
   const [fromCityValue, setfromCityValue] = useState<string>('');
   const [toCityValue, setToCityValue] = useState<string>('');
   const [dateVal, setDateVal] = useState<string>('');
-  const [formattedDateVal, setFormattedDateVal] = useState<string>('');
+  const formattedDateVal = dateVal
+    ? new Intl.DateTimeFormat('en-US', {
+        month: 'long',
+        weekday: 'long',
+      }).format(parseLocalDate(dateVal))
+    : 'Today';
   const debounceFromVal = useDebounce(fromVal, 500);
   const debounceWhereVal = useDebounce(whereVal, 500);
   const [isOpenDate, setIsOpenDate] = useState<boolean>(false);
@@ -120,18 +125,6 @@ export const SearchInput = ({ className }: P) => {
     }
   };
 
-  useEffect(() => {
-    if (dateVal) {
-      const date = new Date(dateVal);
-      const formattedDate = new Intl.DateTimeFormat('en-US', {
-        month: 'long',
-        weekday: 'long',
-      }).format(date);
-      setFormattedDateVal(formattedDate);
-    } else {
-      setFormattedDateVal('Today');
-    }
-  }, [dateVal]);
   return (
     <>
       <Suspense fallback={<div>Loading...</div>}>

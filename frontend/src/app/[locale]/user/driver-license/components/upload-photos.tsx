@@ -13,7 +13,6 @@ interface P {
 export const UploadPhotos: React.FC<P> = ({ setValue, setFirst, setBack }) => {
   const [selfieFile, setSelfieFile] = useState<File | null>(null);
   const [licenseFile, setLicenseFile] = useState<File | null>(null);
-  const [disabled, setDisabled] = useState(true);
   const [loading, setLoading] = useState(false);
   const t = useTranslations('IndexPage');
 
@@ -25,6 +24,9 @@ export const UploadPhotos: React.FC<P> = ({ setValue, setFirst, setBack }) => {
     selfie: 0,
     license: 0,
   });
+  const disabled = !(
+    uploadStatus.selfie === 'completed' && uploadStatus.license === 'completed'
+  );
 
   const selfieInputRef = useRef<HTMLInputElement>(null);
   const licenseInputRef = useRef<HTMLInputElement>(null);
@@ -131,17 +133,6 @@ export const UploadPhotos: React.FC<P> = ({ setValue, setFirst, setBack }) => {
       setValue('selfie');
     }
   };
-
-  useEffect(() => {
-    if (
-      uploadStatus.selfie === 'completed' &&
-      uploadStatus.license === 'completed'
-    ) {
-      setDisabled(false);
-    } else {
-      setDisabled(true);
-    }
-  }, [uploadStatus]);
 
   return (
     <div className="flex flex-col w-full">

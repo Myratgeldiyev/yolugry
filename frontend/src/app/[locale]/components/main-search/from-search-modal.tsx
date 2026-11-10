@@ -35,17 +35,17 @@ export const FromSearchModal = ({
   const locale = useLocale();
 
   useEffect(() => {
-    searchCities(params, locale).then((city) => setCities(city));
-    if (cities.length === 0) {
-      setNotFound(true);
-    } else {
-      setNotFound(false);
+    searchCities(params, locale).then((city) => {
+      setCities(city);
+      setNotFound(city.length === 0);
       setIsloading(false);
-    }
-  }, [params, cities.length, searchCities, setIsloading, locale]);
+    });
+  }, [params, searchCities, setIsloading, locale]);
 
   useEffect(() => {
-    setShow(true);
+    // Next frame, so the enter transition runs.
+    const frame = requestAnimationFrame(() => setShow(true));
+    return () => cancelAnimationFrame(frame);
   }, []);
 
   const handleSaveChanges = (e: string, id: string) => {

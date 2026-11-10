@@ -11,7 +11,7 @@ export const Drivers = () => {
   const [aboutDrivers, setAboutDrivers] = React.useState<IAboutDrivers | null>(
     null,
   );
-  const t = useTranslations();
+  const t = useTranslations('IndexPage');
   const locale = useLocale();
   const { back } = useRouter();
 

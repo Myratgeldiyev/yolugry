@@ -1,4 +1,5 @@
 'use client';
+import { useStoredValue } from '@/shared/hooks/client-state';
 
 import { Icon } from '@/app/[locale]/components/icon';
 import { IShowUser } from '@/services/user/interfaces';
@@ -14,12 +15,8 @@ export const ShowDriver = () => {
   const getUserProfile = useUserStore((state) => state.getUserProfile);
   const searchParams = useSearchParams();
   const id = searchParams.get('id') || '';
-  const [phone, setPhone] = React.useState<string>('');
+  const phone = useStoredValue('currentPassenger');
   const t = useTranslations('IndexPage');
-  React.useEffect(() => {
-    const storedPhone = localStorage.getItem('currentPassenger') || '';
-    setPhone(storedPhone);
-  }, []);
   React.useEffect(() => {
     getUserProfile(id).then((driver) => setDriver(driver));
   }, [getUserProfile, id]);

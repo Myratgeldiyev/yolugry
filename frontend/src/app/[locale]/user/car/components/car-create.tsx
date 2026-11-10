@@ -29,7 +29,6 @@ export const CarCreate = () => {
   const ui = useTranslations('UI');
   const t = useTranslations('IndexPage');
 
-  const [disabled, setDisabled] = React.useState<boolean>(true);
   const [loading, setLoading] = React.useState<boolean>(false);
   const [isOpen, setIsOpen] = React.useState<boolean>(false);
   const [isOpenEdit, setIsOpenEdit] = React.useState<boolean>(false);
@@ -53,10 +52,11 @@ export const CarCreate = () => {
     formState: { errors },
   } = useForm<FormProps>();
 
+  const disabled = loading || !(modelId && brand_id && year && carNumber);
+
   const onSubmit: SubmitHandler<FormProps> = async ({ carNumber }) => {
     try {
       setLoading(true);
-      setDisabled(true);
 
       const formData = new FormData();
       formData.append('model_id', modelId);
@@ -71,30 +71,20 @@ export const CarCreate = () => {
       console.error(error);
     } finally {
       setLoading(false);
-      setDisabled(false);
     }
   };
 
   const handleDeleteCar = async () => {
     try {
       setLoading(true);
-      setDisabled(true);
       await deleteCar();
       mutateCar();
     } catch (error) {
       console.log(error);
     } finally {
-      setDisabled(false);
       setLoading(false);
     }
   };
-  React.useEffect(() => {
-    if (modelId && brand_id && year && carNumber) {
-      setDisabled(false);
-    } else {
-      setDisabled(true);
-    }
-  }, [modelId, brand_id, year, carNumber]);
 
   return (
     <>

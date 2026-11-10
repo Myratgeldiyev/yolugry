@@ -27,13 +27,11 @@ export const ToSearchModal = ({
   const locale = useLocale();
 
   React.useEffect(() => {
-    searchCities(params, locale).then((city) => setCities(city));
-    if (cities.length === 0) {
-      setNotFound(true);
-    } else {
-      setNotFound(false);
-    }
-  }, [params, cities.length, searchCities, locale]);
+    searchCities(params, locale).then((city) => {
+      setCities(city);
+      setNotFound(city.length === 0);
+    });
+  }, [params, searchCities, locale]);
 
   const handleSaveChanges = (e: string, id: string) => {
     if (fromCityValue !== id) {

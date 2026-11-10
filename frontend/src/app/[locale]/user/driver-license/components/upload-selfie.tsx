@@ -20,8 +20,8 @@ export const UploadSelfie: React.FC<P> = ({
   const [selfieFile, setSelfieFile] = useState<File | null>(null);
   const [uploadStatus, setUploadStatus] = useState('idle');
   const [progress, setProgress] = useState(0);
-  const [disabled, setDisabled] = useState(true);
   const [loading, setLoading] = useState(false);
+  const disabled = uploadStatus !== 'completed';
   const selfieInputRef = useRef<HTMLInputElement>(null);
   const sendDriverLicense = useUserStore((state) => state.verifyLicense);
 
@@ -104,14 +104,6 @@ export const UploadSelfie: React.FC<P> = ({
       }
     }
   };
-
-  useEffect(() => {
-    if (uploadStatus === 'completed') {
-      setDisabled(false);
-    } else {
-      setDisabled(true);
-    }
-  }, [uploadStatus]);
 
   return (
     <div className="flex flex-col w-full">

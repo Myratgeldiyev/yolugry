@@ -1,4 +1,5 @@
 'use client';
+import { useIsLoggedIn } from '@/shared/hooks/client-state';
 import { Button } from '@/app/[locale]/components/button';
 import { Icon } from '@/app/[locale]/components/icon';
 import { IDriverRequest } from '@/services/driver-trip/interfaces';
@@ -34,7 +35,7 @@ interface IWebSocket {
 
 export const Notifications = () => {
   const ui = useTranslations('UI');
-  const [isRegistered, setIsRegistered] = React.useState<boolean>(false);
+  const isRegistered = useIsLoggedIn();
   const [notification, setNotification] = React.useState<INotifications[]>([]);
   const [requests, setRequests] = React.useState<IDriverRequest[]>([]);
   const [notfound, setNotFound] = React.useState<boolean>(false);
@@ -69,25 +70,14 @@ export const Notifications = () => {
       toast.error('Something went wrong');
     }
   };
-  React.useEffect(() => {
-    if (typeof window !== 'undefined') {
-      const registered = localStorage.getItem('isRegistered') || '';
-      if (registered === 'true') {
-        setIsRegistered(true);
-      } else if (registered === 'false') {
-        setIsRegistered(false);
-      } else {
-        setIsRegistered(false);
-      }
-    }
-  }, []);
 
   React.useEffect(() => {
-    getBookReq(id, locale).then((requests) => setRequests(requests));
-    if (requests.length === 0) {
-      setNotFound(true);
-    }
-  }, [getBookReq, id, requests.length, locale]);
+    if (!id) return; // no trip selected
+    getBookReq(id, locale).then((requests) => {
+      setRequests(requests);
+      setNotFound(requests.length === 0);
+    });
+  }, [getBookReq, id, locale]);
 
   React.useEffect(() => {
     getNotifications().then((res) => {

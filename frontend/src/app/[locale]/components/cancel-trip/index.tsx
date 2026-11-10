@@ -61,8 +61,10 @@ export const CancelTrip = ({
   };
 
   React.useEffect(() => {
-    cancelReasons().then((reasons) => setReasons(reasons));
-    setLoading(false);
+    cancelReasons().then((reasons) => {
+      setReasons(reasons);
+      setLoading(false);
+    });
   }, [cancelReasons]);
 
   return (

@@ -1,4 +1,5 @@
 'use client';
+import { useCachedValue } from '@/shared/hooks/client-state';
 
 import { useEffect, useState } from 'react';
 import { AddPhotos } from './add-photos';
@@ -12,27 +13,17 @@ const CACHE_DURATION = 5 * 60 * 1000;
 export const DriverLicense = () => {
   const t = useTranslations('IndexPage');
 
-  const [content, setContent] = useState<string>('warning');
+  const cachedContent = useCachedValue(
+    'content',
+    'contentTimestamp',
+    CACHE_DURATION,
+  );
+  const [picked, setPicked] = useState<string | null>(null);
+  const content = picked ?? (cachedContent || 'warning');
+  const setContent = setPicked;
   const [back, setBack] = useState<File | null>(null);
   const [front, setFront] = useState<File | null>(null);
   const [selfie, setSelfie] = useState<File | null>(null);
-
-  useEffect(() => {
-    const cachedContent = localStorage.getItem('content');
-    const cachedTime = localStorage.getItem('contentTimestamp');
-
-    if (cachedContent && cachedTime) {
-      const now = Date.now();
-      const cacheTime = parseInt(cachedTime, 10);
-
-      if (now - cacheTime < CACHE_DURATION) {
-        setContent(cachedContent);
-      } else {
-        localStorage.removeItem('content');
-        localStorage.removeItem('contentTimestamp');
-      }
-    }
-  }, []);
 
   useEffect(() => {
     localStorage.setItem('content', content);

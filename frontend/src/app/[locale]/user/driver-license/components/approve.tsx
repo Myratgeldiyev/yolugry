@@ -11,9 +11,10 @@ interface P {}
 export const Approve = () => {
   const t = useTranslations('IndexPage');
 
-  const [content, setContent] = React.useState<string>('pending');
-
   const [user, setUser] = React.useState<IUserProfile>();
+  const status = user?.driver_license_status;
+  const content =
+    status === 'verified' || status === 'rejected' ? status : 'pending';
   const getUser = useUserStore((state) => state.getUser);
 
   const renderContent = () => {
@@ -30,19 +31,6 @@ export const Approve = () => {
   React.useEffect(() => {
     getUser().then((res) => setUser(res));
   }, [getUser]);
-  React.useEffect(() => {
-    if (user?.driver_license_status === 'verified') {
-      setContent('verified');
-    } else if (user?.driver_license_status === 'rejected') {
-      setContent('rejected');
-    } else if (user?.driver_license_status === 'pending') {
-      setContent('pending');
-      console.log(user?.driver_license_status);
-    } else {
-      setContent('pending');
-      console.log(user?.driver_license_status);
-    }
-  }, [user?.driver_license_status]);
   return (
     <div className="flex flex-col w-full lg:min-h-[400px] justify-center items-center bg-white p-4 rounded-3xl">
       {/* side by side */}

@@ -1,4 +1,5 @@
 'use client';
+import { useHydrated, useIsLoggedIn } from '@/shared/hooks/client-state';
 import { Icon } from '@/app/[locale]/components/icon';
 import { getAccessToken } from '@/shared/lib/cookies/token';
 import { IWebSocket } from '@/shared/lib/websocket-context';
@@ -12,14 +13,20 @@ import { notificationsSocketUrl } from '@/shared/config/env';
 
 export const NavItems = () => {
   const [isOpen, setIsOpen] = React.useState<boolean>(false);
-  const [isloading, setIsloading] = React.useState<boolean>(true);
-  const [isRegistered, setIsRegistered] = React.useState<boolean>(false);
+  const isloading = !useHydrated();
+  const isRegistered = useIsLoggedIn();
   const accessToken = getAccessToken();
   const t = useTranslations('Header');
   const ui = useTranslations('UI');
   const locale = useLocale();
+  // Clicking the bell hides the badge until new unread notifications arrive.
+  const [dismissedCount, setDismissedCount] = React.useState<number | null>(
+    null,
+  );
   const [notifications, setNotifications] = React.useState<IWebSocket>();
-  const [count, setCount] = React.useState<number>(0);
+  const unreadCount =
+    notifications?.notifications.filter((n) => !n.read).length ?? 0;
+  const count = unreadCount === dismissedCount ? 0 : unreadCount;
   const router = useRouter();
   const handleNotificationClick = () => {
     try {
@@ -46,23 +53,12 @@ export const NavItems = () => {
           });
         });
 
-        setCount(0);
+        setDismissedCount(unreadCount);
       }
     } catch (error) {
       console.log(error);
     }
   };
-
-  React.useEffect(() => {
-    if (notifications && notifications.notifications.length > 0) {
-      const unreadNotifications = notifications.notifications.filter(
-        (notification) => !notification.read,
-      );
-
-      setCount(unreadNotifications.length);
-      console.log(unreadNotifications.length);
-    }
-  }, [notifications?.notifications.length, notifications]);
 
   // websocket
   React.useEffect(() => {
@@ -101,16 +97,6 @@ export const NavItems = () => {
   }, [accessToken]);
 
   // check if is register
-
-  React.useEffect(() => {
-    if (accessToken) {
-      setIsRegistered(true);
-      setIsloading(false);
-    } else {
-      setIsRegistered(false);
-      setIsloading(false);
-    }
-  }, [accessToken, setIsRegistered, locale, router]);
 
   React.useEffect(() => {
     if (!accessToken) {

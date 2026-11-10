@@ -1,5 +1,5 @@
 'use client';
-import { toLocalDateString } from '@/shared/lib/date';
+import { parseLocalDate, toLocalDateString } from '@/shared/lib/date';
 import { Button } from '@/app/[locale]/components/button';
 import { Icon } from '@/app/[locale]/components/icon';
 import { useDebounce } from '@/shared/hooks/useDebounce';
@@ -34,7 +34,6 @@ export const MobileSearch = ({ className }: { className: string }) => {
   const [cityModal, setCityModal] = useState<boolean>(false);
   const [destinationModal, setDestinationModal] = useState<boolean>(false);
   const [isOpenPassenger, setIsOpenPassenger] = useState<boolean>(false);
-  const [formattedDateVal, setFormattedDateVal] = useState<string>('');
   const dateRef = useRef<HTMLDivElement>(null);
   const locale = useLocale();
   const [pasNum, setPasNum] = useState<number>(1);
@@ -107,7 +106,7 @@ export const MobileSearch = ({ className }: { className: string }) => {
     setIsOpenWhere((current) => !current);
   };
   const formatDate = (dateString: string): string => {
-    const date = new Date(dateString);
+    const date = parseLocalDate(dateString);
     const options: Intl.DateTimeFormatOptions = {
       weekday: 'long',
       day: '2-digit',
@@ -115,24 +114,19 @@ export const MobileSearch = ({ className }: { className: string }) => {
     };
     return new Intl.DateTimeFormat('en-GB', options).format(date);
   };
-  React.useEffect(() => {
-    if (dateVal) {
-      setFormattedDateVal(formatDate(dateVal));
-    }
-  }, [dateVal]);
-  React.useEffect(() => {
-    if (fromParams && toParams && dateParams && seatsParams) {
-      setFromVal(fromParams);
-      setWhereVal(toParams);
-      setDateVal(dateParams);
-      setPasNum(Number(seatsParams));
-    } else {
-      setFromVal('');
-      setWhereVal('');
-      setDateVal('');
-      setPasNum(1);
-    }
-  }, [fromParams, toParams, dateParams, seatsParams]);
+  const formattedDateVal = dateVal ? formatDate(dateVal) : '';
+
+  // Copy the search URL into the form whenever it changes.
+  const paramsKey = [fromParams, toParams, dateParams, seatsParams].join('|');
+  const [syncedParams, setSyncedParams] = useState<string | null>(null);
+  if (syncedParams !== paramsKey) {
+    setSyncedParams(paramsKey);
+    const complete = !!(fromParams && toParams && dateParams && seatsParams);
+    setFromVal(complete ? fromParams : '');
+    setWhereVal(complete ? toParams : '');
+    setDateVal(complete ? dateParams : '');
+    setPasNum(complete ? Number(seatsParams) : 1);
+  }
   React.useEffect(() => {
     if (isOpenPassenger) {
       document.addEventListener('click', handleClickOutside);

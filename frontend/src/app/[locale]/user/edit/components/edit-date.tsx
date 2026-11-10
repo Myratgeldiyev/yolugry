@@ -1,3 +1,4 @@
+import { useStoredValue } from '@/shared/hooks/client-state';
 import { Button } from '@/app/[locale]/components/button';
 import { Icon } from '@/app/[locale]/components/icon';
 import clsx from 'clsx';
@@ -45,6 +46,16 @@ export const EditDate: React.FC<DateInputProps> = ({
   const [selectedDay, setSelectedDay] = React.useState<number | null>(null);
   const [currentMonth, setCurrentMonth] = React.useState<number>(0);
   const [currentYear, setCurrentYear] = React.useState<number>(2006);
+  // Start the calendar on the previously chosen date, once it is readable.
+  const storedDate = useStoredValue('selectedDate');
+  const [syncedStored, setSyncedStored] = React.useState('');
+  if (storedDate && storedDate !== syncedStored) {
+    setSyncedStored(storedDate);
+    const date = new Date(storedDate);
+    setCurrentMonth(date.getMonth());
+    setCurrentYear(date.getFullYear());
+    setSelectedDay(date.getDate());
+  }
   const [isYearSelection, setIsYearSelection] = React.useState<boolean>(false);
   const [currentYearRangeStart, setCurrentYearRangeStart] =
     React.useState<number>(1950);
@@ -78,16 +89,6 @@ export const EditDate: React.FC<DateInputProps> = ({
     localStorage.setItem('selectedDate', newDate.toISOString());
     setIsOpen(false);
   };
-
-  React.useEffect(() => {
-    const storedDate = localStorage.getItem('selectedDate');
-    if (storedDate) {
-      const date = new Date(storedDate);
-      setCurrentMonth(date.getMonth());
-      setCurrentYear(date.getFullYear());
-      setSelectedDay(date.getDate());
-    }
-  }, []);
 
   const renderDays = (month: number, year: number) => {
     const days = [];

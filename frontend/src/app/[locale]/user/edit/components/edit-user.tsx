@@ -1,4 +1,5 @@
 'use client';
+import { useStoredValue } from '@/shared/hooks/client-state';
 import { Button } from '@/app/[locale]/components/button';
 import { Icon } from '@/app/[locale]/components/icon';
 import useUserStore from '@/shared/store/user/userStore';
@@ -31,6 +32,21 @@ export const EditUser = () => {
   );
 
   const [avatar, setAvatar] = React.useState<string | null>(null);
+  const cachedAvatar = useStoredValue('userAvatar');
+  // Fill the form once the profile arrives (and again if it is refetched).
+  const [syncedUser, setSyncedUser] = React.useState<typeof user>(undefined);
+  if (user && user !== syncedUser) {
+    setSyncedUser(user);
+    setName(user.first_name);
+    setLast(user.last_name);
+    setBirth(user.birth_date);
+    if (user.avatar) setAvatar(user.avatar);
+    setLoading(false);
+  }
+  if (!avatar && cachedAvatar) setAvatar(cachedAvatar);
+  React.useEffect(() => {
+    if (user?.avatar) localStorage.setItem('userAvatar', user.avatar);
+  }, [user?.avatar]);
 
   const saveNewValue = async () => {
     const formData = new FormData();
@@ -56,24 +72,6 @@ export const EditUser = () => {
     setLast('');
     setBirth('');
   };
-  React.useEffect(() => {
-    const cachedAvatar = localStorage.getItem('userAvatar');
-    if (cachedAvatar) {
-      setAvatar(cachedAvatar);
-    }
-
-    if (user) {
-      setName(user.first_name);
-      setLast(user.last_name);
-      setBirth(user.birth_date);
-
-      if (user.avatar) {
-        setAvatar(user.avatar);
-        localStorage.setItem('userAvatar', user.avatar);
-      }
-      setLoading(false);
-    }
-  }, [user]);
 
   return (
     <div className="w-full lg:h-full h-[100vh] fixed lg:static left-0 top-0 flex flex-col gap-y-2 bg-white lg:rounded-3xl py-5 px-3 lg:shadow-md lg:px-7">

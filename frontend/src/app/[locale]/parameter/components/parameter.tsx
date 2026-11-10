@@ -1,4 +1,5 @@
 'use client';
+import { useIsLoggedIn } from '@/shared/hooks/client-state';
 import { LogOutPopup } from '@/app/[locale]/components/logout-popup';
 import { PremiumCard } from '@/app/[locale]/components/premium-card';
 import { getAccessToken } from '@/shared/lib/cookies/token';
@@ -15,18 +16,13 @@ export const Parameter = () => {
   const [isLoading, setIsLoading] = React.useState<boolean>(true);
   const [isOpenLanguage, setIsOpenLanguage] = React.useState<boolean>(false);
   const [isLogout, setIsLogout] = React.useState<boolean>(false);
-  const [isRegistered, setIsRegistered] = React.useState<boolean>(false);
+  const isRegistered = useIsLoggedIn();
   const [isWide, setIsWide] = React.useState<boolean>(false);
   const locale = useLocale();
   const t = useTranslations('IndexPage');
 
   const accessToken = getAccessToken();
 
-  React.useEffect(() => {
-    if (accessToken) {
-      setIsRegistered(true);
-    }
-  }, [accessToken]);
   return (
     <div
       className={`w-full flex flex-col h-full pb-20 overflow-y-scroll gap-3 ${

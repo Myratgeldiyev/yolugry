@@ -14,7 +14,7 @@ interface P {
 }
 export const UserCar = ({ setValue }: P) => {
   const [car, setCar] = React.useState<IUserCarResponse>();
-  const [available, setAvailable] = React.useState<boolean>(false);
+  const available = !!car?.id;
   const getCar = useUserStore((state) => state.getUserCars);
   const t = useTranslations('IndexPage');
   const locale = useLocale();
@@ -24,11 +24,6 @@ export const UserCar = ({ setValue }: P) => {
   }, [getCar]);
   React.useEffect(() => {
     setValue(car?.id || '');
-    if (car?.id) {
-      setAvailable(true);
-    } else {
-      setAvailable(false);
-    }
   }, [car, setValue]);
   return (
     <div className="flex flex-col w-full gap-5 mt-3 ">

@@ -52,9 +52,7 @@ export const WebSocketProvider: React.FC<WebSocketProviderProps> = ({
       return;
     }
 
-    const socket = new WebSocket(
-      notificationsSocketUrl(token),
-    );
+    const socket = new WebSocket(notificationsSocketUrl(token));
 
     socket.addEventListener('open', () => {
       console.log('WebSocket connected');
