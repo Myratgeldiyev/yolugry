@@ -1,4 +1,5 @@
 'use client';
+import { useDateLabel } from '@/shared/hooks/date-label';
 import { toLocalDateString } from '@/shared/lib/date';
 
 import { DateInput } from '@/app/[locale]/components/date-input';
@@ -13,20 +14,14 @@ interface P {
 }
 export const DateTime = ({ setValue }: P) => {
   const t = useTranslations('IndexPage');
+  const dateLabel = useDateLabel();
   const [isOpen, setIsOpen] = React.useState<boolean>(false);
   const [dateVal, setDateVal] = React.useState<string>('');
 
   const formatDate = (dateString: string): string => {
     if (!dateString) return t('SelectDate');
-    const date = new Date(dateString);
-    if (isNaN(date.getTime())) return t('InvalidDate');
-
-    const options: Intl.DateTimeFormatOptions = {
-      weekday: 'long',
-      day: '2-digit',
-      month: 'short',
-    };
-    return new Intl.DateTimeFormat('en-GB', options).format(date);
+    if (isNaN(new Date(dateString).getTime())) return t('InvalidDate');
+    return dateLabel(dateString);
   };
 
   React.useEffect(() => {

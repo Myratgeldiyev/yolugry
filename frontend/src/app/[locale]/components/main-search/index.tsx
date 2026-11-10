@@ -1,4 +1,5 @@
 'use client';
+import { useDateLabel } from '@/shared/hooks/date-label';
 import { parseLocalDate, toLocalDateString } from '@/shared/lib/date';
 import { DateInput } from '@/app/[locale]/components/date-input';
 import { MobileSearch } from '@/app/[locale]/components/mobile-search';
@@ -22,8 +23,7 @@ export const MainSearch = ({ className, isFinished, setIsFinished }: P) => {
   const t = useTranslations('IndexPage');
   const ui = useTranslations('UI');
   const h = useTranslations('Header');
-  const m = useTranslations('Months');
-  const w = useTranslations('WeekDays');
+  const dateLabel = useDateLabel();
   const [fromVal, setFromVal] = React.useState<string>('');
   const [whereVal, setWhereVal] = React.useState<string>('');
   const [fromCityValue, setfromCityValue] = React.useState<string>('');
@@ -80,15 +80,7 @@ export const MainSearch = ({ className, isFinished, setIsFinished }: P) => {
   if ((cityModal || destinationModal) && isOpenDate) setIsOpenDate(false);
   if (isFinished && loading) setLoading(false);
 
-  const formattedDateVal = React.useMemo(() => {
-    if (!dateVal) return t('Today');
-    const date = parseLocalDate(dateVal);
-    const month = new Intl.DateTimeFormat('en', { month: 'long' }).format(date);
-    const weekday = new Intl.DateTimeFormat('en', { weekday: 'long' }).format(
-      date,
-    );
-    return `${m(month)} ${date.getDate()}, ${w(weekday)}`;
-  }, [dateVal, t, m, w]);
+  const formattedDateVal = dateVal ? dateLabel(dateVal) : t('Today');
 
   const toggleDate = () => {
     const next = !isOpenDate;

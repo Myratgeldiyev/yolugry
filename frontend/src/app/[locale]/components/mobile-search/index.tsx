@@ -1,4 +1,5 @@
 'use client';
+import { useDateLabel } from '@/shared/hooks/date-label';
 import { parseLocalDate, toLocalDateString } from '@/shared/lib/date';
 import { Button } from '@/app/[locale]/components/button';
 import { Icon } from '@/app/[locale]/components/icon';
@@ -24,6 +25,7 @@ export const MobileSearch = ({ className }: { className: string }) => {
   const h = useTranslations('Header');
   const t = useTranslations('IndexPage');
   const ui = useTranslations('UI');
+  const dateLabel = useDateLabel();
   const [dateVal, setDateVal] = useState<string>('');
   const debounceFromVal = useDebounce(fromVal, 300);
   const debounceWhereVal = useDebounce(whereVal, 300);
@@ -106,16 +108,7 @@ export const MobileSearch = ({ className }: { className: string }) => {
   const handleOpenWhereModal = () => {
     setIsOpenWhere((current) => !current);
   };
-  const formatDate = (dateString: string): string => {
-    const date = parseLocalDate(dateString);
-    const options: Intl.DateTimeFormatOptions = {
-      weekday: 'long',
-      day: '2-digit',
-      month: 'short',
-    };
-    return new Intl.DateTimeFormat('en-GB', options).format(date);
-  };
-  const formattedDateVal = dateVal ? formatDate(dateVal) : '';
+  const formattedDateVal = dateVal ? dateLabel(dateVal) : '';
 
   // Copy the search URL into the form whenever it changes.
   const paramsKey = [fromParams, toParams, dateParams, seatsParams].join('|');

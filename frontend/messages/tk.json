@@ -133,7 +133,7 @@
     "Time": "Wagt"
   },
   "Header": {
-    "Create": "Doretmek",
+    "Create": "Döretmek",
     "Trips": "Gezelençler",
     "Profile": "Profil",
     "Login": "Gir",
@@ -189,17 +189,17 @@
     "Search results": "Gözleg netijeleri"
   },
   "SearchMonths": {
-    "Jan": "Yan",
+    "Jan": "Ýan",
     "Feb": "Few",
     "Mar": "Mar",
     "Apr": "Apr",
-    "May": "May",
-    "Jun": "Iyun",
-    "Jul": "Iyul",
+    "May": "Maý",
+    "Jun": "Iýun",
+    "Jul": "Iýul",
     "Aug": "Awg",
     "Sep": "Sen",
     "Oct": "Okt",
-    "Nov": "Noy",
+    "Nov": "Noý",
     "Dec": "Dek"
   },
   "CreateTrip": {
