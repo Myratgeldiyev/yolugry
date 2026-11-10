@@ -10,6 +10,7 @@ import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import React from 'react';
 import { SubmitHandler, useForm } from 'react-hook-form';
+import { API_V1 } from '@/shared/config/env';
 import useSWR from 'swr';
 import { Brand } from './brand';
 import { CarYear } from './car-year';
@@ -44,7 +45,7 @@ export const CarCreate = () => {
     data: car,
     error: carError,
     mutate: mutateCar,
-  } = useSWR<IUserCarResponse>('/api/v1/user/car', fetcher);
+  } = useSWR<IUserCarResponse>(`${API_V1}/user/car`, fetcher);
 
   const {
     register,

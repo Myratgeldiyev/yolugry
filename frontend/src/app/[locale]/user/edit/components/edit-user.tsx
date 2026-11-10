@@ -7,6 +7,7 @@ import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import React from 'react';
+import { API_V1 } from '@/shared/config/env';
 import useSWR from 'swr';
 import { AddPhoto } from './add-photo';
 import { DateTime } from './date-time';
@@ -24,7 +25,7 @@ export const EditUser = () => {
   const [birth, setBirth] = React.useState<string>('');
   const { back } = useRouter();
 
-  const { data: user, error, mutate } = useSWR('/api/v1/user', fetcher);
+  const { data: user, error, mutate } = useSWR(`${API_V1}/user`, fetcher);
   const updateUserPartially = useUserStore(
     (state) => state.updateUserPartially,
   );
