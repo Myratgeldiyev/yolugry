@@ -20,6 +20,7 @@ export const Parameter = () => {
   const [isWide, setIsWide] = React.useState<boolean>(false);
   const locale = useLocale();
   const t = useTranslations('IndexPage');
+  const ui = useTranslations('UI');
 
   const accessToken = getAccessToken();
 
@@ -36,7 +37,7 @@ export const Parameter = () => {
       <Help />
       <Support />
       <div className="flex flex-col w-full  bg-white rounded-xl p-2">
-        <h1 className="text-[18px] font-semibold px-2">Settings</h1>
+        <h1 className="text-[18px] font-semibold px-2">{ui('settings')}</h1>
 
         <ChangeLanguage isOpen={isOpenLanguage} setIsOpen={setIsOpenLanguage} />
       </div>

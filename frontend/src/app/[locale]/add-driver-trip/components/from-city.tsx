@@ -137,7 +137,9 @@ export const FromCity = ({ setValue, toValue, setFromCityName }: P) => {
       </div>
       {isOpen && (
         <div className="absolute py-2 px-2 z-10 overflow-y-scroll max-h-[200px] top-[105px] left-0 w-full bg-white rounded-xl border shadow-lg">
-          <p className="text-[#868C98] text-[12px] ml-3">NIRDEN</p>
+          <p className="text-[#868C98] text-[12px] ml-3 uppercase">
+            {ui('from')}
+          </p>
           {debouncedValue.length === 0 ? (
             cities.map((city) => (
               <div

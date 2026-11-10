@@ -1,4 +1,5 @@
 'use client';
+import { useTranslations } from 'next-intl';
 import { Icon } from '@/app/[locale]/components/icon';
 import { IBank } from '@/services/subscriptions/interfaces';
 import useSubStore from '@/shared/store/subscriptions/useSubStore';
@@ -9,6 +10,7 @@ interface P {
   setVal: (val: string) => void;
 }
 export const SelectBank = ({ setVal }: P) => {
+  const ui = useTranslations('UI');
   const [value, setValue] = React.useState<string>('');
   const [banks, setBanks] = React.useState<IBank[]>([]);
   const [isOpenModal, setIsOpenModal] = React.useState<boolean>(false);
@@ -19,7 +21,7 @@ export const SelectBank = ({ setVal }: P) => {
   return (
     <div className="flex flex-col relative w-full gap-3">
       <h3 className="">
-        Select a bank <span className="text-[--brand-100]">*</span>
+        {ui('selectBank')} <span className="text-[--brand-100]">*</span>
       </h3>
       <div
         className={clsx(

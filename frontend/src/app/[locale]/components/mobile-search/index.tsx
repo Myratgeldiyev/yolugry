@@ -23,6 +23,7 @@ export const MobileSearch = ({ className }: { className: string }) => {
   const [isOpenDate, setIsOpenDate] = useState<boolean>(false);
   const h = useTranslations('Header');
   const t = useTranslations('IndexPage');
+  const ui = useTranslations('UI');
   const [dateVal, setDateVal] = useState<string>('');
   const debounceFromVal = useDebounce(fromVal, 300);
   const debounceWhereVal = useDebounce(whereVal, 300);
@@ -139,7 +140,7 @@ export const MobileSearch = ({ className }: { className: string }) => {
   }, [isOpenPassenger]);
 
   return (
-    <Suspense fallback={<div>Loading...</div>}>
+    <Suspense fallback={<div>{ui('loading')}</div>}>
       <Container>
         <div
           className={clsx('flex flex-col w-full  xlg:hidden my-5 ', className)}

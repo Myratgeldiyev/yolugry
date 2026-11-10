@@ -88,11 +88,11 @@ const Slider = () => {
             >
               {routes.map((card) => (
                 <SwiperSlide
-                  key={card.trip_count}
+                  key={`${card.from_city.id}-${card.to_city.id}`}
                   className="!w-[250px] mt-7 cursor-pointer shadow-lg  rounded-2xl"
                 >
                   <Link
-                    href={`/search/trips?fn=${
+                    href={`/${locale}/search/trips?fn=${
                       card.from_city.name
                     }&from_cityId=${card.from_city.id}&tn=${
                       card.to_city.name
@@ -111,10 +111,9 @@ const Slider = () => {
                     <div className="flex flex-col py-2 px-3 ">
                       <h1 className="text-gray-600">{card.from_city.name}</h1>
                       <p className="font-semibold mt-2">{card.to_city.name}</p>
-                      <p className="text-[12px] text-gray-600 mt-3">
-                        Medium price passsengers
-                      </p>
-                      <span className="font-bold mt-1">1200$</span>
+                      <span className="font-bold mt-3">
+                        {ui('tripsCount', { count: Number(card.trip_count) })}
+                      </span>
                     </div>
                   </Link>
                 </SwiperSlide>

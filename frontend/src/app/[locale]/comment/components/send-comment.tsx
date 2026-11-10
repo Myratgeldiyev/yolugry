@@ -1,5 +1,5 @@
 'use client';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { Button } from '@/app/[locale]/components/button';
 import { Icon } from '@/app/[locale]/components/icon';
 import { ITripResponse } from '@/services/trips/interfaces';
@@ -13,6 +13,7 @@ interface P {}
 
 export const SendComment = ({}) => {
   const ui = useTranslations('UI');
+  const locale = useLocale();
   const [trip, setTrip] = React.useState<ITripResponse>();
   const [comment, setComment] = React.useState<string>('');
   const [rating, setRating] = React.useState<number>(0);
@@ -37,8 +38,8 @@ export const SendComment = ({}) => {
   };
 
   React.useEffect(() => {
-    getTripById(tripId).then((trip) => setTrip(trip));
-  }, [getTripById, tripId]);
+    getTripById(tripId, locale).then((trip) => setTrip(trip));
+  }, [getTripById, tripId, locale]);
 
   const handleRating = (value: number) => {
     setRating(value);
@@ -76,7 +77,7 @@ export const SendComment = ({}) => {
           </h3>
         </div>
         <div className="flex items-center border-b pb-3 gap-3 w-full">
-          <p className="text-[22px] w-[30%] font-semibold">Trip:</p>
+          <p className="text-[22px] w-[30%] font-semibold">{ui('trip')}:</p>
           <div className="flex flex-col w-full mt-3 pb-3 w-full">
             <p className="text-[18px] font-semibold">
               {trip?.from_city.name} - {trip?.to_city.name}
@@ -108,8 +109,8 @@ export const SendComment = ({}) => {
           <div className="w-full flex-grow flex px-6 py-3 border min-h-[150px] max-h-[150px] rounded-bl-xl rounded-br-xl">
             <textarea
               className="w-full h-full resize-none flex flex-col items-start justify-start outline-none"
-              placeholder="Type your comment here..."
-              aria-label="Type your comment here..."
+              placeholder={ui('commentPlaceholder')}
+              aria-label={ui('commentPlaceholder')}
               value={comment}
               onChange={(e) => setComment(e.target.value)}
             />
@@ -118,7 +119,7 @@ export const SendComment = ({}) => {
       </div>
 
       <Button
-        title="Ugrat"
+        title={ui('send')}
         className="bg-[--black-100] mt-3 !rounded-lg h-[55px]"
         onClick={handleSubmit}
       />

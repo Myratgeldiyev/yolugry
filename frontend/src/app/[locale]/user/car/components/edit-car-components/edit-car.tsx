@@ -79,13 +79,13 @@ export const EditCar = () => {
           />
         </div>
         <Button
-          title="Save changes"
+          title={ui('saveChanges')}
           className="w-full !rounded-xl !bg-[--orange-50] mt-3 lg:text-[18px]"
           onClick={handleSubmit(onSubmit)}
         />
 
         <Button
-          title="Delete account"
+          title={ui('deleteCar')}
           className="w-full !bg-red-600 !rounded-xl   lg:text-[18px] font-medium"
         />
       </div>

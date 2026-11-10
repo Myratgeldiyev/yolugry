@@ -51,11 +51,11 @@ export const PremiumPlans = ({ plans, duration }: P) => {
             <p className="">{plan.name}</p>
             <div className="flex flex-col w-full gap-2 mt-5">
               <div className="flex items-center w-full justify-between">
-                <p className="font-bold text-[16px]">Type:</p>
+                <p className="font-bold text-[16px]">{ui('planType')}:</p>
                 <span>{plan.plan_id}</span>
               </div>
               <div className="flex items-center w-full justify-between">
-                <p className="font-bold text-[16px]">Duration</p>
+                <p className="font-bold text-[16px]">{ui('duration')}</p>
                 <span>{convertMillisecondsToDays(plan.duration)}</span>
               </div>
 
@@ -66,7 +66,7 @@ export const PremiumPlans = ({ plans, duration }: P) => {
                   <span className="text-[32px] font-bold">
                     {plan.price} TMT /
                   </span>
-                  month
+                  {ui('month')}
                 </p>
               </div>
               <button
@@ -74,7 +74,7 @@ export const PremiumPlans = ({ plans, duration }: P) => {
                 onClick={() => handleCreatePayment(plan.plan_id)}
                 className="rounded-lg w-full disabled:opacity-90 text-white mt-4 h-[58px] !bg-[--black-100]"
               >
-                Go to pay
+                {ui('goToPayment')}
               </button>
             </div>
           </div>

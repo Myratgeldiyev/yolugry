@@ -55,19 +55,19 @@ export const Notifications = () => {
   const handleAccept = (req: string) => {
     try {
       acceptReq(req, id);
-      toast.success('Request is accepted');
+      toast.success(ui('requestAccepted'));
       router.refresh();
     } catch {
-      toast.error('Something went wrong');
+      toast.error(ui('somethingWrong'));
     }
   };
   const handleDecline = (req: string) => {
     try {
       declineReq(req, id);
-      toast.success('Request is accepted');
+      toast.success(ui('requestDeclined'));
       router.refresh();
     } catch {
-      toast.error('Something went wrong');
+      toast.error(ui('somethingWrong'));
     }
   };
 

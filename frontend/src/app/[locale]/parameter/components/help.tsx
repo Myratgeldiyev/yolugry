@@ -4,11 +4,12 @@ import Link from 'next/link';
 
 export const Help = () => {
   const t = useTranslations('IndexPage');
+  const ui = useTranslations('UI');
   const h = useTranslations('Header');
   const locale = useLocale();
   return (
     <div className="flex flex-col gap-2 bg-white rounded-xl p-2">
-      <h1 className="text-[18px] font-semibold px-2">Help</h1>
+      <h1 className="text-[18px] font-semibold px-2">{ui('help')}</h1>
       <Link
         href={`/${locale}/passengers`}
         className="w-full flex items-center justify-between bg-white rounded-xl px-2 py-2"

@@ -20,6 +20,7 @@ interface P {
 }
 export const MainSearch = ({ className, isFinished, setIsFinished }: P) => {
   const t = useTranslations('IndexPage');
+  const ui = useTranslations('UI');
   const h = useTranslations('Header');
   const m = useTranslations('Months');
   const w = useTranslations('WeekDays');
@@ -216,7 +217,7 @@ export const MainSearch = ({ className, isFinished, setIsFinished }: P) => {
   // for date
 
   return (
-    <Suspense fallback={<div>Loading...</div>}>
+    <Suspense fallback={<div>{ui('loading')}</div>}>
       <div
         className={clsx(
           'hidden xlg:flex  mt-10 flex-col z-10  left-0 absolute justify-center  xlg:flex-row items-center w-full   justify-between',
@@ -362,7 +363,7 @@ export const MainSearch = ({ className, isFinished, setIsFinished }: P) => {
                         setIsOpenPassenger(false);
                       }}
                     >
-                      <p className="text-[22px] text-white">Next</p>
+                      <p className="text-[22px] text-white">{t('Next')}</p>
                     </button>
                   </>
                 )}

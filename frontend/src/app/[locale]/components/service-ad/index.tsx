@@ -21,7 +21,7 @@ export const ServiceAd = () => {
           <h1 className="text-[42px] font-semibold">{ui('adFindTitle')}</h1>
           <p className="text-[20px]">{ui('adFindText')}</p>
           <Button
-            title="Search"
+            title={ui('search')}
             className="bg-[--orange-50]  w-[150px]   text-[16px] font-medium rounded-none rounded-br-2xl rounded-bl-2xl  md:rounded-2xl border-none outline-none hover:brightness-50 transition-all duration-200 ease-in-out cursor-pointer h-full md:!h-[55px]"
           />
         </div>
@@ -40,7 +40,7 @@ export const ServiceAd = () => {
           <h1 className="text-[42px] font-semibold">{ui('adPostTitle')}</h1>
           <p className="text-[20px]">{ui('adPostText')}</p>
           <Button
-            title="Create"
+            title={ui('create')}
             className="bg-[--orange-50] w-[150px]   text-[16px] font-medium rounded-none rounded-br-2xl rounded-bl-2xl  md:rounded-2xl border-none outline-none hover:brightness-50 transition-all duration-200 ease-in-out cursor-pointer h-full md:!h-[55px]"
           />
         </div>

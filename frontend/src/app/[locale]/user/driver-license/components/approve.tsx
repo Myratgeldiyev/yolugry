@@ -73,7 +73,7 @@ const Pending = () => {
       <p className="text-[##6B6B6B] text-center">{t('WaitForVerification')}</p>
       <Link href="/" className="w-full">
         <Button
-          title="Home"
+          title={t('Home')}
           className="!bg-[--black-100] w-full !rounded-lg h-[55px]"
         />
       </Link>
@@ -91,7 +91,7 @@ const Verified = () => {
       <p className="text-[##6B6B6B] text-center">{t('VerificationAllowed')}</p>
       <Link href="/" className="w-full">
         <Button
-          title="Home"
+          title={t('Home')}
           className="!bg-[--black-100] w-full !rounded-lg h-[55px]"
         />
       </Link>
@@ -99,6 +99,7 @@ const Verified = () => {
   );
 };
 const Rejected = () => {
+  const ui = useTranslations('UI');
   const router = useRouter();
   const t = useTranslations('IndexPage');
 
@@ -112,13 +113,13 @@ const Rejected = () => {
       </p>
       <Link href="" className="w-full">
         <Button
-          title="Try again"
+          title={ui('tryAgain')}
           className="!bg-[--black-100] w-full !rounded-lg h-[55px]"
         />
       </Link>
       <Link href="/" className="w-full">
         <Button
-          title="Home"
+          title={t('Home')}
           className="!border-[--black-100] border !text-[--black-100] w-full !rounded-lg h-[55px]"
         />
       </Link>

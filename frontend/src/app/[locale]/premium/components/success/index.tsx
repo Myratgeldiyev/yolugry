@@ -1,8 +1,11 @@
 import { Button } from '@/app/[locale]/components/button';
+import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 import Link from 'next/link';
 
 export const Success = () => {
+  const ui = useTranslations('UI');
+  const t = useTranslations('IndexPage');
   return (
     <div className="flex flex-col w-full gap-3 items-center justify-center">
       <div>
@@ -14,17 +17,16 @@ export const Success = () => {
           height={280}
         />
       </div>
-      <h2 className="text-[--orange-50] text-[26px] text-center">Thank you!</h2>
+      <h2 className="text-[--orange-50] text-[26px] text-center">
+        {ui('thankYou')}
+      </h2>
       <p className="font-semibold text-[18px] text-center">
-        Payment done Succesfully{' '}
+        {ui('paymentDone')}
       </p>
-      <p className="text-[--black-100] text-center">
-        You will be redirected to home page shortly or click here to return to
-        home page
-      </p>
+      <p className="text-[--black-100] text-center">{ui('paymentRedirect')}</p>
       <Link href="/" className="w-full mt-2">
         <Button
-          title="Home"
+          title={t('Home')}
           className="w-full h-[48px] !rounded-lg bg-[--black-100]"
         />
       </Link>

@@ -12,6 +12,7 @@ export const Drivers = () => {
     null,
   );
   const t = useTranslations('IndexPage');
+  const ui = useTranslations('UI');
   const locale = useLocale();
   const { back } = useRouter();
 
@@ -20,7 +21,7 @@ export const Drivers = () => {
   }, [locale]);
 
   if (!aboutDrivers) {
-    return <div>Loading...</div>;
+    return <div>{ui('loading')}</div>;
   }
 
   return (

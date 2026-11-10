@@ -58,7 +58,7 @@ export const FromSearchModal = ({
       }, 300);
       console.log(e, id);
     } else {
-      toast.error('You cannot select the same city');
+      toast.error(ui('sameCity'));
     }
   };
 

@@ -72,11 +72,11 @@ export const FillTripInfo = () => {
       data.append('max_passengers', seats);
       const response = await createTrip(data);
       sessionStorage.setItem('trip_id', response.id.toString());
-      router.replace(`/${locale}/trip/source?id=${response.id}&isDriver=true`);
+      router.replace(`/${locale}/trip/${response.id}?isDriver=true`);
     } catch (error) {
       // Old task 235: errors were swallowed and the button spun forever.
       toast.error(
-        (error as { message?: string })?.message || 'Could not create the trip',
+        (error as { message?: string })?.message || ui('tripCreateError'),
       );
     } finally {
       setLoading(false);
@@ -224,7 +224,7 @@ export const FillTripInfo = () => {
           </h1>
           <Link href="/register" className="w-full">
             <Button
-              title="Login"
+              title={t('Login')}
               className="!bg-[--black-100] h-[55px] text-[22px] font-semibold  w-full"
             />
           </Link>

@@ -132,7 +132,9 @@ export const ToCity = ({ setValue, fromValue, setToCityName }: P) => {
 
       {isOpen && (
         <div className="absolute py-2 px-2 z-10 overflow-y-scroll max-h-[200px] top-[105px] left-0 w-full bg-white rounded-xl border shadow-lg">
-          <p className="text-[#868C98] text-[12px] ml-3">NIRA</p>
+          <p className="text-[#868C98] text-[12px] ml-3 uppercase">
+            {ui('to')}
+          </p>
 
           {debouncedValue.length === 0 ? (
             cities.map((city) => (

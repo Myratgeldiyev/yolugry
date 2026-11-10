@@ -58,7 +58,7 @@ const LanguageModal = ({ setIsOpen }: L) => {
           className="flex items-center w-full gap-3 cursor-pointer justify-between"
           onClick={() => onSelectChange('tk')}
         >
-          <p className="text-[18px] font-semibold">Turkmen</p>
+          <p className="text-[18px] font-semibold">Türkmençe</p>
           <Icon
             type={tk === true ? 'lang-circle' : 'circles'}
             color="#f6a643"
@@ -69,7 +69,7 @@ const LanguageModal = ({ setIsOpen }: L) => {
           className="flex items-center w-full gap-3 cursor-pointer justify-between"
           onClick={() => onSelectChange('ru')}
         >
-          <p className="text-[18px] font-semibold">Russian</p>
+          <p className="text-[18px] font-semibold">Русский</p>
           <Icon
             type={ru === true ? 'lang-circle' : 'circles'}
             color="#f6a643"

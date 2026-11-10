@@ -39,7 +39,7 @@ export const FromSearchModal = ({
       setCityValue(id);
       setModalOpen(false);
     } else {
-      toast.error('You can not select the same city');
+      toast.error(ui('sameCity'));
     }
   };
   return (

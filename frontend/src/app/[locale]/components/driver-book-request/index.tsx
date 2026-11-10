@@ -1,3 +1,4 @@
+import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 import { Button } from '../button';
 import { Icon } from '../icon';
@@ -6,7 +7,7 @@ import React from 'react';
 import toast from 'react-hot-toast';
 import { IShowUser, IUserProfile } from '@/services/user/interfaces';
 import useDriverStore from '@/shared/store/driver-trip/driverTripsStore';
-import { useSearchParams } from 'next/navigation';
+import { useParams, useSearchParams } from 'next/navigation';
 
 interface P {
   setIsOpen: (val: boolean) => void;
@@ -19,10 +20,16 @@ interface P {
 }
 
 export const DriverBookRequest = ({ setIsOpen, id, requestId, onDone }: P) => {
+  const ui = useTranslations('UI');
   const [user, setUser] = React.useState<IShowUser>();
   const getUserProfile = useUserStore((state) => state.getUserProfile);
   const searchParams = useSearchParams();
-  const tripId = searchParams.get('id') || '';
+  const params = useParams<{ id: string }>();
+  // Old links used /trip/source?id=…; keep them working.
+  const tripId =
+    params.id && params.id !== 'source'
+      ? params.id
+      : searchParams.get('id') || '';
   const acceptReq = useDriverStore((state) => state.acceptTrip);
   const declineReq = useDriverStore((state) => state.declineTrip);
   const answer = async (action: typeof acceptReq) => {
@@ -31,7 +38,9 @@ export const DriverBookRequest = ({ setIsOpen, id, requestId, onDone }: P) => {
       toast.success(message);
       onDone?.();
     } catch (error) {
-      toast.error((error as { message?: string })?.message || 'Error');
+      toast.error(
+        (error as { message?: string })?.message || ui('somethingWrong'),
+      );
     } finally {
       setIsOpen(false);
     }
@@ -67,17 +76,19 @@ export const DriverBookRequest = ({ setIsOpen, id, requestId, onDone }: P) => {
             <h3 className="text-[28px] font-semibold text-[--black-150]">
               {user?.first_name}
             </h3>
-            <p className="text-[18px]">Age {user?.age}</p>
+            <p className="text-[18px]">
+              {ui('age')} {user?.age}
+            </p>
           </div>
         </div>
         <div className="flex  gap-3">
           <Button
-            title="Reject"
+            title={ui('reject')}
             className="border !border-[--brand-100] !text-[--brand-100] !py-0 !text-[14px] !h-7"
             onClick={handleDecline}
           />
           <Button
-            title="Allow"
+            title={ui('accept')}
             className="bg-[--brand-100] !py-0 !text-[14px] !h-7"
             onClick={handleAccept}
           />

@@ -1,3 +1,4 @@
+import { useTranslations } from 'next-intl';
 import { Button } from '@/app/[locale]/components/button';
 import { Icon } from '@/app/[locale]/components/icon';
 import useUserStore from '@/shared/store/user/userStore';
@@ -17,6 +18,8 @@ export const UploadSelfie: React.FC<P> = ({
   front,
   back,
 }) => {
+  const t = useTranslations('IndexPage');
+  const ui = useTranslations('UI');
   const [selfieFile, setSelfieFile] = useState<File | null>(null);
   const [uploadStatus, setUploadStatus] = useState('idle');
   const [progress, setProgress] = useState(0);
@@ -111,7 +114,7 @@ export const UploadSelfie: React.FC<P> = ({
         <div className="flex items-center gap-2 text-[#525866]">
           <Icon type="check-upload" className="w-7 h-7 ml-1" color="#525866" />
           <p className="text-[18px] flex items-center">
-            Driver license
+            {t('DriverLicense')}
             <Icon type="new-arrow" className="w-4 h-4 ml-1" color="#525866" />
           </p>
         </div>
@@ -120,7 +123,7 @@ export const UploadSelfie: React.FC<P> = ({
             2
           </span>
           <p className="text-[18px] font-semibold flex items-center">
-            Selfie
+            {t('Selfie')}
             <Icon type="new-arrow" className="w-4 h-4 ml-1" color="#000" />
           </p>
         </div>
@@ -128,12 +131,12 @@ export const UploadSelfie: React.FC<P> = ({
           <span className="bg-white border border-[#525866] rounded-full px-[9px] pb-[2px] flex items-center justify-center text-center">
             3
           </span>
-          <p className="text-[18px] flex items-center">Approve</p>
+          <p className="text-[18px] flex items-center">{t('Approve')}</p>
         </div>
       </div>
 
       <div className="w-full flex flex-col gap-3 mt-8">
-        <h1 className="text-[18px] font-semibold">Driver License</h1>
+        <h1 className="text-[18px] font-semibold">{t('DriverLicense')}</h1>
 
         <div
           onDrop={handleDrop}
@@ -152,12 +155,12 @@ export const UploadSelfie: React.FC<P> = ({
           />
           <Icon type="download" color="#000" />
           <label htmlFor="upload-selfie" className="block">
-            Choose a file or drag & drop or click to upload
-            <span className="ml-1 font-bold text-[16px]">Selfie</span>
+            {t('ChooseFile')}
+            <span className="ml-1 font-bold text-[16px]">{t('Selfie')}</span>
           </label>
-          <p className="text-[#525866]">JPEG, PNG formats, up to 5 MB</p>
+          <p className="text-[#525866]">{t('FileFormats')}</p>
           <Button
-            title="Upload File"
+            title={t('Upload')}
             className="w-[160px] border !rounded-lg !border-[--gray-150] !text-[#525866]"
             onClick={handleButtonClick}
           />
@@ -177,12 +180,16 @@ export const UploadSelfie: React.FC<P> = ({
                       className="rounded-md"
                     />
                     <div className="flex flex-col">
-                      <h1>Selfie.jpg</h1>
+                      <h1>{t('Selfie')}</h1>
                       {uploadStatus === 'completed' && (
-                        <p className="text-[12px] text-green-500">Completed</p>
+                        <p className="text-[12px] text-green-500">
+                          {t('Completed')}
+                        </p>
                       )}
                       {uploadStatus === 'failed' && (
-                        <p className="text-[12px] text-red-500">Failed</p>
+                        <p className="text-[12px] text-red-500">
+                          {t('Failed')}
+                        </p>
                       )}
                     </div>
                   </div>
@@ -190,7 +197,7 @@ export const UploadSelfie: React.FC<P> = ({
                     <Button
                       onClick={handleRetryUpload}
                       className="bg-red-500 text-white"
-                      title="Try Again"
+                      title={ui('tryAgain')}
                     />
                   ) : (
                     <Button
@@ -222,7 +229,7 @@ export const UploadSelfie: React.FC<P> = ({
         <Button
           disabled={disabled}
           isLoading={loading}
-          title="Start"
+          title={t('Start')}
           className="bg-[--black-100] !rounded-lg w-full h-[55px]"
           onClick={handleSendDriverLicense}
         />

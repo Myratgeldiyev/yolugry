@@ -79,7 +79,7 @@ export const Feedback = () => {
             value={text}
             maxLength={200}
             className="w-full min-h-[120px] max-h-[120px] p-1 outline-none rounded-lg "
-            placeholder="Submit your feedback"
+            placeholder={ui('feedbackPlaceholder')}
           />
         </div>
         <Button
