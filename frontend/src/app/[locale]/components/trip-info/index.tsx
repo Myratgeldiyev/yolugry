@@ -1,4 +1,5 @@
 'use client';
+import { UserBadges } from '@/shared/ui/user-badges';
 
 import { startChat } from '@/services/chat/api';
 import { cancelDriverTrip } from '@/services/driver-trip/api';
@@ -449,8 +450,12 @@ export const TripInfo = () => {
                       width={80}
                       height={80}
                     />
-                    <h3 className="text-[18px] font-semibold">
+                    <h3 className="text-[18px] font-semibold flex flex-wrap items-center gap-2">
                       {trip?.driver.first_name}
+                      <UserBadges
+                        verified={trip?.driver.verified}
+                        premium={trip?.driver.is_premium}
+                      />
                     </h3>
                   </div>
                   <Icon

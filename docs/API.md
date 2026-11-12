@@ -28,12 +28,14 @@ Conventions
 
 | Method | Path | Notes |
 |---|---|---|
-| GET 🔒 | `user` | `IUserProfile` + `email` (**new**). Verification/trip/comment fields are placeholders until Sprints 2, 4, 6 |
+| GET 🔒 | `user` | `IUserProfile` + `email` (**new**). Also `passport_status`, `driver_license_status` (`none` / `pending` / `verified` / `rejected`), their `*_reject_reason`, `verified` (passport verified) and `is_premium` |
 | PUT 🔒 | `user` | multipart: first_name, last_name, birth_date, phone, about, avatar — treated as partial; `birth_date` must be ≥ 16 years |
 | PATCH 🔒 | `user` | partial update |
-| GET | `profiles/{id}` | `IShowUser` (public) |
-| PUT 🔒 | `user/verify-passport` | multipart `photo, selfie` → `IVerifyPassport` — Sprint 6 |
-| PUT 🔒 | `user/verify-driver-license` | multipart `front, back, selfie` → `IVerifyLicence` — Sprint 6 |
+| GET | `profiles/{id}` | `IShowUser` (public), with `verified`, `passport_verified`, `driver_license_verified`, `is_premium` |
+| PUT 🔒 | `user/verify-passport` | multipart `photo, selfie` → `{kind, status, created_at}` (201) |
+| PUT 🔒 | `user/verify-driver-license` | multipart `front, back, selfie` → `{kind, status, created_at}` (201) |
+
+**Verification.** An upload is allowed with no document of that kind or after a rejection (400 while one is pending or verified). Staff approve or reject in the Django admin (**Accounts → Documents**); a rejection needs a reason, which the user sees. Photos are stored privately (a folder outside public media locally, Cloudinary authenticated delivery in production) and the API never returns their URLs: `driver_license_front/back/selfie` stay `null`.
 
 ## Geo — Sprint 1
 
@@ -147,12 +149,15 @@ One chat per trip between the driver and a passenger with a **pending or accepte
 
 | Method | Path | Notes |
 |---|---|---|
-| GET | `subscriptions/plans` | array `IPlans` |
-| GET 🔒 | `user/subscription` | `IUserSub` |
-| POST 🔒 | `payment/create` | `{plan_id}` → `ICreatePay {orderId, formUrl}`; `formUrl` is a **Stripe Checkout** URL (**changed**) |
-| POST | `payment/stripe/webhook` | **new**, Stripe-signed |
-| PUT 🔒 | `giftcard/activate` | `{code}` |
+| GET | `subscriptions/plans` | array `IPlans`: `{id, plan_id (slug), name, description, duration_days, price (TMT, shown), discount_percent, charge_usd (what Stripe test mode charges)}`; names in the request language |
+| GET 🔒 | `user/subscription` | `IUserSub`: `{is_active, plan, source (stripe / gift / admin), start_date, end_date}`; without Premium `is_active: false` and nulls (not a 404) |
+| POST 🔒 | `payment/create` | `{plan_id}` (slug or id) → `ICreatePay {orderId, formUrl}` (201); `formUrl` is a **Stripe Checkout** URL (**changed**). 503 with a message when Stripe is not configured |
+| GET 🔒 | `payment/{orderId}` | `{status: pending / paid / expired, is_premium}`, polled by the return page (**new**) |
+| POST | `payment/stripe/webhook` | **new**, verified with the `Stripe-Signature` header; handles `checkout.session.completed` and `.expired`; safe to receive twice |
+| PUT 🔒 | `giftcard/activate` | `{code}` → `IUserSub`. 404 unknown or expired code, 400 already used |
 | — | `banks`, `subscription/create` | **removed** (bank selection replaced by Stripe) |
+
+**Premium.** Each purchase or gift card adds one plan period; periods follow each other. While active: no monthly trip limit, `is_premium: true` on the profile and on trip drivers, and the driver's trips come first among trips of the same day in the default search order (and break ties in the other orders). After Checkout Stripe returns to `/{lang}/premium/return?order={orderId}` or `/{lang}/premium/fail`.
 
 ## Content — Sprint 1/2
 

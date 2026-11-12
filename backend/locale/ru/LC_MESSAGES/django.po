@@ -228,3 +228,44 @@ msgstr "Сообщение может содержать не более %(n)d �
 
 msgid "This trip was canceled; the chat is closed."
 msgstr "Поездка отменена, чат закрыт."
+
+msgid "Your document is already being checked."
+msgstr "Ваш документ уже проверяется."
+
+msgid "This document is already verified."
+msgstr "Этот документ уже подтверждён."
+
+msgid "Your passport is verified. Your profile now has the Verified badge."
+msgstr "Ваш паспорт подтверждён. В профиле теперь есть значок «Проверен»."
+
+msgid "Your passport photos were not accepted. Open the page to see why."
+msgstr "Фото паспорта не приняты. Откройте страницу, чтобы узнать причину."
+
+msgid "Your driver license is verified."
+msgstr "Ваше водительское удостоверение подтверждено."
+
+msgid ""
+"Your driver license photos were not accepted. Open the page to see why."
+msgstr ""
+"Фото водительского удостоверения не приняты. Откройте страницу, чтобы узнать"
+" причину."
+
+msgid "Premium is active. Enjoy unlimited trips and a higher place in search."
+msgstr ""
+"Premium активирован: безлимитные поездки и более высокое место в поиске."
+
+msgid "Card payments are not set up on this server. Try a gift card instead."
+msgstr ""
+"Оплата картой на этом сервере не настроена. Попробуйте подарочную карту."
+
+msgid "The payment service is not available right now."
+msgstr "Платёжный сервис сейчас недоступен."
+
+msgid "This gift card code is not valid."
+msgstr "Этот код подарочной карты недействителен."
+
+msgid "You have already used this gift card."
+msgstr "Вы уже использовали эту подарочную карту."
+
+msgid "This gift card has already been used."
+msgstr "Эта подарочная карта уже использована."

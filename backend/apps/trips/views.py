@@ -1,6 +1,6 @@
 from datetime import timedelta
 
-from django.db.models import Avg, Count, Prefetch
+from django.db.models import Avg, Count, Exists, OuterRef, Prefetch
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from django.utils.translation import gettext as _
@@ -11,6 +11,7 @@ from rest_framework.parsers import FormParser, JSONParser, MultiPartParser
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from apps.billing.services import premium_user_ids, prime_premium
 from apps.geo.models import City
 from apps.geo.serializers import CitySerializer
 
@@ -31,12 +32,14 @@ from .serializers import (
 )
 
 PARSERS = [MultiPartParser, FormParser, JSONParser]
+# Premium drivers (driver_premium) come first among trips of the same day in
+# the default order, and break ties in the orders the user picks.
 ORDERINGS = {
-    "price": ["price", "date", "start_time"],
-    "-price": ["-price", "date", "start_time"],
-    "start_time": ["date", "start_time"],
-    "-start_time": ["-date", "-start_time"],
-    "date": ["date", "start_time"],
+    "price": ["price", "date", "start_time", "-driver_premium"],
+    "-price": ["-price", "date", "start_time", "-driver_premium"],
+    "start_time": ["date", "start_time", "-driver_premium"],
+    "-start_time": ["-date", "-start_time", "-driver_premium"],
+    "date": ["date", "-driver_premium", "start_time"],
 }
 SEARCH_HISTORY_SIZE = 10
 
@@ -89,12 +92,20 @@ class TripSearchView(generics.ListAPIView):
         qs = apply_trip_filters(trip_queryset().upcoming().filter(free_seats_db__gt=0), params)
         if (day := date_param(params, "date")) is not None:
             qs = qs.filter(date=day)
-        # Sprint 6: Premium drivers are ranked first within the same ordering.
+        qs = qs.annotate(
+            driver_premium=Exists(premium_user_ids().filter(user_id=OuterRef("driver")))
+        )
         return qs.order_by(*ORDERINGS.get(params.get("ordering", ""), ORDERINGS["date"]))
 
     def list(self, request, *args, **kwargs):
         self._remember_search()
         return super().list(request, *args, **kwargs)
+
+    def paginate_queryset(self, queryset):
+        page = super().paginate_queryset(queryset)
+        # One query for the Premium badges of the drivers on this page.
+        prime_premium([trip.driver for trip in page or []])
+        return page
 
     def _remember_search(self):
         params = self.request.query_params

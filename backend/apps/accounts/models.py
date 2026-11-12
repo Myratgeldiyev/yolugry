@@ -65,3 +65,57 @@ class User(AbstractUser):
     def is_new_user(self) -> bool:
         """True until the profile step (name + birth date) is filled in."""
         return not (self.first_name and self.birth_date)
+
+
+def _documents_storage():
+    from django.core.files.storage import storages
+
+    return storages["documents"]
+
+
+def _document_path(instance, filename):
+    return f"documents/{instance.user_id}/{instance.kind}-{filename}"
+
+
+class Document(models.Model):
+    """An identity document submitted for verification (passport or driver license).
+
+    Files live in private storage; only staff see them, through the admin.
+    The latest submission of each kind decides the user's status.
+    """
+
+    class Kind(models.TextChoices):
+        PASSPORT = "passport", _("Passport")
+        DRIVER_LICENSE = "driver_license", _("Driver license")
+
+    class Status(models.TextChoices):
+        PENDING = "pending", _("Pending")
+        VERIFIED = "verified", _("Verified")
+        REJECTED = "rejected", _("Rejected")
+
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="documents")
+    kind = models.CharField(max_length=20, choices=Kind.choices)
+    status = models.CharField(max_length=10, choices=Status.choices, default=Status.PENDING)
+    # Passport: the photo page. Driver license: the front side.
+    front = models.ImageField(
+        storage=_documents_storage, upload_to=_document_path, validators=[validate_upload_size]
+    )
+    back = models.ImageField(
+        storage=_documents_storage,
+        upload_to=_document_path,
+        blank=True,
+        validators=[validate_upload_size],
+    )
+    selfie = models.ImageField(
+        storage=_documents_storage, upload_to=_document_path, validators=[validate_upload_size]
+    )
+    reject_reason = models.CharField(max_length=300, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    reviewed_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["-created_at", "-id"]
+        indexes = [models.Index(fields=["user", "kind", "-created_at"])]
+
+    def __str__(self):
+        return f"{self.user} {self.kind} ({self.status})"

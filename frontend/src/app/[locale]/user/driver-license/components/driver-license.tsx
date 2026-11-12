@@ -1,60 +1,85 @@
 'use client';
-import { useCachedValue } from '@/shared/hooks/client-state';
-
-import { useEffect, useState } from 'react';
+import { IUserProfile } from '@/services/user/interfaces';
+import useUserStore from '@/shared/store/user/userStore';
+import { BaseSkeleton } from '@/shared/ui/loading-skeleton';
+import { useTranslations } from 'next-intl';
+import React, { useState } from 'react';
 import { AddPhotos } from './add-photos';
 import { Approve } from './approve';
 import { UploadPhotos } from './upload-photos';
 import { UploadSelfie } from './upload-selfie';
-import { useTranslations } from 'next-intl';
 
-const CACHE_DURATION = 5 * 60 * 1000;
+type Step = 'warning' | 'upload' | 'selfie';
 
+/**
+ * Driver license verification. The server status decides what is shown:
+ * the upload steps (none, or retrying after a rejection) or the result.
+ */
 export const DriverLicense = () => {
   const t = useTranslations('IndexPage');
-
-  const cachedContent = useCachedValue(
-    'content',
-    'contentTimestamp',
-    CACHE_DURATION,
-  );
-  const [picked, setPicked] = useState<string | null>(null);
-  const content = picked ?? (cachedContent || 'warning');
-  const setContent = setPicked;
+  const getUser = useUserStore((state) => state.getUser);
+  const [user, setUser] = useState<IUserProfile | null>(null);
+  const [step, setStep] = useState<Step>('warning');
+  const [retrying, setRetrying] = useState(false);
   const [back, setBack] = useState<File | null>(null);
   const [front, setFront] = useState<File | null>(null);
-  const [selfie, setSelfie] = useState<File | null>(null);
 
-  useEffect(() => {
-    localStorage.setItem('content', content);
-    localStorage.setItem('contentTimestamp', Date.now().toString());
-  }, [content]);
+  const load = React.useCallback(
+    () => getUser().then((u) => setUser(u)),
+    [getUser],
+  );
+  React.useEffect(() => {
+    load();
+  }, [load]);
+
+  const status = user?.driver_license_status ?? 'none';
+  const uploading = status === 'none' || retrying;
+
+  const setValue = (next: string) => {
+    if (next === 'approve') {
+      // Uploaded: show the pending state from the server.
+      setRetrying(false);
+      setStep('warning');
+      load();
+    } else {
+      setStep(next as Step);
+    }
+  };
 
   const renderContent = () => {
-    if (content === 'warning') {
-      return <AddPhotos setValue={setContent} />;
-    } else if (content === 'upload') {
+    if (!user) return <BaseSkeleton className="w-full !h-[300px] mt-6" />;
+    if (!uploading) {
+      return (
+        <Approve
+          status={status}
+          reason={user.driver_license_reject_reason}
+          onRetry={() => {
+            setRetrying(true);
+            setStep('upload');
+          }}
+        />
+      );
+    }
+    if (step === 'upload') {
       return (
         <UploadPhotos
-          setValue={setContent}
+          setValue={setValue}
           setFirst={setFront}
           setBack={setBack}
         />
       );
-    } else if (content === 'selfie') {
+    }
+    if (step === 'selfie') {
       return (
         <UploadSelfie
-          setValue={setContent}
-          setSelfie={setSelfie}
+          setValue={setValue}
+          setSelfie={() => {}}
           front={front}
           back={back}
         />
       );
-    } else if (content === 'approve') {
-      return <Approve />;
-    } else {
-      return <AddPhotos setValue={setContent} />;
     }
+    return <AddPhotos setValue={setValue} />;
   };
 
   return (

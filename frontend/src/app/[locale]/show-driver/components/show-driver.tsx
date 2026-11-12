@@ -1,4 +1,5 @@
 'use client';
+import { UserBadges } from '@/shared/ui/user-badges';
 import { useStoredValue } from '@/shared/hooks/client-state';
 
 import { Icon } from '@/app/[locale]/components/icon';
@@ -33,7 +34,13 @@ export const ShowDriver = () => {
           />
         </div>
         <div className="flex flex-col gap-1">
-          <h3 className="text-[20px] font-semibold">{driver?.first_name}</h3>
+          <h3 className="text-[20px] font-semibold flex flex-wrap items-center gap-2">
+            {driver?.first_name}
+            <UserBadges
+              verified={driver?.verified}
+              premium={driver?.is_premium}
+            />
+          </h3>
           <span className="text-[--gray-150] font-semibold">
             {t('Age')}-{driver?.age}
           </span>

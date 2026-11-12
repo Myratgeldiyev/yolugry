@@ -72,6 +72,11 @@ def test_every_translatable_message_has_ru_and_tk():
         "New booking request", "New passenger", "Request withdrawn", "Passenger left",
         "Booking accepted", "Booking declined", "Trip started", "Trip finished",
         "Trip canceled", "New review",
+        "Passport verified", "Passport rejected", "Driver license verified",
+        "Driver license rejected", "Premium activated", "Passport", "Driver license",
+        "Verified", "Rejected", "Stripe", "Gift card", "Admin", "Paid", "Expired", "Photos",
+        "Tell the user why, so they can fix it.", "Approve selected pending documents",
+        "%(n)d documents approved.",
     }  # fmt: skip
     for lang in ("ru", "tk"):
         po = polib.pofile(str(root / "locale" / lang / "LC_MESSAGES" / "django.po"))

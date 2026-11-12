@@ -7,15 +7,15 @@ import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import React from 'react';
-interface P {}
-export const Approve = () => {
+interface P {
+  status: string;
+  reason?: string;
+  onRetry: () => void;
+}
+export const Approve = ({ status, reason, onRetry }: P) => {
   const t = useTranslations('IndexPage');
-
-  const [user, setUser] = React.useState<IUserProfile>();
-  const status = user?.driver_license_status;
   const content =
     status === 'verified' || status === 'rejected' ? status : 'pending';
-  const getUser = useUserStore((state) => state.getUser);
 
   const renderContent = () => {
     if (content === 'pending') {
@@ -23,14 +23,11 @@ export const Approve = () => {
     } else if (content === 'verified') {
       return <Verified />;
     } else if (content === 'rejected') {
-      return <Rejected />;
+      return <Rejected reason={reason} onRetry={onRetry} />;
     } else {
       return <Pending />;
     }
   };
-  React.useEffect(() => {
-    getUser().then((res) => setUser(res));
-  }, [getUser]);
   return (
     <div className="flex flex-col w-full lg:min-h-[400px] justify-center items-center bg-white p-4 rounded-3xl">
       {/* side by side */}
@@ -98,9 +95,14 @@ const Verified = () => {
     </div>
   );
 };
-const Rejected = () => {
+const Rejected = ({
+  reason,
+  onRetry,
+}: {
+  reason?: string;
+  onRetry: () => void;
+}) => {
   const ui = useTranslations('UI');
-  const router = useRouter();
   const t = useTranslations('IndexPage');
 
   return (
@@ -111,12 +113,16 @@ const Rejected = () => {
       <p className="text-[#6B6B6B] text-center">
         {t('VerificationNotApproved')}
       </p>
-      <Link href="" className="w-full">
-        <Button
-          title={ui('tryAgain')}
-          className="!bg-[--black-100] w-full !rounded-lg h-[55px]"
-        />
-      </Link>
+      {reason && (
+        <p className="w-full rounded-xl bg-red-50 px-4 py-3 text-red-700">
+          {reason}
+        </p>
+      )}
+      <Button
+        title={ui('tryAgain')}
+        className="!bg-[--black-100] w-full !rounded-lg h-[55px]"
+        onClick={onRetry}
+      />
       <Link href="/" className="w-full">
         <Button
           title={t('Home')}

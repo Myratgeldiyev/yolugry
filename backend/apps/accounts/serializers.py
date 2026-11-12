@@ -6,7 +6,8 @@ from django.utils.translation import gettext_lazy as _
 from rest_framework import serializers
 from rest_framework_simplejwt.tokens import RefreshToken
 
-from .models import User
+from . import verification
+from .models import Document, User
 
 MIN_AGE = 16
 
@@ -104,6 +105,18 @@ def _rating(user) -> tuple[float | None, int]:
     return cached
 
 
+class DocumentCacheMixin:
+    def _docs(self) -> dict:
+        """Per-response cache of users' documents (see verification.latest)."""
+        return self.context.setdefault("_documents", {})
+
+
+def _is_premium(user) -> bool:
+    from apps.billing.services import has_premium
+
+    return has_premium(user)
+
+
 def _age(birth_date: date | None) -> int | None:
     if not birth_date:
         return None
@@ -115,13 +128,17 @@ def _age(birth_date: date | None) -> int | None:
     )
 
 
-class UserProfileSerializer(serializers.ModelSerializer):
+class UserProfileSerializer(DocumentCacheMixin, serializers.ModelSerializer):
     """IUserProfile. Fields owned by later sprints have fixed placeholder values."""
 
     avatar_verified = serializers.SerializerMethodField()
     about_verified = serializers.SerializerMethodField()
     passport_verified = serializers.SerializerMethodField()
     driver_license_status = serializers.SerializerMethodField()
+    driver_license_reject_reason = serializers.SerializerMethodField()
+    passport_status = serializers.SerializerMethodField()
+    passport_reject_reason = serializers.SerializerMethodField()
+    is_premium = serializers.SerializerMethodField()
     driver_license_front = serializers.SerializerMethodField()
     driver_license_back = serializers.SerializerMethodField()
     driver_license_selfie = serializers.SerializerMethodField()
@@ -149,6 +166,10 @@ class UserProfileSerializer(serializers.ModelSerializer):
             "about_verified",
             "passport_verified",
             "driver_license_status",
+            "driver_license_reject_reason",
+            "passport_status",
+            "passport_reject_reason",
+            "is_premium",
             "driver_license_front",
             "driver_license_back",
             "driver_license_selfie",
@@ -167,7 +188,7 @@ class UserProfileSerializer(serializers.ModelSerializer):
             raise serializers.ValidationError(_("You must be at least 16 years old."))
         return value
 
-    # Sprint 6 (document verification)
+    # Avatar and "about" are not reviewed; the keys stay for the frontend.
     def get_avatar_verified(self, obj) -> bool:
         return False
 
@@ -175,11 +196,21 @@ class UserProfileSerializer(serializers.ModelSerializer):
         return False
 
     def get_passport_verified(self, obj) -> bool:
-        return False
+        return verification.is_verified(obj, Document.Kind.PASSPORT, cache=self._docs())
+
+    def get_passport_status(self, obj) -> str:
+        return verification.status(obj, Document.Kind.PASSPORT, cache=self._docs())
+
+    def get_passport_reject_reason(self, obj) -> str:
+        return verification.reject_reason(obj, Document.Kind.PASSPORT, cache=self._docs())
 
     def get_driver_license_status(self, obj) -> str:
-        return "none"
+        return verification.status(obj, Document.Kind.DRIVER_LICENSE, cache=self._docs())
 
+    def get_driver_license_reject_reason(self, obj) -> str:
+        return verification.reject_reason(obj, Document.Kind.DRIVER_LICENSE, cache=self._docs())
+
+    # Document photos are private: the API never returns their URLs.
     def get_driver_license_front(self, obj) -> str | None:
         return None
 
@@ -190,7 +221,10 @@ class UserProfileSerializer(serializers.ModelSerializer):
         return None
 
     def get_verified(self, obj) -> bool:
-        return False
+        return verification.is_verified(obj, cache=self._docs())
+
+    def get_is_premium(self, obj) -> bool:
+        return _is_premium(obj)
 
     # Sprint 4 (reviews)
     def get_completed_trips_as_driver(self, obj) -> int:
@@ -213,7 +247,7 @@ class UserProfileSerializer(serializers.ModelSerializer):
         return _rating(obj)[1]
 
 
-class PublicProfileSerializer(serializers.ModelSerializer):
+class PublicProfileSerializer(DocumentCacheMixin, serializers.ModelSerializer):
     """IShowUser — what other users may see."""
 
     age = serializers.SerializerMethodField()
@@ -225,6 +259,7 @@ class PublicProfileSerializer(serializers.ModelSerializer):
     passport_verified = serializers.SerializerMethodField()
     driver_license_verified = serializers.SerializerMethodField()
     verified = serializers.SerializerMethodField()
+    is_premium = serializers.SerializerMethodField()
 
     class Meta:
         model = User
@@ -243,6 +278,7 @@ class PublicProfileSerializer(serializers.ModelSerializer):
             "passport_verified",
             "driver_license_verified",
             "verified",
+            "is_premium",
         ]
 
     def get_age(self, obj) -> int | None:
@@ -263,10 +299,33 @@ class PublicProfileSerializer(serializers.ModelSerializer):
         return completed_as_driver(obj)
 
     def get_passport_verified(self, obj) -> bool:
-        return False
+        return verification.is_verified(obj, Document.Kind.PASSPORT, cache=self._docs())
 
     def get_driver_license_verified(self, obj) -> bool:
-        return False
+        return verification.is_verified(obj, Document.Kind.DRIVER_LICENSE, cache=self._docs())
 
     def get_verified(self, obj) -> bool:
-        return False
+        return verification.is_verified(obj, cache=self._docs())
+
+    def get_is_premium(self, obj) -> bool:
+        return _is_premium(obj)
+
+
+class PassportUploadSerializer(serializers.Serializer):
+    photo = serializers.ImageField(help_text="the passport's photo page")
+    selfie = serializers.ImageField(help_text="a selfie holding the passport")
+
+    def validate(self, attrs):
+        return {"front": attrs["photo"], "selfie": attrs["selfie"]}
+
+
+class DriverLicenseUploadSerializer(serializers.Serializer):
+    front = serializers.ImageField()
+    back = serializers.ImageField()
+    selfie = serializers.ImageField(help_text="a selfie holding the license")
+
+
+class DocumentStatusSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Document
+        fields = ["kind", "status", "created_at"]

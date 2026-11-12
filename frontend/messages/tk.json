@@ -130,7 +130,8 @@
     "Final cost": "Jemi baha",
     "Full": "Doly",
     "Registered": "Hasaba alnan",
-    "Time": "Wagt"
+    "Time": "Wagt",
+    "Passport": "Pasport"
   },
   "Header": {
     "Create": "Döretmek",
@@ -390,5 +391,46 @@
     "MessageDriver": "Sürüjä ýaz",
     "MessagePassenger": "Ýaz",
     "ChatStartFailed": "Çaty açyp bolmady"
+  },
+  "Badges": {
+    "Verified": "Tassyklanan",
+    "VerifiedHint": "Pasporty Yolugry tarapyndan barlandy",
+    "PremiumHint": "Premium sürüji"
+  },
+  "Verification": {
+    "PassportTitle": "Pasportyňyzy tassyklaň",
+    "PassportIntro": "Iki surat ýükläň. Olary el bilen, adatça bir günüň dowamynda barlaýarys, soňra profiliňize «Tassyklanan» nyşany goşulýar.",
+    "PassportPhoto": "Pasportyň suratly sahypasy",
+    "PassportPhotoHint": "Dört burçy hem görünýän, ýalpyldyksyz",
+    "Selfie": "Pasport bilen selfi",
+    "SelfieHint": "Açyk pasporty ýüzüňiziň ýanynda saklaň",
+    "Privacy": "Bu suratlary diňe Yolugry işgärleri görüp bilýär. Olar profiliňizde hiç haçan görkezilmeýär.",
+    "Send": "Barlaga iber",
+    "Sent": "Iberildi. Barlanyndan soň size habar bereris.",
+    "TooBig": "Surat {mb} MB-dan uly.",
+    "PassportVerified": "Pasportyňyz tassyklandy.",
+    "PassportRejected": "Pasport suratlaryňyz kabul edilmedi.",
+    "PassportPending": "Pasportyňyzy barlaýarys. Size habarnama geler."
+  },
+  "Premium": {
+    "ActiveUntil": "Premium {date} çenli işjeň.",
+    "ChoosePlan": "Meýilnama saýlaň",
+    "FeatureUnlimited": "Her aý çäksiz syýahat",
+    "FeatureRanking": "Şol bir günde syýahatlaryňyz gözlegde birinji",
+    "FeatureBadge": "Profiliňizde we syýahatlaryňyzda Premium nyşany",
+    "Days": "{n} gün",
+    "Extend": "Kart bilen uzaltmak",
+    "PayByCard": "Kart bilen tölemek",
+    "LoginToBuy": "Premium almak üçin giriň",
+    "PaymentFailed": "Tölegi başlap bolmady.",
+    "TestModeNote": "Stripe synag tertibi: 4242 4242 4242 4242 kart, islendik geljekki sene we CVC bilen töläň. ${usd} synag tölegi görkezilýär; hakyky pul geçirilmeýär.",
+    "HaveGiftCard": "Mende sowgat kartasy bar",
+    "NotPaid": "Töleg geçmedi.",
+    "BackToPremium": "Premium sahypasyna gaýt",
+    "Checking": "Tölegiňiz tassyklanýar…",
+    "StillProcessing": "Tölegiňiz tassyklanýar. Premium bir minutda işjeňleşer; size habarnama geler.",
+    "Canceled": "Töleg ýatyryldy",
+    "CanceledText": "Pul alynmady. Islän wagtyňyz meýilnamany täzeden saýlap bilersiňiz.",
+    "DemoCodeHint": "Demo: kody synap görüň"
   }
 }

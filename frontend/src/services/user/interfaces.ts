@@ -12,7 +12,12 @@ export interface IUserProfile {
   about: string;
   about_verified: boolean;
   passport_verified: boolean;
-  driver_license_status: string;
+  /** none | pending | verified | rejected */
+  driver_license_status: DocumentStatus;
+  driver_license_reject_reason: string;
+  passport_status: DocumentStatus;
+  passport_reject_reason: string;
+  is_premium: boolean;
   driver_license_front: string;
   driver_license_back: string;
   driver_license_selfie: string;
@@ -37,10 +42,13 @@ export interface IShowUser {
   rating: number | null;
   rating_count: number;
   completed_trips: number;
-  passport_verified: false;
-  driver_license_verified: true;
-  verified: false;
+  passport_verified: boolean;
+  driver_license_verified: boolean;
+  verified: boolean;
+  is_premium: boolean;
 }
+
+export type DocumentStatus = 'none' | 'pending' | 'verified' | 'rejected';
 
 export interface IUserCars {
   brand: string;
@@ -74,12 +82,11 @@ export interface IUserCarResponse {
   number: string;
   is_active: boolean;
 }
-export interface IVerifyPassport {
-  photo: string;
-  selfie: string;
+/** What a document upload returns; the photos themselves stay private. */
+export interface IDocumentStatus {
+  kind: 'passport' | 'driver_license';
+  status: DocumentStatus;
+  created_at: string;
 }
-export interface IVerifyLicence {
-  front: string;
-  back: string;
-  selfie: string;
-}
+export type IVerifyPassport = IDocumentStatus;
+export type IVerifyLicence = IDocumentStatus;

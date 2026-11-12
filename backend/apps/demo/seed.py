@@ -12,7 +12,8 @@ from django.conf import settings
 from django.db import transaction
 from django.utils import timezone
 
-from apps.accounts.models import User
+from apps.accounts.models import Document, User
+from apps.billing.models import GiftCard, Plan, Subscription
 from apps.cars.models import CarModel, UserCar
 from apps.chat.models import Conversation, Message
 from apps.geo.models import City
@@ -21,6 +22,8 @@ from apps.reviews.models import Review
 from apps.trips.models import Booking, Trip
 
 DEMO_DOMAIN = settings.DEMO_EMAIL_DOMAIN
+# Shared code so visitors can try Premium without a card (see the Premium page).
+DEMO_GIFT_CODE = "YOLUGRY-DEMO"
 DRIVER_EMAIL = f"driver@{DEMO_DOMAIN}"
 PASSENGER_EMAIL = f"passenger@{DEMO_DOMAIN}"
 
@@ -88,6 +91,35 @@ def _car(user, brand, model, rng):
     )
 
 
+def _premium_and_documents(drivers, passengers) -> None:
+    """Badges for the demo world; the demo driver stays free to try the gift code."""
+    monthly = Plan.objects.get(slug="monthly")
+    now = timezone.now()
+    for driver in drivers[1::2]:  # every other driver, not the demo driver
+        Subscription.objects.create(
+            user=driver,
+            plan=monthly,
+            source=Subscription.Source.ADMIN,
+            start_date=now - timedelta(days=3),
+            end_date=now + timedelta(days=27),
+        )
+    # Seeded documents have no photos; they only carry the verified status.
+    for user in [*drivers, *passengers[1:]]:
+        Document.objects.create(
+            user=user, kind=Document.Kind.PASSPORT, status=Document.Status.VERIFIED, reviewed_at=now
+        )
+    for driver in drivers[:4]:
+        Document.objects.create(
+            user=driver,
+            kind=Document.Kind.DRIVER_LICENSE,
+            status=Document.Status.VERIFIED,
+            reviewed_at=now,
+        )
+    GiftCard.objects.update_or_create(
+        code=DEMO_GIFT_CODE, defaults={"plan": monthly, "max_uses": 1_000_000, "expires_at": None}
+    )
+
+
 @transaction.atomic
 def reset_demo(seed: int = 42) -> dict:
     """Delete all demo-owned data and rebuild it. Returns counts."""
@@ -104,6 +136,7 @@ def reset_demo(seed: int = 42) -> dict:
         user = _user(local, first, last, phone, about, date(1985 + rng.randint(0, 12), 3, 9))
         drivers.append((user, _car(user, brand, model, rng)))
     passengers = [_user(*p) for p in PASSENGERS]
+    _premium_and_documents([d for d, _ in drivers], passengers)
 
     trips = []
     # Upcoming trips for the next two weeks.

@@ -1,4 +1,5 @@
 'use client';
+import { UserBadges } from '@/shared/ui/user-badges';
 import { IDriverTrips } from '@/services/driver-trip/interfaces';
 import clsx from 'clsx';
 import { useLocale, useTranslations } from 'next-intl';
@@ -96,7 +97,11 @@ export const TripCard: FC<P> = ({ data, status }) => {
                   })}
                 >
                   <span className="text-[--gray-150]">{t('Driver:')} </span>
-                  {result.driver.first_name}
+                  {result.driver.first_name}{' '}
+                  <UserBadges
+                    verified={result.driver.verified}
+                    premium={result.driver.is_premium}
+                  />
                 </p>
               </div>
               <div className="flex items-center gap-1 ">
