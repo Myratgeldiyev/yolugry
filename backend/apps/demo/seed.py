@@ -15,6 +15,8 @@ from django.utils import timezone
 from apps.accounts.models import User
 from apps.cars.models import CarModel, UserCar
 from apps.geo.models import City
+from apps.notifications.models import Notification
+from apps.reviews.models import Review
 from apps.trips.models import Booking, Trip
 
 DEMO_DOMAIN = settings.DEMO_EMAIL_DOMAIN
@@ -35,6 +37,13 @@ PASSENGERS = [
     ("arslan", "Arslan", "Muhammedov", "+99365200002"),
     ("lale", "Läle", "Ataýewa", "+99365200003"),
     ("kerim", "Kerim", "Nazarov", "+99365200004"),
+]
+REVIEW_TEXTS = [
+    "On time and careful on the road.",
+    "Comfortable car, friendly driver.",
+    "Good music and a smooth ride.",
+    "Waited for me at the station. Thank you!",
+    "",
 ]
 # (from, to, typical price in TMT)
 ROUTES = [
@@ -131,7 +140,8 @@ def reset_demo(seed: int = 42) -> dict:
 
     # Finished trips, so profiles and "popular routes" are not empty.
     for days_ago in range(3, 40, 3):
-        driver, car = rng.choice(drivers)
+        # The two most recent belong to the demo driver, so its profile has reviews.
+        driver, car = drivers[0] if days_ago <= 6 else rng.choice(drivers)
         route_from, route_to, price = rng.choice(ROUTES)
         trip = Trip.objects.create(
             driver=driver,
@@ -144,12 +154,30 @@ def reset_demo(seed: int = 42) -> dict:
             max_passengers=min(car.seats, 3),
             status=Trip.Status.FINISHED,
         )
-        for rider in rng.sample(passengers, k=2):
+        riders = [passengers[0], rng.choice(passengers[1:])] if days_ago == 3 else None
+        for rider in riders or rng.sample(passengers, k=2):
             Booking.objects.create(
                 trip=trip,
                 passenger=rider,
                 status=Booking.Status.ACCEPTED,
                 expire_date=timezone.now(),
+            )
+            # The demo passenger's latest trip is left unreviewed to try the form.
+            if rng.random() < 0.8 and not (days_ago == 3 and rider == passengers[0]):
+                Review.objects.create(
+                    trip=trip,
+                    author=rider,
+                    target=driver,
+                    rating=rng.choice([4, 5, 5, 5]),
+                    text=rng.choice(REVIEW_TEXTS),
+                )
+            if rng.random() < 0.5:
+                Review.objects.create(
+                    trip=trip, author=driver, target=rider, rating=5, text="Polite passenger."
+                )
+        if days_ago == 3:
+            Notification.objects.create(
+                user=passengers[0], type=Notification.Type.TRIP_FINISHED, actor=driver, trip=trip
             )
 
     # The demo driver always has a trip with a pending request to answer.
@@ -164,12 +192,19 @@ def reset_demo(seed: int = 42) -> dict:
         price=90,
         max_passengers=3,
     )
-    Booking.objects.create(
+    request = Booking.objects.create(
         trip=showcase,
         passenger=passengers[1],
         person_count=1,
         message="Salam! I have one small bag.",
         expire_date=Booking.default_expiry(48),
+    )
+    Notification.objects.create(
+        user=main_driver,
+        type=Notification.Type.BOOK_REQUEST,
+        actor=passengers[1],
+        trip=showcase,
+        booking=request,
     )
 
     return {

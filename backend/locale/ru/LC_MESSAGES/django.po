@@ -154,3 +154,58 @@ msgstr "Демо-режим выключен."
 
 msgid "Not allowed."
 msgstr "Нет доступа."
+
+msgid "You can review a trip only after it is finished."
+msgstr "Оставить отзыв можно только после завершения поездки."
+
+msgid "Choose a passenger of this trip."
+msgstr "Выберите пассажира этой поездки."
+
+msgid "Passengers can review only the driver."
+msgstr "Пассажиры могут оставить отзыв только о водителе."
+
+msgid "Only the driver and passengers of this trip can leave a review."
+msgstr "Оставить отзыв могут только водитель и пассажиры этой поездки."
+
+msgid "You have already reviewed this trip."
+msgstr "Вы уже оставили отзыв об этой поездке."
+
+#, python-format
+msgid "%(name)s asks to join your trip %(route)s."
+msgstr "%(name)s просит место в вашей поездке %(route)s."
+
+#, python-format
+msgid "%(name)s booked your trip %(route)s."
+msgstr "%(name)s забронировал(а) место в вашей поездке %(route)s."
+
+#, python-format
+msgid "%(name)s withdrew the request for %(route)s."
+msgstr "%(name)s отозвал(а) запрос на поездку %(route)s."
+
+#, python-format
+msgid "%(name)s left your trip %(route)s."
+msgstr "%(name)s покинул(а) вашу поездку %(route)s."
+
+#, python-format
+msgid "The driver accepted your request for %(route)s."
+msgstr "Водитель принял ваш запрос на поездку %(route)s."
+
+#, python-format
+msgid "The driver declined your request for %(route)s."
+msgstr "Водитель отклонил ваш запрос на поездку %(route)s."
+
+#, python-format
+msgid "Your trip %(route)s has started."
+msgstr "Ваша поездка %(route)s началась."
+
+#, python-format
+msgid "Trip %(route)s is finished. Leave a review for the driver."
+msgstr "Поездка %(route)s завершена. Оставьте отзыв о водителе."
+
+#, python-format
+msgid "The driver canceled the trip %(route)s."
+msgstr "Водитель отменил поездку %(route)s."
+
+#, python-format
+msgid "%(name)s left you a review."
+msgstr "%(name)s оставил(а) вам отзыв."
