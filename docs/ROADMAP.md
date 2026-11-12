@@ -29,7 +29,7 @@ Details: [sprints/sprint-01.md](sprints/sprint-01.md)
 ## Sprint 2 — Trips & booking
 Details: [sprints/sprint-02.md](sprints/sprint-02.md)
 - [x] Trip model + driver-trips CRUD + status changes
-- [x] Search endpoint: filters, ordering, pagination (Premium boost is wired in Sprint 6)
+- [x] Search endpoint: filters, ordering, pagination (Premium boost added in Sprint 6)
 - [x] Availability, average price, search history, popular routes
 - [x] Booking requests: request / accept / decline / withdraw / cancel
 - [x] Free-plan monthly trip limit
@@ -62,11 +62,11 @@ Details: [sprints/sprint-03.md](sprints/sprint-03.md) · findings: [BUGS.md](BUG
 - [x] Chat UI (list + thread), unread badges, online status
 
 ## Sprint 6 — Premium & verification
-- [ ] Plans, subscriptions, Stripe Checkout + webhook
-- [ ] Premium page rewired to Stripe (remove bank picker)
-- [ ] Gift cards
-- [ ] Passport and driver-license uploads, admin approval, notifications
-- [ ] Verified and Premium badges
+- [x] Plans, subscriptions, Stripe Checkout + webhook
+- [x] Premium page rewired to Stripe (remove bank picker)
+- [x] Gift cards
+- [x] Passport and driver-license uploads, admin approval, notifications
+- [x] Verified and Premium badges
 
 ## Sprint 7 — Polish & launch
 - [ ] Playwright E2E for main flows (in CI against preview)

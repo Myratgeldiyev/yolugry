@@ -36,6 +36,15 @@ Without it, notifications still arrive in the open app over the socket; push add
 3. **Project settings → Cloud Messaging → Web Push certificates → Generate key pair** → `NEXT_PUBLIC_FIREBASE_VAPID_KEY`.
 4. **Project settings → Service accounts → Generate new private key** → a JSON file. Paste its contents on one line as `FCM_CREDENTIALS` (step 5). Keep the file secret.
 
+## 4c. Stripe (Premium payments, optional)
+Without it the Premium page still works with gift cards (the demo seeds the code `YOLUGRY-DEMO`); "Pay with a card" explains that cards are off.
+1. [dashboard.stripe.com](https://dashboard.stripe.com) → create an account and stay in **Test mode** (no business details needed).
+2. **Developers → API keys** → copy the **Secret key** (`sk_test_…`) as `STRIPE_SECRET_KEY`.
+3. After step 5, **Developers → Webhooks → Add endpoint**: URL `https://<service>.onrender.com/api/v1/payment/stripe/webhook`, events `checkout.session.completed` and `checkout.session.expired`. Copy the endpoint's **Signing secret** (`whsec_…`) as `STRIPE_WEBHOOK_SECRET` and redeploy.
+4. Try it with card `4242 4242 4242 4242`, any future date and CVC.
+
+Locally: `stripe listen --forward-to localhost:8000/api/v1/payment/stripe/webhook` prints a `whsec_…` secret to use while it runs.
+
 ## 5. Render (API)
 1. [render.com](https://render.com) → **New → Blueprint** → pick this repository. Render reads `render.yaml`.
 2. Fill in the values it asks for:
@@ -47,6 +56,7 @@ Without it, notifications still arrive in the open app over the socket; push add
 | `GOOGLE_CLIENT_ID` | from Google (or leave empty) |
 | `REDIS_URL` | from Upstash (or leave empty) |
 | `FCM_CREDENTIALS` | Firebase service-account JSON on one line (or leave empty) |
+| `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` | from Stripe test mode (or leave empty) |
 | `FRONTEND_URL`, `CORS_ALLOWED_ORIGINS`, `CSRF_TRUSTED_ORIGINS` | your Vercel URL, e.g. `https://yolugry.vercel.app` (use a placeholder now, fix after step 6) |
 | `DJANGO_SUPERUSER_EMAIL`, `DJANGO_SUPERUSER_PASSWORD` | your admin login, created on first start |
 | `EMAIL_URL`, `DEFAULT_FROM_EMAIL` | optional SMTP for password-reset emails |
