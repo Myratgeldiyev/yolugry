@@ -25,8 +25,16 @@ Order matters a little: create the database first, then the API, then the fronte
 3. **Authorized JavaScript origins:** `http://localhost:3000` and your Vercel URL (add it after step 6).
 4. Copy the **Client ID**. It is both `GOOGLE_CLIENT_ID` (Render) and `NEXT_PUBLIC_GOOGLE_CLIENT_ID` (Vercel).
 
-## 4. Upstash (Redis), optional until Sprint 4
+## 4. Upstash (Redis), optional
+The API runs as one process, so notifications work without Redis. Add it before running more than one instance.
 [upstash.com](https://upstash.com) → Create Redis database → copy the `rediss://…` URL as `REDIS_URL`.
+
+## 4b. Firebase (push notifications, optional)
+Without it, notifications still arrive in the open app over the socket; push adds them when the tab is closed.
+1. [console.firebase.google.com](https://console.firebase.google.com) → **Add project** (Analytics not needed).
+2. **Project settings → General → Your apps → Web (`</>`)** → register an app. From the config copy `apiKey`, `projectId`, `messagingSenderId`, `appId` into the `NEXT_PUBLIC_FIREBASE_*` variables (step 6).
+3. **Project settings → Cloud Messaging → Web Push certificates → Generate key pair** → `NEXT_PUBLIC_FIREBASE_VAPID_KEY`.
+4. **Project settings → Service accounts → Generate new private key** → a JSON file. Paste its contents on one line as `FCM_CREDENTIALS` (step 5). Keep the file secret.
 
 ## 5. Render (API)
 1. [render.com](https://render.com) → **New → Blueprint** → pick this repository. Render reads `render.yaml`.
@@ -38,6 +46,7 @@ Order matters a little: create the database first, then the API, then the fronte
 | `CLOUDINARY_URL` | from Cloudinary |
 | `GOOGLE_CLIENT_ID` | from Google (or leave empty) |
 | `REDIS_URL` | from Upstash (or leave empty) |
+| `FCM_CREDENTIALS` | Firebase service-account JSON on one line (or leave empty) |
 | `FRONTEND_URL`, `CORS_ALLOWED_ORIGINS`, `CSRF_TRUSTED_ORIGINS` | your Vercel URL, e.g. `https://yolugry.vercel.app` (use a placeholder now, fix after step 6) |
 | `DJANGO_SUPERUSER_EMAIL`, `DJANGO_SUPERUSER_PASSWORD` | your admin login, created on first start |
 | `EMAIL_URL`, `DEFAULT_FROM_EMAIL` | optional SMTP for password-reset emails |
@@ -55,6 +64,7 @@ Order matters a little: create the database first, then the API, then the fronte
 | `NEXT_PUBLIC_WS_URL` | `wss://<service>.onrender.com` |
 | `NEXT_PUBLIC_SITE_URL` | the Vercel URL |
 | `NEXT_PUBLIC_GOOGLE_CLIENT_ID` | from Google (optional) |
+| `NEXT_PUBLIC_FIREBASE_API_KEY`, `_PROJECT_ID`, `_SENDER_ID`, `_APP_ID`, `_VAPID_KEY` | from Firebase (optional, all five or none) |
 
 4. Deploy, then copy the final URL back into Render's `FRONTEND_URL` / `CORS_ALLOWED_ORIGINS` / `CSRF_TRUSTED_ORIGINS` and Google's authorized origins.
 

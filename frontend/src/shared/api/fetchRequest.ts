@@ -34,6 +34,17 @@ const refreshOnce = (): Promise<IRefreshToken | null> => {
   return refreshInFlight;
 };
 
+/**
+ * Renew the access token outside a request (the notification socket). Returns
+ * the new access token, or null after dropping a session that cannot be renewed.
+ */
+export const refreshSession = async (): Promise<string | null> => {
+  const tokens = await refreshOnce();
+  if (tokens) saveSession(tokens);
+  else clearSession();
+  return tokens?.access ?? null;
+};
+
 // Callers that do not pass a locale still get data in the page's language:
 // the locale is the first segment of the URL (/ru/..., /tk/...).
 const pageLocale = (): string => {

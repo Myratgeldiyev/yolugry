@@ -1,24 +1,24 @@
+export interface ICommentUser {
+  id: string;
+  first_name: string;
+  avatar: string | null;
+}
+
+export interface IComment {
+  id: string;
+  from_user: ICommentUser;
+  to_user: ICommentUser;
+  verified: boolean;
+  rating: number;
+  text: string;
+  time: string;
+}
+
 export interface IReceivedComments {
-  count: string;
-  next: string;
-  previous: string;
-  results: Array<{
-    id: string;
-    from_user: {
-      id: string;
-      first_name: string;
-      avatar: string;
-    };
-    to_user: {
-      id: string;
-      first_name: string;
-      avatar: string;
-    };
-    verified: boolean;
-    rating: number;
-    text: string;
-    time: string;
-  }>;
+  count: number;
+  next: string | null;
+  previous: string | null;
+  results: IComment[];
 }
 
 export interface ISentComments {

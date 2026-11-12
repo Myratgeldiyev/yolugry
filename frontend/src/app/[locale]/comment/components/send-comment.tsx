@@ -8,10 +8,9 @@ import useTripsStore from '@/shared/store/trips/tripsStore';
 import Image from 'next/image';
 import { useRouter, useSearchParams } from 'next/navigation';
 import React from 'react';
+import toast from 'react-hot-toast';
 
-interface P {}
-
-export const SendComment = ({}) => {
+export const SendComment = () => {
   const ui = useTranslations('UI');
   const locale = useLocale();
   const [trip, setTrip] = React.useState<ITripResponse>();
@@ -22,18 +21,25 @@ export const SendComment = ({}) => {
   const getTripById = useTripsStore((state) => state.getTripById);
   const createComment = useCommentStore((state) => state.createComment);
   const tripId = searchParams.get('tripId') || '';
-  const id = searchParams.get('id') || '';
+  const [sending, setSending] = React.useState(false);
 
-  const handleSubmit = () => {
+  // A passenger reviews the driver; the API picks the driver from the trip.
+  const handleSubmit = async () => {
+    if (!rating) return;
+    setSending(true);
     try {
       const data = new FormData();
       data.append('rating', rating.toString());
       data.append('text', comment);
       data.append('trip_id', tripId);
-      createComment(data);
+      await createComment(data);
+      toast.success(ui('reviewSent'));
       router.back();
     } catch (error) {
-      console.log(error);
+      const message = (error as { message?: string })?.message;
+      toast.error(message || ui('somethingWrong'));
+    } finally {
+      setSending(false);
     }
   };
 
@@ -52,6 +58,7 @@ export const SendComment = ({}) => {
           <div className="flex items-center gap-3 w-full">
             <Button
               className="!self-start w-7 h-8"
+              onClick={() => router.back()}
               icon={
                 <Icon
                   type="narrow-right"
@@ -64,7 +71,7 @@ export const SendComment = ({}) => {
           </div>
         </div>
         <div className="flex items-center border-b pb-3 gap-3 w-full">
-          <p className="text-[22px] w-[22%] font-semibold">To:</p>
+          <p className="text-[22px] w-[22%] font-semibold">{ui('reviewTo')}:</p>
           <Image
             src={trip?.driver.avatar || '/user-avatar.svg'}
             alt="user"
@@ -121,6 +128,7 @@ export const SendComment = ({}) => {
       <Button
         title={ui('send')}
         className="bg-[--black-100] mt-3 !rounded-lg h-[55px]"
+        disabled={!rating || sending}
         onClick={handleSubmit}
       />
     </div>

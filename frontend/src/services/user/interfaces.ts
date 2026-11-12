@@ -1,3 +1,5 @@
+import { IComment } from '@/services/comments/interfaces';
+
 export interface IUserProfile {
   id: string;
   level: string;
@@ -17,7 +19,9 @@ export interface IUserProfile {
   verified: boolean;
   completed_trips_as_driver: string;
   completed_trips_as_passenger: string;
-  received_comments: [];
+  received_comments: IComment[];
+  rating: number | null;
+  rating_count: number;
   created_at: string;
 }
 
@@ -29,7 +33,9 @@ export interface IShowUser {
   about: string;
   created_at: string;
   age: string;
-  received_comments: [];
+  received_comments: IComment[];
+  rating: number | null;
+  rating_count: number;
   completed_trips: number;
   passport_verified: false;
   driver_license_verified: true;

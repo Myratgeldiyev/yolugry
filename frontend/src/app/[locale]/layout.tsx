@@ -7,7 +7,7 @@ import { hasLocale } from 'next-intl';
 import { getMessages } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { routing } from '@/i18n/routing';
-import { WebSocketProvider } from '@/shared/lib/websocket-context';
+import { NotificationsProvider } from '@/shared/lib/notifications';
 import { Toaster } from 'react-hot-toast';
 
 export const metadata: Metadata = {
@@ -31,12 +31,11 @@ export default async function RootLayout({
       <link rel="icon" href="/favicon.svg" sizes="any" />
       <body className="scrollbar-hide">
         <NextIntlClientProvider messages={messages}>
-          <WebSocketProvider>
+          <NotificationsProvider>
             <GeneralLayout />
             <Toaster position="bottom-right" />
-          </WebSocketProvider>
-
-          {children}
+            {children}
+          </NotificationsProvider>
         </NextIntlClientProvider>
       </body>
     </html>

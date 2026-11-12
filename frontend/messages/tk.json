@@ -352,13 +352,17 @@
     "deleteCar": "Ulagy poz",
     "tryAgain": "Täzeden synanyş",
     "frontSide": "Öň tarapy",
-    "backSide": "Arka tarapy"
+    "backSide": "Arka tarapy",
+    "noNotifications": "Entek bildiriş ýok",
+    "reviewSent": "Sag boluň! Synyňyz iberildi.",
+    "reviewTo": "Kime",
+    "enablePush": "Push bildirişlerini aç",
+    "pushEnabled": "Push bildirişleri açyk"
   },
   "Notifications": {
     "Accept": "Kabul et",
     "Reject": "Ret et",
-    "Trip to": "Syýahat:",
-    "ask you travel permit": "syýahata rugsat soraýar"
+    "OpenTrip": "Syýahaty aç"
   },
   "Pagination": {
     "Next": "Indiki",
