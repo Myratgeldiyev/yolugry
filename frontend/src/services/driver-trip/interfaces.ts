@@ -24,7 +24,8 @@ export interface IDriverTrips {
     completed_trips: number;
     avatar: string;
     age: number;
-    verified: string;
+    verified: boolean;
+    is_premium?: boolean;
   };
   car: {
     id: number;
@@ -61,9 +62,10 @@ export interface IDriverRequest {
     age: string;
     received_comments: string;
     completed_trips: string;
-    passport_verified: string;
-    driver_license_verified: string;
-    verified: string;
+    passport_verified: boolean;
+    driver_license_verified: boolean;
+    verified: boolean;
+    is_premium?: boolean;
   };
   person_count: number;
   message: string;

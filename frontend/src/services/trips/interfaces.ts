@@ -41,6 +41,7 @@ export interface ITrips {
         passport_verified: boolean;
         driver_license_verified: boolean;
         verified: boolean;
+        is_premium?: boolean;
       };
       car: {
         id: 1;
@@ -94,6 +95,7 @@ export interface ITripResponse {
     passport_verified: boolean;
     driver_license_verified: boolean;
     verified: boolean;
+    is_premium?: boolean;
   };
   car: {
     id: string;
@@ -133,6 +135,7 @@ export interface ITripResponse {
         passport_verified: boolean;
         driver_license_verified: boolean;
         verified: boolean;
+        is_premium?: boolean;
         is_online: boolean;
         last_seen: string;
         person_count: string;

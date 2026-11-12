@@ -1,5 +1,4 @@
 'use client';
-import { useStoredValue } from '@/shared/hooks/client-state';
 import { Icon } from '@/app/[locale]/components/icon';
 import { LogOutPopup } from '@/app/[locale]/components/logout-popup';
 import { PremiumCard } from '@/app/[locale]/components/premium-card';
@@ -17,7 +16,6 @@ export const Sidebar = () => {
 
   const locale = useLocale();
   const localepath = (path: string) => `/${locale}${path}`;
-  const isApprove = useStoredValue('approve');
   const [isOpenlogOut, setisOpenlogout] = React.useState<boolean>(false);
 
   const handleLogOut = () => {
@@ -91,18 +89,10 @@ export const Sidebar = () => {
           </div>
         </Link>
         <Link
-          href={
-            isApprove === 'approve'
-              ? localepath('/user/driver-license/approve')
-              : localepath('/user/driver-license')
-          }
+          href={localepath('/user/driver-license')}
           className={clsx(
             'flex flex-col w-full lg:flex-row gap-x-4 items-center py-2 px-3 rounded-xl',
-            isActive(
-              isApprove === 'approve'
-                ? localepath('/user/driver-license/approve')
-                : localepath('/user/driver-license'),
-            )
+            isActive(localepath('/user/driver-license'))
               ? 'text-[--orange-50]'
               : '',
           )}
@@ -111,11 +101,7 @@ export const Sidebar = () => {
             <Icon
               type="driver-license"
               color={
-                isActive(
-                  isApprove === 'approve'
-                    ? localepath('/user/driver-license/approve')
-                    : localepath('/user/driver-license'),
-                )
+                isActive(localepath('/user/driver-license'))
                   ? '#f6a643'
                   : '#000'
               }
@@ -125,16 +111,39 @@ export const Sidebar = () => {
           <div
             className={clsx(
               'text-[12px] lg:text-[16px] transition-all duration-150 cursor-pointer font-semibold',
-              isActive(
-                isApprove === 'approve'
-                  ? localepath('/user/driver-license/approve')
-                  : localepath('/user/driver-license'),
-              )
+              isActive(localepath('/user/driver-license'))
                 ? 'text-[--orange-50]'
                 : 'text-black',
             )}
           >
             {t('DriverLicense')}
+          </div>
+        </Link>
+        <Link
+          href={localepath('/user/passport')}
+          className={clsx(
+            'flex flex-col w-full lg:flex-row gap-x-4 items-center py-2 px-3 rounded-xl',
+            isActive(localepath('/user/passport')) ? 'text-[--orange-50]' : '',
+          )}
+        >
+          <div className="w-6 h-6">
+            <Icon
+              type="passport"
+              color={
+                isActive(localepath('/user/passport')) ? '#f6a643' : '#000'
+              }
+              className="w-6 h-6"
+            />
+          </div>
+          <div
+            className={clsx(
+              'text-[12px] lg:text-[16px] transition-all duration-150 cursor-pointer font-semibold',
+              isActive(localepath('/user/passport'))
+                ? 'text-[--orange-50]'
+                : 'text-black',
+            )}
+          >
+            {t('Passport')}
           </div>
         </Link>
         <Link

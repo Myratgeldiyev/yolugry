@@ -20,19 +20,15 @@ def image(name="photo.jpg"):
 
 
 @pytest.fixture(autouse=True)
-def private_media(settings, tmp_path):
-    settings.STORAGES = {
-        **settings.STORAGES,
-        "documents": {
-            "BACKEND": "django.core.files.storage.FileSystemStorage",
-            "OPTIONS": {"location": tmp_path / "private", "base_url": None},
-        },
-    }
-    from django.core.files.storage import storages
+def private_media(monkeypatch, tmp_path):
+    # FileField resolves a callable storage once, when the model is defined,
+    # so overriding settings.STORAGES would not reach it.
+    from django.core.files.storage import FileSystemStorage
 
-    storages._storages.pop("documents", None)
-    yield
-    storages._storages.pop("documents", None)
+    storage = FileSystemStorage(location=tmp_path / "private", base_url=None)
+    for name in ("front", "back", "selfie"):
+        monkeypatch.setattr(Document._meta.get_field(name), "storage", storage)
+    return storage
 
 
 def test_passport_upload_then_review(auth_api):
@@ -99,6 +95,16 @@ def test_rejects_non_images(auth_api):
     assert res.status_code == 400 and not Document.objects.exists()
 
 
+def test_files_stay_out_of_public_media(auth_api, private_media, settings):
+    auth_api.put(
+        "/api/v1/user/verify-passport", {"photo": image(), "selfie": image()}, format="multipart"
+    )
+    doc = Document.objects.get()
+    assert private_media.exists(doc.front.name)
+    assert not (settings.MEDIA_ROOT / doc.front.name).exists()
+    assert auth_api.get(f"/media/{doc.front.name}").status_code == 404
+
+
 def test_needs_login(api):
     assert api.put("/api/v1/user/verify-passport", {}).status_code == 401
 
@@ -121,7 +127,6 @@ class TestAdmin:
         client.logout()
         client.force_login(UserFactory())
         assert client.get(url).status_code == 302  # to the admin login
-        # and nothing is reachable under the public media URL
         assert doc.front.name.startswith("documents/")
 
     def test_review_in_admin_notifies(self, staff, doc):

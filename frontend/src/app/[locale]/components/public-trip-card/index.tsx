@@ -1,4 +1,5 @@
 'use client';
+import { UserBadges } from '@/shared/ui/user-badges';
 import Image from 'next/image';
 import Link from 'next/link';
 import { FC } from 'react';
@@ -97,7 +98,11 @@ export const PublicTripCard: FC<P> = ({ data, status }) => {
                   })}
                 >
                   <span className="text-[--gray-150]">{ui('driver')}: </span>
-                  {trip.driver.first_name}
+                  {trip.driver.first_name}{' '}
+                  <UserBadges
+                    verified={trip.driver.verified}
+                    premium={trip.driver.is_premium}
+                  />
                 </p>
               </div>
               <div className="flex items-center gap-1 ">

@@ -4,6 +4,7 @@ import { Icon } from '@/app/[locale]/components/icon';
 import useUserStore from '@/shared/store/user/userStore';
 import Image from 'next/image';
 import React, { useEffect, useRef, useState } from 'react';
+import toast from 'react-hot-toast';
 
 interface P {
   setValue: (val: string) => void;
@@ -87,24 +88,20 @@ export const UploadSelfie: React.FC<P> = ({
     selfieInputRef.current?.click();
   };
 
-  const handleSendDriverLicense = () => {
+  const handleSendDriverLicense = async () => {
+    if (!selfieFile || !front || !back) return;
     setLoading(true);
-
     try {
       const data = new FormData();
-      data.append('selfie', selfieFile || '');
-      data.append('front', front || '');
-      data.append('back', back || '');
-
-      sendDriverLicense(data);
+      data.append('selfie', selfieFile);
+      data.append('front', front);
+      data.append('back', back);
+      await sendDriverLicense(data);
+      setValue('approve');
     } catch (e) {
-      console.log(e);
+      toast.error((e as { message?: string })?.message || ui('somethingWrong'));
     } finally {
       setLoading(false);
-      if (selfieFile) {
-        setValue('approve');
-        localStorage.setItem('approve', 'approve');
-      }
     }
   };
 

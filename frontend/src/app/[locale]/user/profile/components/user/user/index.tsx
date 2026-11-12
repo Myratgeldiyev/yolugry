@@ -1,4 +1,5 @@
 'use client';
+import { UserBadges } from '@/shared/ui/user-badges';
 import { API_V1 } from '@/shared/config/env';
 
 import { Icon } from '@/app/[locale]/components/icon';
@@ -91,9 +92,10 @@ export const User = () => {
             ) : (
               <h3 className="text-[26px] flex items-center gap-2 font-semibold">
                 {user?.first_name}
-                {user?.verified && (
-                  <Icon type="premium-user" className="mt-1 h-5 w-5" />
-                )}
+                <UserBadges
+                  verified={user?.verified}
+                  premium={user?.is_premium}
+                />
               </h3>
             )}
             {!user ? (

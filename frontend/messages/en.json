@@ -130,7 +130,8 @@
     "Final cost": "Final cost",
     "Driver:": "Driver:",
     "Full": "Full",
-    "InvalidDate": "Invalid date"
+    "InvalidDate": "Invalid date",
+    "Passport": "Passport"
   },
   "Header": {
     "Create": "Create",
@@ -390,5 +391,46 @@
     "MessageDriver": "Message the driver",
     "MessagePassenger": "Message",
     "ChatStartFailed": "Could not open the chat"
+  },
+  "Badges": {
+    "Verified": "Verified",
+    "VerifiedHint": "Passport checked by Yolugry",
+    "PremiumHint": "Premium driver"
+  },
+  "Verification": {
+    "PassportTitle": "Verify your passport",
+    "PassportIntro": "Upload two photos. We check them by hand, usually within a day, and then your profile gets the Verified badge.",
+    "PassportPhoto": "Passport photo page",
+    "PassportPhotoHint": "All four corners visible, no glare",
+    "Selfie": "Selfie with the passport",
+    "SelfieHint": "Hold the open passport next to your face",
+    "Privacy": "Only Yolugry staff can see these photos. They are never shown on your profile.",
+    "Send": "Send for review",
+    "Sent": "Sent. We will notify you when it is checked.",
+    "TooBig": "The photo is larger than {mb} MB.",
+    "PassportVerified": "Your passport is verified.",
+    "PassportRejected": "Your passport photos were not accepted.",
+    "PassportPending": "We are checking your passport. You will get a notification."
+  },
+  "Premium": {
+    "ActiveUntil": "Premium is active until {date}.",
+    "ChoosePlan": "Choose a plan",
+    "FeatureUnlimited": "Unlimited trips every month",
+    "FeatureRanking": "Your trips first in search on the same day",
+    "FeatureBadge": "Premium badge on your profile and trips",
+    "Days": "{n, plural, one {# day} other {# days}}",
+    "Extend": "Extend with a card",
+    "PayByCard": "Pay with a card",
+    "LoginToBuy": "Log in to get Premium",
+    "PaymentFailed": "Could not start the payment.",
+    "TestModeNote": "Stripe test mode: pay with card 4242 4242 4242 4242, any future date and CVC. A test charge of ${usd} is shown; no real money moves.",
+    "HaveGiftCard": "I have a gift card",
+    "NotPaid": "The payment did not go through.",
+    "BackToPremium": "Back to Premium",
+    "Checking": "Confirming your payment…",
+    "StillProcessing": "Your payment is being confirmed. Premium turns on in a minute; you will get a notification.",
+    "Canceled": "Payment canceled",
+    "CanceledText": "No money was taken. You can choose a plan again any time.",
+    "DemoCodeHint": "Demo: try the code"
   }
 }
