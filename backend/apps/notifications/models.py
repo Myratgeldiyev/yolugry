@@ -21,11 +21,16 @@ class Notification(models.Model):
         TRIP_FINISHED = "trip_finished", _("Trip finished")
         TRIP_CANCELED = "trip_canceled", _("Trip canceled")
         REVIEW_RECEIVED = "review_received", _("New review")
+        PASSPORT_VERIFIED = "passport_verified", _("Passport verified")
+        PASSPORT_REJECTED = "passport_rejected", _("Passport rejected")
+        LICENSE_VERIFIED = "license_verified", _("Driver license verified")
+        LICENSE_REJECTED = "license_rejected", _("Driver license rejected")
+        SUBSCRIPTION_ACTIVATED = "subscription_activated", _("Premium activated")
 
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="notifications"
     )
-    type = models.CharField(max_length=20, choices=Type.choices)
+    type = models.CharField(max_length=30, choices=Type.choices)
     # Who caused it (passenger, driver or reviewer).
     actor = models.ForeignKey(
         settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL, related_name="+"

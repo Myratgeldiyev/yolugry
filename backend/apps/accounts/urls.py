@@ -16,4 +16,10 @@ urlpatterns = [
     ),
     path("user", views.MeView.as_view(), name="user-me"),
     path("profiles/<int:pk>", views.PublicProfileView.as_view(), name="profile-detail"),
+    path("user/verify-passport", views.PassportUploadView.as_view(), name="verify-passport"),
+    path(
+        "user/verify-driver-license",
+        views.DriverLicenseUploadView.as_view(),
+        name="verify-driver-license",
+    ),
 ]

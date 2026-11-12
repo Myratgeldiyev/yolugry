@@ -17,6 +17,15 @@ TEMPLATES = {
     T.TRIP_FINISHED: _("Trip %(route)s is finished. Leave a review for the driver."),
     T.TRIP_CANCELED: _("The driver canceled the trip %(route)s."),
     T.REVIEW_RECEIVED: _("%(name)s left you a review."),
+    T.PASSPORT_VERIFIED: _("Your passport is verified. Your profile now has the Verified badge."),
+    T.PASSPORT_REJECTED: _("Your passport photos were not accepted. Open the page to see why."),
+    T.LICENSE_VERIFIED: _("Your driver license is verified."),
+    T.LICENSE_REJECTED: _(
+        "Your driver license photos were not accepted. Open the page to see why."
+    ),
+    T.SUBSCRIPTION_ACTIVATED: _(
+        "Premium is active. Enjoy unlimited trips and a higher place in search."
+    ),
 }
 
 

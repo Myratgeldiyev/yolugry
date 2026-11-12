@@ -2,6 +2,9 @@
 
 Enabled when CLOUDINARY_URL is set; the SDK reads that variable itself.
 Stored names look like ``yolugry/avatars/me-3f9c1a.jpg`` (public_id + format).
+
+Identity documents use ``delivery_type="authenticated"``: Cloudinary refuses
+unsigned URLs for them, and only staff are handed signed ones.
 """
 
 import posixpath
@@ -16,8 +19,9 @@ from django.utils.deconstruct import deconstructible
 
 @deconstructible
 class CloudinaryMediaStorage(Storage):
-    def __init__(self, folder=None):
+    def __init__(self, folder=None, delivery_type="upload"):
         self.folder = folder or getattr(settings, "CLOUDINARY_FOLDER", "yolugry")
+        self.delivery_type = delivery_type
 
     @staticmethod
     def _split(name):
@@ -33,17 +37,30 @@ class CloudinaryMediaStorage(Storage):
         public_id, _ = self._split(name)
         content.seek(0)
         result = cloudinary.uploader.upload(
-            content, public_id=public_id, resource_type="image", overwrite=False
+            content,
+            public_id=public_id,
+            resource_type="image",
+            type=self.delivery_type,
+            overwrite=False,
         )
         return f"{result['public_id']}.{result['format']}"
 
     def url(self, name):
         public_id, ext = self._split(name)
-        return cloudinary.utils.cloudinary_url(public_id, format=ext or None, secure=True)[0]
+        private = self.delivery_type != "upload"
+        return cloudinary.utils.cloudinary_url(
+            public_id,
+            format=ext or None,
+            secure=True,
+            type=self.delivery_type,
+            sign_url=private,
+        )[0]
 
     def delete(self, name):
         public_id, _ = self._split(name)
-        cloudinary.uploader.destroy(public_id, resource_type="image", invalidate=True)
+        cloudinary.uploader.destroy(
+            public_id, resource_type="image", type=self.delivery_type, invalidate=True
+        )
 
     def exists(self, name):
         return False  # names are made unique in get_available_name

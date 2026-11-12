@@ -11,11 +11,14 @@ from rest_framework.parsers import FormParser, JSONParser, MultiPartParser
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from . import google
-from .models import User
+from . import google, verification
+from .models import Document, User
 from .serializers import (
+    DocumentStatusSerializer,
+    DriverLicenseUploadSerializer,
     GoogleLoginSerializer,
     LoginSerializer,
+    PassportUploadSerializer,
     PasswordResetConfirmSerializer,
     PasswordResetSerializer,
     PublicProfileSerializer,
@@ -139,3 +142,38 @@ class PublicProfileView(generics.RetrieveAPIView):
     serializer_class = PublicProfileSerializer
     permission_classes = [permissions.AllowAny]
     queryset = User.objects.filter(is_active=True)
+
+
+class DocumentUploadView(APIView):
+    """PUT the photos of a document; staff review it in the admin."""
+
+    permission_classes = [permissions.IsAuthenticated]
+    parser_classes = [MultiPartParser, FormParser]
+    throttle_scope = "documents"
+    kind = None
+    serializer_class = None
+
+    @extend_schema(responses={201: DocumentStatusSerializer})
+    def put(self, request):
+        serializer = self.serializer_class(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        doc = verification.submit(request.user, self.kind, **serializer.validated_data)
+        return Response(DocumentStatusSerializer(doc).data, status=status.HTTP_201_CREATED)
+
+
+class PassportUploadView(DocumentUploadView):
+    kind = Document.Kind.PASSPORT
+    serializer_class = PassportUploadSerializer
+
+    @extend_schema(request=PassportUploadSerializer, responses={201: DocumentStatusSerializer})
+    def put(self, request):
+        return super().put(request)
+
+
+class DriverLicenseUploadView(DocumentUploadView):
+    kind = Document.Kind.DRIVER_LICENSE
+    serializer_class = DriverLicenseUploadSerializer
+
+    @extend_schema(request=DriverLicenseUploadSerializer, responses={201: DocumentStatusSerializer})
+    def put(self, request):
+        return super().put(request)

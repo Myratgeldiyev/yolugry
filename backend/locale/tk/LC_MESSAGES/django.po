@@ -228,3 +228,44 @@ msgstr "Hat iň köp %(n)d nyşandan ybarat bolup biler."
 
 msgid "This trip was canceled; the chat is closed."
 msgstr "Bu syýahat ýatyryldy, çat ýapyk."
+
+msgid "Your document is already being checked."
+msgstr "Resminamaňyz eýýäm barlanýar."
+
+msgid "This document is already verified."
+msgstr "Bu resminama eýýäm tassyklandy."
+
+msgid "Your passport is verified. Your profile now has the Verified badge."
+msgstr "Pasportyňyz tassyklandy. Profiliňizde indi «Tassyklanan» nyşany bar."
+
+msgid "Your passport photos were not accepted. Open the page to see why."
+msgstr ""
+"Pasport suratlaryňyz kabul edilmedi. Sebäbini görmek üçin sahypany açyň."
+
+msgid "Your driver license is verified."
+msgstr "Sürüjilik şahadatnamaňyz tassyklandy."
+
+msgid ""
+"Your driver license photos were not accepted. Open the page to see why."
+msgstr ""
+"Sürüjilik şahadatnamasynyň suratlary kabul edilmedi. Sebäbini görmek üçin "
+"sahypany açyň."
+
+msgid "Premium is active. Enjoy unlimited trips and a higher place in search."
+msgstr ""
+"Premium işjeňleşdirildi: çäksiz syýahatlar we gözlegde has ýokary orun."
+
+msgid "Card payments are not set up on this server. Try a gift card instead."
+msgstr "Bu serwerde kart bilen töleg sazlanmadyk. Sowgat kartyny synap görüň."
+
+msgid "The payment service is not available right now."
+msgstr "Töleg hyzmaty häzir elýeterli däl."
+
+msgid "This gift card code is not valid."
+msgstr "Bu sowgat kartynyň kody nädogry."
+
+msgid "You have already used this gift card."
+msgstr "Siz bu sowgat kartyny eýýäm ulandyňyz."
+
+msgid "This gift card has already been used."
+msgstr "Bu sowgat kartyny eýýäm ulandylar."

@@ -56,3 +56,20 @@ def test_exists_and_open(storage):
 def test_default_folder(settings):
     settings.CLOUDINARY_FOLDER = "yolugry-prod"
     assert CloudinaryMediaStorage().folder == "yolugry-prod"
+
+
+def test_private_delivery_signs_urls_and_uploads_authenticated():
+    import cloudinary
+
+    private = CloudinaryMediaStorage(folder="test", delivery_type="authenticated")
+    with mock.patch("config.storage.cloudinary.uploader.upload") as upload:
+        upload.return_value = {"public_id": "test/documents/1/p-1a2b3c4d", "format": "jpg"}
+        private.save("documents/1/p.jpg", ContentFile(b"x"))
+    assert upload.call_args.kwargs["type"] == "authenticated"
+    previous = (cloudinary.config().cloud_name, cloudinary.config().api_secret)
+    cloudinary.config(cloud_name="demo", api_secret="secret")
+    try:
+        url = private.url("test/documents/1/p-1a2b3c4d.jpg")
+    finally:
+        cloudinary.config(cloud_name=previous[0], api_secret=previous[1])
+    assert "/image/authenticated/s--" in url  # signed

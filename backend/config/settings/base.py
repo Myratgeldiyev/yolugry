@@ -112,8 +112,23 @@ MEDIA_BACKEND = (
     if CLOUDINARY_URL
     else "django.core.files.storage.FileSystemStorage"
 )
+# Identity documents: never under MEDIA_URL. Staff open them through the
+# admin (apps/accounts/admin.py); Cloudinary serves them signed only.
+PRIVATE_MEDIA_ROOT = BASE_DIR / "private_media"
+DOCUMENTS_STORAGE = (
+    {
+        "BACKEND": "config.storage.CloudinaryMediaStorage",
+        "OPTIONS": {"delivery_type": "authenticated"},
+    }
+    if CLOUDINARY_URL
+    else {
+        "BACKEND": "django.core.files.storage.FileSystemStorage",
+        "OPTIONS": {"location": PRIVATE_MEDIA_ROOT, "base_url": None},
+    }
+)
 STORAGES = {
     "default": {"BACKEND": MEDIA_BACKEND},
+    "documents": DOCUMENTS_STORAGE,
     "staticfiles": {"BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage"},
 }
 # Uploads larger than this are rejected (photos, avatars, documents).
@@ -137,6 +152,8 @@ REST_FRAMEWORK = {
     "DEFAULT_THROTTLE_RATES": {
         "auth": env("AUTH_THROTTLE_RATE", default="20/min"),
         "feedback": env("FEEDBACK_THROTTLE_RATE", default="10/hour"),
+        "documents": env("DOCUMENTS_THROTTLE_RATE", default="10/hour"),
+        "giftcard": env("GIFTCARD_THROTTLE_RATE", default="10/hour"),
     },
 }
 
@@ -173,6 +190,11 @@ SPECTACULAR_SETTINGS = {
     "VERSION": "1.0.0",
     "SERVE_INCLUDE_SCHEMA": False,
 }
+
+# Stripe test mode for Premium. Without the secret key, card payments are
+# off and the Premium page offers gift cards only.
+STRIPE_SECRET_KEY = env("STRIPE_SECRET_KEY", default="")
+STRIPE_WEBHOOK_SECRET = env("STRIPE_WEBHOOK_SECRET", default="")
 
 # Firebase service-account JSON (one line) for FCM push; empty turns push off.
 FCM_CREDENTIALS = env("FCM_CREDENTIALS", default="")
