@@ -32,18 +32,16 @@ class ReceivedReviewsView(generics.ListAPIView):
         return reviews().filter(target=self.request.user)
 
 
-class SentReviewsView(generics.ListAPIView):
-    permission_classes = [permissions.IsAuthenticated]
-    serializer_class = ReviewSerializer
-    pagination_class = None
+class SentReviewsView(APIView):
+    """GET: reviews I wrote. POST: write one for a finished trip."""
 
-    def get_queryset(self):
-        return reviews().filter(author=self.request.user)
-
-
-class CreateReviewView(APIView):
     permission_classes = [permissions.IsAuthenticated]
     parser_classes = [MultiPartParser, FormParser, JSONParser]
+
+    @extend_schema(responses=ReviewSerializer(many=True))
+    def get(self, request):
+        qs = reviews().filter(author=request.user)
+        return Response(ReviewSerializer(qs, many=True, context={"request": request}).data)
 
     @extend_schema(request=ReviewCreateSerializer, responses={201: ReviewCreatedSerializer})
     def post(self, request):

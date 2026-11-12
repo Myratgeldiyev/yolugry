@@ -72,8 +72,10 @@ def test_guests_and_bad_tokens_are_refused():
     async def scenario():
         for token in ("", "not-a-jwt"):
             ws = connect(token)
-            connected, code = await ws.connect()
-            assert not connected and code == 4401
+            connected, _ = await ws.connect()
+            assert connected
+            closed = await ws.receive_output(1)
+            assert closed == {"type": "websocket.close", "code": 4401}
 
     run(scenario)
 

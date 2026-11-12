@@ -96,7 +96,7 @@ def test_received_and_sent_lists_and_profile_rating(finished):
     assert first["from_user"]["id"] == str(other_passenger.id)
     assert driver.get("/api/v1/user/received-comments?limit=1").json()["next"]
 
-    sent = client_for(finished.passenger).get("/api/v1/user/sent_comments").json()
+    sent = client_for(finished.passenger).get(URL).json()
     assert [c["text"] for c in sent] == ["A"]
 
     me = driver.get("/api/v1/user").json()

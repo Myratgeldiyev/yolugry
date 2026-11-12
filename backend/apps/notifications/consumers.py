@@ -43,6 +43,9 @@ class NotificationConsumer(AsyncJsonWebsocketConsumer):
             query.get("access_token", [""])[0]
         )
         if self.user is None:
+            # Closing before accept() is an HTTP 403, which browsers report as
+            # 1006. Accept first so the client sees 4401 and can refresh.
+            await self.accept()
             await self.close(code=UNAUTHORIZED)
             return
         self.group = group_name(self.user.pk)
