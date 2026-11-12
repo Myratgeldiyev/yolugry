@@ -1,56 +1,40 @@
 """ws/notifications?access_token=<jwt>&lang=<tk|ru|en>
 
 Client → server actions: list_notifications {page, page_size},
-read_notification {notification_id}, read_all.
-Server → client: the list (IWebSocket), and each new notification as
-INotifications with action "new_notification".
+read_notification {notification_id}, read_all, ping (presence heartbeat).
+Server → client: the list (IWebSocket), each new notification as
+INotifications with action "new_notification", and chat activity
+("chat_message", "chat_read") so unread badges update on every page.
 """
 
 import math
-from urllib.parse import parse_qs
 
 from channels.db import database_sync_to_async
 from channels.generic.websocket import AsyncJsonWebsocketConsumer
-from django.conf import settings
-from django.contrib.auth import get_user_model
 from django.utils import translation
-from rest_framework_simplejwt.exceptions import TokenError
-from rest_framework_simplejwt.tokens import AccessToken
+
+from apps.accounts import presence
+from apps.accounts.ws import UNAUTHORIZED, authenticate, language, refuse
 
 from .models import Notification
 from .serializers import NotificationSerializer
 from .services import group_name
 from .views import notifications_for
 
-UNAUTHORIZED = 4401
 MAX_PAGE_SIZE = 50
-
-
-def _user_from_token(token: str):
-    try:
-        user_id = AccessToken(token)["user_id"]
-    except (TokenError, KeyError):
-        return None
-    return get_user_model().objects.filter(pk=user_id, is_active=True).first()
 
 
 class NotificationConsumer(AsyncJsonWebsocketConsumer):
     async def connect(self):
-        query = parse_qs(self.scope.get("query_string", b"").decode())
-        lang = query.get("lang", [""])[0]
-        self.lang = lang if lang in dict(settings.LANGUAGES) else settings.LANGUAGE_CODE
-        self.user = await database_sync_to_async(_user_from_token)(
-            query.get("access_token", [""])[0]
-        )
+        self.lang = language(self.scope)
+        self.user = await authenticate(self.scope)
         if self.user is None:
-            # Closing before accept() is an HTTP 403, which browsers report as
-            # 1006. Accept first so the client sees 4401 and can refresh.
-            await self.accept()
-            await self.close(code=UNAUTHORIZED)
+            await refuse(self, UNAUTHORIZED)
             return
         self.group = group_name(self.user.pk)
         await self.channel_layer.group_add(self.group, self.channel_name)
         await self.accept()
+        await database_sync_to_async(presence.touch)(self.user.pk)
 
     async def disconnect(self, code):
         if getattr(self, "group", None):
@@ -66,11 +50,25 @@ class NotificationConsumer(AsyncJsonWebsocketConsumer):
         elif action == "read_all":
             await self._mark_read(None)
             await self.send_json(await self._page(1, 20))
+        elif action == "ping":
+            await database_sync_to_async(presence.touch)(self.user.pk)
 
     async def notification_created(self, event):
         data = await self._one(event["id"])
         if data:
             await self.send_json({"action": "new_notification", **data})
+
+    async def chat_message(self, event):
+        await self.send_json(
+            {
+                "action": "chat_message",
+                "conversation_id": event["conversation_id"],
+                "message": event["message"],
+            }
+        )
+
+    async def chat_read(self, event):
+        await self.send_json({"action": "chat_read", **_without_type(event)})
 
     @database_sync_to_async
     def _page(self, page, page_size) -> dict:
@@ -113,3 +111,7 @@ def _positive(value, default: int) -> int:
     except (TypeError, ValueError):
         return default
     return n if n > 0 else default
+
+
+def _without_type(event: dict) -> dict:
+    return {k: v for k, v in event.items() if k != "type"}

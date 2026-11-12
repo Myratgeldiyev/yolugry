@@ -209,3 +209,22 @@ msgstr "Водитель отменил поездку %(route)s."
 #, python-format
 msgid "%(name)s left you a review."
 msgstr "%(name)s оставил(а) вам отзыв."
+
+msgid "Passengers can write only to the driver."
+msgstr "Пассажиры могут писать только водителю."
+
+msgid "Chat is open to the driver and passengers who booked this trip."
+msgstr "Чат доступен водителю и пассажирам, забронировавшим эту поездку."
+
+msgid "This is not your chat."
+msgstr "Это не ваш чат."
+
+msgid "Write a message."
+msgstr "Напишите сообщение."
+
+#, python-format
+msgid "A message can be at most %(n)d characters."
+msgstr "Сообщение может содержать не более %(n)d символов."
+
+msgid "This trip was canceled; the chat is closed."
+msgstr "Поездка отменена, чат закрыт."

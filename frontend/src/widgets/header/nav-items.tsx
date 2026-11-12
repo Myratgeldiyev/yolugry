@@ -17,7 +17,7 @@ export const NavItems = () => {
   const t = useTranslations('Header');
   const ui = useTranslations('UI');
   const locale = useLocale();
-  const { unreadCount: count } = useNotifications();
+  const { unreadCount: count, chatUnread } = useNotifications();
 
   // check if is register
 
@@ -70,6 +70,18 @@ export const NavItems = () => {
           </>
         ) : (
           <>
+            <Link
+              href={localpath('/messages')}
+              aria-label={t('Messages')}
+              className="flex transtion-all duration-200 relative easi-in-out  hover:bg-black/25 hover:bg-opacity-50 flex-row gap-x-4 py-2 px-3 rounded-xl items-center"
+            >
+              <Icon type="message" color="white" className="!h-[22px]" />
+              {chatUnread > 0 && (
+                <span className="absolute w-5 h-5 flex text-white items-center justify-center text-[10px] bg-red-500 rounded-full top-0 right-1">
+                  {chatUnread}
+                </span>
+              )}
+            </Link>
             <Link
               href={localpath('/user/notifications')}
               aria-label={ui('notifications')}

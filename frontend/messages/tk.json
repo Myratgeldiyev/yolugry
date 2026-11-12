@@ -367,5 +367,28 @@
   "Pagination": {
     "Next": "Indiki",
     "Previous": "Öňki"
+  },
+  "Chat": {
+    "NoChats": "Entek çat ýok",
+    "NoChatsHint": "Syýahat bronlaň ýa-da ýolagçyny kabul ediň, soňra syýahat sahypasyndan ýazyň.",
+    "NoMessagesYet": "Entek hat ýok",
+    "Online": "onlaýn",
+    "LastSeen": "soňky gezek {when}",
+    "Typing": "ýazýar…",
+    "WriteMessage": "Hat ýazyň",
+    "LoadOlder": "Öňki hatlary görkez",
+    "StartHint": "{name} bilen salamlaşyň: duşuşjak ýeriňizi we näme alyp gitjegiňizi ylalaşyň.",
+    "Sent": "Iberildi",
+    "Read": "Okaldy",
+    "Sending": "Iberilýär…",
+    "NotSentRetry": "Iberilmedi. Gaýtadan synanyş",
+    "Closed": "Syýahat ýatyryldy, şonuň üçin bu çat ýapyk.",
+    "NotFound": "Çat tapylmady",
+    "AllChats": "Ähli çatlar",
+    "Driver": "sürüji",
+    "Passenger": "ýolagçy",
+    "MessageDriver": "Sürüjä ýaz",
+    "MessagePassenger": "Ýaz",
+    "ChatStartFailed": "Çaty açyp bolmady"
   }
 }

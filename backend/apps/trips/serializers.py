@@ -1,6 +1,7 @@
 from django.utils.translation import gettext_lazy as _
 from rest_framework import serializers
 
+from apps.accounts.presence import is_online
 from apps.accounts.serializers import PublicProfileSerializer
 from apps.cars.serializers import UserCarSerializer
 from apps.geo.models import City
@@ -92,10 +93,10 @@ class PassengerUserSerializer(PublicProfileSerializer):
         return completed_as_passenger(obj)
 
     def get_is_online(self, obj) -> bool:
-        return False  # presence arrives with chat (Sprint 5)
+        return is_online(obj)
 
     def get_last_seen(self, obj) -> str | None:
-        return None
+        return obj.last_seen.isoformat() if obj.last_seen else None
 
 
 class BookingSerializer(serializers.ModelSerializer):

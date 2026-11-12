@@ -1,78 +1,17 @@
 """ws/notifications end to end, through the real ASGI app and in-memory layer."""
 
-import json
-from urllib.parse import urlsplit
-
 import pytest
-from asgiref.sync import async_to_sync
-from asgiref.testing import ApplicationCommunicator
-from rest_framework_simplejwt.tokens import AccessToken
 
 from apps.notifications import services
 from apps.notifications.models import Notification
-from config.asgi import application
 from tests.factories import BookingFactory, UserFactory
+from tests.ws import ORIGIN, WebsocketCommunicator, run, token_for
 
 pytestmark = pytest.mark.django_db
-ORIGIN = [(b"origin", b"http://localhost:3000")]
-
-
-@pytest.fixture(autouse=True)
-def _keep_test_connection(monkeypatch):
-    # database_sync_to_async closes "old" connections after each call. In a
-    # test that is the connection holding the test transaction (Postgres).
-    monkeypatch.setattr("channels.db.close_old_connections", lambda: None)
-
-
-class WebsocketCommunicator(ApplicationCommunicator):
-    """The few parts of channels.testing's communicator we need.
-
-    channels.testing imports daphne, which this project does not install.
-    """
-
-    def __init__(self, app, url, headers):
-        parts = urlsplit(url)
-        scope = {
-            "type": "websocket",
-            "path": parts.path,
-            "query_string": parts.query.encode(),
-            "headers": headers,
-            "subprotocols": [],
-        }
-        super().__init__(app, scope)
-
-    async def connect(self, timeout=1):
-        await self.send_input({"type": "websocket.connect"})
-        response = await self.receive_output(timeout)
-        if response["type"] == "websocket.close":
-            return False, response.get("code", 1000)
-        return True, None
-
-    async def send_json_to(self, data):
-        await self.send_input({"type": "websocket.receive", "text": json.dumps(data)})
-
-    async def receive_json_from(self, timeout=1):
-        response = await self.receive_output(timeout)
-        assert response["type"] == "websocket.send", response
-        return json.loads(response["text"])
-
-    async def disconnect(self, code=1000, timeout=1):
-        await self.send_input({"type": "websocket.disconnect", "code": code})
-        await self.wait(timeout)
 
 
 def connect(token="", lang="en", headers=ORIGIN):
-    return WebsocketCommunicator(
-        application, f"/ws/notifications?access_token={token}&lang={lang}", headers=headers
-    )
-
-
-def token_for(user):
-    return str(AccessToken.for_user(user))
-
-
-def run(coro_fn):
-    return async_to_sync(coro_fn)()
+    return WebsocketCommunicator(f"/ws/notifications?access_token={token}&lang={lang}", headers)
 
 
 def test_guests_and_bad_tokens_are_refused():
@@ -80,9 +19,7 @@ def test_guests_and_bad_tokens_are_refused():
         for token in ("", "not-a-jwt"):
             ws = connect(token)
             connected, _ = await ws.connect()
-            assert connected
-            closed = await ws.receive_output(1)
-            assert closed == {"type": "websocket.close", "code": 4401}
+            assert connected and await ws.closed_with() == 4401
 
     run(scenario)
 

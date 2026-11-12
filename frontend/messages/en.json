@@ -367,5 +367,28 @@
     "reviewTo": "To",
     "enablePush": "Turn on push notifications",
     "pushEnabled": "Push notifications are on"
+  },
+  "Chat": {
+    "NoChats": "No chats yet",
+    "NoChatsHint": "Book a trip or accept a passenger, then write from the trip page.",
+    "NoMessagesYet": "No messages yet",
+    "Online": "online",
+    "LastSeen": "last seen {when}",
+    "Typing": "typing…",
+    "WriteMessage": "Write a message",
+    "LoadOlder": "Show earlier messages",
+    "StartHint": "Say hello to {name}: agree on where to meet and what to bring.",
+    "Sent": "Sent",
+    "Read": "Read",
+    "Sending": "Sending…",
+    "NotSentRetry": "Not sent. Retry",
+    "Closed": "The trip was canceled, so this chat is closed.",
+    "NotFound": "Chat not found",
+    "AllChats": "All chats",
+    "Driver": "driver",
+    "Passenger": "passenger",
+    "MessageDriver": "Message the driver",
+    "MessagePassenger": "Message",
+    "ChatStartFailed": "Could not open the chat"
   }
 }

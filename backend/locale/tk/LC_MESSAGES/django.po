@@ -209,3 +209,22 @@ msgstr "Sürüji %(route)s syýahatyny ýatyrdy."
 #, python-format
 msgid "%(name)s left you a review."
 msgstr "%(name)s size syn galdyrdy."
+
+msgid "Passengers can write only to the driver."
+msgstr "Ýolagçylar diňe sürüjä ýazyp bilýär."
+
+msgid "Chat is open to the driver and passengers who booked this trip."
+msgstr "Çat diňe sürüjä we bu syýahaty bronlan ýolagçylara açyk."
+
+msgid "This is not your chat."
+msgstr "Bu siziň çatyňyz däl."
+
+msgid "Write a message."
+msgstr "Hat ýazyň."
+
+#, python-format
+msgid "A message can be at most %(n)d characters."
+msgstr "Hat iň köp %(n)d nyşandan ybarat bolup biler."
+
+msgid "This trip was canceled; the chat is closed."
+msgstr "Bu syýahat ýatyryldy, çat ýapyk."

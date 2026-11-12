@@ -1,4 +1,5 @@
 'use client';
+import { getChatUnreadCount } from '@/services/chat/api';
 import {
   getNotifications,
   markAllNotificationsRead,
@@ -20,6 +21,7 @@ import React, {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
 } from 'react';
 import toast from 'react-hot-toast';
@@ -27,6 +29,13 @@ import toast from 'react-hot-toast';
 // The server closes the socket with this code for a missing or expired token.
 const UNAUTHORIZED = 4401;
 const MAX_RETRY_MS = 30_000;
+// Keeps "online" status fresh; the server treats 90 s of silence as offline.
+const PING_MS = 45_000;
+
+/** Chat activity relayed by the notification socket (any page). */
+export type ChatActivity =
+  | { action: 'chat_message'; conversation_id: number }
+  | { action: 'chat_read'; conversation_id: number };
 
 interface NotificationsContextType {
   notifications: INotifications[];
@@ -38,6 +47,10 @@ interface NotificationsContextType {
   /** Reload the list, e.g. after accepting a request. */
   refresh: () => Promise<void>;
   markAllRead: () => void;
+  /** Unread chat messages, for the messages badge. */
+  chatUnread: number;
+  /** Listen to chat activity; returns the unsubscribe function. */
+  onChatActivity: (listener: (event: ChatActivity) => void) => () => void;
 }
 
 const NotificationsContext = createContext<
@@ -57,6 +70,26 @@ export const NotificationsProvider = ({
   const locale = useLocale();
   const [notifications, setNotifications] = useState<INotifications[]>([]);
   const [loaded, setLoaded] = useState(false);
+  const [chatUnread, setChatUnread] = useState(0);
+  const chatListeners = useRef(new Set<(event: ChatActivity) => void>());
+
+  const refreshChatUnread = useCallback(async () => {
+    try {
+      setChatUnread((await getChatUnreadCount()).count);
+    } catch {
+      // keep the last count
+    }
+  }, []);
+
+  const onChatActivity = useCallback(
+    (listener: (event: ChatActivity) => void) => {
+      chatListeners.current.add(listener);
+      return () => {
+        chatListeners.current.delete(listener);
+      };
+    },
+    [],
+  );
   const [recentlyRead, setRecentlyRead] = useState<ReadonlySet<string>>(
     () => new Set(),
   );
@@ -77,6 +110,11 @@ export const NotificationsProvider = ({
     let retryTimer: ReturnType<typeof setTimeout> | undefined;
     let attempt = 0;
     let stopped = false;
+    const ping = setInterval(() => {
+      if (socket?.readyState === WebSocket.OPEN) {
+        socket.send(JSON.stringify({ action: 'ping' }));
+      }
+    }, PING_MS);
 
     const connect = () => {
       const token = getAccessToken();
@@ -86,20 +124,28 @@ export const NotificationsProvider = ({
         attempt = 0;
         // Catch up on anything missed while disconnected.
         refresh();
+        refreshChatUnread();
       });
       socket.addEventListener('message', (event: MessageEvent) => {
-        let data: INotificationEvent;
+        let data: INotificationEvent | ChatActivity;
         try {
           data = JSON.parse(event.data);
         } catch {
           return;
         }
+        if (data.action === 'chat_message' || data.action === 'chat_read') {
+          const activity = data;
+          refreshChatUnread();
+          chatListeners.current.forEach((listener) => listener(activity));
+          return;
+        }
         if (data.action !== 'new_notification') return;
+        const notification = data;
         setNotifications((current) => [
-          data,
-          ...current.filter((n) => n.id !== data.id),
+          notification,
+          ...current.filter((n) => n.id !== notification.id),
         ]);
-        toast.custom(<NotificationToast message={data.message} />);
+        toast.custom(<NotificationToast message={notification.message} />);
       });
       socket.addEventListener('close', async (event: CloseEvent) => {
         if (stopped) return;
@@ -114,10 +160,11 @@ export const NotificationsProvider = ({
     enablePush(locale).catch(() => {});
     return () => {
       stopped = true;
+      clearInterval(ping);
       clearTimeout(retryTimer);
       socket?.close();
     };
-  }, [isLoggedIn, locale, refresh]);
+  }, [isLoggedIn, locale, refresh, refreshChatUnread]);
 
   const markAllRead = useCallback(() => {
     const unread = notifications.filter((n) => !n.read).map((n) => n.id);
@@ -135,8 +182,18 @@ export const NotificationsProvider = ({
       recentlyRead,
       refresh,
       markAllRead,
+      chatUnread,
+      onChatActivity,
     }),
-    [notifications, loaded, recentlyRead, refresh, markAllRead],
+    [
+      notifications,
+      loaded,
+      recentlyRead,
+      refresh,
+      markAllRead,
+      chatUnread,
+      onChatActivity,
+    ],
   );
 
   return (

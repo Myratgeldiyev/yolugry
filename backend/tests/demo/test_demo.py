@@ -32,6 +32,10 @@ def test_seed_builds_a_usable_world():
     # the demo passenger can still review its latest finished trip
     passenger = User.objects.get(email=PASSENGER_EMAIL)
     [finished] = Notification.objects.filter(user=passenger, type="trip_finished")
+    # and has a chat with the demo driver, one message unread
+    from apps.chat.services import unread_total
+
+    assert unread_total(passenger) == 1 and unread_total(driver) == 0
     assert not Review.objects.filter(trip=finished.trip, author=passenger).exists()
 
 
