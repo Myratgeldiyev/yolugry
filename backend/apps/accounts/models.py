@@ -47,6 +47,8 @@ class User(AbstractUser):
     avatar = models.ImageField(upload_to="avatars/", blank=True, validators=[validate_upload_size])
     level = models.CharField(max_length=20, choices=Level.choices, default=Level.NEWCOMER)
     google_sub = models.CharField(max_length=255, unique=True, null=True, blank=True)
+    # Refreshed by open sockets; see apps/accounts/presence.py.
+    last_seen = models.DateTimeField(null=True, blank=True)
 
     USERNAME_FIELD = "email"
     REQUIRED_FIELDS = []

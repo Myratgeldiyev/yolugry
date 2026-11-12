@@ -19,6 +19,13 @@ def _clear_cache():
     cache.clear()
 
 
+@pytest.fixture(autouse=True)
+def _keep_socket_test_connection(monkeypatch):
+    # Socket tests: database_sync_to_async closes "old" connections after each call. In a
+    # test that is the connection holding the test transaction (Postgres).
+    monkeypatch.setattr("channels.db.close_old_connections", lambda: None)
+
+
 @pytest.fixture
 def api():
     return APIClient()

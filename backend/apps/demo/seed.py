@@ -14,6 +14,7 @@ from django.utils import timezone
 
 from apps.accounts.models import User
 from apps.cars.models import CarModel, UserCar
+from apps.chat.models import Conversation, Message
 from apps.geo.models import City
 from apps.notifications.models import Notification
 from apps.reviews.models import Review
@@ -206,6 +207,26 @@ def reset_demo(seed: int = 42) -> dict:
         trip=showcase,
         booking=request,
     )
+
+    # The demo passenger rides with the demo driver tomorrow and they have
+    # already chatted; the driver's last message is unread.
+    Booking.objects.create(
+        trip=showcase,
+        passenger=passengers[0],
+        status=Booking.Status.ACCEPTED,
+        expire_date=timezone.now(),
+    )
+    chat = Conversation.objects.create(trip=showcase, driver=main_driver, passenger=passengers[0])
+    lines = [
+        (passengers[0], "Salam! Can you pick me up near the Altyn Asyr market?"),
+        (main_driver, "Salam, Jeren! Yes, I will be there at 8:50."),
+        (passengers[0], "Great, thank you!"),
+        (main_driver, "I have a white Camry. See you tomorrow."),
+    ]
+    messages = [Message.objects.create(conversation=chat, sender=u, text=t) for u, t in lines]
+    chat.driver_read_id = messages[-1].id
+    chat.passenger_read_id = messages[-2].id
+    chat.save()
 
     return {
         "users": User.objects.filter(email__endswith=f"@{DEMO_DOMAIN}").count(),

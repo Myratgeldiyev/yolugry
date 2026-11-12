@@ -11,10 +11,11 @@ from channels.routing import ProtocolTypeRouter, URLRouter  # noqa: E402
 from channels.security.websocket import OriginValidator  # noqa: E402
 from django.conf import settings  # noqa: E402
 
+from apps.chat.routing import websocket_urlpatterns as chat_routes  # noqa: E402
 from apps.notifications.routing import websocket_urlpatterns as notification_routes  # noqa: E402
 
-# Chat routes join in Sprint 5. Auth is the JWT in the query string (see consumers).
-websocket_urlpatterns = [*notification_routes]
+# Auth is the JWT in the query string (apps/accounts/ws.py).
+websocket_urlpatterns = [*notification_routes, *chat_routes]
 
 application = ProtocolTypeRouter(
     {
