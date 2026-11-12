@@ -119,8 +119,9 @@ class TestMessages:
     def test_canceled_trip_closes_chat(self, chat, booking):
         booking.trip.status = "canceled"
         booking.trip.save()
-        res = client_for(booking.passenger).post(f"/api/v1/chats/{chat.id}/messages", {"text": "?"})
-        assert res.status_code == 400
+        api = client_for(booking.passenger)
+        assert api.post(f"/api/v1/chats/{chat.id}/messages", {"text": "?"}).status_code == 400
+        assert api.get(f"/api/v1/chats/{chat.id}").json()["trip"]["status"] == "cancelled"
 
     def test_outsiders_see_nothing(self, chat):
         stranger = client_for(UserFactory())

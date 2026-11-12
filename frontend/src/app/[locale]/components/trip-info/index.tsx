@@ -1,5 +1,6 @@
 'use client';
 
+import { startChat } from '@/services/chat/api';
 import { cancelDriverTrip } from '@/services/driver-trip/api';
 import { IDriverRequest } from '@/services/driver-trip/interfaces';
 import { ITripResponse } from '@/services/trips/interfaces';
@@ -13,7 +14,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useParams, useRouter, useSearchParams } from 'next/navigation';
 import React from 'react';
-import { Toaster } from 'react-hot-toast';
+import toast, { Toaster } from 'react-hot-toast';
 import { Button } from '../button';
 import { CancelTrip } from '../cancel-trip';
 import { DriverBookRequest } from '../driver-book-request';
@@ -42,7 +43,21 @@ export const TripInfo = () => {
 
   // feature
   const searchparams = useSearchParams();
-  const { replace } = useRouter();
+  const { replace, push } = useRouter();
+  const chatT = useTranslations('Chat');
+  const [openingChat, setOpeningChat] = React.useState(false);
+  // Get or create the trip chat; a driver names the passenger.
+  const openChat = async (passengerId?: string) => {
+    if (!trip) return;
+    setOpeningChat(true);
+    try {
+      const chat = await startChat(trip.id.toString(), passengerId);
+      push(`/${locale}/messages/${chat.id}`);
+    } catch {
+      toast.error(chatT('ChatStartFailed'));
+      setOpeningChat(false);
+    }
+  };
   const locale = useLocale();
   const params = useParams<{ id: string }>();
   // Old links used /trip/source?id=…; keep them working.
@@ -357,32 +372,49 @@ export const TripInfo = () => {
                 <>
                   {trip?.passengers.map((passenger) => {
                     return (
-                      <Link
+                      <div
                         key={passenger.id}
-                        onClick={() =>
-                          driverPassenger(passenger.user.phone.toString())
-                        }
-                        href={`/${locale}/show-driver/client?id=${passenger.user.id}`}
-                        className="flex items-center w-full justify-between cursor-pointer"
+                        className="flex items-center w-full gap-2"
                       >
-                        <div className="flex gap-5 items-center">
-                          <Image
-                            src={passenger.user.avatar || '/user-avatar.svg'}
-                            alt="user"
-                            className="w-[40px] lg:w-[60px] h-[40px] lg:h-[60px] rounded-full"
-                            width={80}
-                            height={80}
+                        <Link
+                          onClick={() =>
+                            driverPassenger(passenger.user.phone.toString())
+                          }
+                          href={`/${locale}/show-driver/client?id=${passenger.user.id}`}
+                          className="flex items-center flex-1 min-w-0 justify-between cursor-pointer"
+                        >
+                          <div className="flex gap-5 items-center">
+                            <Image
+                              src={passenger.user.avatar || '/user-avatar.svg'}
+                              alt="user"
+                              className="w-[40px] lg:w-[60px] h-[40px] lg:h-[60px] rounded-full"
+                              width={80}
+                              height={80}
+                            />
+                            <h3 className="font-semibold">
+                              {passenger.user.first_name}
+                            </h3>
+                          </div>
+                          <Icon
+                            type="arrow-right"
+                            color="#000"
+                            className="w-9 lg:w-12 h-9 lg:h-12"
                           />
-                          <h3 className="font-semibold">
-                            {passenger.user.first_name}
-                          </h3>
-                        </div>
-                        <Icon
-                          type="arrow-right"
-                          color="#000"
-                          className="w-9 lg:w-12 h-9 lg:h-12"
-                        />
-                      </Link>
+                        </Link>
+                        <button
+                          type="button"
+                          disabled={openingChat}
+                          onClick={() => openChat(passenger.user.id.toString())}
+                          aria-label={`${chatT('MessagePassenger')}: ${passenger.user.first_name}`}
+                          className="shrink-0 p-2 rounded-xl hover:bg-gray-100 disabled:opacity-50"
+                        >
+                          <Icon
+                            type="message"
+                            color="#000"
+                            className="w-6 h-6"
+                          />
+                        </button>
+                      </div>
                     );
                   })}
                 </>
@@ -460,6 +492,21 @@ export const TripInfo = () => {
                 onClick={() => setIsOpenModal((current) => !current)}
               />
             ) : null}{' '}
+            {client &&
+              trip?.status !== 'cancelled' &&
+              ['pending', 'accepted'].includes(
+                trip?.my_booking?.status ?? '',
+              ) && (
+                <Button
+                  title={chatT('MessageDriver')}
+                  icon={
+                    <Icon type="message" color="#000" className="w-5 h-5" />
+                  }
+                  disabled={openingChat}
+                  className="border !border-[#E2E4E9] !text-black !rounded-xl w-full mt-3 gap-2"
+                  onClick={() => openChat()}
+                />
+              )}
           </div>
           {isOpenModal && (
             <SendReqModal

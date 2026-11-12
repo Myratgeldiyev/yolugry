@@ -126,13 +126,22 @@ Responses use the original frontend vocabulary: `active` (planned, seats left), 
 
 ## Chat — Sprint 5 (all **new**)
 
+One chat per trip between the driver and a passenger with a **pending or accepted** booking. Sending is closed once the trip is canceled.
+
 | Method | Path | Notes |
 |---|---|---|
-| GET 🔒 | `chats` | conversations with last message + unread count |
-| POST 🔒 | `chats` | `{trip_id, user_id}` → get or create |
-| GET 🔒 | `chats/{id}/messages?before=` | cursor pagination |
-| POST 🔒 | `chats/{id}/read` | |
-| WS | `ws/chat/{id}?access_token=` | `{type: message\|typing\|read, ...}` |
+| GET 🔒 | `chats` | array of `IChat` (newest activity first): `{id, trip{id, from_city, to_city, date, start_time, status}, role, other_user{id, first_name, avatar, is_online, last_seen}, last_message, unread_count, other_read_id, updated_at}` |
+| POST 🔒 | `chats` | `{trip_id, user_id?}` → get (200) or create (201). A passenger writes to the driver; a driver passes the passenger's `user_id` |
+| GET 🔒 | `chats/{id}` | one `IChat` |
+| GET 🔒 | `chats/unread-count` | `{count}` over all chats |
+| GET 🔒 | `chats/{id}/messages?before=&limit=` | `{results (oldest first), has_more}`; pass the oldest id as `before` for the previous page (default 30, max 100) |
+| POST 🔒 | `chats/{id}/messages` | `{text}` (1–2000 chars) → message `{id, sender_id, text, created_at}` |
+| POST 🔒 | `chats/{id}/read` | mark all read → `{read_id}` |
+| WS | `ws/chat/{id}?access_token=&lang=` | see below |
+
+**Chat socket.** Members only (`4401` bad token, `4403` not a member). Client sends `{type: "message", text, client_id}`, `{type: "typing"}`, `{type: "read"}`. Server sends `{type: "message", message}` to everyone in the chat, `{type: "sent", client_id, message}` to the sender, `{type: "typing", user_id}`, `{type: "read", user_id, read_id}`, `{type: "presence", user_id, is_online}`, `{type: "error", message, client_id}` (in the socket's language). New messages and reads are also sent to both users' notification sockets as `{action: "chat_message", conversation_id, message}` / `{action: "chat_read", conversation_id, user_id, read_id}`.
+
+**Online status.** `is_online` is true while the user's last socket activity is under 90 s old; the web app pings the notification socket every 45 s with `{action: "ping"}`. Trip passengers (`trips/{id}`) return the same `is_online` / `last_seen`.
 
 ## Billing — Sprint 6
 

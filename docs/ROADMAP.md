@@ -57,9 +57,9 @@ Details: [sprints/sprint-03.md](sprints/sprint-03.md) · findings: [BUGS.md](BUG
 - [x] FCM push (code ready; the Firebase project is created at deploy, see DEPLOY.md)
 
 ## Sprint 5 — Chat
-- [ ] Conversation + message models, REST endpoints
-- [ ] `ws/chat/{id}` consumer
-- [ ] Chat UI (list + thread), unread badges, online status
+- [x] Conversation + message models, REST endpoints
+- [x] `ws/chat/{id}` consumer
+- [x] Chat UI (list + thread), unread badges, online status
 
 ## Sprint 6 — Premium & verification
 - [ ] Plans, subscriptions, Stripe Checkout + webhook

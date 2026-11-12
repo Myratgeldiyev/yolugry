@@ -28,7 +28,13 @@ class ChatTripSerializer(serializers.Serializer):
     to_city = serializers.CharField(source="to_city.name")
     date = serializers.DateField()
     start_time = serializers.TimeField(format="%H:%M")
-    status = serializers.CharField()
+    # The frontend's vocabulary: active / full / continue / completed / cancelled.
+    status = serializers.SerializerMethodField()
+
+    def get_status(self, obj) -> str:
+        from apps.trips.services import public_status
+
+        return public_status(obj)
 
 
 class ConversationSerializer(serializers.ModelSerializer):

@@ -2,6 +2,7 @@
 import { useIsLoggedIn } from '@/shared/hooks/client-state';
 import { Icon } from '@/app/[locale]/components/icon';
 import { getAccessToken } from '@/shared/lib/cookies/token';
+import { useNotifications } from '@/shared/lib/notifications';
 import clsx from 'clsx';
 import { useLocale, useTranslations } from 'next-intl';
 import Link from 'next/link';
@@ -13,7 +14,11 @@ interface P {
 }
 export const MobItems = ({ setIsOpen, isOpen }: P) => {
   const pathname = usePathname();
-  const isActive = (path: string) => pathname === path;
+  // /messages stays highlighted inside a chat (/messages/{id}).
+  const isActive = (path: string) =>
+    pathname === path ||
+    (path.endsWith('/messages') && pathname.startsWith(`${path}/`));
+  const { chatUnread } = useNotifications();
   const locale = useLocale();
   const localepath = (path: string) => `/${locale}${path}`;
   const t = useTranslations('IndexPage');
@@ -109,7 +114,7 @@ export const MobItems = ({ setIsOpen, isOpen }: P) => {
         <Link
           href={localepath('/messages')}
           className={clsx(
-            'flex flex-col w-[15%] gap-y-1 lg:flex-row gap-x-4 items-center py-2 px-3 rounded-xl',
+            'relative flex flex-col w-[15%] gap-y-1 lg:flex-row gap-x-4 items-center py-2 px-3 rounded-xl',
             isActive(localepath('/messages')) ? 'text-[--orange-50]' : '',
           )}
         >
@@ -118,6 +123,11 @@ export const MobItems = ({ setIsOpen, isOpen }: P) => {
             color={isActive(localepath('/messages')) ? '#f6a643' : '#8E9AA7'}
             className="!h-[22px]"
           />
+          {chatUnread > 0 && (
+            <span className="absolute top-0 right-2 min-w-4 h-4 px-1 rounded-full bg-red-500 text-white text-[10px] flex items-center justify-center">
+              {chatUnread}
+            </span>
+          )}
           <div
             className={clsx(
               'text-[12px] lg:text-[16px] transition-all duration-150 cursor-pointer font-semibold',
