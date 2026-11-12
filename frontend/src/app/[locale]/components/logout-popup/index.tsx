@@ -1,4 +1,5 @@
 import { clearSession } from '@/shared/lib/auth/session';
+import { disablePush } from '@/shared/lib/push';
 import { useLocale, useTranslations } from 'next-intl';
 import React from 'react';
 import { Button } from '../button';
@@ -12,8 +13,10 @@ export const LogOutPopup = ({ isOpen, setIsOpen }: P) => {
   const [isLoading, setIsLoading] = React.useState<boolean>(false);
   const locale = useLocale();
   const t = useTranslations('LogOut');
-  const handleLogOut = () => {
+  const handleLogOut = async () => {
     setIsLoading(true);
+    // While the session is still valid: stop pushes for this account here.
+    await disablePush().catch(() => {});
     clearSession();
     // Full reload so every widget forgets the old session.
     const path =

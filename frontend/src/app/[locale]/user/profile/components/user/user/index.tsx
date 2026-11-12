@@ -158,8 +158,13 @@ export const User = () => {
               <div className="flex gap-x-2 items-center">
                 <Icon type="star-fill" color="#FFBF3C" className="w-6 h-6" />
                 <div className="flex text-[22px] gap-1 text-[--gray-150]">
-                  <span className="font-bold text-black">5.0 </span> {t('fr')}{' '}
-                  5.0
+                  <span className="font-bold text-black">
+                    {user.rating?.toFixed(1) ?? '–'}{' '}
+                  </span>{' '}
+                  {t('fr')} 5.0
+                  {user.rating_count > 0 && (
+                    <span className="text-[16px]">({user.rating_count})</span>
+                  )}
                 </div>
               </div>
             </>

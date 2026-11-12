@@ -13,6 +13,8 @@ from rest_framework.exceptions import APIException, PermissionDenied, Validation
 
 from apps.billing.services import has_premium
 from apps.cars.models import UserCar
+from apps.notifications import services as notifications
+from apps.notifications.models import Notification
 
 from .models import Booking, CancelReason, Trip
 
@@ -28,6 +30,11 @@ TRANSITIONS = {
     Trip.Status.IN_PROGRESS: {Trip.Status.FINISHED, Trip.Status.CANCELED},
     Trip.Status.FINISHED: set(),
     Trip.Status.CANCELED: set(),
+}
+STATUS_NOTIFICATION = {
+    Trip.Status.IN_PROGRESS: Notification.Type.TRIP_STARTED,
+    Trip.Status.FINISHED: Notification.Type.TRIP_FINISHED,
+    Trip.Status.CANCELED: Notification.Type.TRIP_CANCELED,
 }
 # The frontend speaks the original API's vocabulary; the database uses ours.
 PUBLIC_STATUS = {
@@ -136,10 +143,20 @@ def change_status(trip: Trip, new_status: str, reason_id=None, text="") -> Trip:
     trip.status = new_status
     if new_status == Trip.Status.CANCELED:
         trip.cancel_reason, trip.cancel_text = _reason(reason_id), text[:500]
-        trip.bookings.filter(status__in=[Booking.Status.PENDING, Booking.Status.ACCEPTED]).update(
-            status=Booking.Status.CANCELED, updated_at=timezone.now()
-        )
+        bookings = trip.bookings.filter(
+            status__in=[Booking.Status.PENDING, Booking.Status.ACCEPTED]
+        ).select_related("passenger")
+        affected = [b.passenger for b in bookings]
+        bookings.update(status=Booking.Status.CANCELED, updated_at=timezone.now())
+    else:
+        affected = [
+            b.passenger
+            for b in trip.bookings.filter(status=Booking.Status.ACCEPTED).select_related(
+                "passenger"
+            )
+        ]
     trip.save()
+    notifications.notify_trip_status(trip, affected, STATUS_NOTIFICATION[new_status])
     return trip
 
 
@@ -156,7 +173,7 @@ def book(trip: Trip, passenger, person_count: int, message="", wait_hours=24) ->
         raise ValidationError(
             {"person_count": [_("Only %(n)d seats are left.") % {"n": trip.free_seats}]}
         )
-    return Booking.objects.create(
+    booking = Booking.objects.create(
         trip=trip,
         passenger=passenger,
         person_count=person_count,
@@ -164,6 +181,8 @@ def book(trip: Trip, passenger, person_count: int, message="", wait_hours=24) ->
         status=Booking.Status.ACCEPTED if trip.instant_booking else Booking.Status.PENDING,
         expire_date=Booking.default_expiry(max(1, min(wait_hours, 72))),
     )
+    notifications.notify_booking(booking)
+    return booking
 
 
 @transaction.atomic
@@ -178,6 +197,7 @@ def accept(trip: Trip, booking: Booking) -> Booking:
         raise ValidationError(_("Not enough free seats to accept this request."))
     booking.status = Booking.Status.ACCEPTED
     booking.save(update_fields=["status", "updated_at"])
+    notifications.notify_passenger(booking, Notification.Type.BOOKING_ACCEPTED)
     return booking
 
 
@@ -186,6 +206,7 @@ def decline(booking: Booking) -> Booking:
         raise ValidationError(_("This request is no longer pending."))
     booking.status = Booking.Status.DECLINED
     booking.save(update_fields=["status", "updated_at"])
+    notifications.notify_passenger(booking, Notification.Type.BOOKING_DECLINED)
     return booking
 
 
@@ -195,6 +216,7 @@ def withdraw(trip: Trip, passenger) -> Booking:
         raise ValidationError(_("You have no pending request on this trip."))
     booking.status = Booking.Status.WITHDRAWN
     booking.save(update_fields=["status", "updated_at"])
+    notifications.notify_driver(booking, Notification.Type.REQUEST_WITHDRAWN)
     return booking
 
 
@@ -207,6 +229,7 @@ def leave(trip: Trip, passenger, reason_id=None, text="") -> Booking:
     booking.status = Booking.Status.CANCELED
     booking.cancel_reason, booking.cancel_text = _reason(reason_id), text[:500]
     booking.save()
+    notifications.notify_driver(booking, Notification.Type.PASSENGER_LEFT)
     return booking
 
 

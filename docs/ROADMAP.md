@@ -50,11 +50,11 @@ Details: [sprints/sprint-03.md](sprints/sprint-03.md) · findings: [BUGS.md](BUG
 - [x] React `set-state-in-effect` lint rule back on (#12)
 
 ## Sprint 4 — Reviews & notifications
-- [ ] Comments & ratings after finished trips
-- [ ] Notification model + events from trips/booking
-- [ ] Django Channels + Redis, `ws/notifications`
-- [ ] One shared WebSocket provider on the frontend (remove duplicate sockets)
-- [ ] New Firebase project + FCM push
+- [x] Comments & ratings after finished trips
+- [x] Notification model + events from trips/booking
+- [x] Django Channels + Redis, `ws/notifications`
+- [x] One shared WebSocket provider on the frontend (remove duplicate sockets)
+- [x] FCM push (code ready; the Firebase project is created at deploy, see DEPLOY.md)
 
 ## Sprint 5 — Chat
 - [ ] Conversation + message models, REST endpoints

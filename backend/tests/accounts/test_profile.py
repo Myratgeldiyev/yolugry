@@ -43,6 +43,8 @@ def test_me_returns_frontend_shape(auth_api):
         "completed_trips_as_driver",
         "completed_trips_as_passenger",
         "received_comments",
+        "rating",
+        "rating_count",
         "created_at",
     }
     assert set(body) == expected

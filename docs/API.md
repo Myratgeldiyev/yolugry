@@ -105,18 +105,24 @@ Responses use the original frontend vocabulary: `active` (planned, seats left), 
 
 | Method | Path | Notes |
 |---|---|---|
-| GET 🔒 | `user/received-comments` | paginated `IReceivedComments` |
-| GET 🔒 | `user/sent-comments` | array `ISentComments` (**changed**: frontend used `sent_comments` in one place — unify on `sent-comments`) |
-| POST 🔒 | `user/sent-comments` | `{to_user_id, trip_id, rating, text}` |
+| GET 🔒 | `user/received-comments?page=&limit=` | paginated `IReceivedComments`, newest first |
+| GET 🔒 | `user/sent-comments` | array `ISentComments` (**changed**: the frontend used `sent_comments` in one place, now unified) |
+| POST 🔒 | `user/sent-comments` | `{trip_id, rating 1–5, text, to_user_id?}` → `ICreateComment`. Only for a **finished** trip, between its driver and an accepted passenger, once per pair. A passenger's review goes to the driver; a driver must pass `to_user_id`. |
+
+`user` and `profiles/{id}` return `rating` (average, one decimal, `null` without reviews), `rating_count` and the 10 latest `received_comments` (**new** fields).
 
 ## Notifications — Sprint 4
 
 | Method | Path | Notes |
 |---|---|---|
-| GET 🔒 | `notifications` | array `INotifications` |
-| POST 🔒 | `notifications/{id}/read`, `notifications/read-all` | **new** |
-| POST 🔒 | `notifications/devices` | register FCM token → `iNotifyDev` |
-| WS | `ws/notifications?access_token=` | server pushes `{action, notifications[...]}` |
+| GET 🔒 | `notifications` | array `INotifications`, latest 50. `message` is rendered in the request language; `book_request.active` says whether the request can still be answered |
+| POST 🔒 | `notifications/read` | mark all read → `{updated}` (**new**) |
+| POST 🔒 | `notifications/devices` | register or re-register an FCM token `{registration_id, type, name, language, active}` → `iNotifyDev` (+ `language`) |
+| WS | `ws/notifications?access_token=&lang=` | see below |
+
+`message_type` is one of `book_request`, `new_passenger`, `request_withdrawn`, `passenger_left`, `booking_accepted`, `booking_declined`, `trip_started`, `trip_finished`, `trip_canceled`, `review_received`.
+
+**Socket.** Closes with code `4401` for a missing/expired token, and refuses origins outside `CORS_ALLOWED_ORIGINS`. The server sends `{"action": "new_notification", ...INotifications}` for every new notification. The client may send `{"action": "list_notifications", page, page_size}`, `{"action": "read_notification", notification_id}` or `{"action": "read_all"}`; each answers with `{action: "list_notifications", page, page_size, total_items, total_pages, unread_count, notifications}`. The web app loads the list over REST and uses the socket only for pushes.
 
 ## Chat — Sprint 5 (all **new**)
 

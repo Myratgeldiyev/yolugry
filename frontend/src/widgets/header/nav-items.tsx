@@ -2,14 +2,12 @@
 import { useHydrated, useIsLoggedIn } from '@/shared/hooks/client-state';
 import { Icon } from '@/app/[locale]/components/icon';
 import { getAccessToken } from '@/shared/lib/cookies/token';
-import { IWebSocket } from '@/shared/lib/websocket-context';
+import { useNotifications } from '@/shared/lib/notifications';
 import { LangDropDown } from '@/shared/ui/lang-dropdown';
 import { BaseSkeleton } from '@/shared/ui/loading-skeleton';
 import { useLocale, useTranslations } from 'next-intl';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
 import React from 'react';
-import { notificationsSocketUrl } from '@/shared/config/env';
 
 export const NavItems = () => {
   const [isOpen, setIsOpen] = React.useState<boolean>(false);
@@ -19,82 +17,7 @@ export const NavItems = () => {
   const t = useTranslations('Header');
   const ui = useTranslations('UI');
   const locale = useLocale();
-  // Clicking the bell hides the badge until new unread notifications arrive.
-  const [dismissedCount, setDismissedCount] = React.useState<number | null>(
-    null,
-  );
-  const [notifications, setNotifications] = React.useState<IWebSocket>();
-  const unreadCount =
-    notifications?.notifications.filter((n) => !n.read).length ?? 0;
-  const count = unreadCount === dismissedCount ? 0 : unreadCount;
-  const router = useRouter();
-  const handleNotificationClick = () => {
-    try {
-      if (notifications && notifications.notifications.length > 0) {
-        const unreadNotifications = notifications.notifications.filter(
-          (notification) => !notification.read,
-        );
-
-        unreadNotifications.forEach((notification) => {
-          const socket = new WebSocket(notificationsSocketUrl(accessToken));
-
-          socket.addEventListener('open', () => {
-            console.log('Marking notification as read');
-            socket.send(
-              JSON.stringify({
-                action: 'read_notification',
-                notification_id: notification.id,
-              }),
-            );
-          });
-
-          socket.addEventListener('close', () => {
-            console.log('WebSocket connection closed after marking as read');
-          });
-        });
-
-        setDismissedCount(unreadCount);
-      }
-    } catch (error) {
-      console.log(error);
-    }
-  };
-
-  // websocket
-  React.useEffect(() => {
-    const token = getAccessToken();
-
-    const socket = new WebSocket(notificationsSocketUrl(token));
-
-    socket.addEventListener('open', () => {
-      console.log('WebSocket connected');
-      socket.send(JSON.stringify({ action: 'list_notifications' }));
-    });
-
-    socket.addEventListener('message', (event: MessageEvent) => {
-      try {
-        const parsedData: IWebSocket = JSON.parse(event.data);
-        if (parsedData.notifications) {
-          setNotifications(parsedData);
-        }
-      } catch (error) {
-        console.error('Message parsing error:', error);
-      }
-    });
-
-    socket.addEventListener('error', (error: Event) => {
-      console.error('WebSocket error:', error);
-    });
-
-    socket.addEventListener('close', () => {
-      console.log('WebSocket connection closed');
-    });
-
-    return () => {
-      socket.close();
-      console.log('WebSocket connection cleared');
-    };
-  }, [accessToken]);
+  const { unreadCount: count } = useNotifications();
 
   // check if is register
 
@@ -150,7 +73,6 @@ export const NavItems = () => {
             <Link
               href={localpath('/user/notifications')}
               aria-label={ui('notifications')}
-              onClick={handleNotificationClick}
               className="flex transtion-all duration-200 relative easi-in-out  hover:bg-black/25 hover:bg-opacity-50 flex-row gap-x-4 py-2 px-3 rounded-xl items-center"
             >
               <Icon type="bell" color="white" className="!h-[22px]" />

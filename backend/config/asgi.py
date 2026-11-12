@@ -8,13 +8,20 @@ os.environ.setdefault("DJANGO_SETTINGS_MODULE", "config.settings.dev")
 django_asgi_app = get_asgi_application()
 
 from channels.routing import ProtocolTypeRouter, URLRouter  # noqa: E402
+from channels.security.websocket import OriginValidator  # noqa: E402
+from django.conf import settings  # noqa: E402
 
-# WebSocket routes (notifications, chat) are added in Sprints 4–5.
-websocket_urlpatterns = []
+from apps.notifications.routing import websocket_urlpatterns as notification_routes  # noqa: E402
+
+# Chat routes join in Sprint 5. Auth is the JWT in the query string (see consumers).
+websocket_urlpatterns = [*notification_routes]
 
 application = ProtocolTypeRouter(
     {
         "http": django_asgi_app,
-        "websocket": URLRouter(websocket_urlpatterns),
+        # Browsers open the socket from the Next.js origin, not the API host.
+        "websocket": OriginValidator(
+            URLRouter(websocket_urlpatterns), settings.CORS_ALLOWED_ORIGINS
+        ),
     }
 )

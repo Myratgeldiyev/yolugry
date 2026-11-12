@@ -83,6 +83,27 @@ class PasswordResetConfirmSerializer(serializers.Serializer):
     password = serializers.CharField(write_only=True, trim_whitespace=False)
 
 
+RECENT_REVIEWS = 10
+
+
+def _recent_reviews(user, context) -> list:
+    from apps.reviews.models import Review
+    from apps.reviews.serializers import ReviewSerializer
+
+    qs = Review.objects.filter(target=user).select_related("author", "target")[:RECENT_REVIEWS]
+    return ReviewSerializer(qs, many=True, context=context).data
+
+
+def _rating(user) -> tuple[float | None, int]:
+    from apps.reviews.services import rating_summary
+
+    # Both fields need it; compute once per user per serializer pass.
+    cached = getattr(user, "_rating_summary", None)
+    if cached is None:
+        cached = user._rating_summary = rating_summary(user)
+    return cached
+
+
 def _age(birth_date: date | None) -> int | None:
     if not birth_date:
         return None
@@ -108,6 +129,8 @@ class UserProfileSerializer(serializers.ModelSerializer):
     completed_trips_as_driver = serializers.SerializerMethodField()
     completed_trips_as_passenger = serializers.SerializerMethodField()
     received_comments = serializers.SerializerMethodField()
+    rating = serializers.SerializerMethodField()
+    rating_count = serializers.SerializerMethodField()
     created_at = serializers.DateTimeField(source="date_joined", read_only=True)
 
     class Meta:
@@ -133,6 +156,8 @@ class UserProfileSerializer(serializers.ModelSerializer):
             "completed_trips_as_driver",
             "completed_trips_as_passenger",
             "received_comments",
+            "rating",
+            "rating_count",
             "created_at",
         ]
         read_only_fields = ["id", "email", "level"]
@@ -179,7 +204,13 @@ class UserProfileSerializer(serializers.ModelSerializer):
         return completed_as_passenger(obj)
 
     def get_received_comments(self, obj) -> list:
-        return []
+        return _recent_reviews(obj, self.context)
+
+    def get_rating(self, obj) -> float | None:
+        return _rating(obj)[0]
+
+    def get_rating_count(self, obj) -> int:
+        return _rating(obj)[1]
 
 
 class PublicProfileSerializer(serializers.ModelSerializer):
@@ -188,6 +219,8 @@ class PublicProfileSerializer(serializers.ModelSerializer):
     age = serializers.SerializerMethodField()
     created_at = serializers.DateTimeField(source="date_joined", read_only=True)
     received_comments = serializers.SerializerMethodField()
+    rating = serializers.SerializerMethodField()
+    rating_count = serializers.SerializerMethodField()
     completed_trips = serializers.SerializerMethodField()
     passport_verified = serializers.SerializerMethodField()
     driver_license_verified = serializers.SerializerMethodField()
@@ -204,6 +237,8 @@ class PublicProfileSerializer(serializers.ModelSerializer):
             "created_at",
             "age",
             "received_comments",
+            "rating",
+            "rating_count",
             "completed_trips",
             "passport_verified",
             "driver_license_verified",
@@ -214,7 +249,13 @@ class PublicProfileSerializer(serializers.ModelSerializer):
         return _age(obj.birth_date)
 
     def get_received_comments(self, obj) -> list:
-        return []
+        return _recent_reviews(obj, self.context)
+
+    def get_rating(self, obj) -> float | None:
+        return _rating(obj)[0]
+
+    def get_rating_count(self, obj) -> int:
+        return _rating(obj)[1]
 
     def get_completed_trips(self, obj) -> int:
         from apps.trips.serializers import completed_as_driver

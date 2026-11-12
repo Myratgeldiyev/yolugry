@@ -2,7 +2,15 @@ import pytest
 from django.core.management import call_command
 
 from apps.accounts.models import User
-from apps.demo.seed import DEMO_DOMAIN, DRIVER_EMAIL, is_demo_user, reset_demo
+from apps.demo.seed import (
+    DEMO_DOMAIN,
+    DRIVER_EMAIL,
+    PASSENGER_EMAIL,
+    is_demo_user,
+    reset_demo,
+)
+from apps.notifications.models import Notification
+from apps.reviews.models import Review
 from apps.trips.models import Booking, Trip
 from tests.factories import BookingFactory, UserFactory
 
@@ -19,6 +27,12 @@ def test_seed_builds_a_usable_world():
     assert is_demo_user(driver)
     # the demo driver always has a request to answer
     assert Booking.objects.filter(trip__driver=driver, status="pending").exists()
+    assert Notification.objects.filter(user=driver, type="book_request").exists()
+    assert Review.objects.filter(target=driver).exists()
+    # the demo passenger can still review its latest finished trip
+    passenger = User.objects.get(email=PASSENGER_EMAIL)
+    [finished] = Notification.objects.filter(user=passenger, type="trip_finished")
+    assert not Review.objects.filter(trip=finished.trip, author=passenger).exists()
 
 
 def test_reset_is_repeatable_and_keeps_real_users():

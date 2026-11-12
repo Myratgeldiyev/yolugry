@@ -174,6 +174,9 @@ SPECTACULAR_SETTINGS = {
     "SERVE_INCLUDE_SCHEMA": False,
 }
 
+# Firebase service-account JSON (one line) for FCM push; empty turns push off.
+FCM_CREDENTIALS = env("FCM_CREDENTIALS", default="")
+
 # Redis channel layer when REDIS_URL is set, in-memory otherwise (dev/tests).
 REDIS_URL = env("REDIS_URL", default="")
 CHANNEL_LAYERS = {

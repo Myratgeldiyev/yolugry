@@ -51,7 +51,7 @@ export const Comments = ({ setOpen }: P) => {
             </div>
           </div>
           <div className="flex items-center gap-1">
-            <span>5/{comment.rating}</span>
+            <span>{comment.rating}/5</span>
             <Icon type="star-fill" color="#FFBF3C" className="w-5 h-5" />
           </div>
         </div>

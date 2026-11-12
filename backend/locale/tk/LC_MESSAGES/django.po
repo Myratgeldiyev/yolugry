@@ -154,3 +154,58 @@ msgstr "Demo tertibi öçürildi."
 
 msgid "Not allowed."
 msgstr "Rugsat ýok."
+
+msgid "You can review a trip only after it is finished."
+msgstr "Syn diňe syýahat tamamlanandan soň galdyryp bolýar."
+
+msgid "Choose a passenger of this trip."
+msgstr "Bu syýahatyň ýolagçysyny saýlaň."
+
+msgid "Passengers can review only the driver."
+msgstr "Ýolagçylar diňe sürüji barada syn galdyryp bilýär."
+
+msgid "Only the driver and passengers of this trip can leave a review."
+msgstr "Syny diňe bu syýahatyň sürüjisi we ýolagçylary galdyryp bilýär."
+
+msgid "You have already reviewed this trip."
+msgstr "Siz bu syýahat barada eýýäm syn galdyrdyňyz."
+
+#, python-format
+msgid "%(name)s asks to join your trip %(route)s."
+msgstr "%(name)s siziň %(route)s syýahatyňyza goşulmak isleýär."
+
+#, python-format
+msgid "%(name)s booked your trip %(route)s."
+msgstr "%(name)s siziň %(route)s syýahatyňyzda orun bronlady."
+
+#, python-format
+msgid "%(name)s withdrew the request for %(route)s."
+msgstr "%(name)s %(route)s syýahaty üçin haýyşyny yzyna aldy."
+
+#, python-format
+msgid "%(name)s left your trip %(route)s."
+msgstr "%(name)s siziň %(route)s syýahatyňyzdan çykdy."
+
+#, python-format
+msgid "The driver accepted your request for %(route)s."
+msgstr "Sürüji %(route)s syýahaty üçin haýyşyňyzy kabul etdi."
+
+#, python-format
+msgid "The driver declined your request for %(route)s."
+msgstr "Sürüji %(route)s syýahaty üçin haýyşyňyzy ret etdi."
+
+#, python-format
+msgid "Your trip %(route)s has started."
+msgstr "Siziň %(route)s syýahatyňyz başlandy."
+
+#, python-format
+msgid "Trip %(route)s is finished. Leave a review for the driver."
+msgstr "%(route)s syýahaty tamamlandy. Sürüji barada syn galdyryň."
+
+#, python-format
+msgid "The driver canceled the trip %(route)s."
+msgstr "Sürüji %(route)s syýahatyny ýatyrdy."
+
+#, python-format
+msgid "%(name)s left you a review."
+msgstr "%(name)s size syn galdyrdy."

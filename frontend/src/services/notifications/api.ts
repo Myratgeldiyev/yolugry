@@ -11,5 +11,12 @@ export const notifyDevice = async (data: FormData): Promise<iNotifyDev> => {
 };
 export const getNotifications = async (): Promise<INotifications[]> => {
   const url = `${API_V1}/notifications`;
-  return await fetchRequest<INotifications[]>(url, {});
+  return await fetchRequest<INotifications[]>(url, {}, true);
+};
+
+export const markAllNotificationsRead = async (): Promise<{
+  updated: number;
+}> => {
+  const url = `${API_V1}/notifications/read`;
+  return fetchRequest<{ updated: number }>(url, { method: 'POST' }, true);
 };

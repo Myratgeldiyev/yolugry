@@ -9,7 +9,7 @@ export interface iNotifyDev {
 }
 export interface INotifications {
   id: string;
-  trip_id: string;
+  trip_id: string | null;
   from_city: {
     id: string;
     region: {
@@ -79,6 +79,23 @@ export interface INotifications {
     };
     person_count: number;
   } | null;
-  message_type: string;
+  message_type: NotificationType;
   read: boolean;
+}
+
+export type NotificationType =
+  | 'book_request'
+  | 'new_passenger'
+  | 'request_withdrawn'
+  | 'passenger_left'
+  | 'booking_accepted'
+  | 'booking_declined'
+  | 'trip_started'
+  | 'trip_finished'
+  | 'trip_canceled'
+  | 'review_received';
+
+/** What ws/notifications pushes for each new notification. */
+export interface INotificationEvent extends INotifications {
+  action: 'new_notification';
 }

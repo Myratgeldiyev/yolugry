@@ -22,8 +22,9 @@ export const SITE_URL = trimSlash(
   process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000',
 );
 
-export const notificationsSocketUrl = (token: string | null | undefined) =>
-  `${WS_URL}/ws/notifications?access_token=${token ?? ''}`;
+/** Notification texts arrive in `locale`. */
+export const notificationsSocketUrl = (token: string, locale: string) =>
+  `${WS_URL}/ws/notifications?access_token=${encodeURIComponent(token)}&lang=${locale}`;
 
 /** OAuth web client ID for "Sign in with Google"; the button hides when empty. */
 export const GOOGLE_CLIENT_ID = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID ?? '';

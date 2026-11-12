@@ -342,13 +342,17 @@
     "deleteCar": "Удалить автомобиль",
     "tryAgain": "Попробовать снова",
     "frontSide": "Лицевая сторона",
-    "backSide": "Обратная сторона"
+    "backSide": "Обратная сторона",
+    "noNotifications": "Уведомлений пока нет",
+    "reviewSent": "Спасибо! Ваш отзыв отправлен.",
+    "reviewTo": "Кому",
+    "enablePush": "Включить push-уведомления",
+    "pushEnabled": "Push-уведомления включены"
   },
   "Notifications": {
     "Accept": "Принять",
     "Reject": "Отклонить",
-    "Trip to": "Поездка в",
-    "ask you travel permit": "просит место в поездке"
+    "OpenTrip": "Открыть поездку"
   },
   "SearchMonths": {
     "Jan": "Янв",

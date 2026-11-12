@@ -216,10 +216,9 @@
     "Previous": "Previous"
   },
   "Notifications": {
-    "ask you travel permit": "ask you travel permit",
-    "Trip to": "Trip to",
     "Reject": "Reject",
-    "Accept": "Accept"
+    "Accept": "Accept",
+    "OpenTrip": "Open trip"
   },
   "CreateTrip": {
     "In the direction of your choice": "In the direction of your choice",
@@ -362,6 +361,11 @@
     "deleteCar": "Delete car",
     "tryAgain": "Try again",
     "frontSide": "Front side",
-    "backSide": "Back side"
+    "backSide": "Back side",
+    "noNotifications": "No notifications yet",
+    "reviewSent": "Thank you! Your review is sent.",
+    "reviewTo": "To",
+    "enablePush": "Turn on push notifications",
+    "pushEnabled": "Push notifications are on"
   }
 }
