@@ -27,7 +27,7 @@ export const ShowDriver = () => {
         <div>
           <Image
             src={driver?.avatar || '/user-avatar.svg'}
-            alt="user"
+            alt=""
             width={120}
             height={120}
             className="w-[100px] h-[100px] rounded-full"
@@ -74,7 +74,7 @@ export const ShowDriver = () => {
             <div className="w-[70%] ">
               <Image
                 src="/not_rate.svg"
-                alt="empty"
+                alt=""
                 width={80}
                 height={80}
                 className="w-full"

@@ -11,7 +11,7 @@ export const Success = () => {
       <div>
         <Image
           src="/succes2.png"
-          alt="success"
+          alt=""
           className="w-[208px] h-[208px]"
           width={280}
           height={280}

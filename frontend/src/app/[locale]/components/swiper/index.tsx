@@ -50,7 +50,7 @@ const Slider = () => {
       <Container>
         <div className="bg-[#f7f7f7] w-full rounded-3xl shadow-lg flex flex-col  py-6 px-8">
           <div className="flex w-full justify-between items-center">
-            <h1 className="text-[28px] font-semibold">{ui('popularRoutes')}</h1>
+            <h2 className="text-[28px] font-semibold">{ui('popularRoutes')}</h2>
             <div className="flex gap-x-3 items-center">
               <Button
                 icon={
@@ -109,7 +109,7 @@ const Slider = () => {
                       className="w-full rounded-tl-2xl rounded-tr-2xl h-[60%] object-cover"
                     />
                     <div className="flex flex-col py-2 px-3 ">
-                      <h1 className="text-gray-600">{card.from_city.name}</h1>
+                      <h2 className="text-gray-600">{card.from_city.name}</h2>
                       <p className="font-semibold mt-2">{card.to_city.name}</p>
                       <span className="font-bold mt-3">
                         {ui('tripsCount', { count: Number(card.trip_count) })}

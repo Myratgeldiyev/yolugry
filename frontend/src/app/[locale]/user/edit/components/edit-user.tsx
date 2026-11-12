@@ -103,7 +103,7 @@ export const EditUser = () => {
             <div className="relative flex flex-col justify-center mt-2 mb-5">
               <Image
                 src={avatar || '/user-avatar.svg'}
-                alt="user"
+                alt=""
                 width={120}
                 height={120}
                 className="w-[160px] h-[160px] lg:w-[210px] lg:h-[210px] rounded-full border"

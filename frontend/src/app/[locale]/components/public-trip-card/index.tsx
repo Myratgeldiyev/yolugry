@@ -87,7 +87,7 @@ export const PublicTripCard: FC<P> = ({ data, status }) => {
               <div className="flex items-center gap-x-2">
                 <Image
                   src={trip.driver.avatar || '/user-avatar.svg'}
-                  alt="user"
+                  alt=""
                   className="w-[40px] h-[40px] rounded-full object-cover"
                   width={80}
                   height={80}

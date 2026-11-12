@@ -99,7 +99,7 @@ export const CancelTrip = ({
           <p className="text-[22px] w-[22%] font-semibold">To:</p>
           <Image
             src={avatar || '/user-avatar.svg'}
-            alt="user"
+            alt=""
             width={80}
             height={80}
             className="w-[35px] h-[35px] rounded-full"

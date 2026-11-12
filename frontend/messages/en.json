@@ -367,7 +367,10 @@
     "reviewSent": "Thank you! Your review is sent.",
     "reviewTo": "To",
     "enablePush": "Turn on push notifications",
-    "pushEnabled": "Push notifications are on"
+    "pushEnabled": "Push notifications are on",
+    "fewerPassengers": "Fewer passengers",
+    "morePassengers": "More passengers",
+    "stars": "{n, plural, one {# star} other {# stars}}"
   },
   "Chat": {
     "NoChats": "No chats yet",
@@ -432,5 +435,15 @@
     "Canceled": "Payment canceled",
     "CanceledText": "No money was taken. You can choose a plan again any time.",
     "DemoCodeHint": "Demo: try the code"
+  },
+  "NotFound": {
+    "Title": "Page not found",
+    "Text": "This page does not exist or was moved.",
+    "Home": "Go to the home page"
+  },
+  "Meta": {
+    "title": "Yolugry: shared rides between cities in Turkmenistan",
+    "description": "Find a ride or fill the empty seats in your car. Drivers publish intercity trips, passengers book a seat, and everyone rates each other.",
+    "ogTagline": "Shared rides between cities in Turkmenistan"
   }
 }

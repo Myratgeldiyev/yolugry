@@ -68,7 +68,12 @@ export const SendReqModal = ({ setIsOpen, id, onBooked }: P) => {
   };
   return (
     <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50">
-      <div className="bg-white rounded-lg shadow-lg p-8 w-full max-w-md">
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label={ui(isOpenPerson ? 'howManyPassengers' : 'sendRequestTitle')}
+        className="bg-white rounded-lg shadow-lg p-8 w-full max-w-md"
+      >
         {!isOpenPerson ? (
           <>
             <h2 className="text-2xl font-semibold mb-4 text-center">
@@ -98,22 +103,34 @@ export const SendReqModal = ({ setIsOpen, id, onBooked }: P) => {
                 {ui('passengers')}
               </p>
               <div className="flex gap-x-5 items-center">
-                <div onClick={handleRemovePasNum}>
+                <button
+                  type="button"
+                  aria-label={ui('fewerPassengers')}
+                  disabled={pasNum <= 1}
+                  onClick={handleRemovePasNum}
+                >
                   <Icon
                     type="min circle"
                     color={minColor}
-                    className="w-10 h-10 cursor-pointer"
+                    className="w-10 h-10"
                   />
-                </div>
+                </button>
 
-                <p className="text-3xl"> {pasNum} </p>
-                <div onClick={handleAddPasNum}>
+                <p className="text-3xl" aria-live="polite">
+                  {pasNum}
+                </p>
+                <button
+                  type="button"
+                  aria-label={ui('morePassengers')}
+                  disabled={pasNum >= 8}
+                  onClick={handleAddPasNum}
+                >
                   <Icon
                     type="add circle"
                     color={addColor}
-                    className="w-10 h-10 cursor-pointer"
+                    className="w-10 h-10"
                   />
-                </div>
+                </button>
               </div>
             </div>
             <Button

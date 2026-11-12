@@ -147,7 +147,7 @@ export const CarCreate = () => {
               </h1>
               <Image
                 src="/not-foundcar.svg"
-                alt="not found"
+                alt=""
                 width={120}
                 height={120}
                 className="w-full sm:w-[40%] lg:w-[60%]"

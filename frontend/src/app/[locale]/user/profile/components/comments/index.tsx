@@ -38,7 +38,7 @@ export const Comments = ({ setOpen }: P) => {
               <Image
                 src={comment.from_user.avatar || '/user-avatar.svg'}
                 className="w-[70px] h-[70px] rounded-full"
-                alt="user"
+                alt=""
                 width={120}
                 height={120}
               />

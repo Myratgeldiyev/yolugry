@@ -71,9 +71,9 @@ export const Footer = () => {
             </Link>
           </div>
           <div className="flex text-black flex-col  w-[30%] gap-5">
-            <h1 className="xl:text-[18px] 2xl:text-[26px] font-semibold mb-2">
+            <h2 className="xl:text-[18px] 2xl:text-[26px] font-semibold mb-2">
               {t('PopularRoutes')}
-            </h1>
+            </h2>
             {isLoadingRoutes ? (
               <div className="flex flex-col gap-5 w-[60%]">
                 <BaseSkeleton className="w-full h-[30px]" />
@@ -104,9 +104,9 @@ export const Footer = () => {
             )}
           </div>
           <div className="flex items-start text-black flex-col w-[30%] gap-5">
-            <h1 className="xl:text-[18px] 2xl:text-[26px] font-semibold">
+            <h2 className="xl:text-[18px] 2xl:text-[26px] font-semibold">
               {t('DownloadApp')}
-            </h1>
+            </h2>
 
             <QRCodes />
           </div>

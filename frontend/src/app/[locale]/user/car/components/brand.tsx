@@ -124,7 +124,7 @@ export const Brand = ({ setValue, value }: P) => {
                       className="w-6 h-6"
                       width={50}
                       height={50}
-                      alt="logo"
+                      alt=""
                     />
                     <p className="text-[#525866] font-semibold">{car.name}</p>
                   </div>
@@ -145,7 +145,7 @@ export const Brand = ({ setValue, value }: P) => {
                       className="w-6 h-6"
                       width={50}
                       height={50}
-                      alt="logo"
+                      alt=""
                     />
 
                     <p className="text-[#525866] font-semibold">{car.name}</p>

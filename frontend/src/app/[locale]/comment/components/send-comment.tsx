@@ -74,7 +74,7 @@ export const SendComment = () => {
           <p className="text-[22px] w-[22%] font-semibold">{ui('reviewTo')}:</p>
           <Image
             src={trip?.driver.avatar || '/user-avatar.svg'}
-            alt="user"
+            alt=""
             width={80}
             height={80}
             className="w-[35px] h-[35px] rounded-full"
@@ -99,6 +99,8 @@ export const SendComment = () => {
             {[1, 2, 3, 4, 5].map((star, index) => (
               <Button
                 key={star}
+                aria-label={ui('stars', { n: star })}
+                aria-pressed={rating === star}
                 className={`!p-0 flex items-center justify-center ${
                   index !== 4 ? 'border-r' : ''
                 }`}

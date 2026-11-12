@@ -33,7 +33,7 @@ export const UserCar = ({ setValue }: P) => {
           <div>
             <Image
               src={'/user-avatar.svg'}
-              alt="car"
+              alt=""
               width={80}
               height={80}
               className="w-[80px] h-[80px] rounded-lg"

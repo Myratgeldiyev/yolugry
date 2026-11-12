@@ -80,7 +80,7 @@ export const AddPhoto = ({ img, setIsOpen }: P) => {
           <div className="relative flex flex-col justify-center mt-2 mb-5">
             <Image
               src={currentImg || '/user-avatar.svg'}
-              alt="user"
+              alt=""
               width={120}
               height={120}
               className="w-[180px] h-[180px] rounded-full border "

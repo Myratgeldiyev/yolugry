@@ -1,64 +1,29 @@
+import { routing } from '@/i18n/routing';
 import { SITE_URL } from '@/shared/config/env';
 import { MetadataRoute } from 'next';
 
-import fs from 'fs';
-import path from 'path';
+// Public pages, each in every language with hreflang alternates.
+const PAGES = [
+  { path: '', priority: 1 },
+  { path: '/about-drivers', priority: 0.7 },
+  { path: '/passengers', priority: 0.7 },
+  { path: '/premium', priority: 0.6 },
+  { path: '/terms-of-use', priority: 0.3 },
+  { path: '/feedback', priority: 0.3 },
+  { path: '/register', priority: 0.5 },
+];
 
-// generates sitemap.xml on server-side on build-time
-export default function sitemap(config): MetadataRoute.Sitemap {
-  const baseUrl = SITE_URL;
-
-  const locales = ['en', 'tk', 'ru'];
-
-  const routes = [];
-
-  const excludeRoutes = [
-    'chat',
-    'check-qrcode-query-params',
-    'add-driver-trip',
-    'add-trip',
-    'parameter',
-    'user',
-    'messages',
-  ];
-
-  const checkIfPageExists = (directory) => {
-    return fs.existsSync(path.join(directory, 'page.tsx'));
-  };
-
-  const addRouteList = (path, locale) => {
-    fs.readdirSync(path).map((folder) => {
-      if (
-        fs.lstatSync(`${path}/${folder}`).isDirectory() &&
-        checkIfPageExists(`${path}/${folder}`)
-      ) {
-        if (folder !== '[locale]' && folder.startsWith('[')) return;
-
-        const languages = {};
-        locales.forEach((e) => {
-          if (e === locale) return;
-          languages[e] = `${baseUrl}/${e}/${folder}`;
-        });
-
-        if (!folder.startsWith('[') && !excludeRoutes.includes(folder))
-          routes.push({
-            url: `${baseUrl}/${locale}/${folder}`,
-            lastModified: new Date(),
-            changeFrequency: 'weekly',
-            priority: 0.7,
-            alternates: {
-              languages,
-            },
-          });
-
-        addRouteList(`${path}/${folder}`, locale);
-      }
-    });
-  };
-
-  for (const locale of locales) {
-    addRouteList('src/app', locale);
-  }
-
-  return routes;
+export default function sitemap(): MetadataRoute.Sitemap {
+  return PAGES.flatMap(({ path, priority }) =>
+    routing.locales.map((locale) => ({
+      url: `${SITE_URL}/${locale}${path}`,
+      changeFrequency: 'weekly' as const,
+      priority,
+      alternates: {
+        languages: Object.fromEntries(
+          routing.locales.map((l) => [l, `${SITE_URL}/${l}${path}`]),
+        ),
+      },
+    })),
+  );
 }

@@ -15,7 +15,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useParams, useRouter, useSearchParams } from 'next/navigation';
 import React from 'react';
-import toast, { Toaster } from 'react-hot-toast';
+import toast from 'react-hot-toast';
 import { Button } from '../button';
 import { CancelTrip } from '../cancel-trip';
 import { DriverBookRequest } from '../driver-book-request';
@@ -328,7 +328,7 @@ export const TripInfo = () => {
                           <div className="flex items-center gap-3">
                             <Image
                               src={req.user.avatar || '/user-avatar.svg'}
-                              alt="user"
+                              alt=""
                               width={80}
                               height={80}
                               className="w-[60px] h-[60px] rounded-full"
@@ -387,7 +387,7 @@ export const TripInfo = () => {
                           <div className="flex gap-5 items-center">
                             <Image
                               src={passenger.user.avatar || '/user-avatar.svg'}
-                              alt="user"
+                              alt=""
                               className="w-[40px] lg:w-[60px] h-[40px] lg:h-[60px] rounded-full"
                               width={80}
                               height={80}
@@ -445,7 +445,7 @@ export const TripInfo = () => {
                   <div className="flex gap-5 items-center">
                     <Image
                       src={trip?.driver.avatar || '/user-avatar.svg'}
-                      alt="user"
+                      alt=""
                       className="w-[40px] lg:w-[60px] h-[40px] lg:h-[60px] rounded-full"
                       width={80}
                       height={80}
@@ -484,7 +484,6 @@ export const TripInfo = () => {
                   </h3>
                 )}
               </div>
-              <Toaster position="bottom-center" />
             </div>
             {client &&
             trip?.status === 'active' &&
@@ -581,7 +580,7 @@ export const TripInfo = () => {
           {isOpenDelete && (
             <div className="flex flex-col absolute top-0 bottom-0 left-0 bg-black/25 right-0 px-4 py-3 items-center gap-3   justify-center z-20 rounded-xl">
               <div className="flex flex-col gap-3 min-w-[400px] items-center rounded-xl p-4 bg-white">
-                <h1>{ui('confirmDeleteTrip')}</h1>
+                <h2>{ui('confirmDeleteTrip')}</h2>
                 <div className="flex flex-col gap-2 w-full">
                   <Button
                     className="!rounded-xl h-[45px] w-full border text-[--black-50] !border-[--black-50]"

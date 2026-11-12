@@ -27,7 +27,7 @@ export const ProfileHeader = () => {
           <div className="flex items-center gap-3">
             <Image
               src={user?.avatar || '/user-avatar.svg'}
-              alt="user"
+              alt=""
               width={80}
               height={80}
               className="w-[60px] h-[60px] rounded-full"

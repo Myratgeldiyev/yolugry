@@ -67,7 +67,7 @@ export const DriverBookRequest = ({ setIsOpen, id, requestId, onDone }: P) => {
         <div className="flex items-center gap-5">
           <Image
             src={user?.avatar || '/user-avatar.svg'}
-            alt="user"
+            alt=""
             className="w-[100px] h-[100px] rounded-full"
             width={100}
             height={100}

@@ -180,7 +180,7 @@ export const User = () => {
                   <div className="w-[70%]">
                     <Image
                       src="/not_rate.svg"
-                      alt="empty"
+                      alt=""
                       width={80}
                       height={80}
                       className="w-full"
