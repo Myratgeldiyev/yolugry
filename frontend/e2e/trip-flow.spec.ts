@@ -2,7 +2,7 @@ import { expect, Page, test } from '@playwright/test';
 import { API, apiToken, bearer, bookableTrip, loginAs } from './helpers';
 
 // The product's main story: request a seat → driver accepts → chat → the
-// trip finishes → the passenger leaves a review.
+// trip finishes → both sides review each other.
 test.describe.configure({ mode: 'serial' });
 
 let passenger: Page;
@@ -117,4 +117,24 @@ test('after the trip the passenger leaves a review', async ({ request }) => {
 
   await driver.goto('/en/user/profile');
   await expect(driver.getByText(comment)).toBeVisible();
+});
+
+test('the driver reviews the passenger back', async () => {
+  await driver.goto(`/en/trip/${trip.id}?isDriver=true`);
+  await driver
+    .getByRole('link', { name: /^Leave a review: / })
+    .first()
+    .click();
+  await expect(driver).toHaveURL(/toUserId=\d+/);
+
+  await driver.getByRole('button', { name: '5 stars' }).click();
+  const comment = `Polite passenger ${Date.now()}`;
+  await driver.getByRole('textbox').fill(comment);
+  await driver.getByRole('button', { name: 'Send' }).click();
+  await expect(
+    driver.getByText('Thank you! Your review is sent.'),
+  ).toBeVisible();
+
+  await passenger.goto('/en/user/profile');
+  await expect(passenger.getByText(comment)).toBeVisible();
 });

@@ -4,7 +4,9 @@ import pytest
 from django.utils import timezone
 from rest_framework.test import APIClient
 
+from apps.chat import services
 from apps.chat.models import Conversation, Message
+from apps.notifications import push
 from tests.factories import BookingFactory, TripFactory, UserFactory
 
 pytestmark = pytest.mark.django_db
@@ -148,3 +150,27 @@ class TestPresence:
         driver.last_seen = timezone.now() - timedelta(minutes=5)
         driver.save()
         assert api.get(f"/api/v1/chats/{chat.id}").json()["other_user"]["is_online"] is False
+
+
+class TestPush:
+    @pytest.fixture
+    def pushed(self, monkeypatch):
+        sent = []
+        monkeypatch.setattr(push, "send_chat", lambda m, to: sent.append((m.text, to)))
+        return sent
+
+    def test_offline_recipient_gets_a_push(
+        self, chat, booking, pushed, django_capture_on_commit_callbacks
+    ):
+        with django_capture_on_commit_callbacks(execute=True):
+            services.send(chat, booking.passenger, "Where do we meet?")
+        assert pushed == [("Where do we meet?", booking.trip.driver)]
+
+    def test_online_recipient_does_not(
+        self, chat, booking, pushed, django_capture_on_commit_callbacks
+    ):
+        booking.passenger.last_seen = timezone.now()
+        booking.passenger.save()
+        with django_capture_on_commit_callbacks(execute=True):
+            services.send(chat, booking.trip.driver, "At the station")
+        assert pushed == []

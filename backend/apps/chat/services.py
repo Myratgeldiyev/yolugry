@@ -3,7 +3,7 @@
 A chat belongs to a trip and connects its driver with one passenger who has
 (or had) a pending or accepted booking on it. Every new message and read
 receipt goes to the chat's socket group and to both users' notification
-groups, so badges update on any page.
+groups, so badges update on any page. A recipient with no open app gets a push.
 """
 
 import logging
@@ -16,6 +16,8 @@ from django.utils import timezone
 from django.utils.translation import gettext as _
 from rest_framework.exceptions import PermissionDenied, ValidationError
 
+from apps.accounts.presence import is_online
+from apps.notifications import push
 from apps.notifications.services import group_name as notifications_group
 from apps.trips.models import Booking, Trip
 
@@ -136,6 +138,17 @@ def _broadcast_message(conversation: Conversation, message: Message) -> None:
         notifications_group(conversation.passenger_id),
     ]
     _send_groups(groups, payload)
+    # Open apps get the socket event; push reaches the others.
+    recipient = (
+        conversation.passenger
+        if message.sender_id == conversation.driver_id
+        else conversation.driver
+    )
+    if not is_online(recipient):
+        try:
+            push.send_chat(message, recipient)
+        except Exception:  # push is best effort, like the socket fan-out
+            log.exception("chat push failed")
 
 
 def _send_groups(groups, payload) -> None:

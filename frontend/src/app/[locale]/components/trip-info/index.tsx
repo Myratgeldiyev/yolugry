@@ -415,6 +415,19 @@ export const TripInfo = () => {
                             className="w-6 h-6"
                           />
                         </button>
+                        {trip.status === 'completed' && (
+                          <Link
+                            href={`/${locale}/comment/send/passenger?tripId=${trip.id}&toUserId=${passenger.user.id}`}
+                            aria-label={`${ui('leaveReview')}: ${passenger.user.first_name}`}
+                            className="shrink-0 p-2 rounded-xl hover:bg-gray-100"
+                          >
+                            <Icon
+                              type="star"
+                              color="#FFBF3C"
+                              className="w-6 h-6"
+                            />
+                          </Link>
+                        )}
                       </div>
                     );
                   })}

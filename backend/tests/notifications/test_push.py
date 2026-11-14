@@ -77,3 +77,25 @@ def test_socket_failure_does_not_break_delivery(notification, monkeypatch):
     monkeypatch.setattr(push, "send", sent.append)
     services.deliver(notification)
     assert sent == [notification]
+
+
+def test_chat_message_links_to_the_chat(settings, monkeypatch):
+    from apps.chat.models import Conversation, Message
+
+    settings.FCM_CREDENTIALS = "{}"
+    booking = BookingFactory(status="accepted")
+    chat = Conversation.objects.create(
+        trip=booking.trip, driver=booking.trip.driver, passenger=booking.passenger
+    )
+    message = Message.objects.create(conversation=chat, sender=booking.passenger, text="x" * 150)
+    Device.objects.create(user=booking.trip.driver, registration_id="a", language="tk")
+    session = FakeSession([FakeResponse(200)])
+    monkeypatch.setattr(push, "_session", lambda: (session, "yolugry-test"))
+
+    push.send_chat(message, booking.trip.driver)
+
+    ((_, sent),) = session.sent
+    body = sent["message"]["notification"]["body"]
+    assert body.startswith(f"{booking.passenger.first_name}: ") and body.endswith("…")
+    assert len(body) <= len(booking.passenger.first_name) + 102
+    assert sent["message"]["webpush"]["fcm_options"]["link"].endswith(f"/tk/messages/{chat.id}")

@@ -21,9 +21,12 @@ export const SendComment = () => {
   const getTripById = useTripsStore((state) => state.getTripById);
   const createComment = useCommentStore((state) => state.createComment);
   const tripId = searchParams.get('tripId') || '';
+  // Set when a driver reviews one of the passengers.
+  const toUserId = searchParams.get('toUserId');
   const [sending, setSending] = React.useState(false);
 
-  // A passenger reviews the driver; the API picks the driver from the trip.
+  // A passenger reviews the driver (the API picks the driver from the trip);
+  // a driver names the passenger.
   const handleSubmit = async () => {
     if (!rating) return;
     setSending(true);
@@ -32,6 +35,7 @@ export const SendComment = () => {
       data.append('rating', rating.toString());
       data.append('text', comment);
       data.append('trip_id', tripId);
+      if (toUserId) data.append('to_user_id', toUserId);
       await createComment(data);
       toast.success(ui('reviewSent'));
       router.back();
@@ -46,6 +50,10 @@ export const SendComment = () => {
   React.useEffect(() => {
     getTripById(tripId, locale).then((trip) => setTrip(trip));
   }, [getTripById, tripId, locale]);
+
+  const target = toUserId
+    ? trip?.passengers.find((p) => p.user.id.toString() === toUserId)?.user
+    : trip?.driver;
 
   const handleRating = (value: number) => {
     setRating(value);
@@ -73,15 +81,13 @@ export const SendComment = () => {
         <div className="flex items-center border-b pb-3 gap-3 w-full">
           <p className="text-[22px] w-[22%] font-semibold">{ui('reviewTo')}:</p>
           <Image
-            src={trip?.driver.avatar || '/user-avatar.svg'}
+            src={target?.avatar || '/user-avatar.svg'}
             alt=""
             width={80}
             height={80}
             className="w-[35px] h-[35px] rounded-full"
           />
-          <h3 className="text-[20px] font-semibold">
-            {trip?.driver.first_name}
-          </h3>
+          <h3 className="text-[20px] font-semibold">{target?.first_name}</h3>
         </div>
         <div className="flex items-center border-b pb-3 gap-3 w-full">
           <p className="text-[22px] w-[30%] font-semibold">{ui('trip')}:</p>

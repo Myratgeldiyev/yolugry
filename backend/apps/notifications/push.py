@@ -31,25 +31,48 @@ def enabled() -> bool:
 
 
 def send(n) -> None:
-    if not enabled():
-        return
+    """Push a notification to all of its user's devices."""
     from . import messages
 
-    devices = list(n.user.devices.filter(active=True))
+    _push(
+        n.user,
+        lambda: messages.render(n),
+        path="/user/notifications",
+        data={"notification_id": str(n.id), "type": n.type},
+    )
+
+
+def send_chat(message, recipient) -> None:
+    """Push a chat message; the caller skips this while the recipient is online."""
+    text = message.text if len(message.text) <= 100 else message.text[:99] + "…"
+    _push(
+        recipient,
+        f"{message.sender.first_name}: {text}",
+        path=f"/messages/{message.conversation_id}",
+        data={"conversation_id": str(message.conversation_id), "type": "chat_message"},
+    )
+
+
+def _push(user, body, *, path, data) -> None:
+    """Send to every active device; a callable `body` is rendered in each device's language."""
+    if not enabled():
+        return
+    devices = list(user.devices.filter(active=True))
     if not devices:
         return
     session, project = _session()
     url = f"https://fcm.googleapis.com/v1/projects/{project}/messages:send"
     for device in devices:
         with translation.override(device.language):
-            body = messages.render(n)
-        link = f"{settings.FRONTEND_URL}/{device.language}/user/notifications"
+            text = body() if callable(body) else body
         payload = {
             "message": {
                 "token": device.registration_id,
-                "notification": {"title": "Yolugry", "body": body},
-                "webpush": {"fcm_options": {"link": link}},
-                "data": {"notification_id": str(n.id), "type": n.type},
+                "notification": {"title": "Yolugry", "body": text},
+                "webpush": {
+                    "fcm_options": {"link": f"{settings.FRONTEND_URL}/{device.language}{path}"}
+                },
+                "data": data,
             }
         }
         try:
