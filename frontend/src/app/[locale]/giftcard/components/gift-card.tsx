@@ -54,7 +54,7 @@ export const GiftCard = () => {
         }
         aria-label={ui('back')}
         onClick={() => router.back()}
-        className="!self-start lg:hidden !px-0"
+        className="self-start! lg:hidden px-0!"
       />
       <h1 className="text-[22px] font-semibold">{ui('giftCardTitle')}</h1>
       <p>{ui('giftCardText')}</p>
@@ -72,11 +72,11 @@ export const GiftCard = () => {
             value={code}
             onChange={(e) => setCode(e.target.value)}
             placeholder="XXXX-XXXX"
-            className="w-full outline-none px-1 py-2 uppercase"
+            className="w-full outline-hidden px-1 py-2 uppercase"
           />
         </div>
         {DEMO_MODE && (
-          <p className="text-[13px] text-[--gray-150] mt-1">
+          <p className="text-[13px] text-(--gray-150) mt-1">
             {t('DemoCodeHint')}{' '}
             <button
               type="button"
@@ -92,7 +92,7 @@ export const GiftCard = () => {
           title={ui('giftCardApply')}
           isLoading={sending}
           disabled={!code.trim() || sending}
-          className="w-full bg-[--black-100] !rounded-lg mt-5 h-[52px]"
+          className="w-full bg-(--black-100) rounded-lg! mt-5 h-[52px]"
         />
       </form>
       <Link href={`/${locale}/premium`} className="text-center underline mt-2">

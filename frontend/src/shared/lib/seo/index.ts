@@ -10,13 +10,19 @@ import type { Metadata } from 'next';
  */
 export const pageMetadata =
   (path: string) =>
-  async ({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> => {
+  async ({
+    params,
+  }: {
+    params: Promise<{ locale: string }>;
+  }): Promise<Metadata> => {
     const { locale } = await params;
     return {
       alternates: {
         canonical: `/${locale}${path}`,
         languages: {
-          ...Object.fromEntries(routing.locales.map((l) => [l, `/${l}${path}`])),
+          ...Object.fromEntries(
+            routing.locales.map((l) => [l, `/${l}${path}`]),
+          ),
           'x-default': `/${routing.defaultLocale}${path}`,
         },
       },

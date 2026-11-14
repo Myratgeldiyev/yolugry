@@ -34,7 +34,7 @@ export const Sidebar = () => {
           href={localepath('/user/profile')}
           className={clsx(
             'flex flex-col w-full lg:flex-row gap-x-4 items-center py-2 px-3 rounded-xl',
-            isActive(localepath('/user/profile')) ? 'text-[--orange-50]' : '',
+            isActive(localepath('/user/profile')) ? 'text-(--orange-50)' : '',
           )}
         >
           <div className="w-6 h-6">
@@ -52,7 +52,7 @@ export const Sidebar = () => {
             className={clsx(
               'text-[12px] lg:text-[16px] transition-all duration-150 cursor-pointer font-semibold',
               isActive(localepath('/user/profile'))
-                ? 'text-[--orange-50]'
+                ? 'text-(--orange-50)'
                 : 'text-black',
             )}
           >
@@ -63,7 +63,7 @@ export const Sidebar = () => {
           href={localepath('/user/edit')}
           className={clsx(
             'flex flex-col w-full lg:flex-row gap-x-4 items-center py-2 px-3 rounded-xl',
-            isActive(localepath('/user/edit')) ? 'text-[--orange-50]' : '',
+            isActive(localepath('/user/edit')) ? 'text-(--orange-50)' : '',
           )}
         >
           <div className="w-6 h-6">
@@ -81,7 +81,7 @@ export const Sidebar = () => {
             className={clsx(
               'text-[12px] lg:text-[16px] transition-all duration-150 cursor-pointer font-semibold',
               isActive(localepath('/user/edit'))
-                ? 'text-[--orange-50]'
+                ? 'text-(--orange-50)'
                 : 'text-black',
             )}
           >
@@ -93,7 +93,7 @@ export const Sidebar = () => {
           className={clsx(
             'flex flex-col w-full lg:flex-row gap-x-4 items-center py-2 px-3 rounded-xl',
             isActive(localepath('/user/driver-license'))
-              ? 'text-[--orange-50]'
+              ? 'text-(--orange-50)'
               : '',
           )}
         >
@@ -112,7 +112,7 @@ export const Sidebar = () => {
             className={clsx(
               'text-[12px] lg:text-[16px] transition-all duration-150 cursor-pointer font-semibold',
               isActive(localepath('/user/driver-license'))
-                ? 'text-[--orange-50]'
+                ? 'text-(--orange-50)'
                 : 'text-black',
             )}
           >
@@ -123,7 +123,7 @@ export const Sidebar = () => {
           href={localepath('/user/passport')}
           className={clsx(
             'flex flex-col w-full lg:flex-row gap-x-4 items-center py-2 px-3 rounded-xl',
-            isActive(localepath('/user/passport')) ? 'text-[--orange-50]' : '',
+            isActive(localepath('/user/passport')) ? 'text-(--orange-50)' : '',
           )}
         >
           <div className="w-6 h-6">
@@ -139,7 +139,7 @@ export const Sidebar = () => {
             className={clsx(
               'text-[12px] lg:text-[16px] transition-all duration-150 cursor-pointer font-semibold',
               isActive(localepath('/user/passport'))
-                ? 'text-[--orange-50]'
+                ? 'text-(--orange-50)'
                 : 'text-black',
             )}
           >
@@ -150,7 +150,7 @@ export const Sidebar = () => {
           href={localepath('/user/car')}
           className={clsx(
             'flex flex-col w-full lg:flex-row gap-x-4 items-center py-2 px-3 rounded-xl',
-            isActive(localepath('/user/car')) ? 'text-[--orange-50]' : '',
+            isActive(localepath('/user/car')) ? 'text-(--orange-50)' : '',
           )}
         >
           <div className="w-6 h-6">
@@ -166,7 +166,7 @@ export const Sidebar = () => {
             className={clsx(
               'text-[12px] lg:text-[16px] transition-all duration-150 cursor-pointer font-semibold',
               isActive(localepath('/user/car'))
-                ? 'text-[--orange-50]'
+                ? 'text-(--orange-50)'
                 : 'text-black',
             )}
           >
@@ -179,7 +179,7 @@ export const Sidebar = () => {
             'flex flex-col w-full lg:flex-row gap-x-4 items-center py-2 px-3 rounded-xl',
             isActive(localepath('/user/trips')) ||
               isActive(localepath('/add-driver-trip'))
-              ? 'text-[--orange-50]'
+              ? 'text-(--orange-50)'
               : '',
           )}
         >
@@ -204,7 +204,7 @@ export const Sidebar = () => {
               'text-[12px] lg:text-[16px] transition-all duration-150 cursor-pointer font-semibold',
               isActive(localepath('/user/trips')) ||
                 isActive(localepath('/add-driver-trip'))
-                ? 'text-[--orange-50]'
+                ? 'text-(--orange-50)'
                 : 'text-black',
             )}
           >
@@ -217,7 +217,7 @@ export const Sidebar = () => {
           className={clsx(
             'flex flex-col w-full lg:flex-row gap-x-4 items-center py-2 px-3 rounded-xl',
             isActive(localepath('/user/notifications'))
-              ? 'text-[--orange-50]'
+              ? 'text-(--orange-50)'
               : '',
           )}
         >
@@ -238,7 +238,7 @@ export const Sidebar = () => {
             className={clsx(
               'text-[12px] lg:text-[16px] transition-all duration-150 cursor-pointer font-semibold',
               isActive(localepath('/user/notifications'))
-                ? 'text-[--orange-50]'
+                ? 'text-(--orange-50)'
                 : 'text-black',
             )}
           >

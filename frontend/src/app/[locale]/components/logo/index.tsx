@@ -30,7 +30,7 @@ export const Logo = ({ theme }: P) => {
 
   return (
     <Link
-      className="!w-[200px] max-h-[40px] block"
+      className="w-[200px]! max-h-[40px] block"
       href={`/${locale}`}
       aria-label="Yolugry"
     >

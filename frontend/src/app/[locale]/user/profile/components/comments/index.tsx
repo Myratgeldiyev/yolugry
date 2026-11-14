@@ -47,7 +47,7 @@ export const Comments = ({ setOpen }: P) => {
               <h3 className="text-[18px] font-semibold">
                 {comment.from_user.first_name}
               </h3>
-              <p className="text-[--gray-150]">{comment.text}</p>
+              <p className="text-(--gray-150)">{comment.text}</p>
             </div>
           </div>
           <div className="flex items-center gap-1">

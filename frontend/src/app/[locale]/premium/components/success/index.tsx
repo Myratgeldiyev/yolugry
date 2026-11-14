@@ -17,17 +17,17 @@ export const Success = () => {
           height={280}
         />
       </div>
-      <h2 className="text-[--orange-50] text-[26px] text-center">
+      <h2 className="text-(--orange-50) text-[26px] text-center">
         {ui('thankYou')}
       </h2>
       <p className="font-semibold text-[18px] text-center">
         {ui('paymentDone')}
       </p>
-      <p className="text-[--black-100] text-center">{ui('paymentRedirect')}</p>
+      <p className="text-(--black-100) text-center">{ui('paymentRedirect')}</p>
       <Link href="/" className="w-full mt-2">
         <Button
           title={t('Home')}
-          className="w-full h-[48px] !rounded-lg bg-[--black-100]"
+          className="w-full h-[48px] rounded-lg! bg-(--black-100)"
         />
       </Link>
     </div>

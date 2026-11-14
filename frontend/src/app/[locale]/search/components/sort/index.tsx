@@ -51,7 +51,7 @@ export const Sort = ({
   return (
     <>
       {isOpen && (
-        <section className="absolute top-10 lg:min-h-auto lg:justify-start lg:max-h-[200px] bg-black/25 h-full lg:h-auto bg-opacity-25 justify-end inset-0 left-0 lg:z-0 lg:static w-full z-30 xl:px-0 xl:bg-transparent lg:bg-white xl:w-[30%] flex flex-col min-h-screen ">
+        <section className="absolute top-10 lg:justify-start lg:max-h-[200px] bg-black/25 h-full lg:h-auto justify-end inset-0 left-0 lg:z-0 lg:static w-full z-30 xl:px-0 xl:bg-transparent lg:bg-white xl:w-[30%] flex flex-col min-h-screen ">
           <div
             className={clsx(
               'flex flex-col w-full bg-white lg:h-[40%] h-[70%]  rounded-2xl transition-all duration-300',
@@ -61,7 +61,7 @@ export const Sort = ({
             <div className="flex flex-col w-full bg-white px-3 py-5 rounded-2xl">
               <div className="w-full flex justify-end items-center">
                 <div className="w-[55%] flex  xl:hidden  justify-between items-center">
-                  <h3 className="text-[#000] font-semibold text-[22px] ">
+                  <h3 className="text-black font-semibold text-[22px] ">
                     {t('Filter')}
                   </h3>
                   <Button
@@ -95,7 +95,7 @@ export const Sort = ({
               />
               <Button
                 title={t('Select')}
-                className="bg-[--orange-50] w-full mt-5 lg:hidden"
+                className="bg-(--orange-50) w-full mt-5 lg:hidden"
                 onClick={() => setIsOpen(false)}
               />
             </div>

@@ -1,8 +1,93 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap')
+layer(base);
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+
+/*
+  Design tokens (docs/DESIGN.md). Colors point at the CSS variables below, so
+  older arbitrary classes like bg-(--orange-50) and these names stay in sync.
+*/
+@theme {
+  --color-primary: var(--orange-50); /* brand orange: header, prices, accents */
+  --color-accent: var(--yellow-50);
+  --color-ink: var(--black-100); /* main text, dark buttons */
+  --color-muted: var(--gray-150); /* secondary text */
+  --color-surface: var(--gray-100); /* page background */
+  --color-line: var(--gray-50); /* borders, dividers */
+  --color-link: #406cd2;
+  --color-info: var(--brand-100);
+  --color-success: var(--success-700);
+  --color-warning: var(--warning-700);
+  --color-danger: var(--error-500);
+
+  --text-caption: 12px;
+  --text-caption--line-height: 16px;
+  --text-body: 16px;
+  --text-body--line-height: 24px;
+  --text-title: 18px;
+  --text-title--line-height: 26px;
+  --text-title--font-weight: 600;
+  --text-heading: 24px;
+  --text-heading--line-height: 32px;
+  --text-heading--font-weight: 600;
+  --text-display: 42px;
+  --text-display--line-height: 50px;
+  --text-display--font-weight: 600;
+
+  --radius-field: 1rem; /* inputs, small buttons (rounded-2xl) */
+  --radius-card: 1.5rem; /* cards and panels (rounded-3xl) */
+  --shadow-card: 0 4px 16px rgba(22, 22, 22, 0.06);
+
+  --breakpoint-cs: 440px;
+  --breakpoint-sm: 672px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xlg: 1056px;
+  --breakpoint-xl: 1312px;
+  --breakpoint-xxl: 1440px;
+  --breakpoint-ll: 1525px;
+  --breakpoint-2xl: 1536px;
+
+  --animate-slideInFromRight: slideInFromRight 0.3s forwards;
+  --animate-slideOutToRight: slideOutToRight 0.3s forwards;
+  --animate-slideUp: slideUp 0.5s ease-in-out forwards;
+  --animate-slideDown: slideDown 0.5s ease-in-out forwards;
+
+  @keyframes slideInFromRight {
+    0% {
+      transform: translateX(100%);
+    }
+    100% {
+      transform: translateX(0);
+    }
+  }
+  @keyframes slideOutToRight {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(100%);
+    }
+  }
+}
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+}
 
 body {
   font-family: 'Inter', sans-serif;

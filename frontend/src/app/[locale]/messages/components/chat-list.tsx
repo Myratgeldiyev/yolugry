@@ -39,17 +39,17 @@ export const ChatList = () => {
   };
 
   return (
-    <Card className="!px-3 !py-5 lg:!px-7 lg:!py-8 gap-4 min-h-[60vh]">
+    <Card className="px-3! py-5! lg:px-7! lg:py-8! gap-4 min-h-[60vh]">
       <h1 className="text-[26px] lg:text-[36px] font-semibold px-2 lg:px-0">
         {h('Messages')}
       </h1>
       {chats === null ? (
         Array.from({ length: 4 }, (_, i) => (
-          <BaseSkeleton key={i} className="w-full !h-[64px]" />
+          <BaseSkeleton key={i} className="w-full h-[64px]!" />
         ))
       ) : chats.length === 0 ? (
         <EmptyState title={t('NoChats')} image="/chats.svg">
-          <p className="text-center text-[--gray-150] w-[80%]">
+          <p className="text-center text-(--gray-150) w-[80%]">
             {t('NoChatsHint')}
           </p>
         </EmptyState>
@@ -80,16 +80,16 @@ export const ChatList = () => {
                   <div className="flex items-center justify-between gap-2">
                     <span className="font-semibold truncate">
                       {chat.other_user.first_name}
-                      <span className="font-normal text-[--gray-150]">
+                      <span className="font-normal text-(--gray-150)">
                         {' · '}
                         {t(chat.role === 'driver' ? 'Passenger' : 'Driver')}
                       </span>
                     </span>
-                    <span className="text-[12px] text-[--gray-150] shrink-0">
+                    <span className="text-[12px] text-(--gray-150) shrink-0">
                       {when(chat.last_message?.created_at ?? chat.updated_at)}
                     </span>
                   </div>
-                  <span className="text-[13px] text-[--gray-150] truncate">
+                  <span className="text-[13px] text-(--gray-150) truncate">
                     {chat.trip.from_city} → {chat.trip.to_city},{' '}
                     {dateLabel(chat.trip.date).split(',')[0]}
                   </span>
@@ -99,13 +99,13 @@ export const ChatList = () => {
                         'text-[14px] truncate',
                         chat.unread_count > 0
                           ? 'font-semibold text-ink'
-                          : 'text-[--gray-150]',
+                          : 'text-(--gray-150)',
                       )}
                     >
                       {chat.last_message?.text ?? t('NoMessagesYet')}
                     </span>
                     {chat.unread_count > 0 && (
-                      <span className="min-w-5 h-5 px-1.5 rounded-full bg-[--orange-50] text-white text-[11px] flex items-center justify-center shrink-0">
+                      <span className="min-w-5 h-5 px-1.5 rounded-full bg-(--orange-50) text-white text-[11px] flex items-center justify-center shrink-0">
                         {chat.unread_count}
                       </span>
                     )}

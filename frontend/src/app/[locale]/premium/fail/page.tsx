@@ -15,11 +15,11 @@ export default function PremiumFailPage() {
         <Sidebar />
         <div className="w-full lg:mt-0 lg:w-[45%] md:shadow-m flex flex-col gap-4 items-center text-center md:bg-white rounded-3xl py-8 px-3 lg:px-7">
           <h1 className="text-[22px] font-semibold">{t('Canceled')}</h1>
-          <p className="text-[--gray-150]">{t('CanceledText')}</p>
+          <p className="text-(--gray-150)">{t('CanceledText')}</p>
           <Link href={`/${locale}/premium`} className="w-full">
             <Button
               title={t('BackToPremium')}
-              className="w-full h-[48px] !rounded-lg bg-[--black-100]"
+              className="w-full h-[48px] rounded-lg! bg-(--black-100)"
             />
           </Link>
         </div>

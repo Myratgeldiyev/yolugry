@@ -127,14 +127,14 @@ export const CarCreate = () => {
                     placeholder="BI 0000 AG "
                     aria-label="BI 0000 AG "
                     onChange={(e) => setCarNumber(e.target.value)}
-                    className="rounded-xl uppercase outline-none focus:border-[--black-100] w-full py-3 border-[#E2E4E9] px-3 text-[18px] font-semibold border"
+                    className="rounded-xl uppercase outline-hidden focus:border-(--black-100) w-full py-3 border-[#E2E4E9] px-3 text-[18px] font-semibold border"
                   />
                 </div>
               </div>
 
               <Button
                 title={t('SaveChanges')}
-                className="w-full !rounded-xl bg-[--black-100] h-[55px] mt-3 "
+                className="w-full rounded-xl! bg-(--black-100) h-[55px] mt-3 "
                 onClick={handleSubmit(onSubmit)}
                 disabled={disabled}
                 isLoading={loading}
@@ -155,12 +155,12 @@ export const CarCreate = () => {
               <h3 className="text-[22px] font-semibold text-center">
                 {t('NoCarFound')}
               </h3>
-              <p className="text-[--gray-150] text-center">
+              <p className="text-(--gray-150) text-center">
                 {t('CarNotAdded')}
               </p>
               <Button
                 title={t('AddCar')}
-                className="bg-[--black-100] !rounded-lg w-full h-[55px]"
+                className="bg-(--black-100) rounded-lg! w-full h-[55px]"
                 onClick={() => setIsOpen(true)}
               />
             </div>
@@ -187,7 +187,7 @@ export const CarCreate = () => {
                   <h1>
                     {car.model.brand.name} {car?.model.name}, {car?.year}
                   </h1>
-                  <p className="text-[--gray-150] text-[16px]">{car?.number}</p>
+                  <p className="text-(--gray-150) text-[16px]">{car?.number}</p>
                 </div>
               </div>
 
@@ -195,7 +195,7 @@ export const CarCreate = () => {
                 disabled={disabled}
                 isLoading={loading}
                 title={t('Delete')}
-                className="w-full bg-red-600 mt-6 !rounded-xl"
+                className="w-full bg-red-600 mt-6 rounded-xl!"
                 onClick={handleDeleteCar}
                 icon={<Icon type="bin" className="w-5 h-5" color="white" />}
               />

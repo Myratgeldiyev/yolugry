@@ -116,7 +116,7 @@ export const UploadSelfie: React.FC<P> = ({
           </p>
         </div>
         <div className="flex items-center gap-2">
-          <span className="bg-[--black-100] rounded-full px-[9px] pb-[2px] flex items-center justify-center text-center text-white">
+          <span className="bg-(--black-100) rounded-full px-[9px] pb-[2px] flex items-center justify-center text-center text-white">
             2
           </span>
           <p className="text-[18px] font-semibold flex items-center">
@@ -158,7 +158,7 @@ export const UploadSelfie: React.FC<P> = ({
           <p className="text-[#525866]">{t('FileFormats')}</p>
           <Button
             title={t('Upload')}
-            className="w-[160px] border !rounded-lg !border-[--gray-150] !text-[#525866]"
+            className="w-[160px] border rounded-lg! border-(--gray-150)! text-[#525866]!"
             onClick={handleButtonClick}
           />
         </div>
@@ -227,7 +227,7 @@ export const UploadSelfie: React.FC<P> = ({
           disabled={disabled}
           isLoading={loading}
           title={t('Start')}
-          className="bg-[--black-100] !rounded-lg w-full h-[55px]"
+          className="bg-(--black-100) rounded-lg! w-full h-[55px]"
           onClick={handleSendDriverLicense}
         />
       </div>

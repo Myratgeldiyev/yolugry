@@ -141,7 +141,7 @@ export const PremiumCard = () => {
               />
               <Button
                 title={t('GetPremium')}
-                className="!text-black font-semibold"
+                className="text-black! font-semibold"
                 icon={<Icon type="pre-star" className="" />}
               />
               <Image

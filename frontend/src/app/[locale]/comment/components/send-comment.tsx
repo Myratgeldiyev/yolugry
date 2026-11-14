@@ -65,7 +65,7 @@ export const SendComment = () => {
         <div className="flex w-full items-center justify-between border-b pb-3 w-full">
           <div className="flex items-center gap-3 w-full">
             <Button
-              className="!self-start w-7 h-8"
+              className="self-start! w-7 h-8"
               onClick={() => router.back()}
               icon={
                 <Icon
@@ -95,7 +95,7 @@ export const SendComment = () => {
             <p className="text-[18px] font-semibold">
               {trip?.from_city.name} - {trip?.to_city.name}
             </p>
-            <span className="text-[--gray-150]">{trip?.date}</span>
+            <span className="text-(--gray-150)">{trip?.date}</span>
           </div>
         </div>
 
@@ -107,7 +107,7 @@ export const SendComment = () => {
                 key={star}
                 aria-label={ui('stars', { n: star })}
                 aria-pressed={rating === star}
-                className={`!p-0 flex items-center justify-center ${
+                className={`p-0! flex items-center justify-center ${
                   index !== 4 ? 'border-r' : ''
                 }`}
                 icon={
@@ -121,9 +121,9 @@ export const SendComment = () => {
               />
             ))}
           </div>
-          <div className="w-full flex-grow flex px-6 py-3 border min-h-[150px] max-h-[150px] rounded-bl-xl rounded-br-xl">
+          <div className="w-full grow flex px-6 py-3 border min-h-[150px] max-h-[150px] rounded-bl-xl rounded-br-xl">
             <textarea
-              className="w-full h-full resize-none flex flex-col items-start justify-start outline-none"
+              className="w-full h-full resize-none flex flex-col items-start justify-start outline-hidden"
               placeholder={ui('commentPlaceholder')}
               aria-label={ui('commentPlaceholder')}
               value={comment}
@@ -135,7 +135,7 @@ export const SendComment = () => {
 
       <Button
         title={ui('send')}
-        className="bg-[--black-100] mt-3 !rounded-lg h-[55px]"
+        className="bg-(--black-100) mt-3 rounded-lg! h-[55px]"
         disabled={!rating || sending}
         onClick={handleSubmit}
       />

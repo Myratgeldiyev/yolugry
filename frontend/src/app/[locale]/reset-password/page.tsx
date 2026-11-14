@@ -66,7 +66,7 @@ function ResetPassword() {
             title={t('savePassword')}
             isLoading={isSubmitting}
             disabled={isSubmitting}
-            className="w-full text-[18px] h-[48px] !rounded-lg bg-[--black-100] border-none mt-6 hover:brightness-75 transition-all duration-200"
+            className="w-full text-[18px] h-[48px] rounded-lg! bg-(--black-100) border-none mt-6 hover:brightness-75 transition-all duration-200"
           />
         </form>
       )}

@@ -112,7 +112,7 @@ export const EditDate: React.FC<DateInputProps> = ({
           onClick={() => handleDateClick(day)}
           className={clsx(
             'flex items-center text-[16px] justify-center w-10 h-10 rounded-full font-semibold cursor-pointer',
-            { 'bg-[--orange-50] text-white': selectedDay === day },
+            { 'bg-(--orange-50) text-white': selectedDay === day },
           )}
         >
           {day}

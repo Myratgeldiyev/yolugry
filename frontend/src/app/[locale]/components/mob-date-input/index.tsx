@@ -110,7 +110,7 @@ export const MobDateInput: React.FC<DateInputProps> = ({
           className={clsx(
             'flex items-center text-[16px] justify-center w-10 h-10 rounded-full font-semibold cursor-pointer',
             {
-              'bg-[--brand-100] text-white': isSelected,
+              'bg-(--brand-100) text-white': isSelected,
               'bg-gray-200': isToday && !isSelected,
               'hover:bg-gray-200':
                 !isToday && !isSelected && !isPast && !isBeyondMaxDate,
@@ -161,7 +161,7 @@ export const MobDateInput: React.FC<DateInputProps> = ({
             {months[currentMonth].name} {currentYear}
           </div>
           <Button
-            className="!px-0 w-0"
+            className="px-0! w-0"
             icon={<Icon type="close" color="#000" />}
             onClick={() => setIsOpen(false)}
           />

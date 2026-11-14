@@ -120,7 +120,7 @@ export const FillTripInfo = () => {
         <>
           <Button
             onClick={handleBack}
-            className="!self-start w-10 lg:hidden !px-0 !ml-0"
+            className="self-start! w-10 lg:hidden px-0! ml-0!"
             icon={
               <Icon
                 type="narrow-right"
@@ -131,7 +131,7 @@ export const FillTripInfo = () => {
           />
           {loading ? (
             <>
-              <BaseSkeleton className="w-[200px] !h-11" />
+              <BaseSkeleton className="w-[200px] h-11!" />
             </>
           ) : (
             <>
@@ -163,7 +163,7 @@ export const FillTripInfo = () => {
                 <p className="">
                   {l('In the direction of your choice')} {fromCityName} -{' '}
                   {toCityName} {l('average fare per passenger between:')}
-                  <span className="text-[--orange-50]">
+                  <span className="text-(--orange-50)">
                     {avarege.average_value} TMT
                   </span>
                 </p>
@@ -213,7 +213,7 @@ export const FillTripInfo = () => {
               disabled={disabled}
               isLoading={loading}
               title={t('CreateTrip')}
-              className="disabled:!bg-[#ECECEC] disabled:!opacity-50 !bg-[--orange-50] !rounded-xl mt-3 disabled:!text-[#737373]"
+              className="disabled:bg-[#ECECEC]! disabled:opacity-50! bg-(--orange-50)! rounded-xl! mt-3 disabled:text-[#737373]!"
             />
           </div>
         </>
@@ -225,7 +225,7 @@ export const FillTripInfo = () => {
           <Link href="/register" className="w-full">
             <Button
               title={t('Login')}
-              className="!bg-[--black-100] h-[55px] text-[22px] font-semibold  w-full"
+              className="bg-(--black-100)! h-[55px] text-[22px] font-semibold  w-full"
             />
           </Link>
         </div>

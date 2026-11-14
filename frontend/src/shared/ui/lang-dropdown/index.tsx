@@ -61,7 +61,7 @@ export const LangDropDown = ({ isOpen, setIsOpen }: P) => {
   return (
     <div className="flex flex-col relative" ref={dropdownRef}>
       <p
-        className="w-full px-2 py-1 text-white uppercase flex gap-2 items-center rounded-xl transition-all duration-200 ease-in-out hover:bg-black/25 hover:bg-opacity-50 cursor-pointer"
+        className="w-full px-2 py-1 text-white uppercase flex gap-2 items-center rounded-xl transition-all duration-200 ease-in-out hover:bg-black/25 cursor-pointer"
         onClick={() => setIsOpen(!isOpen)}
       >
         <Icon type="language" color="white" className="w-5 h-5" /> {localActive}

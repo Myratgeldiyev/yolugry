@@ -47,7 +47,7 @@ export const Approve = ({ status, reason, onRetry }: P) => {
           </p>
         </div>
         <div className="flex items-center gap-2 ml-1 md:ml-0 text-[#525866]">
-          <span className="bg-[--black-100] text-white rounded-full px-[9px] pb-[2px] flex items-center justify-center text-center">
+          <span className="bg-(--black-100) text-white rounded-full px-[9px] pb-[2px] flex items-center justify-center text-center">
             3
           </span>
           <p className="text-[18px] flex items-center">{t('Approve')}</p>
@@ -71,7 +71,7 @@ const Pending = () => {
       <Link href="/" className="w-full">
         <Button
           title={t('Home')}
-          className="!bg-[--black-100] w-full !rounded-lg h-[55px]"
+          className="bg-(--black-100)! w-full rounded-lg! h-[55px]"
         />
       </Link>
     </div>
@@ -89,7 +89,7 @@ const Verified = () => {
       <Link href="/" className="w-full">
         <Button
           title={t('Home')}
-          className="!bg-[--black-100] w-full !rounded-lg h-[55px]"
+          className="bg-(--black-100)! w-full rounded-lg! h-[55px]"
         />
       </Link>
     </div>
@@ -120,13 +120,13 @@ const Rejected = ({
       )}
       <Button
         title={ui('tryAgain')}
-        className="!bg-[--black-100] w-full !rounded-lg h-[55px]"
+        className="bg-(--black-100)! w-full rounded-lg! h-[55px]"
         onClick={onRetry}
       />
       <Link href="/" className="w-full">
         <Button
           title={t('Home')}
-          className="!border-[--black-100] border !text-[--black-100] w-full !rounded-lg h-[55px]"
+          className="border-(--black-100)! border text-(--black-100)! w-full rounded-lg! h-[55px]"
         />
       </Link>
     </div>

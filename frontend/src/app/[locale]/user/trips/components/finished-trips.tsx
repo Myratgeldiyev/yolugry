@@ -66,7 +66,7 @@ export const FinishedTrips = ({ filter }: P) => {
   }, [filter, getDriverTripHistory, getClientTripHistory, locale]);
 
   return (
-    <div className="w-full max-h-[calc(100vh-25vh)] lg:max-h-[calc(100vh-30vh)] mt-1 pb-12 lg:pb-0 h-[calc(100vh-25vh)] lg:h-[calc(100vh-30vh)] flex flex-col">
+    <div className="w-full max-h-[75vh] lg:max-h-[70vh] mt-1 pb-12 lg:pb-0 h-[75vh] lg:h-[70vh] flex flex-col">
       {loading ? (
         <Loading />
       ) : (

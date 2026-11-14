@@ -62,7 +62,7 @@ export const User = () => {
   };
   return (
     <div className="w-full flex fixed left-0 lg:static top-0 h-[calc(100vh)] lg:h-full flex-col gap-3 bg-white lg:rounded-3xl py-5 px-3 lg:px-7">
-      <div className="w-full border-b pb-5 border-[--gray-50]">
+      <div className="w-full border-b pb-5 border-(--gray-50)">
         <div className="flex items-center w-full ">
           <button
             className="w-full lg:hidden  justify-between flex items-center gap-1"
@@ -75,7 +75,7 @@ export const User = () => {
         </div>
         <div className="flex w-full mt-3 items-center gap-x-6 lg:mt-0">
           {!user ? (
-            <BaseSkeleton className="w-[80px] h-[80px] md:w-[100px] md:h-[100px] !rounded-full border" />
+            <BaseSkeleton className="w-[80px] h-[80px] md:w-[100px] md:h-[100px] rounded-full! border" />
           ) : (
             <Image
               src={user?.avatar || '/user-avatar.svg'}
@@ -88,7 +88,7 @@ export const User = () => {
           )}
           <div className="flex flex-col">
             {!user ? (
-              <BaseSkeleton className="w-[120px] !h-8 mb-2" />
+              <BaseSkeleton className="w-[120px] h-8! mb-2" />
             ) : (
               <h3 className="text-[26px] flex items-center gap-2 font-semibold">
                 {user?.first_name}
@@ -99,14 +99,14 @@ export const User = () => {
               </h3>
             )}
             {!user ? (
-              <BaseSkeleton className="w-[70px] !h-4" />
+              <BaseSkeleton className="w-[70px] h-4!" />
             ) : (
               <p className="">
                 {t('Age')} {age}
               </p>
             )}
             {!user ? (
-              <BaseSkeleton className="w-[200px] !h-4 mt-2" />
+              <BaseSkeleton className="w-[200px] h-4! mt-2" />
             ) : (
               <p className="text-[#A0A0A2] text-[18px]">
                 {t('Registered')}:{formatDate(user.created_at)}
@@ -117,14 +117,14 @@ export const User = () => {
         {!user ? (
           <div className="w-full flex items-center gap-x-3 justify-between mt-5">
             <div className="flex flex-col items-center w-[45%] gap-2">
-              <BaseSkeleton className="w-8 !h-8" />
-              <BaseSkeleton className="w-9 !h-9" />
-              <BaseSkeleton className="w-[110px] !h-7" />
+              <BaseSkeleton className="w-8 h-8!" />
+              <BaseSkeleton className="w-9 h-9!" />
+              <BaseSkeleton className="w-[110px] h-7!" />
             </div>
             <div className="flex flex-col items-center w-[45%] gap-2">
-              <BaseSkeleton className="w-8 !h-8" />
-              <BaseSkeleton className="w-9 !h-9" />
-              <BaseSkeleton className="w-[110px] !h-7" />
+              <BaseSkeleton className="w-8 h-8!" />
+              <BaseSkeleton className="w-9 h-9!" />
+              <BaseSkeleton className="w-[110px] h-7!" />
             </div>
           </div>
         ) : (
@@ -150,8 +150,8 @@ export const User = () => {
         <div className="flex flex-col gap-y-3">
           {!user ? (
             <>
-              <BaseSkeleton className="w-[200px] !h-6" />
-              <BaseSkeleton className="w-[300px] !h-6" />
+              <BaseSkeleton className="w-[200px] h-6!" />
+              <BaseSkeleton className="w-[300px] h-6!" />
               <BaseSkeleton className="w-full min-h-[300px] mt-10" />
             </>
           ) : (
@@ -159,7 +159,7 @@ export const User = () => {
               <h1 className="text-[26px] font-semibold">{t('Rating')}</h1>
               <div className="flex gap-x-2 items-center">
                 <Icon type="star-fill" color="#FFBF3C" className="w-6 h-6" />
-                <div className="flex text-[22px] gap-1 text-[--gray-150]">
+                <div className="flex text-[22px] gap-1 text-(--gray-150)">
                   <span className="font-bold text-black">
                     {user.rating?.toFixed(1) ?? '–'}{' '}
                   </span>{' '}

@@ -28,7 +28,7 @@ export const Filter = ({ setFilter, filter }: P) => {
         className={clsx(
           'flex items-center text-center transition-all duration-200  justify-center rounded-lg cursor-pointer w-[100px] px-2 h-full',
           {
-            'bg-[--black-100] text-white': filter === 'client',
+            'bg-(--black-100) text-white': filter === 'client',
           },
         )}
         onClick={() => setFilter('client')}
@@ -39,7 +39,7 @@ export const Filter = ({ setFilter, filter }: P) => {
         className={clsx(
           'flex items-center text-center transition-all duration-200  justify-center rounded-lg cursor-pointer w-[100px] px-2 h-full',
           {
-            'bg-[--black-100] text-white': filter === 'driver',
+            'bg-(--black-100) text-white': filter === 'driver',
           },
         )}
         onClick={() => setFilter('driver')}

@@ -53,7 +53,7 @@ export const DriverBookRequest = ({ setIsOpen, id, requestId, onDone }: P) => {
   return (
     <div className="flex w-full flex-col">
       <Button
-        className="!self-start mb-5 !pl-0"
+        className="self-start! mb-5 pl-0!"
         icon={
           <Icon
             type="narrow-right"
@@ -73,7 +73,7 @@ export const DriverBookRequest = ({ setIsOpen, id, requestId, onDone }: P) => {
             height={100}
           />
           <div className="flex flex-col">
-            <h3 className="text-[28px] font-semibold text-[--black-150]">
+            <h3 className="text-[28px] font-semibold text-(--black-150)">
               {user?.first_name}
             </h3>
             <p className="text-[18px]">
@@ -84,12 +84,12 @@ export const DriverBookRequest = ({ setIsOpen, id, requestId, onDone }: P) => {
         <div className="flex  gap-3">
           <Button
             title={ui('reject')}
-            className="border !border-[--brand-100] !text-[--brand-100] !py-0 !text-[14px] !h-7"
+            className="border border-(--brand-100)! text-(--brand-100)! py-0! text-[14px]! h-7!"
             onClick={handleDecline}
           />
           <Button
             title={ui('accept')}
-            className="bg-[--brand-100] !py-0 !text-[14px] !h-7"
+            className="bg-(--brand-100) py-0! text-[14px]! h-7!"
             onClick={handleAccept}
           />
         </div>

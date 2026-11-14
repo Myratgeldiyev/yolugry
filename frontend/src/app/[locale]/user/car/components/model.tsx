@@ -83,7 +83,9 @@ export const Model = ({ setValue }: P) => {
       <div
         className={clsx(
           'rounded-xl flex items-center justify-between  w-full py-3 border-[#E2E4E9] px-3  font-semibold border',
-          { 'border-[--black-100]  outline outline-[#E2E4E9]': openBrand },
+          {
+            'border-(--black-100)  outline-solid outline-[#E2E4E9]': openBrand,
+          },
         )}
       >
         <input
@@ -92,7 +94,7 @@ export const Model = ({ setValue }: P) => {
           required
           type="text"
           placeholder={t('Model')}
-          className="outline-none  placeholder:text-[#E2E4E9] w-full  text-[18px] font-semibold"
+          className="outline-hidden  placeholder:text-[#E2E4E9] w-full  text-[18px] font-semibold"
         />
         <Icon
           type="arrow-right"

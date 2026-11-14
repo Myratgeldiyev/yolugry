@@ -46,26 +46,26 @@ export const Footer = () => {
             <Logo theme="dark" />
             <Link
               href={`/${locale}/about-drivers`}
-              className="hover:text-[--orange-50] transition-all duration-200"
+              className="hover:text-(--orange-50) transition-all duration-200"
             >
               {t('ForDrivers')}
             </Link>
             <Link
               href={`/${locale}/passengers`}
-              className="hover:text-[--orange-50] transition-all duration-200"
+              className="hover:text-(--orange-50) transition-all duration-200"
             >
               {t('ForPassengers')}
             </Link>
 
             <Link
               href={`/${locale}/terms-of-use`}
-              className="hover:text-[--orange-50] transition-all duration-200"
+              className="hover:text-(--orange-50) transition-all duration-200"
             >
               {t('PrivacyPolicy')}
             </Link>
             <Link
               href={`/${locale}/feedback`}
-              className="hover:text-[--orange-50] transition-all duration-200"
+              className="hover:text-(--orange-50) transition-all duration-200"
             >
               {t('Feedback')}
             </Link>
@@ -94,7 +94,7 @@ export const Footer = () => {
                         route.to_city.id
                       }&db=${getCurrentDate()}&seats=1`}
                       key={`${route.from_city.id}-${route.to_city.id}`}
-                      className="hover:text-[--orange-50] transition-all duration-200"
+                      className="hover:text-(--orange-50) transition-all duration-200"
                     >
                       {route.from_city.name} - {route.to_city.name}
                     </Link>

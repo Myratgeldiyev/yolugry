@@ -137,7 +137,7 @@ export const FillInformation = () => {
               />
               <Button
                 title={ui('uploadPhoto')}
-                className="bg-[--orange-50] !rounded-xl border-none"
+                className="bg-(--orange-50) rounded-xl! border-none"
                 onClick={handleChooseFile}
               />
             </div>
@@ -151,7 +151,7 @@ export const FillInformation = () => {
                   type="text"
                   placeholder={ui('yourName')}
                   aria-label={ui('yourName')}
-                  className="w-full rounded-lg outline-none bg-transparent pl-2 focus:border-[--orange-50] focus:border border py-3"
+                  className="w-full rounded-lg outline-hidden bg-transparent pl-2 focus:border-(--orange-50) focus:border border py-3"
                 />
               </div>
               <div className="flex flex-col gap-y-2 w-full">
@@ -163,7 +163,7 @@ export const FillInformation = () => {
                   aria-label={ui('yourSurname')}
                   {...register('lastName')}
                   type="text"
-                  className="w-full rounded-lg outline-none bg-transparent pl-2 focus:border-[--orange-50] focus:border border py-3"
+                  className="w-full rounded-lg outline-hidden bg-transparent pl-2 focus:border-(--orange-50) focus:border border py-3"
                 />
               </div>
               <div className="flex flex-col gap-y-2 w-full">
@@ -177,7 +177,7 @@ export const FillInformation = () => {
                   aria-label={ui('birthDate')}
                   maxLength={10}
                   onChange={handleDateChange}
-                  className="w-full rounded-lg outline-none bg-transparent pl-2 focus:border-[--orange-50] focus:border border py-3"
+                  className="w-full rounded-lg outline-hidden bg-transparent pl-2 focus:border-(--orange-50) focus:border border py-3"
                 />
                 {dateError ? (
                   <div className="flex items-center gap-1 text-red-500 text-[12px] mt-2">
@@ -195,7 +195,7 @@ export const FillInformation = () => {
               <Button
                 type="submit"
                 title={t('Next')}
-                className="bg-[--black-100] !rounded-xl border-none w-full sm:w-[250px] sm:self-center xl:w-full"
+                className="bg-(--black-100) rounded-xl! border-none w-full sm:w-[250px] sm:self-center xl:w-full"
               />
             </div>
           </form>

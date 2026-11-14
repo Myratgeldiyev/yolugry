@@ -173,7 +173,7 @@ export const UploadPhotos: React.FC<P> = ({ setValue, setFirst, setBack }) => {
             <p className="text-[#525866]">{t('FileFormats')}</p>
             <Button
               title={t('Upload')}
-              className="w-[160px] border !rounded-lg !border-[--gray-150] !text-[#525866]"
+              className="w-[160px] border rounded-lg! border-(--gray-150)! text-[#525866]!"
               onClick={() => handleButtonClick(type as 'selfie' | 'license')}
             />
           </div>
@@ -320,7 +320,7 @@ export const UploadPhotos: React.FC<P> = ({ setValue, setFirst, setBack }) => {
 
         <Button
           title={t('Start')}
-          className="bg-[--black-100] !rounded-lg w-full h-[55px]"
+          className="bg-(--black-100) rounded-lg! w-full h-[55px]"
           onClick={handleSendDriverLicense}
           disabled={disabled}
           isLoading={loading}

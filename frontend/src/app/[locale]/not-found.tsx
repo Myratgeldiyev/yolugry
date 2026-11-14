@@ -20,11 +20,11 @@ export default async function NotFound() {
         <h1 className="text-[26px] lg:text-[36px] font-semibold">
           {t('Title')}
         </h1>
-        <p className="text-[--gray-150] max-w-[420px]">{t('Text')}</p>
+        <p className="text-(--gray-150) max-w-[420px]">{t('Text')}</p>
         <Link href={`/${locale}`}>
           <Button
             title={t('Home')}
-            className="bg-[--black-100] !rounded-lg px-8"
+            className="bg-(--black-100) rounded-lg! px-8"
           />
         </Link>
       </div>

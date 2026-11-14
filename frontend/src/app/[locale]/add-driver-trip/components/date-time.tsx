@@ -35,7 +35,7 @@ export const DateTime = ({ setValue }: P) => {
       <div
         className={clsx(
           'flex  w-full justify-between border-[#AAAAAA] relative cursor-pointer gap-3 border rounded-xl px-3  items-center',
-          { 'border-[--black-100]': isOpen },
+          { 'border-(--black-100)': isOpen },
         )}
       >
         <div className="flex gap-3 items-center w-full">
@@ -58,7 +58,7 @@ export const DateTime = ({ setValue }: P) => {
             onClick={() => {
               setIsOpen((current) => !current);
             }}
-            className="!px-0 w-6 !h-6"
+            className="px-0! w-6 h-6!"
             icon={<Icon type="close" color="#868C98" className="w-6 h-6" />}
           />
         )}
@@ -66,7 +66,7 @@ export const DateTime = ({ setValue }: P) => {
       {isOpen && (
         <div ref={dateRef} className="w-full ">
           <DateInput
-            className="left-0 shadow-lg mt-6 !border w-full max-w-[355px] lg:max-w-auto md:w-full z-50"
+            className="left-0 shadow-lg mt-6 border! w-full max-w-[355px] lg:max-w-auto md:w-full z-50"
             setIsOpen={setIsOpen}
             onDateSelect={(date) =>
               setDateVal(date ? toLocalDateString(date) : '')

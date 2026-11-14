@@ -51,7 +51,7 @@ export const UserCar = ({ setValue }: P) => {
           <Button
             title={t('AddCar')}
             icon={<Icon type="add circle" color="#000" className="" />}
-            className="!self-start !text-black !px-1 "
+            className="self-start! text-black! px-1! "
           />
         </Link>
       )}

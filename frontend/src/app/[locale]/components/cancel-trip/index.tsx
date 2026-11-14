@@ -75,13 +75,13 @@ export const CancelTrip = ({
         <div className="flex w-full items-center justify-between border-b pb-3">
           {loading ? (
             <div className="flex items-center gap-3 w-full">
-              <BaseSkeleton className="w-7 !h-8" />
-              <BaseSkeleton className="w-[100px] !h-8" />
+              <BaseSkeleton className="w-7 h-8!" />
+              <BaseSkeleton className="w-[100px] h-8!" />
             </div>
           ) : (
             <div className="flex items-center gap-3 w-full">
               <Button
-                className="!self-start w-7 h-8"
+                className="self-start! w-7 h-8"
                 icon={
                   <Icon
                     type="narrow-right"
@@ -112,7 +112,7 @@ export const CancelTrip = ({
             <p className="text-[18px] font-semibold">
               {from_city} - {to_city}
             </p>
-            <span className="text-[--gray-150]">{date}</span>
+            <span className="text-(--gray-150)">{date}</span>
           </div>
         </div>
 
@@ -139,7 +139,7 @@ export const CancelTrip = ({
       </div>
       <Button
         title={ui('send')}
-        className="w-full h-[55px] bg-[--black-100] !rounded-lg"
+        className="w-full h-[55px] bg-(--black-100) rounded-lg!"
         onClick={handleSend}
       />
     </div>

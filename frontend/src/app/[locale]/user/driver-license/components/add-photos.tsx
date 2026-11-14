@@ -28,7 +28,7 @@ export const AddPhotos = ({ setValue }: P) => {
         </div>
         <Button
           title={t('Start')}
-          className="bg-[--black-100] !rounded-lg w-full h-[55px]"
+          className="bg-(--black-100) rounded-lg! w-full h-[55px]"
           onClick={() => setValue('upload')}
         />
       </div>

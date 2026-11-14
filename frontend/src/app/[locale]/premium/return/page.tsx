@@ -47,7 +47,7 @@ const PaymentResult = () => {
         <Link href={`/${locale}/premium`} className="w-full">
           <Button
             title={t('BackToPremium')}
-            className="w-full h-[48px] !rounded-lg bg-[--black-100]"
+            className="w-full h-[48px] rounded-lg! bg-(--black-100)"
           />
         </Link>
       </div>
@@ -57,7 +57,7 @@ const PaymentResult = () => {
     return (
       <div className="flex flex-col gap-4 items-center">
         <Loading />
-        <p className="text-[--gray-150]">{t('Checking')}</p>
+        <p className="text-(--gray-150)">{t('Checking')}</p>
       </div>
     );
   }

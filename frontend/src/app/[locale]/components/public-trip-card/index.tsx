@@ -25,7 +25,7 @@ export const PublicTripCard: FC<P> = ({ data, status }) => {
           <Link
             href={`/${locale}/trip/${trip.id}?isDriver=${!!trip.is_driver}`}
             className={clsx(
-              'w-full min-h-[180px] justify-center flex flex-col px-4 xl:px-7 py-4 bg-white transtion-all duration-100 rounded-2xl shadow-lg border mt-5 cursor-pointer hover:border-[--black-100] ',
+              'w-full min-h-[180px] justify-center flex flex-col px-4 xl:px-7 py-4 bg-white transtion-all duration-100 rounded-2xl shadow-lg border mt-5 cursor-pointer hover:border-(--black-100) ',
               {
                 'bg-[#E5E7EB] hover:border-[#c0c0c0] border-[#c0c0c0]':
                   trip.status === 'full',
@@ -75,8 +75,8 @@ export const PublicTripCard: FC<P> = ({ data, status }) => {
                     </span>
                   </div>
                   <div className="flex flex-col ">
-                    <h2 className="text-[--gray-150]">{ui('finalCost')}</h2>
-                    <h4 className="text-[--orange-50] font-semibold text-[18px] xl:text-[28px] self-start">
+                    <h2 className="text-(--gray-150)">{ui('finalCost')}</h2>
+                    <h4 className="text-(--orange-50) font-semibold text-[18px] xl:text-[28px] self-start">
                       {trip.price} TMT
                     </h4>
                   </div>
@@ -97,7 +97,7 @@ export const PublicTripCard: FC<P> = ({ data, status }) => {
                     'text-[#C0C0C0]': trip.status === 'full',
                   })}
                 >
-                  <span className="text-[--gray-150]">{ui('driver')}: </span>
+                  <span className="text-(--gray-150)">{ui('driver')}: </span>
                   {trip.driver.first_name}{' '}
                   <UserBadges
                     verified={trip.driver.verified}
@@ -106,7 +106,7 @@ export const PublicTripCard: FC<P> = ({ data, status }) => {
                 </p>
               </div>
               <div className="flex items-center gap-1 ">
-                <span className="text-[--gray-150] font-semibold">
+                <span className="text-(--gray-150) font-semibold">
                   {ui('freeSeats')}:
                 </span>
                 <p

@@ -52,7 +52,7 @@ const LanguageModal = ({ setIsOpen }: L) => {
   const en = locale === 'en';
 
   return (
-    <div className="fixed transition-all duration-200 ease-in-out z-20  bg-black/25 bg-opacity-25  inset-0 left-0  w-full z-30 items-end justify-end  flex flex-col h-screen">
+    <div className="fixed transition-all duration-200 ease-in-out z-20  bg-black/25  inset-0 left-0  w-full z-30 items-end justify-end  flex flex-col h-screen">
       <div className="bg-white rounded-tl-3xl gap-5 flex flex-col rounded-tr-3xl px-7 py-9 w-full h-[200px] ">
         <div
           className="flex items-center w-full gap-3 cursor-pointer justify-between"

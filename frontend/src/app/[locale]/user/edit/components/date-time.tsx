@@ -63,7 +63,7 @@ export const DateTime = ({ setValue, age, setDisabled }: P) => {
         <div ref={dateRef} className="w-full absolute bottom-[80px] ">
           <EditDate
             setDisabled={setDisabled}
-            className=" shadow-lg !border w-full max-w-[455px] md:w-[70%] z-50"
+            className=" shadow-lg border! w-full max-w-[455px] md:w-[70%] z-50"
             setIsOpen={setIsOpen}
             onDateSelect={(date) =>
               setDateVal(date ? toLocalDateString(date) : '')

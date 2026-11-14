@@ -40,7 +40,7 @@ export const Notifications = () => {
   }, [loaded, unreadCount, markAllRead]);
 
   return (
-    <div className="flex flex-col lg:bg-white p-2 lg:p-8 rounded-3xl overflow-y-auto lg:shadow-lg h-[calc(100vh-30vh)] w-full gap-5">
+    <div className="flex flex-col lg:bg-white p-2 lg:p-8 rounded-3xl overflow-y-auto lg:shadow-lg h-[70vh] w-full gap-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-[26px] lg:text-[36px] font-semibold">
           {ui('notifications')}
@@ -48,7 +48,7 @@ export const Notifications = () => {
         {canAskForPush && (
           <Button
             title={ui('enablePush')}
-            className="!h-[36px] !rounded-xl !text-[14px] bg-[--black-100]"
+            className="h-[36px]! rounded-xl! text-[14px]! bg-(--black-100)"
             onClick={turnOnPush}
           />
         )}
@@ -56,7 +56,7 @@ export const Notifications = () => {
       {!loaded ? (
         <div className="flex flex-col w-full gap-3">
           {Array.from({ length: 6 }, (_, i) => (
-            <BaseSkeleton key={i} className="w-full !h-[55px] mt-2" />
+            <BaseSkeleton key={i} className="w-full h-[55px]! mt-2" />
           ))}
         </div>
       ) : notifications.length === 0 ? (
@@ -107,7 +107,7 @@ const NotificationItem = ({ item }: { item: INotifications }) => {
             aria-hidden
             className={`mt-1.5 w-3 h-3 shrink-0 rounded-full ${isNew ? 'bg-[#38C793]' : 'bg-gray-300'}`}
           />
-          <p className={`text-[--black-100] ${isNew ? 'font-semibold' : ''}`}>
+          <p className={`text-(--black-100) ${isNew ? 'font-semibold' : ''}`}>
             {item.message}
           </p>
         </div>
@@ -115,13 +115,13 @@ const NotificationItem = ({ item }: { item: INotifications }) => {
           {request?.active && (
             <>
               <Button
-                className="!border-[#E2E4E9] font-semibold !text-[14px] w-[100px] !h-[30px] !rounded-xl !text-[--black-100] border"
+                className="border-[#E2E4E9]! font-semibold text-[14px]! w-[100px] h-[30px]! rounded-xl! text-(--black-100)! border"
                 title={t('Reject')}
                 disabled={busy}
                 onClick={() => answer(false)}
               />
               <Button
-                className="font-semibold !text-[14px] w-[100px] !h-[30px] !rounded-xl bg-[--orange-50]"
+                className="font-semibold text-[14px]! w-[100px] h-[30px]! rounded-xl! bg-(--orange-50)"
                 title={t('Accept')}
                 disabled={busy}
                 onClick={() => answer(true)}
@@ -139,7 +139,7 @@ const NotificationItem = ({ item }: { item: INotifications }) => {
           {item.trip_id && item.message_type !== 'trip_finished' && (
             <Link
               href={`/${locale}/trip/${item.trip_id}`}
-              className="text-[14px] text-[--gray-150] underline"
+              className="text-[14px] text-(--gray-150) underline"
             >
               {t('OpenTrip')}
             </Link>

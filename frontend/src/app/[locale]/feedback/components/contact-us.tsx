@@ -21,15 +21,15 @@ export const ContactUs = () => {
     <div className="w-full flex flex-col   gap-3 h-auto bg-transparent">
       <div className="">
         <h1 className="font-semibold text-[20px]">{t('ContactUs')}</h1>
-        <p className="text-[--gray-150] ">{t('ContactPlatforms')}</p>
+        <p className="text-(--gray-150) ">{t('ContactPlatforms')}</p>
       </div>
       <div className="flex md:flex-row flex-col gap-4 items-start mt-3 w-full justify-between">
         <div className="flex flex-col gap-3 w-[50%] min-h-[180px]">
           <h1 className="font-semibold text-[20px]">{t('CustomerSupport')}</h1>
           {loading ? (
             <>
-              <BaseSkeleton className="w-[280px] !h-10" />
-              <BaseSkeleton className="w-[280px] !h-10" />
+              <BaseSkeleton className="w-[280px] h-10!" />
+              <BaseSkeleton className="w-[280px] h-10!" />
             </>
           ) : (
             <>
@@ -44,7 +44,7 @@ export const ContactUs = () => {
                       className="w-8 h-8"
                     />
                     <div>
-                      <p className="text-[--gray-150]">{contact.name}</p>
+                      <p className="text-(--gray-150)">{contact.name}</p>
                       <span>{contact.description}</span>
                     </div>
                   </div>

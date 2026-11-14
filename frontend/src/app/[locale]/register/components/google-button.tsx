@@ -49,7 +49,7 @@ export const GoogleButton = ({
       callback: (response) => callback.current(response.credential),
     });
     google.accounts.id.renderButton(container.current, {
-      theme: 'outline',
+      theme: 'outline-solid',
       size: 'large',
       shape: 'pill',
       text: 'continue_with',

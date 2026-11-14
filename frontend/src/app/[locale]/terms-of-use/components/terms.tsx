@@ -21,10 +21,10 @@ export const TermsOfUse = () => {
     <div className="w-full flex flex-col gap-3 h-auto bg-transparent">
       {loading ? (
         <div className="w-full flex flex-col gap-3 min-h-screen">
-          <BaseSkeleton className="w-[80%] !h-8" />
-          <BaseSkeleton className="w-[80%] !h-8" />
-          <BaseSkeleton className="w-[80%] !h-8" />
-          <BaseSkeleton className="w-[80%] !h-8" />
+          <BaseSkeleton className="w-[80%] h-8!" />
+          <BaseSkeleton className="w-[80%] h-8!" />
+          <BaseSkeleton className="w-[80%] h-8!" />
+          <BaseSkeleton className="w-[80%] h-8!" />
         </div>
       ) : (
         <div

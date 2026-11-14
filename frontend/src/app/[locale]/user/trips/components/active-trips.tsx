@@ -60,7 +60,7 @@ export const ActiveTrips = ({ filter }: P) => {
   }, [filter, getDriverTrips, getClientTrips, locale]);
 
   return (
-    <div className="w-full max-h-[calc(100vh-25vh)] lg:max-h-auto mt-1 pb-12 lg:pb-0 h-[calc(100vh-25vh)] lg:h-[calc(100vh-30vh)] flex flex-col">
+    <div className="w-full max-h-[75vh] lg:max-h-auto mt-1 pb-12 lg:pb-0 h-[75vh] lg:h-[70vh] flex flex-col">
       {loading ? (
         <Loading />
       ) : notFound ? (

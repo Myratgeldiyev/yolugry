@@ -62,7 +62,7 @@ export const Button: React.FC<Props> = ({
         ' px-3 h-[44px] text-[16px] disabled:opacity-50 rounded-2xl text-white font-medium flex items-center justify-center  border-gray-50  ',
         className,
         {
-          '!opacity-70': isLoading,
+          'opacity-70!': isLoading,
         },
       )}
     >

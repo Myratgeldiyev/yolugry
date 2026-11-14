@@ -41,13 +41,13 @@ export const LogOutPopup = ({ isOpen, setIsOpen }: P) => {
       <div className="flex flex-col w-full gap-2 mt-6">
         <Button
           title={t('Log out')}
-          className="bg-[#E54545] w-full h-[55px] !rounded-lg !text-white"
+          className="bg-[#E54545] w-full h-[55px] rounded-lg! text-white!"
           onClick={handleLogOut}
           isLoading={isLoading}
         />
         <Button
           title={t('Cancel')}
-          className="bg-white border !border-[--black-100] w-full h-[55px] !rounded-lg !text-[--black-100]"
+          className="bg-white border border-(--black-100)! w-full h-[55px] rounded-lg! text-(--black-100)!"
           onClick={() => setIsOpen(false)}
         />
       </div>

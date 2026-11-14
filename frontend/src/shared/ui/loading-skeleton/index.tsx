@@ -21,7 +21,7 @@ export const BaseSkeleton: React.FC<Props> = ({
         },
       )}
     >
-      <div className="absolute inset-0 min-h-full rounded-md bg-gradient-to-r from-transparent via-[#F1F1F1] to-transparent animate-wave"></div>
+      <div className="absolute inset-0 min-h-full rounded-md bg-linear-to-r from-transparent via-[#F1F1F1] to-transparent animate-wave"></div>
     </div>
   );
 };

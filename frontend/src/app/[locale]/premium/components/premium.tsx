@@ -60,7 +60,7 @@ export const Premium = () => {
     }
   };
 
-  if (!plans) return <BaseSkeleton className="w-full !h-[420px]" />;
+  if (!plans) return <BaseSkeleton className="w-full h-[420px]!" />;
 
   return (
     <div className="flex flex-col w-full gap-5">
@@ -93,13 +93,13 @@ export const Premium = () => {
             className={clsx(
               'flex-1 py-2 px-3 rounded-lg font-semibold',
               p.plan_id === plan?.plan_id
-                ? 'bg-[--black-100] text-white'
+                ? 'bg-(--black-100) text-white'
                 : 'bg-white text-black',
             )}
           >
             {p.name}
             {p.discount_percent > 0 && (
-              <span className="ml-1 text-[12px] text-[--orange-50]">
+              <span className="ml-1 text-[12px] text-(--orange-50)">
                 −{p.discount_percent}%
               </span>
             )}
@@ -109,7 +109,7 @@ export const Premium = () => {
 
       {plan && (
         <div role="tabpanel" className="flex flex-col gap-4">
-          <p className="text-[--gray-150]">{plan.description}</p>
+          <p className="text-(--gray-150)">{plan.description}</p>
           <ul className="flex flex-col gap-2">
             {FEATURES.map((key) => (
               <li key={key} className="flex items-center gap-2">
@@ -120,7 +120,7 @@ export const Premium = () => {
           </ul>
           <p className="text-center">
             <span className="text-[32px] font-bold">{plan.price} TMT</span>{' '}
-            <span className="text-[--gray-150]">
+            <span className="text-(--gray-150)">
               / {t('Days', { n: plan.duration_days })}
             </span>
           </p>
@@ -131,13 +131,13 @@ export const Premium = () => {
               isLoading={paying}
               disabled={paying}
               onClick={pay}
-              className="w-full h-[56px] !rounded-lg bg-[--black-100]"
+              className="w-full h-[56px] rounded-lg! bg-(--black-100)"
             />
           ) : (
             <Link href={`/${locale}/register`} className="w-full">
               <Button
                 title={t('LoginToBuy')}
-                className="w-full h-[56px] !rounded-lg bg-[--black-100]"
+                className="w-full h-[56px] rounded-lg! bg-(--black-100)"
               />
             </Link>
           )}
@@ -146,7 +146,7 @@ export const Premium = () => {
               {error}
             </p>
           )}
-          <p className="text-[12px] text-[--gray-150] text-center">
+          <p className="text-[12px] text-(--gray-150) text-center">
             {t('TestModeNote', { usd: plan.charge_usd })}
           </p>
         </div>

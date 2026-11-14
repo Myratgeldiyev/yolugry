@@ -139,10 +139,10 @@ export const MobileSearch = ({ className }: { className: string }) => {
           className={clsx('flex flex-col w-full  xlg:hidden my-5 ', className)}
         >
           <div className="flex flex-col xlg:flex-row bg-white rounded-2xl w-full xlg:shadow-lg shadow-xl xlg:p-0 ">
-            <div className="flex w-full items-center justify-between h-[56px] border-b-1 ">
+            <div className="flex w-full items-center justify-between h-[56px]">
               <Button
                 title={fromVal || t('From')}
-                className="w-full  !text-gray-500 rounded-none text-start !justify-start px-4"
+                className="w-full  text-gray-500! rounded-none text-start justify-start! px-4"
                 icon={
                   <Icon
                     type="circle-fill"
@@ -154,7 +154,7 @@ export const MobileSearch = ({ className }: { className: string }) => {
               />
               <Button
                 icon={<Icon type="change" className="" />}
-                className=" xlg:border-r pr-2 rounded-none   !h-8"
+                className=" xlg:border-r pr-2 rounded-none   h-8!"
                 onClick={handleChangeValues}
               />
             </div>
@@ -189,7 +189,7 @@ export const MobileSearch = ({ className }: { className: string }) => {
                         ref={cityRef}
                         placeholder={t('From')}
                         aria-label={t('From')}
-                        className="px-1 py-3 placeholder:text-[#6f8b90] text-[--black-100] outline-none xlg:border-r w-full bg-transparent focus:rounded-xl pr-2"
+                        className="px-1 py-3 placeholder:text-[#6f8b90] text-(--black-100) outline-hidden xlg:border-r w-full bg-transparent focus:rounded-xl pr-2"
                         onChange={(e) => handleFromValue(e)}
                       />
                     </div>
@@ -209,7 +209,7 @@ export const MobileSearch = ({ className }: { className: string }) => {
 
             <Button
               title={whereVal || t('Where')}
-              className="w-full  !text-gray-500 h-[56px] border-[--gray-50] border-b-2 rounded-none text-start !justify-start px-4"
+              className="w-full  text-gray-500! h-[56px] border-(--gray-50) border-b-2 rounded-none text-start justify-start! px-4"
               icon={
                 <Icon
                   type="circle-fill"
@@ -249,7 +249,7 @@ export const MobileSearch = ({ className }: { className: string }) => {
                         ref={destinationRef}
                         placeholder={t('Where')}
                         aria-label={t('Where')}
-                        className="px-1 py-3 placeholder:!text-gray-400 !text-gray-500 outline-none w-full bg-transparent focus:rounded-xl pr-2"
+                        className="px-1 py-3 placeholder:text-gray-400! text-gray-500! outline-hidden w-full bg-transparent focus:rounded-xl pr-2"
                         onChange={(e) => handleWhereValue(e)}
                       />
                     </div>
@@ -271,7 +271,7 @@ export const MobileSearch = ({ className }: { className: string }) => {
               onClick={() => setIsOpenDate((current) => !current)}
             >
               <Icon type="search-calendar" color="#000" className="w-5 h-5" />
-              <div className="!text-gray-500 font-medium text-[16px]">
+              <div className="text-gray-500! font-medium text-[16px]">
                 {formattedDateVal || t('Today')}
               </div>
             </div>
@@ -292,13 +292,13 @@ export const MobileSearch = ({ className }: { className: string }) => {
               }}
             >
               <Icon type="user" color="#000" className="w-5 h-5" />
-              <p className="!text-gray-500">
+              <p className="text-gray-500!">
                 {pasNum} {t('Passenger')}
               </p>
               {isOpenPassenger && (
                 <>
                   <div className="dropdown absolute rounded-bl-2xl rounded-br-2xl top-0 left-0  p-4  bg-white  shadow-lg justify-between flex items-center w-full   ">
-                    <p className="!text-gray-500 text-[14px] font-semibold">
+                    <p className="text-gray-500! text-[14px] font-semibold">
                       {t('Passengers')}
                     </p>
                     <div className="flex gap-x-5">
@@ -320,7 +320,7 @@ export const MobileSearch = ({ className }: { className: string }) => {
                     </div>
                   </div>
                   <button
-                    className="xlg:hidden bg-[--orange-50] w-full bottom-[-70px] left-0 h-[52px] absolute items-center rounded-2xl    flex justify-center"
+                    className="xlg:hidden bg-(--orange-50) w-full bottom-[-70px] left-0 h-[52px] absolute items-center rounded-2xl    flex justify-center"
                     onClick={() => setIsOpenPassenger(false)}
                   >
                     <p className="text-[18px] text-white ">{t('Next')}</p>
@@ -332,7 +332,7 @@ export const MobileSearch = ({ className }: { className: string }) => {
           <Button
             title={h('Search')}
             onClick={handleSearchTakenValue}
-            className="bg-[--black-100] w-full xlg:w-[20%] py-[16px] rounded-2xl border-none outline-none hover:brightness-50 transition-all duration-200 ease-in-out mt-5 cursor-pointer h-[48px]"
+            className="bg-(--black-100) w-full xlg:w-[20%] py-[16px] rounded-2xl border-none outline-hidden hover:brightness-50 transition-all duration-200 ease-in-out mt-5 cursor-pointer h-[48px]"
           />
         </div>
         <SearchHistory className="md:hidden " />
