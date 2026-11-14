@@ -5,6 +5,9 @@ import { BaseSkeleton } from '@/shared/ui/loading-skeleton';
 import Loading from './loading';
 import { MobLayout } from '@/widgets/mobile-header';
 import { Banner } from './components/banner';
+import { pageMetadata } from '@/shared/lib/seo';
+
+export const generateMetadata = pageMetadata('');
 
 export default function Home() {
   return (

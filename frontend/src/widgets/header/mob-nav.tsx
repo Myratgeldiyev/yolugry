@@ -50,13 +50,13 @@ export const MobItems = ({ setIsOpen, isOpen }: P) => {
         >
           <Icon
             type="search"
-            color={isActive(`/${locale}`) ? '#f6a643' : '#8E9AA7'}
+            color={isActive(`/${locale}`) ? '#f6a643' : '#66727F'}
             className="!h-[22px]"
           />
           <div
             className={clsx(
               'text-[12px] lg:text-[16px] transition-all duration-150 cursor-pointer font-semibold',
-              isActive(`/${locale}`) ? 'text-[--orange-50]' : 'text-[#8E9AA7]',
+              isActive(`/${locale}`) ? 'text-[--orange-50]' : 'text-[#66727F]',
             )}
           >
             {h('Search')}
@@ -72,7 +72,7 @@ export const MobItems = ({ setIsOpen, isOpen }: P) => {
         >
           <Icon
             type="wayto"
-            color={isActive(localepath('/user/trips')) ? '#f6a643' : '#8E9AA7'}
+            color={isActive(localepath('/user/trips')) ? '#f6a643' : '#66727F'}
             className="!h-[22px]"
           />
           <div
@@ -80,7 +80,7 @@ export const MobItems = ({ setIsOpen, isOpen }: P) => {
               'text-[12px] lg:text-[16px] transition-all duration-150 cursor-pointer font-semibold',
               isActive(localepath('/user/trips'))
                 ? 'text-[--orange-50]'
-                : 'text-[#8E9AA7]',
+                : 'text-[#66727F]',
             )}
           >
             {h('Trips')}
@@ -96,7 +96,7 @@ export const MobItems = ({ setIsOpen, isOpen }: P) => {
         >
           <Icon
             type="add circle"
-            color={isActive(localepath('/add-trip')) ? '#f6a643' : '#8E9AA7'}
+            color={isActive(localepath('/add-trip')) ? '#f6a643' : '#66727F'}
             className="!h-[22px]"
           />
           <div
@@ -104,7 +104,7 @@ export const MobItems = ({ setIsOpen, isOpen }: P) => {
               'text-[12px] lg:text-[16px] transition-all overflow-hidden duration-150 cursor-pointer font-semibold',
               isActive(localepath('/add-trip'))
                 ? 'text-[--orange-50]'
-                : 'text-[#8E9AA7]',
+                : 'text-[#66727F]',
             )}
           >
             {h('Create')}
@@ -120,7 +120,7 @@ export const MobItems = ({ setIsOpen, isOpen }: P) => {
         >
           <Icon
             type="message"
-            color={isActive(localepath('/messages')) ? '#f6a643' : '#8E9AA7'}
+            color={isActive(localepath('/messages')) ? '#f6a643' : '#66727F'}
             className="!h-[22px]"
           />
           {chatUnread > 0 && (
@@ -133,7 +133,7 @@ export const MobItems = ({ setIsOpen, isOpen }: P) => {
               'text-[12px] lg:text-[16px] transition-all duration-150 cursor-pointer font-semibold',
               isActive(localepath('/messages'))
                 ? 'text-[--orange-50]'
-                : 'text-[#8E9AA7]',
+                : 'text-[#66727F]',
             )}
           >
             {h('Messages')}
@@ -149,7 +149,7 @@ export const MobItems = ({ setIsOpen, isOpen }: P) => {
         >
           <Icon
             type="user"
-            color={isActive(localepath('/parameter')) ? '#f6a643' : '#8E9AA7'}
+            color={isActive(localepath('/parameter')) ? '#f6a643' : '#66727F'}
             className="!h-[22px]"
           />
           <div
@@ -157,7 +157,7 @@ export const MobItems = ({ setIsOpen, isOpen }: P) => {
               'text-[12px] lg:text-[16px] transition-all duration-150 cursor-pointer font-semibold',
               isActive(localepath('/parameter'))
                 ? 'text-[--orange-50]'
-                : 'text-[#8E9AA7]',
+                : 'text-[#66727F]',
             )}
           >
             {h('Profile')}

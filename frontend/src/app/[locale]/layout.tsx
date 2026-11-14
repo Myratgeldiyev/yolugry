@@ -30,19 +30,11 @@ export async function generateMetadata({
     title: { default: t('title'), template: '%s · Yolugry' },
     description: t('description'),
     applicationName: 'Yolugry',
-    alternates: {
-      canonical: `/${locale}`,
-      languages: {
-        ...Object.fromEntries(routing.locales.map((l) => [l, `/${l}`])),
-        'x-default': `/${routing.defaultLocale}`,
-      },
-    },
     openGraph: {
       type: 'website',
       siteName: 'Yolugry',
       title: t('title'),
       description: t('description'),
-      url: `/${locale}`,
       locale: OG_LOCALES[locale],
     },
     twitter: { card: 'summary_large_image' },

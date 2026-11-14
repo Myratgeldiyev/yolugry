@@ -1,5 +1,8 @@
 import { Suspense } from 'react';
 import { MainSearch } from '../components/main-search';
+import { pageMetadata } from '@/shared/lib/seo';
+
+export const generateMetadata = pageMetadata('/search');
 
 export default function SearchPage() {
   return (

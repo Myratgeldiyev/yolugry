@@ -1,5 +1,8 @@
 import { Container } from '@/shared/ui/container';
 import { TermsOfUse } from './components/terms';
+import { pageMetadata } from '@/shared/lib/seo';
+
+export const generateMetadata = pageMetadata('/terms-of-use');
 
 export default function termsOfUsePage() {
   return (

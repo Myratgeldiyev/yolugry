@@ -30,8 +30,11 @@ test.describe('guest', () => {
     const list = Array.isArray(cities) ? cities : cities.results;
     const id = (name: string) =>
       list.find((c: { name: string }) => c.name === name).id;
-    const tomorrow = new Date(Date.now() + 24 * 3600 * 1000);
-    const date = `${tomorrow.getFullYear()}-${String(tomorrow.getMonth() + 1).padStart(2, '0')}-${String(tomorrow.getDate()).padStart(2, '0')}`;
+    // "Tomorrow" in Ashgabat, as the seed counts it (the API's TIME_ZONE),
+    // not on this machine: the two differ around midnight.
+    const date = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Asia/Ashgabat',
+    }).format(new Date(Date.now() + 24 * 3600 * 1000));
 
     await page.goto(
       `/en/search/trips?fn=Ashgabat&from_cityId=${id('Ashgabat')}&tn=Mary&to_cityId=${id('Mary')}&db=${date}&seats=1`,

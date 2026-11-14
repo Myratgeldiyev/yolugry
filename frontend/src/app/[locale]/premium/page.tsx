@@ -4,6 +4,9 @@ import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { Premium } from './components/premium';
 import { Icon } from '@/app/[locale]/components/icon';
+import { pageMetadata } from '@/shared/lib/seo';
+
+export const generateMetadata = pageMetadata('/premium');
 
 export default function PremiumPage() {
   const ui = useTranslations('UI');

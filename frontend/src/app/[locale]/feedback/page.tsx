@@ -1,6 +1,9 @@
 import { Container } from '@/shared/ui/container';
 import { Feedback } from './components/feedback';
 import { ContactUs } from './components/contact-us';
+import { pageMetadata } from '@/shared/lib/seo';
+
+export const generateMetadata = pageMetadata('/feedback');
 
 export default function FeedbackPage() {
   return (
