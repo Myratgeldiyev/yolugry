@@ -9,6 +9,11 @@ const nextConfig = {
   // Pin the project root to frontend/ so Next ignores lockfiles further up.
   outputFileTracingRoot: import.meta.dirname,
   turbopack: { root: import.meta.dirname },
+  // Debug logs stay in development; production keeps errors and warnings.
+  compiler: {
+    removeConsole:
+      process.env.NODE_ENV === 'production' ? { exclude: ['error', 'warn'] } : false,
+  },
   images: {
     remotePatterns: [
       // Local Django media in development

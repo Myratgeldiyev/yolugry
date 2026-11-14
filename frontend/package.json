@@ -24,7 +24,6 @@
     "react-dom": "^19.3.1",
     "react-hook-form": "^7.91.0",
     "react-hot-toast": "^2.6.1",
-    "swiper": "^11.2.10",
     "swr": "^2.5.1",
     "zustand": "^5.1.0"
   },

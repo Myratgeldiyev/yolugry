@@ -1,40 +1,35 @@
 'use client';
+import { SITE_URL } from '@/shared/config/env';
 import Image from 'next/image';
-import QRCode from 'qrcode';
 import React from 'react';
 import { BaseSkeleton } from '../loading-skeleton';
-import { SITE_URL } from '@/shared/config/env';
 
+/** QR code of the site address, for the "open on your phone" block. */
 export const QRCodes = () => {
   const [src, setSrc] = React.useState<string>('');
-  const [isLoading, setIsloading] = React.useState<boolean>(true);
 
   React.useEffect(() => {
-    const link = SITE_URL;
-    if (link) {
-      QRCode.toDataURL(link)
-        .then((res) => {
-          console.log('Generated QR Code for link:', link), setSrc(res);
-          setIsloading(false);
-        })
-        .catch((err) => console.error('Error generating QR Code:', err));
-    } else {
-      console.error('No link provided');
-    }
+    let cancelled = false;
+    // The generator is only needed here, so it stays out of the main bundle.
+    import('qrcode')
+      .then((QRCode) => QRCode.toDataURL(SITE_URL))
+      .then((url) => !cancelled && setSrc(url))
+      .catch((err) => console.error('Error generating QR Code:', err));
+    return () => {
+      cancelled = true;
+    };
   }, []);
-  return (
-    <>
-      {isLoading ? (
-        <BaseSkeleton className="w-[150px] xl:w-[200px] h-[200px]" />
-      ) : (
-        <Image
-          src={src}
-          alt="QR code"
-          className="w-[150px] h-[200px] object-cover"
-          width={100}
-          height={100}
-        />
-      )}
-    </>
+
+  return src ? (
+    <Image
+      src={src}
+      alt="QR code"
+      className="w-[150px] h-[200px] object-cover"
+      width={100}
+      height={100}
+      unoptimized
+    />
+  ) : (
+    <BaseSkeleton className="w-[150px] xl:w-[200px] h-[200px]" />
   );
 };
