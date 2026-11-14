@@ -34,3 +34,6 @@ export const GOOGLE_CLIENT_ID = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID ?? '';
 
 /** Show the one-click demo login buttons (the API must have DEMO_MODE on). */
 export const DEMO_MODE = process.env.NEXT_PUBLIC_DEMO_MODE !== 'false';
+
+/** Sentry project DSN for browser errors; monitoring is off when empty. */
+export const SENTRY_DSN = process.env.NEXT_PUBLIC_SENTRY_DSN ?? '';

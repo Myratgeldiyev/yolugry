@@ -5,6 +5,8 @@ from pathlib import Path
 
 import environ
 
+from config.monitoring import init_sentry
+
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
 
 env = environ.Env()
@@ -198,6 +200,13 @@ STRIPE_WEBHOOK_SECRET = env("STRIPE_WEBHOOK_SECRET", default="")
 
 # Firebase service-account JSON (one line) for FCM push; empty turns push off.
 FCM_CREDENTIALS = env("FCM_CREDENTIALS", default="")
+
+# Sentry error monitoring (config/monitoring.py); empty DSN turns it off.
+init_sentry(
+    env("SENTRY_DSN", default=""),
+    env("SENTRY_ENVIRONMENT", default="production"),
+    env.float("SENTRY_TRACES_SAMPLE_RATE", default=0.0),
+)
 
 # Redis channel layer when REDIS_URL is set, in-memory otherwise (dev/tests).
 REDIS_URL = env("REDIS_URL", default="")

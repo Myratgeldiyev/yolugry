@@ -33,6 +33,8 @@ services:
         sync: false
       - key: FCM_CREDENTIALS # Firebase service-account JSON on one line; empty = no push
         sync: false
+      - key: SENTRY_DSN # sentry.io project DSN; empty = no error monitoring
+        sync: false
       - key: STRIPE_SECRET_KEY # sk_test_…; empty = card payments off (gift cards still work)
         sync: false
       - key: STRIPE_WEBHOOK_SECRET # whsec_… of the webhook endpoint
