@@ -2,7 +2,7 @@ import hashlib
 import hmac
 import json
 import time
-from datetime import timedelta
+from datetime import datetime, timedelta
 
 import pytest
 from django.utils import timezone
@@ -223,7 +223,8 @@ class TestGiftCards:
         second = services.redeem(user, "B")
         assert second.start_date == first.end_date
         body = client_for(user).get("/api/v1/user/subscription").json()
-        assert body["end_date"].startswith(second.end_date.date().isoformat())
+        # Compare instants: the API answers in Ashgabat time, not UTC.
+        assert datetime.fromisoformat(body["end_date"]) == second.end_date
 
 
 class TestPremiumEffects:
