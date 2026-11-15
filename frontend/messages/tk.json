@@ -358,7 +358,10 @@
     "reviewSent": "Sag boluň! Synyňyz iberildi.",
     "reviewTo": "Kime",
     "enablePush": "Push bildirişlerini aç",
-    "pushEnabled": "Push bildirişleri açyk"
+    "pushEnabled": "Push bildirişleri açyk",
+    "fewerPassengers": "Ýolagçy azalt",
+    "morePassengers": "Ýolagçy köpelt",
+    "stars": "{n} ýyldyz"
   },
   "Notifications": {
     "Accept": "Kabul et",
@@ -432,5 +435,15 @@
     "Canceled": "Töleg ýatyryldy",
     "CanceledText": "Pul alynmady. Islän wagtyňyz meýilnamany täzeden saýlap bilersiňiz.",
     "DemoCodeHint": "Demo: kody synap görüň"
+  },
+  "NotFound": {
+    "Title": "Sahypa tapylmady",
+    "Text": "Bu sahypa ýok ýa-da başga ýere geçirildi.",
+    "Home": "Baş sahypa geç"
+  },
+  "Meta": {
+    "title": "Yolugry: Türkmenistanyň şäherleriniň arasynda ýoldaşlar bilen syýahat",
+    "description": "Ýol ugruňyza ulag tapyň ýa-da ulagyňyzdaky boş orunlary dolduryň. Sürüjiler şäherara syýahatlary çap edýär, ýolagçylar orun bronlaýar we hemmeler biri-birine baha berýär.",
+    "ogTagline": "Türkmenistanyň şäherleriniň arasynda ýoldaşlar bilen syýahat"
   }
 }

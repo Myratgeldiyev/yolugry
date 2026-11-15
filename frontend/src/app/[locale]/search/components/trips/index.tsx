@@ -266,7 +266,7 @@ export const Trips = ({
   ]);
 
   return (
-    <div className="w-full lg:w-[45%] min-h-screen lg:h-[calc(100vh-50vh)] lg:min-h-auto lg:max-h-[calc(100vh-50vh)] mb-20 shadow-lg flex justify-between lg:justify-start flex-col bg-white rounded-2xl pb-8 px-3 lg:px-7">
+    <div className="w-full lg:w-[45%] min-h-screen lg:h-[50vh] lg:max-h-[50vh] mb-20 shadow-lg flex justify-between lg:justify-start flex-col bg-white rounded-2xl pb-8 px-3 lg:px-7">
       <div
         className={clsx('w-full flex-col  lg:justify-between', {
           'lg:h-full': !notFound,
@@ -281,13 +281,13 @@ export const Trips = ({
                 className="w-8 h-8 rotate-180"
               />
             }
-            className="!w-9 !h-9"
+            className="w-9! h-9!"
             onClick={() => router.back()}
           />
           <h3 className="text-[20px] font-semibold">{t('Search results')}</h3>
           <Button
             icon={<Icon type="filtering" color="#000" className="w-7 h-6" />}
-            className="!w-9 !h-9"
+            className="w-9! h-9!"
             onClick={() => setIsOpen(!isOpen)}
           />
         </div>

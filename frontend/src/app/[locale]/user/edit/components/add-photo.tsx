@@ -66,9 +66,9 @@ export const AddPhoto = ({ img, setIsOpen }: P) => {
   return (
     <form
       onSubmit={saveNewValue}
-      className="w-full top-0 overflow-y-none flex justify-center items-center min-h-screen md:pt-20 fixed z-10 inset-0 backdrop-blur-sm"
+      className="w-full top-0 overflow-y-none flex justify-center items-center min-h-screen md:pt-20 fixed z-10 inset-0 backdrop-blur-xs"
     >
-      <div className="lg:w-[30%] py-4 px-9 !bg-white z-50 flex flex-col self-center h-full border-r border-l ">
+      <div className="lg:w-[30%] py-4 px-9 bg-white! z-50 flex flex-col self-center h-full border-r border-l ">
         <div className="flex w-full justify-between items-center ">
           <h1 className="text-[36px] font-semibold ">{t('AddPhoto')}</h1>
           <Button
@@ -80,7 +80,7 @@ export const AddPhoto = ({ img, setIsOpen }: P) => {
           <div className="relative flex flex-col justify-center mt-2 mb-5">
             <Image
               src={currentImg || '/user-avatar.svg'}
-              alt="user"
+              alt=""
               width={120}
               height={120}
               className="w-[180px] h-[180px] rounded-full border "
@@ -90,14 +90,14 @@ export const AddPhoto = ({ img, setIsOpen }: P) => {
               type="file"
               placeholder=""
               className={clsx(
-                'w-full hidden text-[--green-200] rounded-md border border-[--green-200] p-2 outline-none',
+                'w-full hidden text-(--green-200) rounded-md border border-(--green-200) p-2 outline-hidden',
               )}
               onChange={handleFileChange}
             />
             <div className="flex items-center absolute bottom-[-20px] w-full justify-center">
               <Button
                 title={btnText}
-                className="min-w-[130px]  border !border-[--gray-50]  right-6 bg-white font-semibold h-[50px] text-[18px] !text-black shadow-md !rounded-2xl"
+                className="min-w-[130px]  border border-(--gray-50)!  right-6 bg-white font-semibold h-[50px] text-[18px] text-black! shadow-md rounded-2xl!"
                 icon={<Icon type="camera" className="" color="#000" />}
                 onClick={() => inputRef.current?.click()}
               />
@@ -110,7 +110,7 @@ export const AddPhoto = ({ img, setIsOpen }: P) => {
           onClick={saveNewValue}
           disabled={disabled}
           isLoading={loading}
-          className="w-full bg-[--orange-50] text-[16px]  !rounded-xl mt-10 font-semibold "
+          className="w-full bg-(--orange-50) text-[16px]  rounded-xl! mt-10 font-semibold "
         />
       </div>
     </form>

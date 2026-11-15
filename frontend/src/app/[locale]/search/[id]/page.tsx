@@ -29,7 +29,7 @@ export default function TripsPage() {
     <div className="w-full min-h-screen ">
       <div className="w-full  mt-7  pb-5 hidden lg:flex flex-col">
         <MainSearch
-          className=" mt-12 lg:!fixed pb-3 pt-3 bg-[--orange-50]"
+          className=" mt-12 lg:fixed! pb-3 pt-3 bg-(--orange-50)"
           isFinished={isFinished}
           setIsFinished={setIsFinished}
         />

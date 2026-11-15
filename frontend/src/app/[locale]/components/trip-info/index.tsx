@@ -15,7 +15,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useParams, useRouter, useSearchParams } from 'next/navigation';
 import React from 'react';
-import toast, { Toaster } from 'react-hot-toast';
+import toast from 'react-hot-toast';
 import { Button } from '../button';
 import { CancelTrip } from '../cancel-trip';
 import { DriverBookRequest } from '../driver-book-request';
@@ -149,7 +149,7 @@ export const TripInfo = () => {
       <Button
         title={b('Active trip')}
         icon={<Icon type="thunder" color="#fff" className="w-5 h-5" />}
-        className="bg-[#21BE79] rounded-3xl  h-[32px] min-w-[120px] !px-0 max-w-[220px]  !py-0 mt-4"
+        className="bg-[#21BE79] rounded-3xl  h-[32px] min-w-[120px] px-0! max-w-[220px]  py-0! mt-4"
       />
     );
   } else if (trip?.status === 'completed') {
@@ -157,7 +157,7 @@ export const TripInfo = () => {
       <Button
         title={b('Completed trip')}
         icon={<Icon type="completed-trip" color="#fff" className="w-5 h-5" />}
-        className="border !border-green-400 !text-green-400 min-w-[160px] max-w-[220px] h-[35px] mt-4"
+        className="border border-green-400! text-green-400! min-w-[160px] max-w-[220px] h-[35px] mt-4"
       />
     );
   } else if (trip?.status === 'cancelled') {
@@ -165,7 +165,7 @@ export const TripInfo = () => {
       <Button
         title={b('Cancelled trip')}
         icon={<Icon type="cancel-trip" className="w-4 h-4" />}
-        className=" bg-[#E54545] !rounded-[80px]  min-w-[160px] max-w-[220px] h-[32px] mt-4"
+        className=" bg-[#E54545] rounded-[80px]!  min-w-[160px] max-w-[220px] h-[32px] mt-4"
       />
     );
   } else if (trip?.status === 'verifying') {
@@ -173,7 +173,7 @@ export const TripInfo = () => {
       <Button
         title={b('Trip under review')}
         icon={<Icon type="verify-trip" className="w-4 h-4" />}
-        className=" bg-[#FFB356] !rounded-[80px]  min-w-[160px] max-w-[220px] h-[32px] mt-4"
+        className=" bg-[#FFB356] rounded-[80px]!  min-w-[160px] max-w-[220px] h-[32px] mt-4"
       />
     );
   } else if (trip?.status === 'full') {
@@ -181,7 +181,7 @@ export const TripInfo = () => {
       <Button
         title={b('Full')}
         icon={<Icon type="full-trip" className="w-4 h-4" />}
-        className=" bg-[#898989] !rounded-[80px] w-[120px] h-[32px] mt-4"
+        className=" bg-[#898989] rounded-[80px]! w-[120px] h-[32px] mt-4"
       />
     );
   } else if (trip?.status === 'continue') {
@@ -189,7 +189,7 @@ export const TripInfo = () => {
       <Button
         title={b('Trip in progress')}
         icon={<Icon type="thunder" color="#fff" className="w-5 h-5" />}
-        className="bg-[#4585E5] rounded-3xl  h-[32px] min-w-[120px] !px-0 max-w-[220px]  !py-0 mt-4"
+        className="bg-[#4585E5] rounded-3xl  h-[32px] min-w-[120px] px-0! max-w-[220px]  py-0! mt-4"
       />
     );
   }
@@ -210,7 +210,7 @@ export const TripInfo = () => {
         <>
           <div className="w-full flex items-center justify-between">
             {loading ? (
-              <BaseSkeleton className="w-full !h-[50px]" />
+              <BaseSkeleton className="w-full h-[50px]!" />
             ) : (
               <h1 className="text-[20px] lg:text-[32px] font-semibold">
                 {t('TripInformation')}
@@ -226,7 +226,7 @@ export const TripInfo = () => {
             />
           </div>
           {loading ? (
-            <BaseSkeleton className="!h-[50px] w-[200px] !rounded-3xl mt-3" />
+            <BaseSkeleton className="h-[50px]! w-[200px] rounded-3xl! mt-3" />
           ) : (
             <>{button}</>
           )}
@@ -235,13 +235,13 @@ export const TripInfo = () => {
             <div className="flex flex-col w-full  relative">
               <div className="flex w-full items-center ">
                 {loading ? (
-                  <BaseSkeleton className="w-[100px] !h-4" />
+                  <BaseSkeleton className="w-[100px] h-4!" />
                 ) : (
                   <div className="flex items-center gap-2">
                     <h3 className="text-[18px]  font-semibold">
                       {trip?.from_city.name}
                     </h3>
-                    <p className="text-[--gray-150] text-[12px]">
+                    <p className="text-(--gray-150) text-[12px]">
                       {`(${trip?.from_city.region.name})`}
                     </p>
                   </div>
@@ -249,13 +249,13 @@ export const TripInfo = () => {
               </div>
               <div className="flex w-full items-center ">
                 {loading ? (
-                  <BaseSkeleton className="w-[100px] !h-4 mt-2" />
+                  <BaseSkeleton className="w-[100px] h-4! mt-2" />
                 ) : (
                   <div className="flex items-center gap-2">
                     <h3 className="text-[18px]  font-semibold">
                       {trip?.to_city.name}
                     </h3>
-                    <p className="text-[--gray-150] text-[12px]">
+                    <p className="text-(--gray-150) text-[12px]">
                       {`(${trip?.to_city.region.name})`}
                     </p>
                   </div>
@@ -267,45 +267,45 @@ export const TripInfo = () => {
             <div className="flex flex-col w-[30%] items-center border-r ">
               {loading ? (
                 <>
-                  <BaseSkeleton className="w-[80px] !h-3" />
-                  <BaseSkeleton className="w-[60px] !h-3 mt-2" />
+                  <BaseSkeleton className="w-[80px] h-3!" />
+                  <BaseSkeleton className="w-[60px] h-3! mt-2" />
                 </>
               ) : (
                 <>
                   <p className="text-[18px] lg:text-[22px] font-semibold">
                     {trip?.start_time}
                   </p>
-                  <span className="text-[--gray-150]">{trip?.date}</span>
+                  <span className="text-(--gray-150)">{trip?.date}</span>
                 </>
               )}
             </div>
             <div className="flex flex-col w-[30%] items-center border-r ">
               {loading ? (
                 <>
-                  <BaseSkeleton className="w-[80px] !h-3" />
-                  <BaseSkeleton className="w-[60px] !h-3 mt-2" />
+                  <BaseSkeleton className="w-[80px] h-3!" />
+                  <BaseSkeleton className="w-[60px] h-3! mt-2" />
                 </>
               ) : (
                 <>
                   <p className="text-[18px] lg:text-[22px] font-semibold">
                     {trip?.max_passengers}
                   </p>
-                  <span className="text-[--gray-150]">{t('total places')}</span>
+                  <span className="text-(--gray-150)">{t('total places')}</span>
                 </>
               )}
             </div>
             <div className="flex flex-col w-[30%] items-center ">
               {loading ? (
                 <>
-                  <BaseSkeleton className="w-[80px] !h-3" />
-                  <BaseSkeleton className="w-[60px] !h-3 mt-2" />
+                  <BaseSkeleton className="w-[80px] h-3!" />
+                  <BaseSkeleton className="w-[60px] h-3! mt-2" />
                 </>
               ) : (
                 <>
                   <p className="text-[18px] lg:text-[22px] font-semibold">
                     {trip?.price} TMT
                   </p>
-                  <span className="text-[--gray-150]">{t('for a place')}</span>
+                  <span className="text-(--gray-150)">{t('for a place')}</span>
                 </>
               )}
             </div>
@@ -328,14 +328,14 @@ export const TripInfo = () => {
                           <div className="flex items-center gap-3">
                             <Image
                               src={req.user.avatar || '/user-avatar.svg'}
-                              alt="user"
+                              alt=""
                               width={80}
                               height={80}
                               className="w-[60px] h-[60px] rounded-full"
                             />
                             <div className="flex flex-col gap-2">
                               <h4>{req.user.first_name}</h4>
-                              <p className="text-[--gray-150]">
+                              <p className="text-(--gray-150)">
                                 {'👤 '.repeat(req.person_count).trim()}
                                 {req.message ? ` · ${req.message}` : ''}
                               </p>
@@ -356,7 +356,7 @@ export const TripInfo = () => {
                     })}
                   </>
                 ) : (
-                  <p className="text-[--gray-150] text-[18px]">
+                  <p className="text-(--gray-150) text-[18px]">
                     {t('No travel requests')}
                   </p>
                 )}
@@ -387,7 +387,7 @@ export const TripInfo = () => {
                           <div className="flex gap-5 items-center">
                             <Image
                               src={passenger.user.avatar || '/user-avatar.svg'}
-                              alt="user"
+                              alt=""
                               className="w-[40px] lg:w-[60px] h-[40px] lg:h-[60px] rounded-full"
                               width={80}
                               height={80}
@@ -415,12 +415,25 @@ export const TripInfo = () => {
                             className="w-6 h-6"
                           />
                         </button>
+                        {trip.status === 'completed' && (
+                          <Link
+                            href={`/${locale}/comment/send/passenger?tripId=${trip.id}&toUserId=${passenger.user.id}`}
+                            aria-label={`${ui('leaveReview')}: ${passenger.user.first_name}`}
+                            className="shrink-0 p-2 rounded-xl hover:bg-gray-100"
+                          >
+                            <Icon
+                              type="star"
+                              color="#FFBF3C"
+                              className="w-6 h-6"
+                            />
+                          </Link>
+                        )}
                       </div>
                     );
                   })}
                 </>
               ) : (
-                <div className="text-[--gray-150] text-[18px]">
+                <div className="text-(--gray-150) text-[18px]">
                   {t('Do not have any passenger yet!')}
                 </div>
               )}
@@ -430,8 +443,8 @@ export const TripInfo = () => {
           <div className="flex w-full flex-col gap-3 mt-5 ">
             {loading ? (
               <div className="flex items-center gap-3">
-                <BaseSkeleton className="w-[40px] lg:w-[60px] !h-[40px] lg:!h-[60px] !rounded-full" />
-                <BaseSkeleton className="w-[60px] !h-4" />
+                <BaseSkeleton className="w-[40px] lg:w-[60px] h-[40px]! lg:h-[60px]! rounded-full!" />
+                <BaseSkeleton className="w-[60px] h-4!" />
               </div>
             ) : (
               <>
@@ -445,7 +458,7 @@ export const TripInfo = () => {
                   <div className="flex gap-5 items-center">
                     <Image
                       src={trip?.driver.avatar || '/user-avatar.svg'}
-                      alt="user"
+                      alt=""
                       className="w-[40px] lg:w-[60px] h-[40px] lg:h-[60px] rounded-full"
                       width={80}
                       height={80}
@@ -477,14 +490,13 @@ export const TripInfo = () => {
                 </div>
 
                 {loading ? (
-                  <BaseSkeleton className="w-[200px] !h-5" />
+                  <BaseSkeleton className="w-[200px] h-5!" />
                 ) : (
                   <h3 className="text-[18px]  font-semibold">
                     {trip?.car.model.name},{trip?.car.model.brand.name}
                   </h3>
                 )}
               </div>
-              <Toaster position="bottom-center" />
             </div>
             {client &&
             trip?.status === 'active' &&
@@ -493,7 +505,7 @@ export const TripInfo = () => {
             ) ? (
               <Button
                 title={ui('book')}
-                className="bg-[--orange-50] !rounded-xl w-full mt-3"
+                className="bg-(--orange-50) rounded-xl! w-full mt-3"
                 onClick={() => setIsOpenModal((current) => !current)}
               />
             ) : null}{' '}
@@ -508,7 +520,7 @@ export const TripInfo = () => {
                     <Icon type="message" color="#000" className="w-5 h-5" />
                   }
                   disabled={openingChat}
-                  className="border !border-[#E2E4E9] !text-black !rounded-xl w-full mt-3 gap-2"
+                  className="border border-[#E2E4E9]! text-black! rounded-xl! w-full mt-3 gap-2"
                   onClick={() => openChat()}
                 />
               )}
@@ -528,7 +540,7 @@ export const TripInfo = () => {
                 <>
                   <Button
                     title={t('Cancel trip')}
-                    className="w-full  !text-red-500 !self-start "
+                    className="w-full  text-red-500! self-start! "
                     onClick={() => {
                       (setIsOpenCancel((current) => !current),
                         setIsOpenMenu(false));
@@ -537,7 +549,7 @@ export const TripInfo = () => {
                   {trip?.instant_booking === false && (
                     <Button
                       title={ui('cancelBooking')}
-                      className="w-full  !text-red-500 !self-start "
+                      className="w-full  text-red-500! self-start! "
                       onClick={() => handleCancelBookReq(trip.id.toString())}
                     />
                   )}
@@ -548,7 +560,7 @@ export const TripInfo = () => {
                       >
                         <Button
                           title={t('Send comment')}
-                          className="w-full !text-black"
+                          className="w-full text-black!"
                         />
                       </Link>
                     </>
@@ -559,7 +571,7 @@ export const TripInfo = () => {
                 <div className="flex flex-col w-full">
                   <Button
                     title={t('Delete')}
-                    className="w-full !text-red-500"
+                    className="w-full text-red-500!"
                     onClick={() => setIsOpenDelete((current) => !current)}
                   />
                 </div>
@@ -581,15 +593,15 @@ export const TripInfo = () => {
           {isOpenDelete && (
             <div className="flex flex-col absolute top-0 bottom-0 left-0 bg-black/25 right-0 px-4 py-3 items-center gap-3   justify-center z-20 rounded-xl">
               <div className="flex flex-col gap-3 min-w-[400px] items-center rounded-xl p-4 bg-white">
-                <h1>{ui('confirmDeleteTrip')}</h1>
+                <h2>{ui('confirmDeleteTrip')}</h2>
                 <div className="flex flex-col gap-2 w-full">
                   <Button
-                    className="!rounded-xl h-[45px] w-full border text-[--black-50] !border-[--black-50]"
+                    className="rounded-xl! h-[45px] w-full border text-(--black-50) border-(--black-50)!"
                     title={ui('cancel')}
                     onClick={() => setIsOpenDelete(false)}
                   />
                   <Button
-                    className="!rounded-xl h-[45px] w-full bg-red-500"
+                    className="rounded-xl! h-[45px] w-full bg-red-500"
                     title={ui('delete')}
                     onClick={() =>
                       handleDeleteDriverTrip(trip?.id.toString() || '')

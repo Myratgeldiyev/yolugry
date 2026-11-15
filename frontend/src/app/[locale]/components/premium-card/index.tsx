@@ -134,19 +134,19 @@ export const PremiumCard = () => {
             >
               <Image
                 src="/Group 8.svg"
-                alt="group"
+                alt=""
                 className="w-[40px] h-[60px]"
                 width={80}
                 height={80}
               />
               <Button
                 title={t('GetPremium')}
-                className="!text-black font-semibold"
+                className="text-black! font-semibold"
                 icon={<Icon type="pre-star" className="" />}
               />
               <Image
                 src="/Group 9.svg"
-                alt="group"
+                alt=""
                 className="w-[40px] h-[60px]"
                 width={80}
                 height={80}

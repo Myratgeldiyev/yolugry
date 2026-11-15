@@ -50,7 +50,7 @@ export const StartTime = ({ setValue }: P) => {
         </div>
       </div>
       {isOpen && (
-        <div className="w-[20%] lg:w-auto z-30 max-h-[200px] overflow-y-scroll absolute top-[100px] shadow-lg border border-[--black-100] left-0 bg-white rounded-xl min-h-20">
+        <div className="w-[20%] lg:w-auto z-30 max-h-[200px] overflow-y-scroll absolute top-[100px] shadow-lg border border-(--black-100) left-0 bg-white rounded-xl min-h-20">
           {hours.map((hour, idx) => {
             return (
               <div

@@ -64,27 +64,27 @@ export const ToSearchModal = ({
       )}
     >
       {notFound ? (
-        <p className="px-4 py-3 text-[--green-200]">{ui('noMatchingCities')}</p>
+        <p className="px-4 py-3 text-(--green-200)">{ui('noMatchingCities')}</p>
       ) : (
         <>
           {cities.map((city, idx) => {
             return (
               <div
                 key={city.id}
-                className="flex items-center cursor-pointer hover:bg-[--gray-50] rounded-lg justify-between w-full px-4 py-3 "
+                className="flex items-center cursor-pointer hover:bg-(--gray-50) rounded-lg justify-between w-full px-4 py-3 "
                 onClick={() => handleSaveChanges(city.name, city.id.toString())}
               >
                 <div className="flex flex-col gap-y-1 ">
-                  <h4 className="text-[--green-200] font-medium">
+                  <h4 className="text-(--green-200) font-medium">
                     {city.name}
                   </h4>
-                  <span className="text-[--green-100] text-[12px]">
+                  <span className="text-(--green-100) text-[12px]">
                     {city.region.name}
                   </span>
                 </div>
                 <Icon
                   type="arrow-right"
-                  className="!w-9 !h-9"
+                  className="w-9! h-9!"
                   color="#6f8b90"
                 />
               </div>

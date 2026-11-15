@@ -53,7 +53,7 @@ export const CarYear = ({ setVal }: P) => {
       <input
         value={value}
         maxLength={4}
-        className="rounded-xl text-start outline-none  h-[55px] focus:border-[--black-100]  w-full py-3 border-[#E2E4E9] px-5 text-[18px] font-semibold border"
+        className="rounded-xl text-start outline-hidden  h-[55px] focus:border-(--black-100)  w-full py-3 border-[#E2E4E9] px-5 text-[18px] font-semibold border"
         placeholder=""
         aria-label=""
         onChange={(e) => {

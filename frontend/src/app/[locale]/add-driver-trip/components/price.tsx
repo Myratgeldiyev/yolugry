@@ -67,7 +67,7 @@ export const Price = ({ setValue }: P) => {
         <div onClick={handleRemovePasNum}>
           <Icon type="min-minus" color={minColor} className="cursor-pointer" />
         </div>
-        <p className="text-[20px] text-[--orange-50] flex font-semibold items-center justify-center">
+        <p className="text-[20px] text-(--orange-50) flex font-semibold items-center justify-center">
           {pasNum} TMT
         </p>
         <div onClick={handleAddPasNum}>

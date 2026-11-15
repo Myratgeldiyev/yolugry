@@ -56,7 +56,7 @@ export const Passport = () => {
     <div className="w-full bg-white rounded-3xl shadow-lg px-3 lg:px-7 py-8 flex flex-col gap-5">
       <h1 className="text-[22px] font-semibold">{t('PassportTitle')}</h1>
       {!user ? (
-        <BaseSkeleton className="w-full !h-[300px]" />
+        <BaseSkeleton className="w-full h-[300px]!" />
       ) : showForm ? (
         <>
           {status === 'rejected' && user.passport_reject_reason && (
@@ -64,7 +64,7 @@ export const Passport = () => {
               {user.passport_reject_reason}
             </p>
           )}
-          <p className="text-[--gray-150]">{t('PassportIntro')}</p>
+          <p className="text-(--gray-150)">{t('PassportIntro')}</p>
           <PhotoPicker
             label={t('PassportPhoto')}
             hint={t('PassportPhotoHint')}
@@ -77,12 +77,12 @@ export const Passport = () => {
             file={selfie}
             onChange={setSelfie}
           />
-          <p className="text-[12px] text-[--gray-150]">{t('Privacy')}</p>
+          <p className="text-[12px] text-(--gray-150)">{t('Privacy')}</p>
           <Button
             title={t('Send')}
             isLoading={sending}
             disabled={!photo || !selfie || sending}
-            className="bg-[--black-100] !rounded-lg w-full h-[55px]"
+            className="bg-(--black-100) rounded-lg! w-full h-[55px]"
             onClick={submit}
           />
         </>
@@ -150,7 +150,7 @@ const PhotoPicker = ({
       </div>
       <div className="flex flex-col min-w-0">
         <span className="font-semibold">{label}</span>
-        <span className="text-[13px] text-[--gray-150] truncate">
+        <span className="text-[13px] text-(--gray-150) truncate">
           {file ? file.name : hint}
         </span>
       </div>
@@ -201,7 +201,7 @@ const Result = ({
           )}
           <Button
             title={ui('tryAgain')}
-            className="!bg-[--black-100] w-full !rounded-lg h-[55px]"
+            className="bg-(--black-100)! w-full rounded-lg! h-[55px]"
             onClick={onRetry}
           />
         </>

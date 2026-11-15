@@ -37,3 +37,8 @@ staticfiles/
 media/
 private_media/
 db.sqlite3
+
+# Playwright
+frontend/test-results/
+frontend/playwright-report/
+backend/e2e.sqlite3

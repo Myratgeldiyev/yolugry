@@ -56,6 +56,7 @@ Locally: `stripe listen --forward-to localhost:8000/api/v1/payment/stripe/webhoo
 | `GOOGLE_CLIENT_ID` | from Google (or leave empty) |
 | `REDIS_URL` | from Upstash (or leave empty) |
 | `FCM_CREDENTIALS` | Firebase service-account JSON on one line (or leave empty) |
+| `SENTRY_DSN` | [sentry.io](https://sentry.io) → a Django project → Client Keys (or leave empty) |
 | `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` | from Stripe test mode (or leave empty) |
 | `FRONTEND_URL`, `CORS_ALLOWED_ORIGINS`, `CSRF_TRUSTED_ORIGINS` | your Vercel URL, e.g. `https://yolugry.vercel.app` (use a placeholder now, fix after step 6) |
 | `DJANGO_SUPERUSER_EMAIL`, `DJANGO_SUPERUSER_PASSWORD` | your admin login, created on first start |
@@ -73,6 +74,7 @@ Locally: `stripe listen --forward-to localhost:8000/api/v1/payment/stripe/webhoo
 | `NEXT_PUBLIC_API_URL` | `https://<service>.onrender.com` |
 | `NEXT_PUBLIC_WS_URL` | `wss://<service>.onrender.com` |
 | `NEXT_PUBLIC_SITE_URL` | the Vercel URL |
+| `NEXT_PUBLIC_SENTRY_DSN` | DSN of a second Sentry project (Browser JavaScript), or leave empty |
 | `NEXT_PUBLIC_GOOGLE_CLIENT_ID` | from Google (optional) |
 | `NEXT_PUBLIC_FIREBASE_API_KEY`, `_PROJECT_ID`, `_SENDER_ID`, `_APP_ID`, `_VAPID_KEY` | from Firebase (optional, all five or none) |
 

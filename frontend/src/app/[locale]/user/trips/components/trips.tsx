@@ -56,24 +56,24 @@ export const Trips = () => {
         <Button
           title={t('Active')}
           className={clsx(
-            '  w-[33%] !rounded-lg lg:bg-white !text-[#000] !h-[45px]  sm:!text-[18px] !text-[12px] font-semibold',
-            { '!bg-[--black-100] !text-white': isActive },
+            '  w-[33%] rounded-lg! lg:bg-white text-black! h-[45px]!  sm:text-[18px]! text-[12px]! font-semibold',
+            { 'bg-(--black-100)! text-white!': isActive },
           )}
           onClick={handleSetActive}
         />
         <Button
           title={t('Finished')}
           className={clsx(
-            '  w-[33%] !rounded-lg lg:bg-white !text-[#000] !h-[45px]  sm:!text-[18px] !text-[12px] font-semibold',
-            { '!bg-[--black-100] !text-white': isEnded },
+            '  w-[33%] rounded-lg! lg:bg-white text-black! h-[45px]!  sm:text-[18px]! text-[12px]! font-semibold',
+            { 'bg-(--black-100)! text-white!': isEnded },
           )}
           onClick={handleSetEnded}
         />
         <Button
           title={t('Cancelled')}
           className={clsx(
-            '  w-[33%] !rounded-lg lg:bg-white !text-[#000] !h-[45px]  sm:!text-[18px] !text-[12px] font-semibold',
-            { '!bg-[--black-100] !text-white': isCanceled },
+            '  w-[33%] rounded-lg! lg:bg-white text-black! h-[45px]!  sm:text-[18px]! text-[12px]! font-semibold',
+            { 'bg-(--black-100)! text-white!': isCanceled },
           )}
           onClick={handleSetCanceled}
         />

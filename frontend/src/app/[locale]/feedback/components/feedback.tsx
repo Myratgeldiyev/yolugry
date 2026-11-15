@@ -38,7 +38,7 @@ export const Feedback = () => {
     }
   };
 
-  const phoneInputClass = `w-full py-3 px-2 outline-none ${
+  const phoneInputClass = `w-full py-3 px-2 outline-hidden ${
     error ? 'border-red-500' : ''
   }`;
 
@@ -78,7 +78,7 @@ export const Feedback = () => {
             onChange={(e) => setText(e.target.value)}
             value={text}
             maxLength={200}
-            className="w-full min-h-[120px] max-h-[120px] p-1 outline-none rounded-lg "
+            className="w-full min-h-[120px] max-h-[120px] p-1 outline-hidden rounded-lg "
             placeholder={ui('feedbackPlaceholder')}
             aria-label={ui('feedbackPlaceholder')}
           />
@@ -87,7 +87,7 @@ export const Feedback = () => {
           disabled={disabled}
           isLoading={loading}
           title={t('Send')}
-          className="w-full mt-3 bg-[--black-100] !text-white !rounded-lg h-[55px]"
+          className="w-full mt-3 bg-(--black-100) text-white! rounded-lg! h-[55px]"
           onClick={handleCreate}
         />
       </div>

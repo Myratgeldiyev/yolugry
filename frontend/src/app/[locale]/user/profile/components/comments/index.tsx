@@ -38,7 +38,7 @@ export const Comments = ({ setOpen }: P) => {
               <Image
                 src={comment.from_user.avatar || '/user-avatar.svg'}
                 className="w-[70px] h-[70px] rounded-full"
-                alt="user"
+                alt=""
                 width={120}
                 height={120}
               />
@@ -47,7 +47,7 @@ export const Comments = ({ setOpen }: P) => {
               <h3 className="text-[18px] font-semibold">
                 {comment.from_user.first_name}
               </h3>
-              <p className="text-[--gray-150]">{comment.text}</p>
+              <p className="text-(--gray-150)">{comment.text}</p>
             </div>
           </div>
           <div className="flex items-center gap-1">

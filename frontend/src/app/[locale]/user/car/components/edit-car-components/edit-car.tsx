@@ -75,18 +75,18 @@ export const EditCar = () => {
             placeholder={car?.number}
             aria-label={car?.number}
             onChange={(e) => setCarNumber(e.target.value)}
-            className="rounded-2xl uppercase outline-none focus:border-[--brand-100] w-full py-3 border-[#AAAAAA] px-5 text-[18px] font-semibold border"
+            className="rounded-2xl uppercase outline-hidden focus:border-(--brand-100) w-full py-3 border-[#AAAAAA] px-5 text-[18px] font-semibold border"
           />
         </div>
         <Button
           title={ui('saveChanges')}
-          className="w-full !rounded-xl !bg-[--orange-50] mt-3 lg:text-[18px]"
+          className="w-full rounded-xl! bg-(--orange-50)! mt-3 lg:text-[18px]"
           onClick={handleSubmit(onSubmit)}
         />
 
         <Button
           title={ui('deleteCar')}
-          className="w-full !bg-red-600 !rounded-xl   lg:text-[18px] font-medium"
+          className="w-full bg-red-600! rounded-xl!   lg:text-[18px] font-medium"
         />
       </div>
     </form>

@@ -1,6 +1,6 @@
 # Design tokens & shared UI
 
-Tokens are defined once in `frontend/tailwind.config.ts` and point at the CSS variables in `src/app/[locale]/globals.css`, so legacy classes such as `bg-[--orange-50]` and the token names stay in sync. Use the token names in new code.
+Tokens are defined once in the `@theme` block of `frontend/src/app/[locale]/globals.css` (Tailwind 4) and point at the CSS variables in the same file, so legacy classes such as `bg-(--orange-50)` and the token names stay in sync. Use the token names in new code.
 
 | Token | Class examples | Use |
 |---|---|---|

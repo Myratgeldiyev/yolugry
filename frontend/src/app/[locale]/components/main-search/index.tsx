@@ -234,7 +234,7 @@ export const MainSearch = ({ className, isFinished, setIsFinished }: P) => {
                   ref={cityRef}
                   placeholder={t('From')}
                   aria-label={t('From')}
-                  className="px-3 py-1 placeholder:text-[#6f8b90] placeholder:text-[16px] font-semibold text-[--black-100] pr-5 outline-none  w-full bg-transparent focus:rounded-xl"
+                  className="px-3 py-1 placeholder:text-[#6f8b90] placeholder:text-[16px] font-semibold text-(--black-100) pr-5 outline-hidden  w-full bg-transparent focus:rounded-xl"
                   onChange={handleFromValue}
                 />
                 {cityModal && (
@@ -251,8 +251,8 @@ export const MainSearch = ({ className, isFinished, setIsFinished }: P) => {
                 <Button
                   icon={<Icon type="change" className={clsx(' rotate-90')} />}
                   className={clsx(
-                    ' xlg:border-r pr-2 rounded-none transition-all duration-300   !border-gray-200 !h-8',
-                    { 'rotate-[360deg] ': rotate },
+                    ' xlg:border-r pr-2 rounded-none transition-all duration-300   border-gray-200! h-8!',
+                    { 'rotate-360 ': rotate },
                   )}
                   onClick={handleChangeValues}
                 />
@@ -273,7 +273,7 @@ export const MainSearch = ({ className, isFinished, setIsFinished }: P) => {
                   value={whereVal}
                   placeholder={t('Where')}
                   aria-label={t('Where')}
-                  className="px-3 py-1 placeholder:text-[#6f8b90] placeholder:text-[16px] font-semibold text-[--black-100] outline-none xlg:border-r w-full bg-transparent"
+                  className="px-3 py-1 placeholder:text-[#6f8b90] placeholder:text-[16px] font-semibold text-(--black-100) outline-hidden xlg:border-r w-full bg-transparent"
                   onChange={handleWhereValue}
                 />
                 {destinationModal && (
@@ -350,7 +350,7 @@ export const MainSearch = ({ className, isFinished, setIsFinished }: P) => {
                       </div>
                     </div>
                     <button
-                      className="xlg:hidden bg-[--brand-100] w-full bottom-[-40px] left-0 h-[40px] absolute items-center rounded-br-2xl rounded-bl-2xl pt-3 flex justify-center"
+                      className="xlg:hidden bg-(--brand-100) w-full bottom-[-40px] left-0 h-[40px] absolute items-center rounded-br-2xl rounded-bl-2xl pt-3 flex justify-center"
                       onClick={() => {
                         setIsOpenPassenger(false);
                       }}
@@ -365,7 +365,7 @@ export const MainSearch = ({ className, isFinished, setIsFinished }: P) => {
               title={h('Search')}
               isLoading={isFinished}
               onClick={handleSearchTakenValue}
-              className="bg-[#161616] ml-2 w-full xlg:w-[20%] py-[16px] text-[16px] font-medium rounded-none rounded-br-2xl rounded-bl-2xl  md:rounded-2xl border-none outline-none hover:brightness-50 transition-all duration-200 ease-in-out cursor-pointer h-full md:!h-[55px]"
+              className="bg-[#161616] ml-2 w-full xlg:w-[20%] py-[16px] text-[16px] font-medium rounded-none rounded-br-2xl rounded-bl-2xl  md:rounded-2xl border-none outline-hidden hover:brightness-50 transition-all duration-200 ease-in-out cursor-pointer h-full md:h-[55px]!"
             />
           </div>
         </Container>

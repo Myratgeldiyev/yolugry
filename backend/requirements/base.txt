@@ -16,3 +16,4 @@ requests==2.34.2
 django-modeltranslation==0.20.6
 cloudinary==1.47.0
 nh3==0.3.7
+sentry-sdk[django]==2.73.0

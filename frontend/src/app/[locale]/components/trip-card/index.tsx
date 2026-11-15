@@ -24,7 +24,7 @@ export const TripCard: FC<P> = ({ data, status }) => {
           <Link
             href={`/${locale}/trip/${result.id}?isDriver=${!!result.is_driver}`}
             className={clsx(
-              'w-full min-h-[180px] justify-center flex flex-col px-4 xl:px-7 py-4 bg-white transtion-all duration-100 rounded-2xl border mt-5 cursor-pointer hover:border-[--black-100] ',
+              'w-full min-h-[180px] justify-center flex flex-col px-4 xl:px-7 py-4 bg-white transtion-all duration-100 rounded-2xl border mt-5 cursor-pointer hover:border-(--black-100) ',
               {
                 'bg-[#E5E7EB] hover:border-[#c0c0c0] border-[#c0c0c0]':
                   result.status === 'full',
@@ -74,8 +74,8 @@ export const TripCard: FC<P> = ({ data, status }) => {
                     </span>
                   </div>
                   <div className="flex flex-col ">
-                    <h2 className="text-[--gray-150]">{t('Final cost')}</h2>
-                    <h4 className="text-[--orange-50] font-semibold text-[18px] xl:text-[28px] self-start">
+                    <h2 className="text-(--gray-150)">{t('Final cost')}</h2>
+                    <h4 className="text-(--orange-50) font-semibold text-[18px] xl:text-[28px] self-start">
                       {result.price} TMT
                     </h4>
                   </div>
@@ -86,7 +86,7 @@ export const TripCard: FC<P> = ({ data, status }) => {
               <div className="flex items-center gap-x-2">
                 <Image
                   src={result.driver.avatar || '/user-avatar.svg'}
-                  alt="user"
+                  alt=""
                   className="w-[40px] h-[40px] rounded-full object-cover"
                   width={80}
                   height={80}
@@ -96,7 +96,7 @@ export const TripCard: FC<P> = ({ data, status }) => {
                     'text-[#C0C0C0]': result.status === 'full',
                   })}
                 >
-                  <span className="text-[--gray-150]">{t('Driver:')} </span>
+                  <span className="text-(--gray-150)">{t('Driver:')} </span>
                   {result.driver.first_name}{' '}
                   <UserBadges
                     verified={result.driver.verified}
@@ -105,7 +105,7 @@ export const TripCard: FC<P> = ({ data, status }) => {
                 </p>
               </div>
               <div className="flex items-center gap-1 ">
-                <span className="text-[--gray-150] font-semibold">
+                <span className="text-(--gray-150) font-semibold">
                   {ui('freeSeats')}:
                 </span>
                 <p

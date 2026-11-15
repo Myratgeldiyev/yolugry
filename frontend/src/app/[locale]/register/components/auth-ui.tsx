@@ -14,7 +14,7 @@ export const AuthCard = ({
   subtitle?: string;
   children: React.ReactNode;
 }) => (
-  <section className="min-h-[calc(100vh-10vh)] w-full flex justify-center items-start lg:items-center px-4 py-24 md:bg-[url('/patternssetka.png')] bg-no-repeat bg-center">
+  <section className="min-h-[90vh] w-full flex justify-center items-start lg:items-center px-4 py-24 md:bg-[url('/patternssetka.png')] bg-no-repeat bg-center">
     <div className="w-full max-w-[420px] bg-white rounded-3xl lg:shadow-md lg:border p-1 lg:p-8 flex flex-col">
       <Image
         src="/yollogo.svg"
@@ -53,8 +53,8 @@ export const TextField = React.forwardRef<HTMLInputElement, FieldProps>(
         aria-invalid={!!error}
         aria-describedby={error || hint ? `${id}-help` : undefined}
         className={clsx(
-          'bg-[#EFEEF3] rounded-2xl h-[48px] px-4 text-[16px] outline-none border-2 border-transparent focus:border-[--black-100] transition-colors',
-          { '!border-red-400': error },
+          'bg-[#EFEEF3] rounded-2xl h-[48px] px-4 text-[16px] outline-hidden border-2 border-transparent focus:border-(--black-100) transition-colors',
+          { 'border-red-400!': error },
         )}
         {...props}
       />

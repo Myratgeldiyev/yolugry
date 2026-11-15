@@ -13,7 +13,7 @@ export const AddPhotos = ({ setValue }: P) => {
         <div className="w-full px-12">
           <Image
             src="/driver-photo.svg"
-            alt="driver"
+            alt=""
             width={120}
             height={120}
             className="w-full"
@@ -28,7 +28,7 @@ export const AddPhotos = ({ setValue }: P) => {
         </div>
         <Button
           title={t('Start')}
-          className="bg-[--black-100] !rounded-lg w-full h-[55px]"
+          className="bg-(--black-100) rounded-lg! w-full h-[55px]"
           onClick={() => setValue('upload')}
         />
       </div>

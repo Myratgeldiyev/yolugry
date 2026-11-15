@@ -74,7 +74,7 @@ export const EditUser = () => {
   };
 
   return (
-    <div className="w-full lg:h-full h-[100vh] fixed lg:static left-0 top-0 flex flex-col gap-y-2 bg-white lg:rounded-3xl py-5 px-3 lg:shadow-md lg:px-7">
+    <div className="w-full lg:h-full h-screen fixed lg:static left-0 top-0 flex flex-col gap-y-2 bg-white lg:rounded-3xl py-5 px-3 lg:shadow-md lg:px-7">
       <button
         className="flex items-center gap-2 lg:hidden"
         onClick={() => back()}
@@ -83,7 +83,7 @@ export const EditUser = () => {
         <p className="text-[18px] font-medium"> {t('EditProfile')}</p>
       </button>
       {loading ? (
-        <BaseSkeleton className="w-[70%] !h-8" />
+        <BaseSkeleton className="w-[70%] h-8!" />
       ) : (
         <h1 className="text-[24px] hidden lg:flex text-center lg:text-start lg:text-[36px] font-semibold">
           {t('EditProfile')}
@@ -93,9 +93,9 @@ export const EditUser = () => {
         {loading ? (
           <>
             <div className="relative flex flex-col justify-center mt-2 mb-5">
-              <BaseSkeleton className="w-[160px] h-[160px] lg:w-[210px] lg:h-[210px] !rounded-full" />
+              <BaseSkeleton className="w-[160px] h-[160px] lg:w-[210px] lg:h-[210px] rounded-full!" />
             </div>
-            <BaseSkeleton className="mt-5 !h-8 w-[300px] " />
+            <BaseSkeleton className="mt-5 h-8! w-[300px] " />
             <span className="w-full h-1 bg-gray-100 mt-5" />
           </>
         ) : (
@@ -103,14 +103,14 @@ export const EditUser = () => {
             <div className="relative flex flex-col justify-center mt-2 mb-5">
               <Image
                 src={avatar || '/user-avatar.svg'}
-                alt="user"
+                alt=""
                 width={120}
                 height={120}
                 className="w-[160px] h-[160px] lg:w-[210px] lg:h-[210px] rounded-full border"
               />
               <Button
                 title={t('Upload')}
-                className="w-[130px]  !absolute bottom-[-5px] right-4 lg:right-10 bg-white font-semibold h-[50px] text-[16px] lg:text-[16px] !text-black !rounded-3xl"
+                className="w-[130px]  absolute! bottom-[-5px] right-4 lg:right-10 bg-white font-semibold h-[50px] text-[16px] lg:text-[16px] text-black! rounded-3xl!"
                 icon={<Icon type="add-photo" className="" color="#000" />}
                 onClick={() => setIsOpen(true)}
               />
@@ -128,7 +128,7 @@ export const EditUser = () => {
               <span className="text-[#375DFB]">*</span>
             </label>
             {loading ? (
-              <BaseSkeleton className="w-full !h-[50px]" />
+              <BaseSkeleton className="w-full h-[50px]!" />
             ) : (
               <input
                 required
@@ -138,14 +138,14 @@ export const EditUser = () => {
                   setName(e.target.value);
                   setDisabled(false);
                 }}
-                className="rounded-2xl outline-none bg-transparent focus:border-[--brand-100] placeholder:text-black w-full py-3 border-[#E2E4E9] px-5 text-[18px] font-semibold border"
+                className="rounded-2xl outline-hidden bg-transparent focus:border-(--brand-100) placeholder:text-black w-full py-3 border-[#E2E4E9] px-5 text-[18px] font-semibold border"
               />
             )}
           </div>
           <div className="w-full flex flex-col gap-2">
             <label className="font-medium pl-3"> {t('LastName')}</label>
             {loading ? (
-              <BaseSkeleton className="w-full !h-[50px]" />
+              <BaseSkeleton className="w-full h-[50px]!" />
             ) : (
               <input
                 required
@@ -155,7 +155,7 @@ export const EditUser = () => {
                   setLast(e.target.value);
                   setDisabled(false);
                 }}
-                className="rounded-2xl outline-none bg-transparent focus:border-[--brand-100] placeholder:text-black w-full py-3 border-[#E2E4E9] px-5 text-[18px] font-semibold border"
+                className="rounded-2xl outline-hidden bg-transparent focus:border-(--brand-100) placeholder:text-black w-full py-3 border-[#E2E4E9] px-5 text-[18px] font-semibold border"
               />
             )}
           </div>
@@ -164,7 +164,7 @@ export const EditUser = () => {
               {t('BirthDate')} <span className="text-[#375DFB]">*</span>
             </label>
             {loading ? (
-              <BaseSkeleton className="w-full !h-[50px]" />
+              <BaseSkeleton className="w-full h-[50px]!" />
             ) : (
               <DateTime
                 setDisabled={setDisabled}
@@ -176,14 +176,14 @@ export const EditUser = () => {
           <div className="flex items-center gap-3 mt-5">
             <Button
               title={t('Discard')}
-              className="w-full h-[50px] !border !border-gray-400 !rounded-xl !text-[--black-100] text-[16px] font-medium"
+              className="w-full h-[50px] border! border-gray-400! rounded-xl! text-(--black-100)! text-[16px] font-medium"
               onClick={handleDiscard}
             />
 
             <Button
               disabled={disabled}
               title={t('SaveChanges')}
-              className="w-full !rounded-xl h-[50px] bg-[--black-100] text-[16px]"
+              className="w-full rounded-xl! h-[50px] bg-(--black-100) text-[16px]"
               onClick={saveNewValue}
               isLoading={btnLoading}
             />

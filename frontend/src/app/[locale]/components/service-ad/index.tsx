@@ -11,18 +11,18 @@ export const ServiceAd = () => {
         <div className="w-[45%] h-[550px]">
           <Image
             src="/car.jfif"
-            alt="foto"
+            alt=""
             className="w-full h-full object-cover rounded-3xl"
             width={500}
             height={500}
           />
         </div>
         <div className="flex flex-col gap-y-5 w-[40%] ">
-          <h1 className="text-[42px] font-semibold">{ui('adFindTitle')}</h1>
+          <h2 className="text-[42px] font-semibold">{ui('adFindTitle')}</h2>
           <p className="text-[20px]">{ui('adFindText')}</p>
           <Button
             title={ui('search')}
-            className="bg-[--orange-50]  w-[150px]   text-[16px] font-medium rounded-none rounded-br-2xl rounded-bl-2xl  md:rounded-2xl border-none outline-none hover:brightness-50 transition-all duration-200 ease-in-out cursor-pointer h-full md:!h-[55px]"
+            className="bg-(--orange-50)  w-[150px]   text-[16px] font-medium rounded-none rounded-br-2xl rounded-bl-2xl  md:rounded-2xl border-none outline-hidden hover:brightness-50 transition-all duration-200 ease-in-out cursor-pointer h-full md:h-[55px]!"
           />
         </div>
       </div>
@@ -30,18 +30,18 @@ export const ServiceAd = () => {
         <div className="w-[45%] h-[550px]">
           <Image
             src="/driver.jpg"
-            alt="foto"
+            alt=""
             className="w-full h-full rounded-3xl object-cover"
             width={500}
             height={500}
           />
         </div>
         <div className="flex flex-col gap-y-5 w-[40%] ">
-          <h1 className="text-[42px] font-semibold">{ui('adPostTitle')}</h1>
+          <h2 className="text-[42px] font-semibold">{ui('adPostTitle')}</h2>
           <p className="text-[20px]">{ui('adPostText')}</p>
           <Button
             title={ui('create')}
-            className="bg-[--orange-50] w-[150px]   text-[16px] font-medium rounded-none rounded-br-2xl rounded-bl-2xl  md:rounded-2xl border-none outline-none hover:brightness-50 transition-all duration-200 ease-in-out cursor-pointer h-full md:!h-[55px]"
+            className="bg-(--orange-50) w-[150px]   text-[16px] font-medium rounded-none rounded-br-2xl rounded-bl-2xl  md:rounded-2xl border-none outline-hidden hover:brightness-50 transition-all duration-200 ease-in-out cursor-pointer h-full md:h-[55px]!"
           />
         </div>
       </div>

@@ -89,7 +89,7 @@ export const Model = ({ setValue, name }: P) => {
         required
         placeholder={name}
         type="text"
-        className="rounded-2xl outline-none focus:border-[--brand-100] placeholder:text-black w-full py-3 border-[#AAAAAA] px-5 text-[18px] font-semibold border"
+        className="rounded-2xl outline-hidden focus:border-(--brand-100) placeholder:text-black w-full py-3 border-[#AAAAAA] px-5 text-[18px] font-semibold border"
       />
       {openBrand && (
         <div className="dropdown absolute rounded-lg shadow-md border bg-white top-[85px] left-0 z-10 flex flex-col w-[200px]">
@@ -102,9 +102,9 @@ export const Model = ({ setValue, name }: P) => {
                 >
                   <div
                     className="flex justify-between items-center  
-          hover:bg-[--gray-50]  px-4 cursor-pointer"
+          hover:bg-(--gray-50)  px-4 cursor-pointer"
                   >
-                    <p className="text-[--green-200] font-semibold">
+                    <p className="text-(--green-200) font-semibold">
                       {car.name}
                     </p>
                     <Icon type="arrow-right" className="w-9 h-9" />
@@ -119,9 +119,9 @@ export const Model = ({ setValue, name }: P) => {
                 >
                   <div
                     className="flex justify-between items-center  
-        hover:bg-[--gray-50] py- px-4 cursor-pointer"
+        hover:bg-(--gray-50) py- px-4 cursor-pointer"
                   >
-                    <p className="text-[--green-200] font-semibold">
+                    <p className="text-(--green-200) font-semibold">
                       {car.name}
                     </p>
                     <Icon type="arrow-right" className="w-9 h-9" />

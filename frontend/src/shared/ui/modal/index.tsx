@@ -52,7 +52,7 @@ export const Modal = ({ open, onClose, label, children, className }: P) => {
         aria-label={label}
         tabIndex={-1}
         className={
-          'w-full max-w-[420px] rounded-card bg-white p-6 shadow-card outline-none ' +
+          'w-full max-w-[420px] rounded-card bg-white p-6 shadow-card outline-hidden ' +
           (className ?? '')
         }
       >

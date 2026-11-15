@@ -119,7 +119,7 @@ export const FromCity = ({ setValue, toValue, setFromCityName }: P) => {
           <input
             value={cityVal}
             type="text"
-            className="w-full outline-none bg-transparent text-[16px]"
+            className="w-full outline-hidden bg-transparent text-[16px]"
             placeholder={l('Select a place')}
             aria-label={l('Select a place')}
             onChange={handleFromValue}
@@ -130,7 +130,7 @@ export const FromCity = ({ setValue, toValue, setFromCityName }: P) => {
         ) : (
           <Button
             onClick={handleClearValue}
-            className="!px-0 w-6 !h-6"
+            className="px-0! w-6 h-6!"
             icon={<Icon type="close" color="#868C98" className="w-6 h-6" />}
           />
         )}
@@ -143,7 +143,7 @@ export const FromCity = ({ setValue, toValue, setFromCityName }: P) => {
           {debouncedValue.length === 0 ? (
             cities.map((city) => (
               <div
-                className="w-full cursor-pointer hover:bg-[--gray-50] py-2 px-2 items-center rounded-xl flex justify-between"
+                className="w-full cursor-pointer hover:bg-(--gray-50) py-2 px-2 items-center rounded-xl flex justify-between"
                 key={city.name}
                 onClick={() => handleChooseCity(city.id.toString(), city.name)}
               >
@@ -153,7 +153,7 @@ export const FromCity = ({ setValue, toValue, setFromCityName }: P) => {
           ) : searchedModels.length > 0 ? (
             searchedModels.map((city) => (
               <div
-                className="w-full cursor-pointer hover:bg-[--gray-50] py-2 px-2 items-center rounded-xl flex justify-between"
+                className="w-full cursor-pointer hover:bg-(--gray-50) py-2 px-2 items-center rounded-xl flex justify-between"
                 key={city.name}
                 onClick={() => handleChooseCity(city.id.toString(), city.name)}
               >

@@ -85,7 +85,7 @@ export const ChatThread = ({ id }: { id: string }) => {
     m.id <= thread.otherReadId ? t('Read') : t('Sent');
 
   return (
-    <Card className="!p-0 h-[calc(100dvh-170px)] lg:h-[calc(100dvh-200px)] min-h-[420px] overflow-hidden">
+    <Card className="p-0! h-[calc(100dvh-170px)] lg:h-[calc(100dvh-200px)] min-h-[420px] overflow-hidden">
       <header className="flex items-center gap-3 border-b px-3 lg:px-6 py-3">
         <Link
           href={`/${locale}/messages`}
@@ -111,7 +111,7 @@ export const ChatThread = ({ id }: { id: string }) => {
               <span className="font-semibold truncate">
                 {chat.other_user.first_name}
               </span>
-              <span className="text-[12px] text-[--gray-150] truncate">
+              <span className="text-[12px] text-(--gray-150) truncate">
                 {thread.otherTyping ? (
                   <span className="text-[#38C793]">{t('Typing')}</span>
                 ) : (
@@ -124,7 +124,7 @@ export const ChatThread = ({ id }: { id: string }) => {
             </div>
             <Link
               href={`/${locale}/trip/${chat.trip.id}`}
-              className="ml-auto text-right text-[12px] lg:text-[14px] text-[--gray-150] hover:underline shrink-0"
+              className="ml-auto text-right text-[12px] lg:text-[14px] text-(--gray-150) hover:underline shrink-0"
             >
               {chat.trip.from_city} → {chat.trip.to_city}
               <br />
@@ -132,7 +132,7 @@ export const ChatThread = ({ id }: { id: string }) => {
             </Link>
           </>
         ) : (
-          <BaseSkeleton className="w-[160px] !h-10" />
+          <BaseSkeleton className="w-[160px] h-10!" />
         )}
       </header>
 
@@ -148,13 +148,13 @@ export const ChatThread = ({ id }: { id: string }) => {
             type="button"
             onClick={loadOlder}
             disabled={loadingOlder}
-            className="self-center text-[13px] text-[--gray-150] underline mb-2 disabled:opacity-50"
+            className="self-center text-[13px] text-(--gray-150) underline mb-2 disabled:opacity-50"
           >
             {t('LoadOlder')}
           </button>
         )}
         {chat && messages.length === 0 && pending.length === 0 && (
-          <p className="m-auto text-center text-[--gray-150] max-w-[80%]">
+          <p className="m-auto text-center text-(--gray-150) max-w-[80%]">
             {t('StartHint', { name: chat.other_user.first_name })}
           </p>
         )}
@@ -167,18 +167,18 @@ export const ChatThread = ({ id }: { id: string }) => {
           return (
             <React.Fragment key={m.id}>
               {newDay && (
-                <div className="self-center text-[12px] text-[--gray-150] my-2">
+                <div className="self-center text-[12px] text-(--gray-150) my-2">
                   {dateLabel(day)}
                 </div>
               )}
               <Bubble mine={mine}>
-                <span className="whitespace-pre-wrap break-words">
+                <span className="whitespace-pre-wrap wrap-break-word">
                   {m.text}
                 </span>
                 <span
                   className={clsx(
                     'text-[11px] self-end',
-                    mine ? 'text-white/80' : 'text-[--gray-150]',
+                    mine ? 'text-white/80' : 'text-(--gray-150)',
                   )}
                 >
                   {timeOf(m.created_at)}
@@ -195,7 +195,9 @@ export const ChatThread = ({ id }: { id: string }) => {
         })}
         {pending.map((p) => (
           <Bubble key={p.clientId} mine faded={!p.failed}>
-            <span className="whitespace-pre-wrap break-words">{p.text}</span>
+            <span className="whitespace-pre-wrap wrap-break-word">
+              {p.text}
+            </span>
             {p.failed ? (
               <button
                 type="button"
@@ -214,7 +216,7 @@ export const ChatThread = ({ id }: { id: string }) => {
       </div>
 
       {closed ? (
-        <p className="border-t px-6 py-4 text-center text-[--gray-150]">
+        <p className="border-t px-6 py-4 text-center text-(--gray-150)">
           {t('Closed')}
         </p>
       ) : (
@@ -243,13 +245,13 @@ export const ChatThread = ({ id }: { id: string }) => {
                 submit();
               }
             }}
-            className="flex-1 resize-none max-h-[120px] border rounded-xl px-4 py-3 outline-none focus:border-[--orange-50]"
+            className="flex-1 resize-none max-h-[120px] border rounded-xl px-4 py-3 outline-hidden focus:border-(--orange-50)"
           />
           <button
             type="submit"
             disabled={!draft.trim()}
             aria-label={ui('send')}
-            className="h-[48px] w-[48px] shrink-0 rounded-xl bg-[--orange-50] flex items-center justify-center disabled:opacity-50"
+            className="h-[48px] w-[48px] shrink-0 rounded-xl bg-(--orange-50) flex items-center justify-center disabled:opacity-50"
           >
             <Icon type="send" color="#fff" className="w-5 h-5" />
           </button>
@@ -277,7 +279,7 @@ const Bubble = ({
     className={clsx(
       'max-w-[80%] lg:max-w-[70%] rounded-2xl px-4 py-2 flex flex-col gap-0.5',
       mine
-        ? 'self-end bg-[--orange-50] text-white rounded-br-md'
+        ? 'self-end bg-(--orange-50) text-white rounded-br-md'
         : 'self-start bg-gray-100 text-ink rounded-bl-md',
       faded && 'opacity-60',
     )}

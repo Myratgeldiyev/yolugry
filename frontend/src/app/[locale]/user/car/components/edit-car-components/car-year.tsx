@@ -53,7 +53,7 @@ export const CarYear = ({ setVal, title }: P) => {
         <span className="text-red-500">*</span>
       </label>
       <button
-        className="rounded-2xl text-start outline-none py-3 h-[55px] focus:border-[--brand-100] placeholder:text-black w-full py-3 border-[#AAAAAA] px-5 text-[18px] font-semibold border"
+        className="rounded-2xl text-start outline-hidden py-3 h-[55px] focus:border-(--brand-100) placeholder:text-black w-full py-3 border-[#AAAAAA] px-5 text-[18px] font-semibold border"
         onClick={() => setIsOpen(true)}
       >
         {value ? value : title}
@@ -64,7 +64,7 @@ export const CarYear = ({ setVal, title }: P) => {
             return (
               <p
                 key={year.id}
-                className="cursor-pointer hover:bg-[--gray-50] px-2 text-[22px]"
+                className="cursor-pointer hover:bg-(--gray-50) px-2 text-[22px]"
                 onClick={() => {
                   (setValue(year.year), setIsOpen(false), setVal(year.year));
                 }}

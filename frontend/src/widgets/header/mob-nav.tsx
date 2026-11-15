@@ -45,18 +45,18 @@ export const MobItems = ({ setIsOpen, isOpen }: P) => {
           href={localepath(`/`)}
           className={clsx(
             'flex flex-col w-[15%] gap-y-1 lg:flex-row gap-x-4 items-center py-2 px-3 rounded-xl',
-            isActive(`/${locale}`) ? 'text-[--orange-50]' : '',
+            isActive(`/${locale}`) ? 'text-(--orange-50)' : '',
           )}
         >
           <Icon
             type="search"
-            color={isActive(`/${locale}`) ? '#f6a643' : '#8E9AA7'}
-            className="!h-[22px]"
+            color={isActive(`/${locale}`) ? '#f6a643' : '#66727F'}
+            className="h-[22px]!"
           />
           <div
             className={clsx(
               'text-[12px] lg:text-[16px] transition-all duration-150 cursor-pointer font-semibold',
-              isActive(`/${locale}`) ? 'text-[--orange-50]' : 'text-[#8E9AA7]',
+              isActive(`/${locale}`) ? 'text-(--orange-50)' : 'text-[#66727F]',
             )}
           >
             {h('Search')}
@@ -67,20 +67,20 @@ export const MobItems = ({ setIsOpen, isOpen }: P) => {
           href={localepath('/user/trips')}
           className={clsx(
             'flex flex-col w-[15%] gap-y-1 lg:flex-row gap-x-4 items-center py-2 px-3 rounded-xl',
-            isActive(localepath('/user/trips')) ? ' text-[--orange-50]' : '',
+            isActive(localepath('/user/trips')) ? ' text-(--orange-50)' : '',
           )}
         >
           <Icon
             type="wayto"
-            color={isActive(localepath('/user/trips')) ? '#f6a643' : '#8E9AA7'}
-            className="!h-[22px]"
+            color={isActive(localepath('/user/trips')) ? '#f6a643' : '#66727F'}
+            className="h-[22px]!"
           />
           <div
             className={clsx(
               'text-[12px] lg:text-[16px] transition-all duration-150 cursor-pointer font-semibold',
               isActive(localepath('/user/trips'))
-                ? 'text-[--orange-50]'
-                : 'text-[#8E9AA7]',
+                ? 'text-(--orange-50)'
+                : 'text-[#66727F]',
             )}
           >
             {h('Trips')}
@@ -91,20 +91,20 @@ export const MobItems = ({ setIsOpen, isOpen }: P) => {
           href={localepath('/add-trip')}
           className={clsx(
             'flex flex-col w-[15%] gap-y-1 lg:flex-row gap-x-4 items-center py-2 px-3 rounded-xl',
-            isActive(localepath('/add-trip')) ? 'text-[--orange-50]' : '',
+            isActive(localepath('/add-trip')) ? 'text-(--orange-50)' : '',
           )}
         >
           <Icon
             type="add circle"
-            color={isActive(localepath('/add-trip')) ? '#f6a643' : '#8E9AA7'}
-            className="!h-[22px]"
+            color={isActive(localepath('/add-trip')) ? '#f6a643' : '#66727F'}
+            className="h-[22px]!"
           />
           <div
             className={clsx(
               'text-[12px] lg:text-[16px] transition-all overflow-hidden duration-150 cursor-pointer font-semibold',
               isActive(localepath('/add-trip'))
-                ? 'text-[--orange-50]'
-                : 'text-[#8E9AA7]',
+                ? 'text-(--orange-50)'
+                : 'text-[#66727F]',
             )}
           >
             {h('Create')}
@@ -115,13 +115,13 @@ export const MobItems = ({ setIsOpen, isOpen }: P) => {
           href={localepath('/messages')}
           className={clsx(
             'relative flex flex-col w-[15%] gap-y-1 lg:flex-row gap-x-4 items-center py-2 px-3 rounded-xl',
-            isActive(localepath('/messages')) ? 'text-[--orange-50]' : '',
+            isActive(localepath('/messages')) ? 'text-(--orange-50)' : '',
           )}
         >
           <Icon
             type="message"
-            color={isActive(localepath('/messages')) ? '#f6a643' : '#8E9AA7'}
-            className="!h-[22px]"
+            color={isActive(localepath('/messages')) ? '#f6a643' : '#66727F'}
+            className="h-[22px]!"
           />
           {chatUnread > 0 && (
             <span className="absolute top-0 right-2 min-w-4 h-4 px-1 rounded-full bg-red-500 text-white text-[10px] flex items-center justify-center">
@@ -132,8 +132,8 @@ export const MobItems = ({ setIsOpen, isOpen }: P) => {
             className={clsx(
               'text-[12px] lg:text-[16px] transition-all duration-150 cursor-pointer font-semibold',
               isActive(localepath('/messages'))
-                ? 'text-[--orange-50]'
-                : 'text-[#8E9AA7]',
+                ? 'text-(--orange-50)'
+                : 'text-[#66727F]',
             )}
           >
             {h('Messages')}
@@ -144,20 +144,20 @@ export const MobItems = ({ setIsOpen, isOpen }: P) => {
           href={localepath('/parameter')}
           className={clsx(
             'flex flex-col w-[15%] gap-y-1 lg:flex-row gap-x-4 items-center py-2 px-3 rounded-xl',
-            isActive(localepath('/parameter')) ? 'text-[--orange-50]' : '',
+            isActive(localepath('/parameter')) ? 'text-(--orange-50)' : '',
           )}
         >
           <Icon
             type="user"
-            color={isActive(localepath('/parameter')) ? '#f6a643' : '#8E9AA7'}
-            className="!h-[22px]"
+            color={isActive(localepath('/parameter')) ? '#f6a643' : '#66727F'}
+            className="h-[22px]!"
           />
           <div
             className={clsx(
               'text-[12px] lg:text-[16px] transition-all duration-150 cursor-pointer font-semibold',
               isActive(localepath('/parameter'))
-                ? 'text-[--orange-50]'
-                : 'text-[#8E9AA7]',
+                ? 'text-(--orange-50)'
+                : 'text-[#66727F]',
             )}
           >
             {h('Profile')}

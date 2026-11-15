@@ -47,7 +47,7 @@ export const DriverLicense = () => {
   };
 
   const renderContent = () => {
-    if (!user) return <BaseSkeleton className="w-full !h-[300px] mt-6" />;
+    if (!user) return <BaseSkeleton className="w-full h-[300px]! mt-6" />;
     if (!uploading) {
       return (
         <Approve

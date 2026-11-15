@@ -46,34 +46,34 @@ export const Footer = () => {
             <Logo theme="dark" />
             <Link
               href={`/${locale}/about-drivers`}
-              className="hover:text-[--orange-50] transition-all duration-200"
+              className="hover:text-(--orange-50) transition-all duration-200"
             >
               {t('ForDrivers')}
             </Link>
             <Link
               href={`/${locale}/passengers`}
-              className="hover:text-[--orange-50] transition-all duration-200"
+              className="hover:text-(--orange-50) transition-all duration-200"
             >
               {t('ForPassengers')}
             </Link>
 
             <Link
               href={`/${locale}/terms-of-use`}
-              className="hover:text-[--orange-50] transition-all duration-200"
+              className="hover:text-(--orange-50) transition-all duration-200"
             >
               {t('PrivacyPolicy')}
             </Link>
             <Link
               href={`/${locale}/feedback`}
-              className="hover:text-[--orange-50] transition-all duration-200"
+              className="hover:text-(--orange-50) transition-all duration-200"
             >
               {t('Feedback')}
             </Link>
           </div>
           <div className="flex text-black flex-col  w-[30%] gap-5">
-            <h1 className="xl:text-[18px] 2xl:text-[26px] font-semibold mb-2">
+            <h2 className="xl:text-[18px] 2xl:text-[26px] font-semibold mb-2">
               {t('PopularRoutes')}
-            </h1>
+            </h2>
             {isLoadingRoutes ? (
               <div className="flex flex-col gap-5 w-[60%]">
                 <BaseSkeleton className="w-full h-[30px]" />
@@ -94,7 +94,7 @@ export const Footer = () => {
                         route.to_city.id
                       }&db=${getCurrentDate()}&seats=1`}
                       key={`${route.from_city.id}-${route.to_city.id}`}
-                      className="hover:text-[--orange-50] transition-all duration-200"
+                      className="hover:text-(--orange-50) transition-all duration-200"
                     >
                       {route.from_city.name} - {route.to_city.name}
                     </Link>
@@ -104,9 +104,9 @@ export const Footer = () => {
             )}
           </div>
           <div className="flex items-start text-black flex-col w-[30%] gap-5">
-            <h1 className="xl:text-[18px] 2xl:text-[26px] font-semibold">
+            <h2 className="xl:text-[18px] 2xl:text-[26px] font-semibold">
               {t('DownloadApp')}
-            </h1>
+            </h2>
 
             <QRCodes />
           </div>

@@ -12,7 +12,7 @@ export const Header = () => {
   const hide = pathname.includes('/register');
   return (
     !hide && (
-      <div className="w-full z-20 bg-[#f7f7f7] fixed hidden border-t lg:border-none md:top-0 md:bg-[--orange-50] h-[70px] md:h-[80px] py-2 md:flex md:!flex-row flex-col items-center">
+      <div className="w-full z-20 bg-[#f7f7f7] fixed hidden border-t lg:border-none md:top-0 md:bg-(--orange-50) h-[70px] md:h-[80px] py-2 md:flex md:flex-row! flex-col items-center">
         <Container>
           <div className="hidden md:flex items-center w-full">
             <Logo theme="light" />

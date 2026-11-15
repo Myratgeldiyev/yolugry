@@ -21,9 +21,12 @@ export const SendComment = () => {
   const getTripById = useTripsStore((state) => state.getTripById);
   const createComment = useCommentStore((state) => state.createComment);
   const tripId = searchParams.get('tripId') || '';
+  // Set when a driver reviews one of the passengers.
+  const toUserId = searchParams.get('toUserId');
   const [sending, setSending] = React.useState(false);
 
-  // A passenger reviews the driver; the API picks the driver from the trip.
+  // A passenger reviews the driver (the API picks the driver from the trip);
+  // a driver names the passenger.
   const handleSubmit = async () => {
     if (!rating) return;
     setSending(true);
@@ -32,6 +35,7 @@ export const SendComment = () => {
       data.append('rating', rating.toString());
       data.append('text', comment);
       data.append('trip_id', tripId);
+      if (toUserId) data.append('to_user_id', toUserId);
       await createComment(data);
       toast.success(ui('reviewSent'));
       router.back();
@@ -47,6 +51,10 @@ export const SendComment = () => {
     getTripById(tripId, locale).then((trip) => setTrip(trip));
   }, [getTripById, tripId, locale]);
 
+  const target = toUserId
+    ? trip?.passengers.find((p) => p.user.id.toString() === toUserId)?.user
+    : trip?.driver;
+
   const handleRating = (value: number) => {
     setRating(value);
   };
@@ -57,7 +65,7 @@ export const SendComment = () => {
         <div className="flex w-full items-center justify-between border-b pb-3 w-full">
           <div className="flex items-center gap-3 w-full">
             <Button
-              className="!self-start w-7 h-8"
+              className="self-start! w-7 h-8"
               onClick={() => router.back()}
               icon={
                 <Icon
@@ -73,15 +81,13 @@ export const SendComment = () => {
         <div className="flex items-center border-b pb-3 gap-3 w-full">
           <p className="text-[22px] w-[22%] font-semibold">{ui('reviewTo')}:</p>
           <Image
-            src={trip?.driver.avatar || '/user-avatar.svg'}
-            alt="user"
+            src={target?.avatar || '/user-avatar.svg'}
+            alt=""
             width={80}
             height={80}
             className="w-[35px] h-[35px] rounded-full"
           />
-          <h3 className="text-[20px] font-semibold">
-            {trip?.driver.first_name}
-          </h3>
+          <h3 className="text-[20px] font-semibold">{target?.first_name}</h3>
         </div>
         <div className="flex items-center border-b pb-3 gap-3 w-full">
           <p className="text-[22px] w-[30%] font-semibold">{ui('trip')}:</p>
@@ -89,7 +95,7 @@ export const SendComment = () => {
             <p className="text-[18px] font-semibold">
               {trip?.from_city.name} - {trip?.to_city.name}
             </p>
-            <span className="text-[--gray-150]">{trip?.date}</span>
+            <span className="text-(--gray-150)">{trip?.date}</span>
           </div>
         </div>
 
@@ -99,7 +105,9 @@ export const SendComment = () => {
             {[1, 2, 3, 4, 5].map((star, index) => (
               <Button
                 key={star}
-                className={`!p-0 flex items-center justify-center ${
+                aria-label={ui('stars', { n: star })}
+                aria-pressed={rating === star}
+                className={`p-0! flex items-center justify-center ${
                   index !== 4 ? 'border-r' : ''
                 }`}
                 icon={
@@ -113,9 +121,9 @@ export const SendComment = () => {
               />
             ))}
           </div>
-          <div className="w-full flex-grow flex px-6 py-3 border min-h-[150px] max-h-[150px] rounded-bl-xl rounded-br-xl">
+          <div className="w-full grow flex px-6 py-3 border min-h-[150px] max-h-[150px] rounded-bl-xl rounded-br-xl">
             <textarea
-              className="w-full h-full resize-none flex flex-col items-start justify-start outline-none"
+              className="w-full h-full resize-none flex flex-col items-start justify-start outline-hidden"
               placeholder={ui('commentPlaceholder')}
               aria-label={ui('commentPlaceholder')}
               value={comment}
@@ -127,7 +135,7 @@ export const SendComment = () => {
 
       <Button
         title={ui('send')}
-        className="bg-[--black-100] mt-3 !rounded-lg h-[55px]"
+        className="bg-(--black-100) mt-3 rounded-lg! h-[55px]"
         disabled={!rating || sending}
         onClick={handleSubmit}
       />

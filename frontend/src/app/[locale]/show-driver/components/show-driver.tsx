@@ -27,7 +27,7 @@ export const ShowDriver = () => {
         <div>
           <Image
             src={driver?.avatar || '/user-avatar.svg'}
-            alt="user"
+            alt=""
             width={120}
             height={120}
             className="w-[100px] h-[100px] rounded-full"
@@ -41,10 +41,10 @@ export const ShowDriver = () => {
               premium={driver?.is_premium}
             />
           </h3>
-          <span className="text-[--gray-150] font-semibold">
+          <span className="text-(--gray-150) font-semibold">
             {t('Age')}-{driver?.age}
           </span>
-          <span className="text-[--black-100] font-semibold text-[16px]">
+          <span className="text-(--black-100) font-semibold text-[16px]">
             {phone}
           </span>
         </div>
@@ -66,7 +66,7 @@ export const ShowDriver = () => {
           <h1 className="text-[26px] font-semibold">{ui('rating')}</h1>
           <div className="flex gap-x-2 items-center ">
             <Icon type="star-fill" color="#FFBF3C" className="w-6 h-6" />
-            <div className="flex text-[22px] gap-1 text-[--gray-150]">
+            <div className="flex text-[22px] gap-1 text-(--gray-150)">
               <span className="font-bold text-black">5.0 </span> из 5.0
             </div>
           </div>
@@ -74,7 +74,7 @@ export const ShowDriver = () => {
             <div className="w-[70%] ">
               <Image
                 src="/not_rate.svg"
-                alt="empty"
+                alt=""
                 width={80}
                 height={80}
                 className="w-full"

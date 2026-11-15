@@ -69,8 +69,10 @@ Details: [sprints/sprint-03.md](sprints/sprint-03.md) · findings: [BUGS.md](BUG
 - [x] Verified and Premium badges
 
 ## Sprint 7 — Polish & launch
-- [ ] Playwright E2E for main flows (in CI against preview)
-- [ ] Performance (images, bundle size), Lighthouse ≥ 85
-- [ ] SEO: metadata, sitemap, OG images
-- [ ] Error monitoring with own Sentry project
-- [ ] README with screenshots, GIF, architecture diagram, live demo link
+- [x] Playwright E2E for main flows (in CI against a local production build; no preview deploys yet)
+- [x] Performance (images, bundle size), Lighthouse ≥ 85 on desktop (mobile 74–89, see sprint-07.md)
+- [x] SEO: metadata, sitemap, OG images
+- [x] Error monitoring with own Sentry project (optional, off without a DSN)
+- [x] README with screenshots, architecture diagram, demo guide (GIF and live link after deploy #24)
+- [x] Drivers review passengers; push for chat messages
+- [x] Tailwind 4 (Swiper removed)

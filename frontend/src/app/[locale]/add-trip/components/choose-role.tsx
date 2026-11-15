@@ -11,7 +11,7 @@ export const ChooseRole = () => {
   const t = useTranslations('IndexPage');
   const locale = useLocale();
   return (
-    <div className="w-full max-w-[400px]  lg:justify-center lg:max-w-full self-center items-center h-[calc(100vh-15vh)] lg:h-[100vh] flex   gap-2 flex-col lg:flex-row justify-between">
+    <div className="w-full max-w-[400px]  lg:justify-center lg:max-w-full self-center items-center h-[85vh] lg:h-screen flex   gap-2 flex-col lg:flex-row justify-between">
       <Link
         href={`/${locale}/add-driver-trip`}
         className="w-full h-[45%] relative rounded-3xl lg:bg-white cursor-pointer  md:p-12 flex flex-col gap-1 items-center justify-center"
@@ -27,12 +27,12 @@ export const ChooseRole = () => {
         />
         <h1
           className={clsx('text-[20px] font-semibold', {
-            'text-[--orange-50]': isFocusDriver,
+            'text-(--orange-50)': isFocusDriver,
           })}
         >
           {t('IAmADriver')}
         </h1>
-        <p className={clsx('text-[16px] text-[--gray-150]')}>
+        <p className={clsx('text-[16px] text-(--gray-150)')}>
           {t('IHaveAvailableSeats')}
         </p>
         <Icon
@@ -51,7 +51,7 @@ export const ChooseRole = () => {
           className="md:w-[90%] sm:w-[80%] w-full"
         />
         <h1 className="text-[20px] font-semibold">{t('IAmAPassenger')}</h1>
-        <p className="text-[16px] text-[--gray-150]">{t('ComingSoon')}</p>
+        <p className="text-[16px] text-(--gray-150)">{t('ComingSoon')}</p>
       </div>
     </div>
   );

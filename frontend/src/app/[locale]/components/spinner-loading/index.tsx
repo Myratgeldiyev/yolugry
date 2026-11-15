@@ -8,7 +8,7 @@ export const Spinner = ({ className }: P) => {
     <svg
       aria-hidden="true"
       className={clsx(
-        'w-[24px] h-[24px] text-gray-200 animate-spin dark:text-gray-300 fill-[--orange-50]',
+        'w-[24px] h-[24px] text-gray-200 animate-spin dark:text-gray-300 fill-(--orange-50)',
         className,
       )}
       viewBox="0 0 100 101"
