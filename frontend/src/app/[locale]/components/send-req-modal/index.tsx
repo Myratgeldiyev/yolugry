@@ -89,7 +89,7 @@ export const SendReqModal = ({ setIsOpen, id, onBooked }: P) => {
               <Button
                 title={ui('send')}
                 onClick={bookTrip}
-                className="bg-(--orange-50)! w-[30%] text-[18px] rounded-xl!"
+                className="bg-(--orange-50)! text-ink! w-[30%] text-[18px] rounded-xl!"
               />
             </div>
           </>
@@ -135,7 +135,7 @@ export const SendReqModal = ({ setIsOpen, id, onBooked }: P) => {
             </div>
             <Button
               title={ui('next')}
-              className="bg-(--orange-50)! w-[50%] self-center! mt-5 text-[18px] rounded-xl!"
+              className="bg-(--orange-50)! text-ink! w-[50%] self-center! mt-5 text-[18px] rounded-xl!"
               onClick={() => setIsOpenPerson(false)}
             />
           </div>

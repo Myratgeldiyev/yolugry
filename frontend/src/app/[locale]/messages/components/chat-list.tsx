@@ -105,7 +105,7 @@ export const ChatList = () => {
                       {chat.last_message?.text ?? t('NoMessagesYet')}
                     </span>
                     {chat.unread_count > 0 && (
-                      <span className="min-w-5 h-5 px-1.5 rounded-full bg-(--orange-50) text-white text-[11px] flex items-center justify-center shrink-0">
+                      <span className="min-w-5 h-5 px-1.5 rounded-full bg-(--orange-50) text-ink text-[11px] flex items-center justify-center shrink-0">
                         {chat.unread_count}
                       </span>
                     )}

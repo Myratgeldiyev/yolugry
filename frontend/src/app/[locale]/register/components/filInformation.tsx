@@ -137,7 +137,7 @@ export const FillInformation = () => {
               />
               <Button
                 title={ui('uploadPhoto')}
-                className="bg-(--orange-50) rounded-xl! border-none"
+                className="bg-(--orange-50) text-ink! rounded-xl! border-none"
                 onClick={handleChooseFile}
               />
             </div>

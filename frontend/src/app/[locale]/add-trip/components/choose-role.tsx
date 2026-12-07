@@ -20,7 +20,7 @@ export const ChooseRole = () => {
       >
         <Image
           src="/trip-driver.svg"
-          alt="trip-driver"
+          alt=""
           width={200}
           height={200}
           className="md:w-[90%] sm:w-[80%] w-full"
@@ -45,7 +45,7 @@ export const ChooseRole = () => {
       <div className="w-full h-[45%] rounded-3xl lg:bg-white  md:p-12 flex flex-col gap-1 items-center justify-center">
         <Image
           src="/trip-client.svg"
-          alt="trip-client"
+          alt=""
           width={200}
           height={200}
           className="md:w-[90%] sm:w-[80%] w-full"

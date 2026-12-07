@@ -80,7 +80,7 @@ export const EditCar = () => {
         </div>
         <Button
           title={ui('saveChanges')}
-          className="w-full rounded-xl! bg-(--orange-50)! mt-3 lg:text-[18px]"
+          className="w-full rounded-xl! bg-(--orange-50)! text-ink! mt-3 lg:text-[18px]"
           onClick={handleSubmit(onSubmit)}
         />
 

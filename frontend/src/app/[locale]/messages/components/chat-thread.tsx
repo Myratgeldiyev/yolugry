@@ -178,7 +178,7 @@ export const ChatThread = ({ id }: { id: string }) => {
                 <span
                   className={clsx(
                     'text-[11px] self-end',
-                    mine ? 'text-white/80' : 'text-(--gray-150)',
+                    mine ? 'text-ink/70' : 'text-(--gray-150)',
                   )}
                 >
                   {timeOf(m.created_at)}
@@ -207,7 +207,7 @@ export const ChatThread = ({ id }: { id: string }) => {
                 {t('NotSentRetry')}
               </button>
             ) : (
-              <span className="text-[11px] self-end text-white/80">
+              <span className="text-[11px] self-end text-ink/70">
                 {t('Sending')}
               </span>
             )}
@@ -253,7 +253,7 @@ export const ChatThread = ({ id }: { id: string }) => {
             aria-label={ui('send')}
             className="h-[48px] w-[48px] shrink-0 rounded-xl bg-(--orange-50) flex items-center justify-center disabled:opacity-50"
           >
-            <Icon type="send" color="#fff" className="w-5 h-5" />
+            <Icon type="send" color="#161616" className="w-5 h-5" />
           </button>
         </form>
       )}
@@ -279,7 +279,7 @@ const Bubble = ({
     className={clsx(
       'max-w-[80%] lg:max-w-[70%] rounded-2xl px-4 py-2 flex flex-col gap-0.5',
       mine
-        ? 'self-end bg-(--orange-50) text-white rounded-br-md'
+        ? 'self-end bg-(--orange-50) text-ink rounded-br-md'
         : 'self-start bg-gray-100 text-ink rounded-bl-md',
       faded && 'opacity-60',
     )}

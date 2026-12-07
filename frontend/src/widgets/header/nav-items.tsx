@@ -43,9 +43,9 @@ export const NavItems = () => {
               href={localpath(isRegistered ? '/add-trip' : '/register')}
               className="flex flex-row transtion-all duration-200 easi-in-out  gap-x-1 py-2 px-3 rounded-xl  items-center hover:bg-black/25"
             >
-              <Icon type="add circle" color="white" className="h-[22px]!" />
+              <Icon type="add circle" color="#161616" className="h-[22px]!" />
 
-              <div className="text-[12px] lg:text-[16px] text-gray-600 md:text-white   xl:text-[14px]  transition-all duration-150  xl:pb-0   cursor-pointer font-semibold">
+              <div className="text-[12px] lg:text-[16px] text-gray-600 md:text-ink   xl:text-[14px]  transition-all duration-150  xl:pb-0   cursor-pointer font-semibold">
                 {t('Create')}
               </div>
             </Link>
@@ -53,9 +53,9 @@ export const NavItems = () => {
               href={localpath(isRegistered ? '/user/trips' : '/register')}
               className="flex transtion-all duration-200 easi-in-out  hover:bg-black/25 flex-row gap-x-1 py-2 px-3 rounded-xl items-center"
             >
-              <Icon type="wayto" color="white" className="h-[22px]!" />
+              <Icon type="wayto" color="#161616" className="h-[22px]!" />
 
-              <div className="text-[12px] lg:text-[16px] text-gray-600 md:text-white   xl:text-[14px]  transition-all duration-150  xl:pb-0   cursor-pointer font-semibold">
+              <div className="text-[12px] lg:text-[16px] text-gray-600 md:text-ink   xl:text-[14px]  transition-all duration-150  xl:pb-0   cursor-pointer font-semibold">
                 {t('Trips')}
               </div>
             </Link>
@@ -75,7 +75,7 @@ export const NavItems = () => {
               aria-label={t('Messages')}
               className="flex transtion-all duration-200 relative easi-in-out  hover:bg-black/25 flex-row gap-x-4 py-2 px-3 rounded-xl items-center"
             >
-              <Icon type="message" color="white" className="h-[22px]!" />
+              <Icon type="message" color="#161616" className="h-[22px]!" />
               {chatUnread > 0 && (
                 <span className="absolute w-5 h-5 flex text-white items-center justify-center text-[10px] bg-red-500 rounded-full top-0 right-1">
                   {chatUnread}
@@ -87,7 +87,7 @@ export const NavItems = () => {
               aria-label={ui('notifications')}
               className="flex transtion-all duration-200 relative easi-in-out  hover:bg-black/25 flex-row gap-x-4 py-2 px-3 rounded-xl items-center"
             >
-              <Icon type="bell" color="white" className="h-[22px]!" />
+              <Icon type="bell" color="#161616" className="h-[22px]!" />
               {count > 0 && (
                 <span className="absolute w-5 h-5 flex text-white items-center justify-center text-[10px] bg-red-500 rounded-full top-0 right-1">
                   {count}
@@ -106,9 +106,9 @@ export const NavItems = () => {
                 href={localpath(isRegistered ? '/user/profile' : '/register')}
                 className="flex transtion-all duration-200 easi-in-out  hover:bg-black/25 flex-row gap-x-4 py-2 px-3 rounded-xl items-center"
               >
-                <Icon type="user" color="white" className="h-[22px]!" />
+                <Icon type="user" color="#161616" className="h-[22px]!" />
 
-                <div className="text-[12px] lg:text-[16px] text-gray-600 md:text-white   xl:text-[14px]  transition-all duration-150  xl:pb-0   cursor-pointer font-semibold">
+                <div className="text-[12px] lg:text-[16px] text-gray-600 md:text-ink   xl:text-[14px]  transition-all duration-150  xl:pb-0   cursor-pointer font-semibold">
                   {t('Profile')}
                 </div>
               </Link>
@@ -117,9 +117,9 @@ export const NavItems = () => {
                 href={localpath('/register')}
                 className="flex transtion-all duration-200 easi-in-out  hover:bg-black/25 flex-row gap-x-4 py-2 px-3 rounded-xl items-center"
               >
-                <Icon type="user" color="white" className="h-[22px]!" />
+                <Icon type="user" color="#161616" className="h-[22px]!" />
 
-                <div className="text-[12px] lg:text-[16px] text-gray-600 md:text-white   xl:text-[14px]  transition-all duration-150  xl:pb-0   cursor-pointer font-semibold">
+                <div className="text-[12px] lg:text-[16px] text-gray-600 md:text-ink   xl:text-[14px]  transition-all duration-150  xl:pb-0   cursor-pointer font-semibold">
                   {t('Login')}
                 </div>
               </Link>

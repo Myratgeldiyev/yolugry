@@ -16,7 +16,7 @@ export const Banner = () => {
   return (
     <section className="w-full  flex flex-col bg-[#F6A643]  h-[250px]  md:h-[45%]  lg:px-0">
       <Container>
-        <div className="w-full  flex flex-col  lg:px-0 gap-y-1 md:gap-y-5 md:items-center font-semibold  justify-center text-white mt-3 lg:mt-[50px]">
+        <div className="w-full  flex flex-col  lg:px-0 gap-y-1 md:gap-y-5 md:items-center font-semibold  justify-center text-ink mt-3 lg:mt-[50px]">
           <h1 className="xl:text-[40px] 2xl:text-[46px] md:text-[36px] text-center hidden md:flex ">
             {t('TripsWithCompanions')}
           </h1>
@@ -27,11 +27,11 @@ export const Banner = () => {
             href={`/${locale}/user/notifications`}
           >
             {count > 0 && (
-              <span className="bg-red-500 flex items-center absolute right-3 bottom-3  text-center justify-center px-2 w-4 h-4  text-[10px] rounded-full">
+              <span className="bg-red-500 flex items-center absolute text-white right-3 bottom-3  text-center justify-center px-2 w-4 h-4  text-[10px] rounded-full">
                 {count}
               </span>
             )}
-            <Icon type="bell" color="white" className="w-6 h-6" />
+            <Icon type="bell" color="#161616" className="w-6 h-6" />
           </Link>
           <p className="text-[26px] md:hidden text-center ">
             {t('ShareTripWithCompanions')}
