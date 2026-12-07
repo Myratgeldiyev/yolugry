@@ -50,13 +50,13 @@ Pages: home, search results, trip, register/login, forgot password, about driver
 | 25 | Request lists refetched in a loop; book-requests called with an empty trip id | fixed |
 | 26 | City pickers reported "loaded" before data arrived; search pop-ups said "not found" from stale data | fixed |
 | 27 | Premium card left a rejected promise when the user has no subscription | handled |
+| 28 | White text on brand orange was about 2:1 contrast; text and icons on orange are now `text-ink` (8.5:1) | fixed (#46) |
+| 29 | Generic `alt` texts, English-only root `not-found`, clickable `div` passenger counter | fixed (#46) |
 
 ## Open
 
 | Problem | Where it is tracked |
 |---|---|
-| White text on brand orange is about 2:1 contrast (AA needs 4.5:1) | #46, Sprint 7 |
-| Generic English `alt` texts (`user`, `car`, `logo`); root `not-found` page is English only; passenger counter uses clickable `div`s | #46, Sprint 7 |
 | Notification socket connects for guests → console errors; `GET notifications` 404 | #45, Sprint 4 |
 | `GET user/subscription` 404 (console only; the card falls back to "Get Premium") | Sprint 6 (subscriptions) |
 | Chat and cancel-trip pages are empty shells | Sprint 5 (chat), Sprint 4 |

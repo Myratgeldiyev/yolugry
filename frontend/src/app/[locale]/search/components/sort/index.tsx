@@ -95,7 +95,7 @@ export const Sort = ({
               />
               <Button
                 title={t('Select')}
-                className="bg-(--orange-50) w-full mt-5 lg:hidden"
+                className="bg-(--orange-50) text-ink! w-full mt-5 lg:hidden"
                 onClick={() => setIsOpen(false)}
               />
             </div>

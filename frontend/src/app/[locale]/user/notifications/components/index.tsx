@@ -121,7 +121,7 @@ const NotificationItem = ({ item }: { item: INotifications }) => {
                 onClick={() => answer(false)}
               />
               <Button
-                className="font-semibold text-[14px]! w-[100px] h-[30px]! rounded-xl! bg-(--orange-50)"
+                className="font-semibold text-[14px]! w-[100px] h-[30px]! rounded-xl! bg-(--orange-50) text-ink!"
                 title={t('Accept')}
                 disabled={busy}
                 onClick={() => answer(true)}

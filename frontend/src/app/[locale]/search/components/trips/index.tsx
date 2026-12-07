@@ -357,7 +357,7 @@ export const Trips = ({
         >
           <Image
             src="/trip/not-found-trip.svg"
-            alt="not-found"
+            alt=""
             width={80}
             height={80}
             className="w-[60%]"

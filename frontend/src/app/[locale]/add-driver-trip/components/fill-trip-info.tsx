@@ -213,7 +213,7 @@ export const FillTripInfo = () => {
               disabled={disabled}
               isLoading={loading}
               title={t('CreateTrip')}
-              className="disabled:bg-[#ECECEC]! disabled:opacity-50! bg-(--orange-50)! rounded-xl! mt-3 disabled:text-[#737373]!"
+              className="disabled:bg-[#ECECEC]! disabled:opacity-50! bg-(--orange-50)! text-ink! rounded-xl! mt-3 disabled:text-[#737373]!"
             />
           </div>
         </>

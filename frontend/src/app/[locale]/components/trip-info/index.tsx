@@ -505,7 +505,7 @@ export const TripInfo = () => {
             ) ? (
               <Button
                 title={ui('book')}
-                className="bg-(--orange-50) rounded-xl! w-full mt-3"
+                className="bg-(--orange-50) text-ink! rounded-xl! w-full mt-3"
                 onClick={() => setIsOpenModal((current) => !current)}
               />
             ) : null}{' '}

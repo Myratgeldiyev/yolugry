@@ -117,7 +117,7 @@ export const DateInput: React.FC<DateInputProps> = ({
           className={clsx(
             'flex items-center text-[16px] justify-center w-10 h-10 rounded-full font-semibold cursor-pointer',
             {
-              'bg-(--orange-50) text-white': isStoredDate,
+              'bg-(--orange-50) text-ink': isStoredDate,
               'bg-(--orange-50)': whichIsActive,
               'text-gray-400 cursor-not-allowed':
                 currentDay < today || currentDay > maxSelectableDate,

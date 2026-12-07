@@ -187,7 +187,7 @@ function AuthPage() {
                 type="button"
                 onClick={() => onDemo(role)}
                 disabled={!!demoLoading}
-                className="h-[44px] rounded-xl border border-[#F6A643] bg-white text-[14px] font-semibold hover:bg-[#F6A643] hover:text-white transition-colors disabled:opacity-60"
+                className="h-[44px] rounded-xl border border-[#F6A643] bg-white text-[14px] font-semibold hover:bg-[#F6A643] hover:text-ink transition-colors disabled:opacity-60"
               >
                 {demoLoading === role
                   ? '…'

@@ -110,7 +110,7 @@ export const AddPhoto = ({ img, setIsOpen }: P) => {
           onClick={saveNewValue}
           disabled={disabled}
           isLoading={loading}
-          className="w-full bg-(--orange-50) text-[16px]  rounded-xl! mt-10 font-semibold "
+          className="w-full bg-(--orange-50) text-ink! text-[16px]  rounded-xl! mt-10 font-semibold "
         />
       </div>
     </form>

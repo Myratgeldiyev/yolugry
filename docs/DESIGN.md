@@ -33,4 +33,4 @@ Breakpoints (unchanged): `sm 672`, `md 768`, `lg 1024`, `xlg 1056`, `xl 1312`, `
 - Images: meaningful `alt`, or `alt=""` when decorative.
 - Text in all three languages (`messages/{en,tk,ru}.json`); no hard-coded UI strings. `npm run i18n:check` (also in CI) fails when the files differ or a used key is missing.
 - Dates: use `useDateLabel` (`src/shared/hooks/date-label.ts`), not `Intl` — browsers have no Turkmen date data.
-- Known contrast gap: white text on brand orange (`#F6A643`) is ~2:1 — use `text-ink` on orange for small text; large bold text only on orange buttons.
+- Text and icons on brand orange (`#F6A643`) use `text-ink` (`#161616`, 8.5:1). White on orange is only ~2:1, so never use it for text.

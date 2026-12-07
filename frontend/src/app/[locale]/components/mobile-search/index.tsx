@@ -323,7 +323,7 @@ export const MobileSearch = ({ className }: { className: string }) => {
                     className="xlg:hidden bg-(--orange-50) w-full bottom-[-70px] left-0 h-[52px] absolute items-center rounded-2xl    flex justify-center"
                     onClick={() => setIsOpenPassenger(false)}
                   >
-                    <p className="text-[18px] text-white ">{t('Next')}</p>
+                    <p className="text-[18px] text-ink">{t('Next')}</p>
                   </button>
                 </>
               )}

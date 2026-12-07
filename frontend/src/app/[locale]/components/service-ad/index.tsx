@@ -22,7 +22,7 @@ export const ServiceAd = () => {
           <p className="text-[20px]">{ui('adFindText')}</p>
           <Button
             title={ui('search')}
-            className="bg-(--orange-50)  w-[150px]   text-[16px] font-medium rounded-none rounded-br-2xl rounded-bl-2xl  md:rounded-2xl border-none outline-hidden hover:brightness-50 transition-all duration-200 ease-in-out cursor-pointer h-full md:h-[55px]!"
+            className="bg-(--orange-50) text-ink! w-[150px]   text-[16px] font-medium rounded-none rounded-br-2xl rounded-bl-2xl  md:rounded-2xl border-none outline-hidden hover:brightness-90 transition-all duration-200 ease-in-out cursor-pointer h-full md:h-[55px]!"
           />
         </div>
       </div>
@@ -41,7 +41,7 @@ export const ServiceAd = () => {
           <p className="text-[20px]">{ui('adPostText')}</p>
           <Button
             title={ui('create')}
-            className="bg-(--orange-50) w-[150px]   text-[16px] font-medium rounded-none rounded-br-2xl rounded-bl-2xl  md:rounded-2xl border-none outline-hidden hover:brightness-50 transition-all duration-200 ease-in-out cursor-pointer h-full md:h-[55px]!"
+            className="bg-(--orange-50) text-ink! w-[150px]   text-[16px] font-medium rounded-none rounded-br-2xl rounded-bl-2xl  md:rounded-2xl border-none outline-hidden hover:brightness-90 transition-all duration-200 ease-in-out cursor-pointer h-full md:h-[55px]!"
           />
         </div>
       </div>
