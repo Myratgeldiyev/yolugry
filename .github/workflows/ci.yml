@@ -69,7 +69,8 @@ jobs:
 
   e2e:
     name: End-to-end (Playwright)
-    runs-on: ubuntu-latest
+    # ubuntu-latest is 26.04, which this Playwright version cannot install browsers on.
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     defaults:
       run:
