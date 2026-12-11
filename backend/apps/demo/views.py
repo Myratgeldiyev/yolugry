@@ -38,7 +38,7 @@ class DemoLoginView(APIView):
 
 
 class DemoResetView(APIView):
-    """Rebuild demo data. Called nightly by GitHub Actions with X-Demo-Token."""
+    """Rebuild demo data. Called by the manual GitHub Action with X-Demo-Token."""
 
     permission_classes = [permissions.AllowAny]
     authentication_classes = []
