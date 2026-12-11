@@ -2,6 +2,8 @@
 
 Intercity ride-sharing for Turkmenistan: drivers publish trips, passengers request seats, drivers approve, they chat, and after the trip both sides rate each other. Three languages (Turkmen, Russian, English).
 
+**Live demo: [yolugry-kukb.vercel.app](https://yolugry-kukb.vercel.app)**. The API runs on a free server that sleeps when idle, so the first page can take about 30 seconds.
+
 Yolugry started as a team project at my former company. That backend is gone, so this repository rebuilds the product end to end: the original Next.js frontend, cleaned up and made responsive, on a new Django API with real-time chat, push notifications, payments and document verification.
 
 ![Home page](docs/screenshots/home-desktop.png)
@@ -19,7 +21,7 @@ Yolugry started as a team project at my former company. That backend is gone, so
 - **Premium for drivers** (Stripe test mode or gift cards): unlimited trip posts, a higher place in search and a badge. Free drivers get a monthly limit.
 - **Verification:** passport and driver license photos are reviewed in the Django admin, then a Verified badge appears.
 - **Three languages** across the UI, the API messages, push texts and city names; SEO metadata, hreflang, sitemap and share images per language.
-- **Demo mode:** one-click demo driver and passenger accounts on seeded data that resets every night.
+- **Demo mode:** one-click demo driver and passenger accounts on seeded data that rebuilds itself every day.
 
 ## Architecture
 
@@ -44,12 +46,10 @@ More detail in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and the [API contrac
 
 ## Try the demo
 
-1. Open the site and go to **Login**.
+1. Open the [live demo](https://yolugry-kukb.vercel.app) and go to **Login**.
 2. Click **Demo driver** or **Demo passenger** (use two browsers to play both sides).
 3. As the passenger, search **Ashgabat → Mary** for tomorrow and book a seat; as the driver, accept it under the trip and write in the chat.
 4. Premium: redeem the gift code `YOLUGRY-DEMO`, or pay with the Stripe test card `4242 4242 4242 4242` if Stripe keys are set.
-
-The live demo link will be added after the first deploy ([#24](../../issues/24)).
 
 ## Run it locally
 

@@ -90,7 +90,7 @@ Name and branding are used with permission.
 ### 11. Demo mode
 - `manage.py seed_demo` creates drivers, cars, trips for the next 14 days, comments
 - "Log in as demo driver" / "Log in as demo passenger" buttons on the login page
-- Demo data is reset every night
+- Demo data is rebuilt every day
 
 ## Languages
 

@@ -96,6 +96,56 @@ class TestReset:
         assert api.post(self.url, HTTP_X_DEMO_TOKEN="").status_code == 403
 
 
+def _age_demo(days):
+    from datetime import timedelta
+
+    from django.utils import timezone
+
+    User.objects.filter(email=DRIVER_EMAIL).update(
+        date_joined=timezone.now() - timedelta(days=days)
+    )
+
+
+class TestRefresh:
+    """Demo data rebuilds itself once a day, so upcoming trips never run out."""
+
+    def _driver_id(self):
+        return User.objects.get(email=DRIVER_EMAIL).pk
+
+    def test_login_keeps_fresh_data(self, api):
+        reset_demo()
+        before = self._driver_id()
+        api.post("/api/v1/auth/demo", {"role": "driver"}, format="json")
+        assert self._driver_id() == before
+
+    def test_login_rebuilds_day_old_data(self, api):
+        reset_demo()
+        before = self._driver_id()
+        _age_demo(days=2)
+        api.post("/api/v1/auth/demo", {"role": "driver"}, format="json")
+        assert self._driver_id() != before
+
+    def test_guest_request_rebuilds_day_old_data(self, api):
+        reset_demo()
+        before = self._driver_id()
+        _age_demo(days=2)
+        assert api.get("/api/v1/cities").status_code == 200
+        assert self._driver_id() != before
+        assert Trip.objects.upcoming().count() > 30
+
+    def test_guest_request_does_not_seed_from_scratch(self, api):
+        api.get("/api/v1/cities")
+        assert not User.objects.filter(email=DRIVER_EMAIL).exists()
+
+    def test_guest_request_ignores_demo_when_disabled(self, api, settings):
+        settings.DEMO_MODE = False
+        reset_demo()
+        before = self._driver_id()
+        _age_demo(days=2)
+        api.get("/api/v1/cities")
+        assert self._driver_id() == before
+
+
 def test_demo_driver_can_publish_despite_free_limit(api, settings):
     from datetime import date, timedelta
 

@@ -50,3 +50,24 @@ def test_prod_settings_pass_deploy_checks():
     # Only the two deliberate HSTS opt-outs may remain (shared *.onrender.com domain).
     lines = [line for line in result.stderr.splitlines() if line.startswith("?: (security.")]
     assert {line.split(")")[0] for line in lines} <= {"?: (security.W005", "?: (security.W021"}
+
+
+def test_blank_optional_env_vars_still_start():
+    """Render keeps optional dashboard fields as empty strings."""
+    blank = ["EMAIL_URL", "DEFAULT_FROM_EMAIL", "REDIS_URL", "CLOUDINARY_URL", "SENTRY_DSN"]
+    env = {
+        **os.environ,
+        **dict.fromkeys(blank, ""),
+        "DJANGO_SETTINGS_MODULE": "config.settings.prod",
+        "DJANGO_SECRET_KEY": "x" * 60 + "-prod-check-only-0123456789",
+        "DATABASE_URL": "sqlite:///:memory:",
+    }
+    result = subprocess.run(
+        [sys.executable, "manage.py", "check"],
+        cwd=BACKEND,
+        env=env,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert result.returncode == 0, result.stderr

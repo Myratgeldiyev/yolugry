@@ -1,9 +1,8 @@
 name: Reset demo data
 
-# Every night at 00:00 UTC (05:00 in Ashgabat), and on demand.
+# On demand only: the API rebuilds demo data once a day by itself
+# (apps/demo/middleware.py), so a nightly run is no longer needed.
 on:
-  schedule:
-    - cron: '0 0 * * *'
   workflow_dispatch:
 
 permissions: {}

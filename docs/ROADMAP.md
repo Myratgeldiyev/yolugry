@@ -24,7 +24,7 @@ Details: [sprints/sprint-01.md](sprints/sprint-01.md)
 - [x] Car brands/models seed + user car CRUD + photos
 - [x] Cloudinary media storage
 - [x] Content endpoints (terms, about, links, contacts, meta, logo) + feedback
-- [ ] Deploy: Neon + Render + Vercel (config + [DEPLOY.md](DEPLOY.md) done; accounts pending)
+- [x] Deploy: Neon + Render + Vercel, live at [yolugry-kukb.vercel.app](https://yolugry-kukb.vercel.app) (#24)
 
 ## Sprint 2 — Trips & booking
 Details: [sprints/sprint-02.md](sprints/sprint-02.md)
@@ -73,6 +73,6 @@ Details: [sprints/sprint-03.md](sprints/sprint-03.md) · findings: [BUGS.md](BUG
 - [x] Performance (images, bundle size), Lighthouse ≥ 85 on desktop (mobile 74–89, see sprint-07.md)
 - [x] SEO: metadata, sitemap, OG images
 - [x] Error monitoring with own Sentry project (optional, off without a DSN)
-- [x] README with screenshots, architecture diagram, demo guide (GIF and live link after deploy #24)
+- [x] README with screenshots, architecture diagram, demo guide, live link
 - [x] Drivers review passengers; push for chat messages
 - [x] Tailwind 4 (Swiper removed)

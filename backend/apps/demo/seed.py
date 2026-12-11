@@ -63,6 +63,9 @@ ROUTES = [
     ("ashgabat", "tejen", 45),
 ]
 START_TIMES = [time(6, 30), time(8, 0), time(9, 30), time(12, 0), time(15, 0), time(18, 30)]
+# Upcoming trips cover two weeks, so the API rebuilds the demo once a day itself
+# instead of relying only on the nightly GitHub Actions reset.
+STALE_AFTER = timedelta(days=1)
 
 
 def is_demo_user(user) -> bool:
@@ -268,6 +271,24 @@ def reset_demo(seed: int = 42) -> dict:
     }
 
 
+def _seeded_at():
+    """When the demo data was built (the demo driver is recreated on every reset)."""
+    return User.objects.filter(email=DRIVER_EMAIL).values_list("date_joined", flat=True).first()
+
+
+def _is_stale(seeded_at) -> bool:
+    return timezone.now() - seeded_at > STALE_AFTER
+
+
 def ensure_demo() -> None:
-    if not User.objects.filter(email=DRIVER_EMAIL).exists():
+    """Seed demo data on first use, and rebuild it once it is a day old."""
+    seeded_at = _seeded_at()
+    if seeded_at is None or _is_stale(seeded_at):
+        reset_demo()
+
+
+def refresh_demo_if_stale() -> None:
+    """Rebuild demo data once it is a day old; never seeds from scratch."""
+    seeded_at = _seeded_at()
+    if seeded_at is not None and _is_stale(seeded_at):
         reset_demo()

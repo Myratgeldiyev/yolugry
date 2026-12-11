@@ -65,7 +65,7 @@ Responses use the original frontend vocabulary: `active` (planned, seats left), 
 | Method | Path | Notes |
 |---|---|---|
 | POST | `auth/demo` | `{role: driver\|passenger}` → tokens; seeds demo data on first use (`DEMO_MODE`) |
-| POST | `demo/reset` | header `X-Demo-Token: $DEMO_RESET_TOKEN`; rebuilds demo data (nightly GitHub Action) |
+| POST | `demo/reset` | header `X-Demo-Token: $DEMO_RESET_TOKEN`; rebuilds demo data (manual GitHub Action; the API also rebuilds it once a day by itself) |
 
 ## Trips (public search) — Sprint 2
 

@@ -58,6 +58,7 @@ MIDDLEWARE = [
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
+    "apps.demo.middleware.DemoRefreshMiddleware",
 ]
 
 ROOT_URLCONF = "config.urls"
@@ -183,7 +184,8 @@ DEMO_EMAIL_DOMAIN = "demo.yolugry.local"
 FRONTEND_URL = env("FRONTEND_URL", default="http://localhost:3000").rstrip("/")
 
 # Console email in dev; set EMAIL_URL (e.g. smtp+tls://user:pass@smtp.host:587) in prod.
-vars().update(env.email("EMAIL_URL", default="consolemail://"))
+# A blank value (Render keeps empty dashboard fields) also means console.
+vars().update(env.email_url_config(env("EMAIL_URL", default="") or "consolemail://"))
 DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", default="Yolugry <no-reply@yolugry.local>")
 
 SPECTACULAR_SETTINGS = {

@@ -51,7 +51,7 @@ Locally: `stripe listen --forward-to localhost:8000/api/v1/payment/stripe/webhoo
 
 | Variable | Value |
 |---|---|
-| `DATABASE_URL` | from Neon |
+| `DATABASE_URL` | from Neon, the address with **Connection pooling off** (Django keeps its own connections) |
 | `CLOUDINARY_URL` | from Cloudinary |
 | `GOOGLE_CLIENT_ID` | from Google (or leave empty) |
 | `REDIS_URL` | from Upstash (or leave empty) |
@@ -60,14 +60,14 @@ Locally: `stripe listen --forward-to localhost:8000/api/v1/payment/stripe/webhoo
 | `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` | from Stripe test mode (or leave empty) |
 | `FRONTEND_URL`, `CORS_ALLOWED_ORIGINS`, `CSRF_TRUSTED_ORIGINS` | your Vercel URL, e.g. `https://yolugry.vercel.app` (use a placeholder now, fix after step 6) |
 | `DJANGO_SUPERUSER_EMAIL`, `DJANGO_SUPERUSER_PASSWORD` | your admin login, created on first start |
-| `EMAIL_URL`, `DEFAULT_FROM_EMAIL` | optional SMTP for password-reset emails |
+| `EMAIL_URL`, `DEFAULT_FROM_EMAIL` | optional SMTP for password-reset emails; empty logs emails instead |
 
 3. Deploy. When it is live: `https://<service>.onrender.com/health` → `{"status": "ok"}`, admin at `/admin/`, API docs at `/api/docs/`.
 
 ## 6. Vercel (frontend)
 1. [vercel.com](https://vercel.com) → **Add New → Project** → import this repository.
 2. **Root Directory:** `frontend` (the framework is detected as Next.js).
-3. Environment variables:
+3. Environment variables (type **Config**: Vercel does not allow `NEXT_PUBLIC_` variables as Secrets, because the browser can read them):
 
 | Variable | Value |
 |---|---|
@@ -81,12 +81,15 @@ Locally: `stripe listen --forward-to localhost:8000/api/v1/payment/stripe/webhoo
 4. Deploy, then copy the final URL back into Render's `FRONTEND_URL` / `CORS_ALLOWED_ORIGINS` / `CSRF_TRUSTED_ORIGINS` and Google's authorized origins.
 
 ## 7. Demo data (optional)
-Demo accounts are created the first time someone presses a demo login button. To reset them every night:
+Demo accounts are created the first time someone presses a demo login button. After that the API rebuilds them by itself: the first request after the data is a day old resets it, so upcoming trips never run out. Nothing to set up.
+
+To reset by hand (for example after visitors changed a lot):
 1. In Render, copy the generated `DEMO_RESET_TOKEN`.
 2. In GitHub → Settings → Secrets and variables → Actions, add `DEMO_RESET_TOKEN` (that value) and `DEMO_API_URL` (`https://<service>.onrender.com`).
-3. The **Reset demo data** workflow runs at 00:00 UTC; trigger it once by hand from the Actions tab to check it.
+3. Run the **Reset demo data** workflow from the Actions tab.
 
 ## After deploying
+- Live: frontend [yolugry-kukb.vercel.app](https://yolugry-kukb.vercel.app), API [yolugry-api.onrender.com](https://yolugry-api.onrender.com/api/docs/).
 - Both services redeploy automatically on every push to `main`.
 - Images uploaded to the API come from `res.cloudinary.com`, which `frontend/next.config.mjs` already allows.
 - Render's free instance sleeps; the first request after a pause takes ~30 s.
